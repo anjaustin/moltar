@@ -4,6 +4,8 @@ Embedded AI inference on a $99 phone. Three-layer memory (LCVDB working memory +
 
 Initialize the public llama.cpp baseline with `git submodule update --init -- research/llama.cpp`. The earlier optimized fork revision (`d19f30bd`) is unavailable from the configured upstream; its benchmark results are historical.
 
+Android Platform-Tools are installed separately. Place them on `PATH` or set `ANDROID_PLATFORM_TOOLS` to their directory. Existing `tools/android/adb` and `tools/android/fastboot` commands use that installation. Firmware images, model checkpoints, and the optional Qdrant binary are local artifacts; the files from before this cleanup remain in commit `43cb9a4`.
+
 ## Results
 
 **LLM inference** — Liquid AI LFM2 models on MediaTek Dimensity 930 (2x Cortex-A78 @ 2.2 GHz):

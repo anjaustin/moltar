@@ -25,7 +25,7 @@ This directory contains essential scripts for device connection, setup, and rese
 **Prerequisites**:
 - Android device with USB debugging enabled
 - Authorized ADB connection
-- Android platform tools in `../tools/android/`
+- Android Platform-Tools on `PATH` or configured via `ANDROID_PLATFORM_TOOLS`
 
 ### `setup_research_device.sh`
 **Purpose**: Configure device for comprehensive research operations

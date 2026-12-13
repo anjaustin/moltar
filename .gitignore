@@ -11,6 +11,7 @@ membw_test
 research/lcvdb/test_lcvdb
 research/lcvdb/test_recall
 research/lcvdb/test_bench
+/research/lcvdb/test_abi
 research/lcvdb/gpu_probe
 research/lcvdb/gpu_bench
 research/lcvdb/test_bench_ref
@@ -18,6 +19,7 @@ research/lcvdb/test_lcvdb_ref
 research/colbert/test_colbert
 research/colbert/moltar_rag
 research/memory/test_project
+/research/memory/test_prompt_builder
 research/memory/moltar-agent
 research/memory/moltar-server
 
@@ -312,5 +314,10 @@ research/*/models/
 *.safetensors
 *.gguf
 *.pte
-*.binmtkclient/
+*.bin
+*.pt
+*.img
+/mtkclient/
+/research/qdrant
+/tools/android/platform-tools/
 research/qdrant-client/
