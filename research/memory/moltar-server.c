@@ -50,19 +50,14 @@
 #include "project.h"
 #include "rag_client.h"
 #include "api_json.h"
-#include "../lcvdb/lcvdb.h"
+#include "chat_prompt.h"
 
 /* ---------- Agent Configuration (same as moltar-agent.c) ---------- */
 
-#define MAX_TURNS       256
-#define MAX_CONTEXT     3
 #undef  MAX_INPUT
 #define MAX_INPUT       4096     /* larger for HTTP payloads */
 #define MAX_RESPONSE    512
-#define MAX_PROMPT_TOKENS 2048
-#define MAX_TURN_TEXT   2048
 #define MAX_KNOWLEDGE   4096
-#define MAX_PROMPT_BUF  16384
 #define PROJ_SEED       0x4D4F4C54
 
 /* ---------- HTTP Configuration ---------- */
@@ -73,11 +68,6 @@
 #define MAX_HEADERS     64
 
 /* ---------- Turn storage ---------- */
-
-typedef struct {
-    char text[MAX_TURN_TEXT];
-    int  valid;
-} turn_t;
 
 static turn_t     turns[MAX_TURNS];
 static int        n_turns = 0;
@@ -223,84 +213,14 @@ static int request_is_authorized(const char *authorization) {
     return mismatch == 0;
 }
 
-/* ---------- Prompt Builder ---------- */
-
-static int build_prompt(char *prompt, int prompt_max,
-                        const char *user_input, int use_memory,
-                        const char *knowledge_ctx) {
-    int pos = 0;
-
-    /* System message with grounding instructions */
-    pos += snprintf(prompt + pos, prompt_max - pos,
-        "<|im_start|>system\n"
-        "You are Moltar, a concise and accurate AI assistant. "
-        "Answer based on the provided reference information when available. "
-        "If the reference does not answer the question, say so. "
-        "Do not make up facts.");
-
-    /* Knowledge context from ColBERT RAG — clearly delineated */
-    if (knowledge_ctx && knowledge_ctx[0])
-        pos += snprintf(prompt + pos, prompt_max - pos,
-            "\n\n## Reference\n%s", knowledge_ctx);
-
-    pos += snprintf(prompt + pos, prompt_max - pos, "<|im_end|>\n");
-
-    /* Working memory: include recent turns as proper ChatML exchanges */
-    if (use_memory && n_turns > 0) {
-        uint16_t last_id = (uint16_t)(n_turns - 1);
-        uint16_t result_ids[MAX_CONTEXT + 1];
-        int32_t  result_scores[MAX_CONTEXT + 1];
-        int nresults = lcvdb_search(&vdb,
-            (const int8_t *)((char *)vec_buf + last_id * sizeof(lcvdb_vec_t)),
-            MAX_CONTEXT + 1, result_ids, result_scores);
-
-        /* Emit related prior turns as ChatML user/assistant pairs */
-        for (int i = 0; i < nresults; i++) {
-            uint16_t tid = result_ids[i];
-            if (tid == last_id) continue;
-            if (tid >= MAX_TURNS || !turns[tid].valid) continue;
-            const char *turn_text = turns[tid].text;
-            const char *asst_part = strstr(turn_text, "\nAssistant: ");
-            if (asst_part) {
-                const char *user_part = turn_text;
-                if (strncmp(user_part, "User: ", 6) == 0) user_part += 6;
-                int user_len = (int)(asst_part - user_part);
-                pos += snprintf(prompt + pos, prompt_max - pos,
-                    "<|im_start|>user\n%.*s<|im_end|>\n"
-                    "<|im_start|>assistant\n%s<|im_end|>\n",
-                    user_len, user_part, asst_part + 12);
-            }
-        }
-
-        /* Most recent turn — always include for continuity */
-        if (turns[last_id].valid) {
-            const char *turn_text = turns[last_id].text;
-            const char *asst_part = strstr(turn_text, "\nAssistant: ");
-            if (asst_part) {
-                const char *user_part = turn_text;
-                if (strncmp(user_part, "User: ", 6) == 0) user_part += 6;
-                int user_len = (int)(asst_part - user_part);
-                pos += snprintf(prompt + pos, prompt_max - pos,
-                    "<|im_start|>user\n%.*s<|im_end|>\n"
-                    "<|im_start|>assistant\n%s<|im_end|>\n",
-                    user_len, user_part, asst_part + 12);
-            }
-        }
-    }
-
-    pos += snprintf(prompt + pos, prompt_max - pos,
-        "<|im_start|>user\n%s<|im_end|>\n<|im_start|>assistant\n", user_input);
-    return pos;
-}
-
 /* ---------- Global LLM state ---------- */
 
 static struct llama_model   *g_model;
 static struct llama_context *g_ctx;
 static struct llama_sampler *g_smpl;
 static const struct llama_vocab *g_vocab;
-static llama_token          *g_prompt_tokens;
-static char                 *g_prompt_buf;
+static llama_token           g_prompt_tokens[MAX_PROMPT_TOKENS];
+static char                  g_prompt_buf[MAX_PROMPT_BUF];
 static int                   g_n_embd;
 static int                   g_use_memory = 1;
 static const char           *g_model_path;
@@ -316,12 +236,12 @@ static int do_chat(const char *user_input, char *response_out, int response_max)
     if (rag_cfg.enabled)
         rag_retrieve(&rag_cfg, user_input, knowledge_buf, MAX_KNOWLEDGE, g_model_path);
 
-    int prompt_len = build_prompt(g_prompt_buf, MAX_PROMPT_BUF,
-                                   user_input, g_use_memory, knowledge_buf);
-
-    int n_tokens = -llama_tokenize(g_vocab, g_prompt_buf, prompt_len, NULL, 0, 1, 1);
-    if (n_tokens > MAX_PROMPT_TOKENS) n_tokens = MAX_PROMPT_TOKENS;
-    llama_tokenize(g_vocab, g_prompt_buf, prompt_len, g_prompt_tokens, n_tokens, 1, 1);
+    int prompt_len = build_prompt(g_prompt_buf, MAX_PROMPT_BUF, user_input, knowledge_buf,
+                                  g_use_memory ? &vdb : NULL, turns, n_turns, 0);
+    int n_predict = g_n_predict;
+    int n_tokens = tokenize_prompt(g_ctx, g_vocab, g_prompt_buf, prompt_len,
+                                   g_prompt_tokens, &n_predict);
+    if (n_tokens < 0) return n_tokens;
 
     llama_memory_clear(llama_get_memory(g_ctx), 1);
 
@@ -329,13 +249,14 @@ static int do_chat(const char *user_input, char *response_out, int response_max)
     if (llama_decode(g_ctx, batch) != 0) return -1;
 
     int response_len = 0;
-    for (int i = 0; i < g_n_predict; i++) {
+    for (int i = 0; i < n_predict; i++) {
         llama_token new_token = llama_sampler_sample(g_smpl, g_ctx, -1);
         if (llama_vocab_is_eog(g_vocab, new_token)) break;
 
         char piece[128];
         int piece_len = llama_token_to_piece(g_vocab, new_token, piece, sizeof(piece) - 1, 0, 1);
-        if (piece_len > 0 && response_len + piece_len < response_max - 1) {
+        if (piece_len > 0 && piece_len < (int)sizeof(piece) &&
+            piece_len < response_max - response_len) {
             memcpy(response_out + response_len, piece, piece_len);
             response_len += piece_len;
         }
@@ -512,6 +433,10 @@ static void handle_request(int client_fd, const char *method, const char *path,
         char escaped[MAX_TURN_TEXT * 6];
         int turn = do_chat(message, response, sizeof(response));
 
+        if (turn == PROMPT_TOO_LONG) {
+            http_json(client_fd, 413, "{\"error\":\"prompt too long; shorten the input or disable RAG\"}");
+            return;
+        }
         if (turn < 0) {
             http_json(client_fd, 500, "{\"error\":\"inference failed\"}");
             return;
@@ -873,6 +798,10 @@ int main(int argc, char **argv) {
         fprintf(stderr, "[server] ERROR: invalid thread count %d\n", n_threads);
         return 1;
     }
+    if (g_n_predict < 0) {
+        fprintf(stderr, "[server] maximum response tokens must be nonnegative\n");
+        return 1;
+    }
 
     if (strcmp(host, "localhost") == 0) host = "127.0.0.1";
     struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port)};
@@ -956,9 +885,6 @@ int main(int argc, char **argv) {
         if (g_session_path && session_load(g_session_path) == 0)
             fprintf(stderr, "[server] Session restored: %d turns\n", n_turns);
     }
-
-    g_prompt_tokens = (llama_token *)malloc(MAX_PROMPT_TOKENS * sizeof(llama_token));
-    g_prompt_buf = (char *)malloc(MAX_PROMPT_BUF);
 
     /* Start HTTP server */
     signal(SIGINT, handle_signal);
@@ -1082,8 +1008,6 @@ int main(int argc, char **argv) {
     }
 
     if (g_ingest_fd >= 0) close(g_ingest_fd);
-    free(g_prompt_tokens);
-    free(g_prompt_buf);
     llama_sampler_free(g_smpl);
     llama_free(g_ctx);
     llama_model_free(g_model);

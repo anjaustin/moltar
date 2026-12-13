@@ -33,29 +33,19 @@
 
 #include "project.h"
 #include "rag_client.h"
-#include "../lcvdb/lcvdb.h"
+#include "chat_prompt.h"
 
 /* ---------- Configuration ---------- */
 
-#define MAX_TURNS       256      /* max conversation turns in LCVDB         */
-#define MAX_CONTEXT     3        /* top-K related turns to prepend          */
 #undef  MAX_INPUT
 #define MAX_INPUT       1024     /* max user input chars                    */
 #define MAX_RESPONSE    512      /* max generated tokens per turn           */
-#define MAX_PROMPT_TOKENS 2048   /* max tokens in full prompt               */
-#define MAX_TURN_TEXT   2048     /* max stored text per turn                */
 #define MAX_KNOWLEDGE   4096     /* max chars of RAG knowledge context      */
-#define MAX_PROMPT_BUF  16384    /* prompt buffer (room for all context)    */
 
 /* Projection seed "MOLT" */
 #define PROJ_SEED       0x4D4F4C54
 
 /* ---------- Turn storage ---------- */
-
-typedef struct {
-    char text[MAX_TURN_TEXT];   /* "User: ...\nAssistant: ..."             */
-    int  valid;                 /* 1 if this slot is used                  */
-} turn_t;
 
 static turn_t     turns[MAX_TURNS];
 static int        n_turns = 0;
@@ -149,9 +139,9 @@ static void print_usage(const char *argv0) {
         "\n"
         "Options:\n"
         "  -t N         threads for generation (default: 2)\n"
-        "  -c N         context size (default: 4096)\n"
+        "  -c N         context size (default: 3072)\n"
         "  -n N         max tokens per response (default: %d)\n"
-        "  --temp F     temperature (default: 0.7)\n"
+        "  --temp F     temperature (default: 0.4)\n"
         "  --top-k N    top-k sampling (default: 40)\n"
         "  --top-p F    top-p sampling (default: 0.9)\n"
         "  --no-memory  disable LCVDB working memory\n"
@@ -175,101 +165,18 @@ static void print_usage(const char *argv0) {
         argv0, MAX_RESPONSE, RAG_INDEX);
 }
 
-/* Build prompt with working memory + knowledge context in ChatML format.
- *
- * LFM2 expects:
- *   <|im_start|>system\n...<|im_end|>\n
- *   <|im_start|>user\n...<|im_end|>\n
- *   <|im_start|>assistant\n
- *
- * BOS token (id=1) is added automatically by llama_tokenize(add_special=true).
- * The model generates until <|im_end|> (token 7, EOG).
- */
-static int g_no_think = 0;  /* suppress <think> in thinking models */
-
-static int build_prompt(char *prompt, int prompt_max,
-                        const char *user_input,
-                        int use_memory,
-                        const char *knowledge_ctx) {
-    int pos = 0;
-
-    /* System message with grounding instructions */
-    pos += snprintf(prompt + pos, prompt_max - pos,
-        "<|im_start|>system\n"
-        "You are Moltar, a concise and accurate AI assistant. "
-        "Answer based on the provided reference information when available. "
-        "If the reference does not answer the question, say so. "
-        "Do not make up facts.");
-
-    /* Knowledge context from ColBERT RAG — clearly delineated */
-    if (knowledge_ctx && knowledge_ctx[0]) {
-        pos += snprintf(prompt + pos, prompt_max - pos,
-            "\n\n## Reference\n%s", knowledge_ctx);
+/* Consume one complete input line, even when it cannot fit in the buffer. */
+static int read_input(char *buf, size_t capacity) {
+    size_t len = 0;
+    int c, invalid = 0;
+    while ((c = getchar()) != EOF && c != '\n') {
+        if (len == capacity - 1 || c == '\0') invalid = 1;
+        else buf[len++] = (char)c;
     }
-
-    pos += snprintf(prompt + pos, prompt_max - pos, "<|im_end|>\n");
-
-    /* Working memory: include recent turns as proper ChatML exchanges.
-     * This gives the model real conversation history, not raw text dumps.
-     *
-     * Strategy: include LCVDB-retrieved similar turns (if any) first,
-     * then the most recent turn — all as ChatML user/assistant pairs. */
-    if (use_memory && n_turns > 0) {
-        uint16_t last_id = (uint16_t)(n_turns - 1);
-
-        /* Search LCVDB for related prior turns */
-        uint16_t result_ids[MAX_CONTEXT + 1];
-        int32_t  result_scores[MAX_CONTEXT + 1];
-        int nresults = lcvdb_search(&vdb,
-            (const int8_t *)((char *)vec_buf + last_id * sizeof(lcvdb_vec_t)),
-            MAX_CONTEXT + 1, result_ids, result_scores);
-
-        /* Emit related prior turns as ChatML user/assistant pairs */
-        for (int i = 0; i < nresults; i++) {
-            uint16_t tid = result_ids[i];
-            if (tid == last_id) continue;  /* skip most recent, added below */
-            if (tid >= MAX_TURNS || !turns[tid].valid) continue;
-
-            const char *turn_text = turns[tid].text;
-            const char *asst_part = strstr(turn_text, "\nAssistant: ");
-            if (asst_part) {
-                const char *user_part = turn_text;
-                if (strncmp(user_part, "User: ", 6) == 0) user_part += 6;
-                int user_len = (int)(asst_part - user_part);
-                pos += snprintf(prompt + pos, prompt_max - pos,
-                    "<|im_start|>user\n%.*s<|im_end|>\n"
-                    "<|im_start|>assistant\n%s<|im_end|>\n",
-                    user_len, user_part, asst_part + 12);
-            }
-        }
-
-        /* Most recent turn — always include for continuity */
-        if (turns[last_id].valid) {
-            const char *turn_text = turns[last_id].text;
-            const char *asst_part = strstr(turn_text, "\nAssistant: ");
-            if (asst_part) {
-                const char *user_part = turn_text;
-                if (strncmp(user_part, "User: ", 6) == 0) user_part += 6;
-                int user_len = (int)(asst_part - user_part);
-                pos += snprintf(prompt + pos, prompt_max - pos,
-                    "<|im_start|>user\n%.*s<|im_end|>\n"
-                    "<|im_start|>assistant\n%s<|im_end|>\n",
-                    user_len, user_part, asst_part + 12);
-            }
-        }
-    }
-
-    /* Current user message */
-    pos += snprintf(prompt + pos, prompt_max - pos,
-        "<|im_start|>user\n%s<|im_end|>\n"
-        "<|im_start|>assistant\n", user_input);
-
-    /* For thinking models: inject empty think block to skip chain-of-thought */
-    if (g_no_think)
-        pos += snprintf(prompt + pos, prompt_max - pos,
-            "<think>\n</think>\n");
-
-    return pos;
+    if (c == EOF && len == 0 && !invalid) return 0;
+    while (len && buf[len - 1] == '\r') len--;
+    buf[len] = '\0';
+    return invalid ? -1 : 1;
 }
 
 /* ---------- Main ---------- */
@@ -288,6 +195,7 @@ int main(int argc, char **argv) {
     int top_k       = 40;
     float top_p     = 0.9f;
     int use_memory  = 1;
+    int no_think    = 0;
     const char *session_path = NULL;  /* --session FILE for persistence */
 
     /* RAG defaults */
@@ -316,7 +224,7 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--no-memory") == 0)
             use_memory = 0;
         else if (strcmp(argv[i], "--no-think") == 0)
-            g_no_think = 1;
+            no_think = 1;
         else if (strcmp(argv[i], "--rag") == 0)
             rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--no-rag") == 0)
@@ -330,6 +238,10 @@ int main(int argc, char **argv) {
             print_usage(argv[0]);
             return 1;
         }
+    }
+    if (n_ctx <= 0 || n_threads <= 0 || n_predict < 0) {
+        fprintf(stderr, "[moltar] invalid context size, thread count, or response length\n");
+        return 1;
     }
 
     /* ---------- Initialize RAG ---------- */
@@ -433,8 +345,8 @@ int main(int argc, char **argv) {
     }
 
     /* ---------- Token buffers ---------- */
-    llama_token *prompt_tokens = (llama_token *)malloc(MAX_PROMPT_TOKENS * sizeof(llama_token));
-    char *prompt_buf = (char *)malloc(MAX_PROMPT_BUF);
+    llama_token prompt_tokens[MAX_PROMPT_TOKENS];
+    char prompt_buf[MAX_PROMPT_BUF];
     char input_buf[MAX_INPUT];
     char response_buf[MAX_TURN_TEXT];
     char knowledge_buf[MAX_KNOWLEDGE];
@@ -452,17 +364,17 @@ int main(int argc, char **argv) {
         fprintf(stdout, "\nYou: ");
         fflush(stdout);
 
-        if (!fgets(input_buf, sizeof(input_buf), stdin)) {
+        int input_status = read_input(input_buf, sizeof(input_buf));
+        if (input_status == 0) {
             fprintf(stdout, "\n");
             break;  /* EOF */
         }
-
-        /* Strip trailing newline */
-        int len = (int)strlen(input_buf);
-        while (len > 0 && (input_buf[len - 1] == '\n' || input_buf[len - 1] == '\r'))
-            input_buf[--len] = '\0';
-
-        if (len == 0) continue;
+        if (input_status < 0) {
+            fprintf(stderr, "[moltar] ERROR: input must fit in %zu bytes and contain no NUL\n",
+                    sizeof(input_buf) - 1);
+            continue;
+        }
+        if (!*input_buf) continue;
         if (strcmp(input_buf, "quit") == 0 || strcmp(input_buf, "exit") == 0) break;
 
         /* Special commands */
@@ -583,19 +495,19 @@ int main(int argc, char **argv) {
         }
 
         /* Build prompt with working memory + knowledge context */
-        int prompt_len = build_prompt(prompt_buf, MAX_PROMPT_BUF,
-                                      input_buf, use_memory, knowledge_buf);
-
-        /* Tokenize */
-        int n_tokens = -llama_tokenize(vocab, prompt_buf, prompt_len,
-                                       NULL, 0, 1, 1);
-        if (n_tokens > MAX_PROMPT_TOKENS) {
-            fprintf(stderr, "[moltar] WARN: prompt too long (%d tokens), truncating\n",
-                    n_tokens);
-            n_tokens = MAX_PROMPT_TOKENS;
+        int prompt_len = build_prompt(prompt_buf, sizeof(prompt_buf), input_buf,
+                                      knowledge_buf, use_memory ? &vdb : NULL, turns,
+                                      n_turns, no_think);
+        int n_gen = n_predict;
+        int n_tokens = tokenize_prompt(ctx, vocab, prompt_buf, prompt_len, prompt_tokens, &n_gen);
+        if (n_tokens == PROMPT_TOO_LONG) {
+            fprintf(stderr, "[moltar] ERROR: prompt too long; shorten the input or disable RAG\n");
+            continue;
         }
-        llama_tokenize(vocab, prompt_buf, prompt_len,
-                       prompt_tokens, n_tokens, 1, 1);
+        if (n_tokens < 0) {
+            fprintf(stderr, "[moltar] ERROR: tokenization failed\n");
+            continue;
+        }
 
         /* Clear KV cache for fresh generation */
         llama_memory_clear(llama_get_memory(ctx), 1);
@@ -614,7 +526,7 @@ int main(int argc, char **argv) {
         int response_len = 0;
         int n_generated = 0;
 
-        for (int i = 0; i < n_predict; i++) {
+        for (int i = 0; i < n_gen; i++) {
             /* Sample next token */
             llama_token new_token = llama_sampler_sample(smpl, ctx, -1);
 
@@ -692,8 +604,6 @@ int main(int argc, char **argv) {
         }
     }
 
-    free(prompt_tokens);
-    free(prompt_buf);
     llama_sampler_free(smpl);
     llama_free(ctx);
     llama_model_free(model);
