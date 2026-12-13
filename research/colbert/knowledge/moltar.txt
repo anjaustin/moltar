@@ -12,7 +12,7 @@ LFM2-ColBERT-350M is a late interaction retriever model released by Liquid AI. I
 
 The Moto G Power 5G 2023 has a PowerVR BXM-8-256 GPU that supports OpenCL 3.0. It has 128-wide SIMD, 28KB local memory, and runs at 950 MHz max. The GPU has been tested for vector similarity search but dispatch overhead of over 40 microseconds makes it slower than CPU for small workloads. It may be useful for async embedding computation during LLM inference.
 
-The L-Cache Vector Database (LCVDB) is a custom HNSW vector database designed to fit entirely within CPU L1 and L2 caches. It stores 48-dimensional int8 vectors in 64-byte cache-line-aligned structures. With M=16 neighbors per node and ef_search=64, it achieves 425K queries per second at N=32 and 36.7K QPS at N=512 with 100% recall at 5.
+The L-Cache Vector Database (LCVDB) uses a single-layer graph with HNSW-inspired beam search and diversity pruning. It stores 48-dimensional int8 vectors in 64-byte cache-line-aligned structures, with up to 16 neighbors per node. The synthetic recall suite reports 100% recall at 5 for 512 nodes.
 
 The Moltar project's Magisk boot script automatically stops Android framework services on device boot and sets CPU governors to performance mode. This ensures consistent inference performance without manual intervention. The script is located at /data/adb/service.d/moltar_perf.sh on the device.
 

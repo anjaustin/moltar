@@ -174,17 +174,17 @@ research/colbert/
 
 ## L-Cache Vector Database
 
-Located in `research/lcvdb/`. A cache-resident HNSW vector database designed for sub-25 us associative lookup. **Serves as the semantic working memory layer** — conversation turn recall, entity tracking, agent state. ColBERT handles long-term knowledge retrieval (different architecture, different timescale).
+Located in `research/lcvdb/`. A cache-resident, single-layer nearest-neighbor graph with HNSW-inspired beam search and diversity pruning. It serves as the semantic working memory layer; ColBERT handles long-term knowledge retrieval.
 
 ### Split Storage Layout
 
-Three separate arrays, each with different access patterns:
+Two separate arrays and a database header:
 
 ```
 Topology Array (hot during graph traversal):
   lcvdb_topo_t, 64 bytes per node (1 cache line), M=16
   ┌───────────────────────────────┬────┬────┬───────┬──────────┬──────────┐
-  │   neighbors (u16 x 16)       │ nc │ ml │ flags │ payload  │ reserved │
+  │   neighbors (u16 x 16)       │ nc │ er │ flags │ payload  │ reserved │
   │          32 bytes             │ 1  │ 1  │  2    │    4     │   24     │
   └───────────────────────────────┴────┴────┴───────┴──────────┴──────────┘
 
@@ -198,7 +198,7 @@ Vector Array (touched only for distance computation):
 DB Header (1 cache line):
   lcvdb_t, 64 bytes
   ┌───────┬────┬────┬───┬───────────┬──────────┬───────────┬──────┬──────────┐
-  │ count │ ep │ ml │ M │ topo_ptr  │ vec_ptr  │ max_nodes │ prng │ reserved │
+  │ count │ ep │ er │ M │ topo_ptr  │ vec_ptr  │ max_nodes │ prng │ reserved │
   │  4B   │ 2B │ 1B │1B │    8B     │    8B    │    4B     │  4B  │   32B    │
   └───────┴────┴────┴───┴───────────┴──────────┴───────────┴──────┴──────────┘
 ```
@@ -212,19 +212,21 @@ With the old unified layout (64 bytes/node with M=8), traversing the graph loade
 - At N=256: topology = 16 KB, vectors = 16 KB, total = 32 KB → fits L1D (64 KB)
 - At N=1024: topology = 64 KB, vectors = 64 KB, total = 128 KB → fits L2 (256 KB)
 
-### HNSW Algorithm
+### Graph Algorithm
+
+Each node has one adjacency list. Entry ranks (`er`, stored in the legacy `max_layer` and `max_level` fields) influence entry-point selection and the greedy start.
 
 **Insert** (build_ref.c):
-1. Assign random layer via geometric distribution (xorshift32 PRNG)
-2. Greedy descent through upper layers to target layer
-3. Beam search (ef_construction=64) on layer 0 to find candidates (O(log N))
+1. Assign an entry rank using the xorshift32 PRNG
+2. Optionally walk toward better-scoring neighbors from the entry point
+3. Search the graph for insertion candidates (`ef_construction=64`)
 4. Diversity selection: keep candidate C only if `dot(query, C) > dot(S, C)` for all selected S
 5. Connect forward edges (new node -> selected neighbors)
 6. Connect reverse edges with replacement when full
 
 **Search** (search_ref.c):
-1. Greedy descent through upper layers
-2. Beam search on layer 0 with ef_search=64 beam width
+1. Optionally walk toward a local score maximum from the entry point
+2. Search the same graph with `ef_search=64`
 3. Two-list approach: candidate pool (unordered, pick best) + result list (sorted)
 4. Early termination: stop when best candidate worse than worst result
 5. Skip deleted nodes (tombstone flag check)
@@ -250,7 +252,7 @@ research/lcvdb/
 └── Makefile          # Cross-compile with aarch64-linux-gnu-gcc
 ```
 
-Old assembly files (`init.S`, `build.S`, `search.S`) exist but are not used — they target the pre-split-storage layout.
+The assembly graph prototypes (`init.S`, `build.S`, `search.S`) and their diagnostic harnesses (`test_debug.c`, `test_diag.c`) are historical pre-split-storage experiments. The supported test targets are defined in `research/lcvdb/Makefile`.
 
 ## Memory Integration Layer
 

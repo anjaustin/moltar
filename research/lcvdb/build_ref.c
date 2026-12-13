@@ -1,51 +1,25 @@
-/* L-Cache VDB — C reference insert with HNSW beam search + diversity heuristic (split storage)
- *
- * Proper HNSW insert (Algorithms 1+4 from Malkov & Yashunin 2018):
- *   - Topology array (lcvdb_topo_t, 64 bytes each): graph edges, metadata
- *   - Vector array (lcvdb_vec_t, 64 bytes each): embeddings
- *   - uint16 IDs (max 65534 nodes, 0xFFFF = invalid)
- *
- * Insert algorithm:
- *   1. Assign random HNSW layer via geometric distribution
- *   2. Copy vector into vec_array[new_id]
- *   3. Initialize topo_array[new_id] (neighbors, layer, payload)
- *   4. Greedy descent from entry point to target layer
- *   5. Beam search (ef_construction width) on layer 0 to find candidates
- *   6. Diversity selection (HNSW extended heuristic, Algorithm 4)
- *   7. Connect forward edges (new -> selected neighbors)
- *   8. Connect reverse edges (selected neighbors -> new), with pruning if full
- *   9. Update entry point if new node has higher layer
- *
- * Key fix over previous version: Phase 5 uses graph beam search (O(log N))
- * instead of brute-force O(N) scan. This produces higher-quality edges and
- * maintains graph connectivity at large N (was losing recall at N>=512).
- */
+/* L-Cache VDB — single-layer graph insertion with beam search and diversity
+ * pruning (adapted from HNSW). Ranks only select the entry point and whether
+ * to start with a greedy walk; every node has one neighbor list. */
 #include <string.h>
 #include <stdint.h>
 #include "lcvdb_internal.h"
 
 /* PRNG: xorshift32 */
-static uint8_t lcvdb_assign_layer_ref(uint32_t *prng) {
+static uint8_t sample_entry_rank(uint32_t *prng) {
     uint32_t s = *prng;
     s ^= s << 13;
     s ^= s >> 17;
     s ^= s << 5;
     *prng = s;
 
-    /* Geometric distribution: layer 0 with prob 7/8, etc. */
-    uint8_t layer = 0;
-    if ((s & 0x7) == 0) {
-        layer++;
-        if ((s & 0x38) == 0) {
-            layer++;
-            if ((s & 0x1C0) == 0) {
-                layer++;
-            }
-        }
+    /* Geometric distribution: each higher rank is eight times less common. */
+    uint8_t rank = 0;
+    while (rank + 1 < LCVDB_ENTRY_RANKS && (s & 7) == 0) {
+        rank++;
+        s >>= 3;
     }
-    if (layer >= LCVDB_MAX_LAYERS)
-        layer = LCVDB_MAX_LAYERS - 1;
-    return layer;
+    return rank;
 }
 
 /* Use NEON dot product from distance.S (same as search path) */
@@ -62,15 +36,14 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
     lcvdb_topo_t *topo = db->topo_array;
     lcvdb_vec_t  *vecs = db->vec_array;
 
-    /* Assign layer */
-    uint8_t new_layer = lcvdb_assign_layer_ref(&db->prng_state);
+    uint8_t rank = sample_entry_rank(&db->prng_state);
 
     /* Copy vector into vec slot */
     memcpy(vecs[new_id].vector, vector, LCVDB_VEC_DIM);
 
     /* Initialize topology node */
     memset(&topo[new_id], 0, sizeof(lcvdb_topo_t));
-    topo[new_id].max_layer = new_layer;
+    topo[new_id].max_layer = rank;
     topo[new_id].payload_id = payload_id;
 
     /* Increment node count */
@@ -79,38 +52,19 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
     /* First node — just set as entry point */
     if (new_id == 0) {
         db->entry_point = 0;
-        db->max_level = new_layer;
+        db->max_level = rank;
         return 0;
     }
 
     uint16_t current = db->entry_point;
 
-    /* Phase 1: Greedy descent through upper layers */
-    for (int layer = (int)db->max_level; layer > (int)new_layer && layer > 0; layer--) {
-        int32_t best = dot_i8(vector, vecs[current].vector);
-        int improved = 1;
-        while (improved) {
-            improved = 0;
-            unsigned int nc = lcvdb_neighbor_limit(&topo[current]);
-            for (unsigned int i = 0; i < nc; i++) {
-                uint16_t nb = topo[current].neighbors[i];
-                if (nb >= new_id || nb == current)
-                    continue;
-                int32_t s = dot_i8(vector, vecs[nb].vector);
-                if (s > best) {
-                    best = s;
-                    current = nb;
-                    improved = 1;
-                }
-            }
-        }
-    }
+    if (rank < db->max_level)
+        current = lcvdb_greedy_start(db, vector, new_id, 0, dot_i8);
 
-    /* Phase 2: Beam search on layer 0 (ef_construction width)
+    /* Beam search (ef_construction width)
      *
      * Same algorithm as search_ref.c but with ef_construction beam width.
      * Produces top-ef_construction candidates sorted by similarity.
-     * This is O(ef_construction * M * log N) vs the old O(N) brute force.
      *
      * Two lists:
      *   cand_*: expansion frontier (pick best unprocessed each step)
@@ -344,9 +298,9 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
         }
     }
 
-    /* Phase 6: Update entry point if new node has higher layer */
-    if (new_layer > db->max_level) {
-        db->max_level = new_layer;
+    /* Promote a rare higher-ranked node to the entry point. */
+    if (rank > db->max_level) {
+        db->max_level = rank;
         db->entry_point = (uint16_t)new_id;
     }
 

@@ -55,7 +55,7 @@ The single biggest gain was discovering that Android framework processes consume
 
 ## L-Cache Vector Database
 
-HNSW graph search with NEON int8 dot products. Split storage layout: topology (64 bytes/node, M=16) separate from vectors (64 bytes/node). Total: 128 bytes/node.
+Single-layer graph search with NEON int8 dot products. Split storage layout: topology (64 bytes/node, M=16) separate from vectors (64 bytes/node). Total: 128 bytes/node. Latency and build timings below are historical device measurements.
 
 ### Search Latency
 
@@ -79,11 +79,11 @@ Note: k value barely affects latency — beam search dominates, not output copy.
 | 128 | 100% (50/50) | 100% (250/250) | 100% (500/500) |
 | 256 | 100% (50/50) | 100% (250/250) | 100% (500/500) |
 | 512 | 100% (50/50) | 100% (250/250) | 99.0% (495/500) |
-| 1024 | 96% (48/50) | 93.2% (233/250) | 94.6% (473/500) |
+| 1024 | 96% (48/50) | 92.8% (232/250) | 94.6% (473/500) |
 
 100% graph connectivity at all N. Beam search during insert (build_ref.c) with NEON dot products produces much better graphs than the old brute-force candidate collection. Previous numbers (84.8% recall@5 at N=1024) were from the pre-beam-search-fix era.
 
-Remaining recall gap at N=1024 likely caused by sparse upper layers (P(layer>=1) = 1/8 vs standard HNSW 1/3) and aggressive diversity pruning (>= threshold). Not blocking for the working memory use case (N=64-512, where recall is 100%).
+These figures are from `research/lcvdb/test_recall.c` using synthetic vectors. Beam width, graph connectivity, and pruning affect recall at larger sizes.
 
 ### Build Time
 
@@ -96,7 +96,7 @@ Remaining recall gap at N=1024 likely caused by sparse upper layers (P(layer>=1)
 | 512 | 13.8 ms | 27,046 ns |
 | 1024 | 34.5 ms | 33,650 ns |
 
-Build uses HNSW beam search during insert + NEON dot products (via `lcvdb_dot_i8` from distance.S). Per-insert cost is higher than old brute-force at small N because beam search does more graph traversal, but graph quality is dramatically better.
+Build uses beam search during insert and NEON dot products (via `lcvdb_dot_i8` from `distance.S`).
 
 ### Memory Budget (Split Storage)
 

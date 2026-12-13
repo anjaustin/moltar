@@ -1,4 +1,4 @@
-/* L-Cache VDB — HNSW search (split storage, uint16 IDs)
+/* L-Cache VDB — single-layer graph search (split storage, uint16 IDs)
  *
  * C control flow with NEON dot products via distance.S.
  * Uses separate candidate and result lists (standard two-list approach).
@@ -30,7 +30,7 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
     #define VIS_SET(id)  (visited[(id) >> 3] |= (1 << ((id) & 7)))
     #define VIS_TEST(id) (visited[(id) >> 3] & (1 << ((id) & 7)))
 
-    /* Two separate lists (standard HNSW approach):
+    /* Two separate lists:
      *   candidates: nodes to expand, unordered, pick best each step
      *   results:    top-ef results sorted descending by score
      */
@@ -44,33 +44,11 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
     uint16_t res_ids[LCVDB_EF_SEARCH];
     int res_count = 0;
 
-    uint16_t ep = db->entry_point;
+    uint16_t current = db->entry_point;
+    if (db->max_level > 0)
+        current = lcvdb_greedy_start(db, query, n, 1, dot_i8_ref);
 
-    /* Phase 1: Greedy descent through upper layers */
-    uint16_t current = ep;
-    for (int layer = db->max_level; layer > 0; layer--) {
-        int32_t best = dot_i8_ref(query, vecs[current].vector);
-        int improved = 1;
-        while (improved) {
-            improved = 0;
-            unsigned int nc = lcvdb_neighbor_limit(&topo[current]);
-            for (unsigned int i = 0; i < nc; i++) {
-                uint16_t nb = topo[current].neighbors[i];
-                if (nb >= n || nb == current)
-                    continue;
-                if (topo[nb].flags & LCVDB_FLAG_DELETED)
-                    continue;
-                int32_t s = dot_i8_ref(query, vecs[nb].vector);
-                if (s > best) {
-                    best = s;
-                    current = nb;
-                    improved = 1;
-                }
-            }
-        }
-    }
-
-    /* Phase 2: Beam search on layer 0 */
+    /* Beam search seeded from the greedy walk. */
     int32_t ep_score = dot_i8_ref(query, vecs[current].vector);
     VIS_SET(current);
 

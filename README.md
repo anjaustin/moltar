@@ -13,13 +13,13 @@ Embedded AI inference on a $99 phone. Custom llama.cpp kernels, three-layer memo
 | LFM2-700M | Q4_0 | 423 MiB | **33.0** |
 | LFM2-1.2B | Q4_0 | 661 MiB | **21.3** |
 
-**Semantic working memory** — HNSW search with NEON int8 dot products, L-cache-resident:
+**Semantic working memory** — single-layer graph search with NEON int8 dot products. Recall is from the checked-in suite; latency and QPS are historical device measurements.
 
 | N nodes | Search latency | QPS | Recall@5 | Working set |
 |---------|---------------|-----|----------|-------------|
 | 256 | 23.4 us | 43K | **100%** | 32 KB (L1D) |
 | 512 | 27.2 us | 37K | **100%** | 64 KB (L1D/L2) |
-| 1024 | 27.1 us | 37K | 93.2% | 128 KB (L2) |
+| 1024 | 27.1 us | 37K | 92.8% | 128 KB (L2) |
 
 **On-device RAG** — ColBERT retrieval + LFM2 generation via `moltar-agent`:
 
@@ -86,7 +86,7 @@ moltar/
 │       ├── lcvdb.h             # Split storage structs + API
 │       ├── distance.S          # NEON int8 dot products (overflow-safe)
 │       ├── init_ref.c          # C reference init
-│       ├── build_ref.c         # C reference HNSW insert with diversity heuristic
+│       ├── build_ref.c         # Single-layer graph insert with diversity pruning
 │       ├── search_ref.c        # C reference beam search (uses NEON dot products)
 │       ├── test_lcvdb.c        # Correctness tests
 │       ├── test_recall.c       # Recall benchmark

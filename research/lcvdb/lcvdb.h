@@ -1,7 +1,7 @@
 /* ==========================================================================
  * L-Cache VDB — A Vector Database That Fits in L-Cache
  * ==========================================================================
- * HNSW search engine with split storage layout.
+ * Single-layer graph search engine with split storage.
  *
  * Split storage: topology and vectors in separate arrays.
  *   - Topology array (graph structure) stays cache-hot during traversal
@@ -11,7 +11,7 @@
  * Topology node: 64 bytes (1 cache line, M=16)
  *   [0..31]   neighbor IDs (uint16 x 16)
  *   [32]      neighbor count (uint8)
- *   [33]      max_layer (uint8)
+ *   [33]      entry rank (uint8)
  *   [34..35]  flags (uint16: bit 0 = deleted)
  *   [36..39]  payload_id (uint32: external ID)
  *   [40..63]  reserved (24 bytes)
@@ -45,11 +45,11 @@
 #define LCVDB_VEC_DIM       48      /* int8 dimensions per vector           */
 #define LCVDB_VEC_SLOT      64      /* bytes per vector slot (padded)       */
 #define LCVDB_TOPO_SIZE     64      /* bytes per topology node (1 cache line)*/
-#define LCVDB_M             16      /* max neighbors per node (layer 0)     */
-#define LCVDB_M_UPPER       8       /* max neighbors per node (upper layers)*/
+#define LCVDB_M             16      /* max neighbors per node               */
 #define LCVDB_EF_SEARCH     64      /* beam width during search             */
 #define LCVDB_EF_CONSTRUCT  64      /* beam width during insert             */
-#define LCVDB_MAX_LAYERS    4       /* maximum HNSW layers                  */
+#define LCVDB_ENTRY_RANKS   4       /* number of entry promotion ranks      */
+#define LCVDB_MAX_LAYERS    LCVDB_ENTRY_RANKS /* legacy name for saved graph fields */
 #define LCVDB_MAX_NODES     65535   /* max nodes (uint16 IDs, 0xFFFF=invalid)*/
 
 /* ---------- Node flags ---------- */
@@ -62,7 +62,7 @@
  * 64 bytes = 1 cache line. M=16 neighbors × 2 bytes = 32 bytes for IDs.
  *   [0..31]   neighbor IDs (uint16 x 16)
  *   [32]      neighbor count (uint8)
- *   [33]      max_layer (uint8)
+ *   [33]      entry rank (uint8)
  *   [34..35]  flags (uint16: bit 0 = deleted)
  *   [36..39]  payload_id (uint32: external ID)
  *   [40..63]  reserved (24 bytes)
@@ -70,7 +70,7 @@
 typedef struct __attribute__((aligned(64))) {
     uint16_t neighbors[LCVDB_M];        /* [0..31]  neighbor node IDs       */
     uint8_t  neighbor_count;            /* [32]     actual edge count       */
-    uint8_t  max_layer;                 /* [33]     highest layer for node  */
+    uint8_t  max_layer;                 /* [33]     entry rank (legacy name)*/
     uint16_t flags;                     /* [34..35] bit flags               */
     uint32_t payload_id;                /* [36..39] external payload ID     */
     uint8_t  _reserved[24];            /* [40..63] pad to 64 bytes         */
@@ -100,7 +100,7 @@ typedef struct __attribute__((aligned(64))) {
  * AArch64 layout (pointers are 8 bytes):
  *   [0..3]   node_count (uint32)
  *   [4..5]   entry_point (uint16)
- *   [6]      max_level (uint8)
+ *   [6]      entry point rank (uint8)
  *   [7]      M (uint8)
  *   [8..15]  topo_array pointer
  *   [16..23] vec_array pointer
@@ -111,7 +111,7 @@ typedef struct __attribute__((aligned(64))) {
 typedef struct __attribute__((aligned(64))) {
     uint32_t node_count;                /* [0..3]   current number of nodes */
     uint16_t entry_point;               /* [4..5]   entry point node ID     */
-    uint8_t  max_level;                 /* [6]      highest layer in graph  */
+    uint8_t  max_level;                 /* [6]      entry rank (legacy name)*/
     uint8_t  M;                         /* [7]      neighbors per node      */
     lcvdb_topo_t *topo_array;           /* [8..15]  topology nodes          */
     lcvdb_vec_t  *vec_array;            /* [16..23] vector slots            */
