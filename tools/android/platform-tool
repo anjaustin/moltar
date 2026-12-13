@@ -1,0 +1,31 @@
+#!/bin/sh
+# Invoked as adb or fastboot through the symlinks in this directory.
+set -f
+tool=${0##*/}
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+
+run_from() {
+    [ -n "$1" ] || return 0
+    candidate=$1/$tool
+    shift
+    if [ -x "$candidate" ] && ! [ "$candidate" -ef "$0" ]; then
+        exec "$candidate" "$@"
+    fi
+}
+
+run_from "${ANDROID_PLATFORM_TOOLS:-}" "$@"
+run_from "$here/platform-tools" "$@"
+if [ -n "${ANDROID_SDK_ROOT:-}" ]; then run_from "$ANDROID_SDK_ROOT/platform-tools" "$@"; fi
+if [ -n "${ANDROID_HOME:-}" ]; then run_from "$ANDROID_HOME/platform-tools" "$@"; fi
+run_from "$HOME/Library/Android/sdk/platform-tools" "$@"
+run_from "$HOME/Android/Sdk/platform-tools" "$@"
+
+old_ifs=$IFS
+IFS=:
+for dir in $PATH; do
+    IFS=$old_ifs
+    run_from "${dir:-.}" "$@"
+done
+IFS=$old_ifs
+printf 'Android Platform-Tools: %s not found. Set ANDROID_PLATFORM_TOOLS or add it to PATH.\n' "$tool" >&2
+exit 127
