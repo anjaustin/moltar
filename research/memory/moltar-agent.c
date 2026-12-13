@@ -33,7 +33,7 @@
 
 #include "project.h"
 #include "rag_client.h"
-#include "chat_prompt.h"
+#include "session.h"
 
 /* ---------- Configuration ---------- */
 
@@ -59,73 +59,6 @@ static void      *vec_buf;
 /* ---------- Projection ---------- */
 
 static moltar_proj_t proj;
-
-/* ---------- Session Persistence ---------- */
-
-#define SESSION_MAGIC   0x4D4F4C54  /* "MOLT" */
-#define SESSION_VERSION 1
-
-/* Save session state (LCVDB + turns) to a binary file.
- * Format: [magic][version][n_turns][vdb scalars][topo][vec][turns] */
-static int session_save(const char *path) {
-    FILE *f = fopen(path, "wb");
-    if (!f) return -1;
-
-    uint32_t magic = SESSION_MAGIC;
-    uint32_t version = SESSION_VERSION;
-    uint32_t nt = (uint32_t)n_turns;
-
-    fwrite(&magic, 4, 1, f);
-    fwrite(&version, 4, 1, f);
-    fwrite(&nt, 4, 1, f);
-
-    /* Write LCVDB scalar state (first 32 bytes: node_count..prng_state) */
-    fwrite(&vdb, 32, 1, f);
-
-    /* Write topology and vector arrays (only used slots) */
-    fwrite(topo_buf, sizeof(lcvdb_topo_t), nt, f);
-    fwrite(vec_buf, sizeof(lcvdb_vec_t), nt, f);
-
-    /* Write turn text */
-    fwrite(turns, sizeof(turn_t), nt, f);
-
-    fclose(f);
-    return 0;
-}
-
-/* Load session state from a binary file. Returns 0 on success, -1 on error. */
-static int session_load(const char *path) {
-    FILE *f = fopen(path, "rb");
-    if (!f) return -1;
-
-    uint32_t magic, version, nt;
-    if (fread(&magic, 4, 1, f) != 1 || magic != SESSION_MAGIC) {
-        fclose(f); return -1;
-    }
-    if (fread(&version, 4, 1, f) != 1 || version != SESSION_VERSION) {
-        fclose(f); return -1;
-    }
-    if (fread(&nt, 4, 1, f) != 1 || nt > MAX_TURNS) {
-        fclose(f); return -1;
-    }
-
-    /* Read LCVDB scalar state (32 bytes), then restore pointers */
-    fread(&vdb, 32, 1, f);
-    vdb.topo_array = (lcvdb_topo_t *)topo_buf;
-    vdb.vec_array  = (lcvdb_vec_t *)vec_buf;
-    vdb.max_nodes  = MAX_TURNS;
-
-    /* Read topology and vector arrays */
-    fread(topo_buf, sizeof(lcvdb_topo_t), nt, f);
-    fread(vec_buf, sizeof(lcvdb_vec_t), nt, f);
-
-    /* Read turn text */
-    fread(turns, sizeof(turn_t), nt, f);
-    n_turns = (int)nt;
-
-    fclose(f);
-    return 0;
-}
 
 /* ---------- RAG Configuration ---------- */
 
@@ -197,6 +130,7 @@ int main(int argc, char **argv) {
     int use_memory  = 1;
     int no_think    = 0;
     const char *session_path = NULL;  /* --session FILE for persistence */
+    int autosave = 1;
 
     /* RAG defaults */
     rag_cfg.enabled = 0;
@@ -334,12 +268,13 @@ int main(int argc, char **argv) {
 
         /* Restore session if file exists */
         if (session_path) {
-            if (session_load(session_path) == 0) {
+            int result = session_load(session_path, &vdb, turns, &n_turns);
+            if (result == 0) {
                 fprintf(stderr, "[moltar] Session restored: %d turns from %s\n",
                         n_turns, session_path);
-            } else {
-                fprintf(stderr, "[moltar] No existing session at %s (starting fresh)\n",
-                        session_path);
+            } else if (result != SESSION_MISSING) {
+                autosave = 0;
+                fprintf(stderr, "[moltar] Cannot read session %s; autosave disabled\n", session_path);
             }
         }
     }
@@ -404,9 +339,12 @@ int main(int argc, char **argv) {
             continue;
         }
         if (strcmp(input_buf, "/save") == 0) {
-            if (!session_path) {
+            if (!use_memory) {
+                fprintf(stdout, "Working memory is disabled.\n");
+            } else if (!session_path) {
                 fprintf(stdout, "No session file configured. Use --session FILE\n");
-            } else if (session_save(session_path) == 0) {
+            } else if (session_save(session_path, &vdb, turns, n_turns) == 0) {
+                autosave = 1;
                 fprintf(stdout, "Session saved: %d turns -> %s\n", n_turns, session_path);
             } else {
                 fprintf(stdout, "ERROR: failed to save session to %s\n", session_path);
@@ -414,12 +352,19 @@ int main(int argc, char **argv) {
             continue;
         }
         if (strcmp(input_buf, "/load") == 0) {
-            if (!session_path) {
+            if (!use_memory) {
+                fprintf(stdout, "Working memory is disabled.\n");
+            } else if (!session_path) {
                 fprintf(stdout, "No session file configured. Use --session FILE\n");
-            } else if (session_load(session_path) == 0) {
-                fprintf(stdout, "Session loaded: %d turns from %s\n", n_turns, session_path);
             } else {
-                fprintf(stdout, "ERROR: failed to load session from %s\n", session_path);
+                int result = session_load(session_path, &vdb, turns, &n_turns);
+                if (result == 0) {
+                    autosave = 1;
+                    fprintf(stdout, "Session loaded: %d turns from %s\n", n_turns, session_path);
+                } else {
+                    if (result == SESSION_INVALID) autosave = 0;
+                    fprintf(stdout, "ERROR: failed to load session from %s\n", session_path);
+                }
             }
             continue;
         }
@@ -572,18 +517,9 @@ int main(int argc, char **argv) {
                 int8_t vec48[48];
                 moltar_proj_apply(&proj, embd, vec48);
 
-                /* Insert into LCVDB */
-                lcvdb_insert(&vdb, vec48, (uint32_t)n_turns);
-
-                /* Store turn text */
-                snprintf(turns[n_turns].text, MAX_TURN_TEXT,
-                         "User: %s\nAssistant: %s", input_buf, response_buf);
-                turns[n_turns].valid = 1;
-                n_turns++;
-
-                /* Debug info */
-                fprintf(stderr, "[moltar] Turn %d stored (%d tokens, %d generated)\n",
-                        n_turns, n_tokens, n_generated);
+                if (session_add_turn(&vdb, turns, &n_turns, vec48, input_buf, response_buf) == 0)
+                    fprintf(stderr, "[moltar] Turn %d stored (%d tokens, %d generated)\n",
+                            n_turns, n_tokens, n_generated);
             } else {
                 fprintf(stderr, "[moltar] WARN: could not extract embeddings\n");
             }
@@ -594,8 +530,8 @@ int main(int argc, char **argv) {
     fprintf(stderr, "\n[moltar] Session: %d turns\n", n_turns);
 
     /* Auto-save session on exit */
-    if (session_path && use_memory && n_turns > 0) {
-        if (session_save(session_path) == 0) {
+    if (session_path && use_memory && autosave && n_turns > 0) {
+        if (session_save(session_path, &vdb, turns, n_turns) == 0) {
             fprintf(stderr, "[moltar] Session saved: %d turns -> %s\n",
                     n_turns, session_path);
         } else {

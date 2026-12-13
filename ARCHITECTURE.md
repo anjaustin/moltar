@@ -338,7 +338,7 @@ The main integration binary. ~31 KB, dynamically linked against `libllama.so`, L
 - **ChatML format**: `<|im_start|>system/user/assistant<|im_end|>` — matches LFM2 tokenizer chat template
 - **Working memory**: LCVDB search injects top-3 related prior turns into system message
 - **Knowledge retrieval**: optional ColBERT RAG via subprocess (`--rag` flag, `/rag` toggle). Variance-weighted MaxSim for retrieval quality.
-- **Session persistence**: `--session FILE` saves and restores LCVDB graph state + turn text across restarts. Auto-save on exit, auto-load on startup. `/save` and `/load` interactive commands. Binary format: `[magic "MOLT"][version 1][n_turns][vdb scalars 32B][topo array][vec array][turns array]`.
+- **Session persistence**: `--session FILE` enables auto-load and auto-save and the `/save` and `/load` commands. New files use a 32-byte v2 header followed by topology, vectors, and turns. Valid 64-bit v1 sessions are read and rewritten in v2 on the next save. Saves use a private temporary file and atomic rename. Invalid sessions leave live memory intact and disable autosave until a successful load or explicit save.
 - **Model prefetch**: bounded advisory read-ahead for the model file on Android/Linux
 - **Prompt structure**: system message + knowledge base (RAG) + relevant prior conversation (LCVDB) + recent turn + current user input
 - **Prompt limits**: the CLI and HTTP server check bytes, tokens, and available model context before decoding. The server uses HTTP `413` for an oversized prompt; shorten the input or reduce the attached context.
