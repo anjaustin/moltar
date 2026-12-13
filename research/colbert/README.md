@@ -37,16 +37,14 @@ Models run sequentially (not enough RAM for both + KV cache simultaneously).
 | `moltar_rag.c` | Search binary: parses raw embedding files, runs MaxSim, outputs ranked results |
 | `moltar_rag.sh` | Shell orchestrator: `ingest`, `query`, `demo` commands |
 | `knowledge/moltar.txt` | Sample knowledge base about the Moltar project |
-| `Makefile` | Builds `test_colbert` and `moltar_rag` with `aarch64-linux-gnu-gcc -static` |
+| `Makefile` | Native or Android builds of `test_colbert` and `moltar_rag` |
 
 ## Build
 
 ```bash
-# From x86_64 host
-make clean all    # builds test_colbert, moltar_rag
-
-# Push to device
-adb push test_colbert moltar_rag moltar_rag.sh /data/local/tmp/
+make test                     # Native tests on macOS or Linux
+make TARGET=android           # Android NDK build for arm64-v8a
+adb push build/android/test_colbert build/android/moltar_rag moltar_rag.sh /data/local/tmp/
 ```
 
 ## Usage
