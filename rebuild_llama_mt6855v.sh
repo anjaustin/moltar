@@ -18,7 +18,7 @@ LLAMA_DIR="${SCRIPT_DIR}/research/llama.cpp"
 
 if [ ! -f "${LLAMA_DIR}/CMakeLists.txt" ]; then
     echo "Error: llama.cpp not found at ${LLAMA_DIR}"
-    echo "Run: git clone https://github.com/ggerganov/llama.cpp.git ${LLAMA_DIR}"
+    echo "Run: git submodule update --init -- research/llama.cpp from the repository root"
     exit 1
 fi
 
