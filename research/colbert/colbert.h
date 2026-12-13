@@ -60,7 +60,9 @@ typedef struct {
     uint32_t      n_docs;           /* number of indexed documents */
     uint32_t      n_tokens;         /* total token embeddings stored */
     uint32_t      text_used;        /* bytes used in text store */
-    uint32_t      reserved;
+    uint32_t      max_tokens;       /* capacity of token_embs, in vectors */
+    uint32_t      max_docs;         /* capacity of docs, in records */
+    uint32_t      max_text;         /* capacity of text_store, in bytes */
 
     /* Flat arrays (caller-provided buffers) */
     int8_t       *token_embs;       /* [n_tokens][COLBERT_EMB_DIM] — token embeddings */
@@ -76,6 +78,7 @@ typedef struct {
  * token_buf:  buffer for token embeddings, size >= max_tokens * COLBERT_EMB_DIM
  * doc_buf:    buffer for document index, size >= max_docs * sizeof(colbert_doc_t)
  * text_buf:   buffer for text storage, size >= max_text
+ * Limits are capped by COLBERT_MAX_*. A NULL text_buf permits empty text only.
  */
 void colbert_init(colbert_t *db,
                   void *token_buf, uint32_t max_tokens,
