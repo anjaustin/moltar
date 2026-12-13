@@ -50,7 +50,7 @@
 #include "project.h"
 #include "rag_client.h"
 #include "api_json.h"
-#include "chat_prompt.h"
+#include "session.h"
 
 /* ---------- Agent Configuration (same as moltar-agent.c) ---------- */
 
@@ -79,46 +79,6 @@ static void      *topo_buf;
 static void      *vec_buf;
 
 static moltar_proj_t proj;
-
-/* ---------- Session Persistence ---------- */
-
-#define SESSION_MAGIC   0x4D4F4C54
-#define SESSION_VERSION 1
-
-static int session_save(const char *path) {
-    FILE *f = fopen(path, "wb");
-    if (!f) return -1;
-    uint32_t magic = SESSION_MAGIC, version = SESSION_VERSION;
-    uint32_t nt = (uint32_t)n_turns;
-    fwrite(&magic, 4, 1, f);
-    fwrite(&version, 4, 1, f);
-    fwrite(&nt, 4, 1, f);
-    fwrite(&vdb, 32, 1, f);
-    fwrite(topo_buf, sizeof(lcvdb_topo_t), nt, f);
-    fwrite(vec_buf, sizeof(lcvdb_vec_t), nt, f);
-    fwrite(turns, sizeof(turn_t), nt, f);
-    fclose(f);
-    return 0;
-}
-
-static int session_load(const char *path) {
-    FILE *f = fopen(path, "rb");
-    if (!f) return -1;
-    uint32_t magic, version, nt;
-    if (fread(&magic, 4, 1, f) != 1 || magic != SESSION_MAGIC) { fclose(f); return -1; }
-    if (fread(&version, 4, 1, f) != 1 || version != SESSION_VERSION) { fclose(f); return -1; }
-    if (fread(&nt, 4, 1, f) != 1 || nt > MAX_TURNS) { fclose(f); return -1; }
-    fread(&vdb, 32, 1, f);
-    vdb.topo_array = (lcvdb_topo_t *)topo_buf;
-    vdb.vec_array  = (lcvdb_vec_t *)vec_buf;
-    vdb.max_nodes  = MAX_TURNS;
-    fread(topo_buf, sizeof(lcvdb_topo_t), nt, f);
-    fread(vec_buf, sizeof(lcvdb_vec_t), nt, f);
-    fread(turns, sizeof(turn_t), nt, f);
-    n_turns = (int)nt;
-    fclose(f);
-    return 0;
-}
 
 /* ---------- RAG Configuration ---------- */
 
@@ -225,6 +185,7 @@ static int                   g_n_embd;
 static int                   g_use_memory = 1;
 static const char           *g_model_path;
 static const char           *g_session_path;
+static int                   g_autosave = 1;
 static int                   g_n_predict = MAX_RESPONSE;
 
 /* ---------- Chat turn (core logic) ---------- */
@@ -272,11 +233,7 @@ static int do_chat(const char *user_input, char *response_out, int response_max)
         if (embd) {
             int8_t vec48[48];
             moltar_proj_apply(&proj, embd, vec48);
-            lcvdb_insert(&vdb, vec48, (uint32_t)n_turns);
-            snprintf(turns[n_turns].text, MAX_TURN_TEXT,
-                     "User: %s\nAssistant: %s", user_input, response_out);
-            turns[n_turns].valid = 1;
-            n_turns++;
+            (void)session_add_turn(&vdb, turns, &n_turns, vec48, user_input, response_out);
         }
     }
 
@@ -516,11 +473,12 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* POST /api/save */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/save") == 0) {
-        if (!g_session_path) {
-            http_json(client_fd, 400, "{\"error\":\"no session file configured\"}");
+        if (!g_use_memory || !g_session_path) {
+            http_json(client_fd, 400, "{\"error\":\"working memory and a session file are required\"}");
             return;
         }
-        int ok = (session_save(g_session_path) == 0);
+        int ok = session_save(g_session_path, &vdb, turns, n_turns) == 0;
+        if (ok) g_autosave = 1;
         snprintf(json_buf, sizeof(json_buf),
             "{\"success\":%s,\"turns\":%d}", ok ? "true" : "false", n_turns);
         http_json(client_fd, 200, json_buf);
@@ -529,11 +487,14 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* POST /api/load */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/load") == 0) {
-        if (!g_session_path) {
-            http_json(client_fd, 400, "{\"error\":\"no session file configured\"}");
+        if (!g_use_memory || !g_session_path) {
+            http_json(client_fd, 400, "{\"error\":\"working memory and a session file are required\"}");
             return;
         }
-        int ok = (session_load(g_session_path) == 0);
+        int result = session_load(g_session_path, &vdb, turns, &n_turns);
+        int ok = result == 0;
+        if (ok) g_autosave = 1;
+        else if (result == SESSION_INVALID) g_autosave = 0;
         snprintf(json_buf, sizeof(json_buf),
             "{\"success\":%s,\"turns\":%d}", ok ? "true" : "false", n_turns);
         http_json(client_fd, 200, json_buf);
@@ -882,8 +843,15 @@ int main(int argc, char **argv) {
             fprintf(stderr, "[server] ERROR: LCVDB alloc failed\n"); return 1;
         }
         lcvdb_init(&vdb, topo_buf, vec_buf, MAX_TURNS);
-        if (g_session_path && session_load(g_session_path) == 0)
-            fprintf(stderr, "[server] Session restored: %d turns\n", n_turns);
+        if (g_session_path) {
+            int result = session_load(g_session_path, &vdb, turns, &n_turns);
+            if (result == 0) {
+                fprintf(stderr, "[server] Session restored: %d turns\n", n_turns);
+            } else if (result != SESSION_MISSING) {
+                g_autosave = 0;
+                fprintf(stderr, "[server] Cannot read session %s; autosave disabled\n", g_session_path);
+            }
+        }
     }
 
     /* Start HTTP server */
@@ -1002,9 +970,10 @@ int main(int argc, char **argv) {
 
     /* Cleanup */
     fprintf(stderr, "\n[server] Shutting down...\n");
-    if (g_session_path && g_use_memory && n_turns > 0) {
-        if (session_save(g_session_path) == 0)
+    if (g_session_path && g_use_memory && g_autosave && n_turns > 0) {
+        if (session_save(g_session_path, &vdb, turns, n_turns) == 0)
             fprintf(stderr, "[server] Session saved: %d turns\n", n_turns);
+        else fprintf(stderr, "[server] Cannot save session %s\n", g_session_path);
     }
 
     if (g_ingest_fd >= 0) close(g_ingest_fd);
