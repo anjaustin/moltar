@@ -519,8 +519,8 @@ export HTTPS_PROXY=http://proxy.company.com:8080
 # 1. Device logs
 adb logcat -d > device_logs_$(date +%Y%m%d_%H%M%S).txt
 
-# 2. System information
-adb shell getprop > device_properties.txt
+# 2. Hardware and Android version (without saving device identifiers)
+adb shell getprop | grep -E '^\[(ro\.product\.(model|device)|ro\.soc\.model|ro\.build\.version\.release)\]:' > device_properties.txt
 adb shell dumpsys battery > battery_info.txt
 
 # 3. App-specific logs
