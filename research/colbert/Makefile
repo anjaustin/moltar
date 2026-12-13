@@ -10,7 +10,7 @@ all: test_colbert moltar_rag
 test_colbert: test_colbert.c $(SRCS_C) $(SRCS_S) colbert.h
 	$(CC) $(CFLAGS) -o $@ test_colbert.c $(SRCS_C) $(SRCS_S) -lm
 
-moltar_rag: moltar_rag.c $(SRCS_C) $(SRCS_S) colbert.h
+moltar_rag: moltar_rag.c $(SRCS_C) $(SRCS_S) colbert.h ../memory/subproc.h
 	$(CC) $(CFLAGS) -o $@ moltar_rag.c $(SRCS_C) $(SRCS_S) -lm
 
 clean:

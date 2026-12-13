@@ -20,6 +20,7 @@
  */
 
 #include "colbert.h"
+#include "../memory/subproc.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -489,17 +490,17 @@ static int cmd_ingest(const char *text_file, const char *index_dir,
         fwrite(chunks[i].text, 1, chunks[i].len, tmpf);
         fclose(tmpf);
 
-        /* Call llama-embedding to produce per-token 128D embeddings */
-        char cmd[2048];
-        snprintf(cmd, sizeof(cmd),
-            "export LD_LIBRARY_PATH=/data/local/tmp && "
-            "taskset c0 %s "
-            "-m %s -c 1024 -f %s "
-            "--pooling none --embd-normalize -1 --embd-output-format raw "
-            "-t 2 --no-warmup 2>/dev/null > %s",
-            embedding_bin, colbert_model, tmp_path, emb_path);
-
-        int ret = system(cmd);
+        /* Call llama-embedding to produce per-token 128D embeddings.
+         * No shell: the text file path is passed directly as argv. */
+        char *emb_argv[] = {
+            MOLTAR_RAG_AFFINITY (char *)embedding_bin,
+            "-m", (char *)colbert_model,
+            "-c", "1024", "-f", tmp_path,
+            "--pooling", "none", "--embd-normalize", "-1",
+            "--embd-output-format", "raw", "-t", "2", "--no-warmup",
+            NULL
+        };
+        int ret = moltar_spawn(emb_argv, emb_path, 1);
         if (ret != 0) {
             fprintf(stderr, "moltar_rag: embedding failed for chunk %d (ret=%d)\n",
                     chunk_id, ret);

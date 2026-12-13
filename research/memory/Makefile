@@ -30,6 +30,7 @@ LLAMA_LIBS = -L$(LLAMA_LIB_DIR) -lllama -lggml -lggml-base -lggml-cpu
 
 # Memory layer sources
 MEM_SRCS = project.c
+RAG_HEADERS = rag_client.h subproc.h
 
 .PHONY: all agent server clean test
 
@@ -44,14 +45,14 @@ test_project: test_project.c $(MEM_SRCS) $(LCVDB_SRCS)
 	$(CC) $(CFLAGS) $(LCVDB_INC) -o $@ $^ -static -lm
 
 # Dynamic agent binary (NDK, links against libllama.so on device)
-moltar-agent: moltar-agent.c $(MEM_SRCS) $(LCVDB_SRCS)
-	$(NDK_CC) $(NDK_CFLAGS) $(LCVDB_INC) $(LLAMA_INC) -o $@ $^ \
+moltar-agent: moltar-agent.c $(MEM_SRCS) $(LCVDB_SRCS) $(RAG_HEADERS)
+	$(NDK_CC) $(NDK_CFLAGS) $(LCVDB_INC) $(LLAMA_INC) -o $@ $(filter %.c %.S,$^) \
 		$(LLAMA_LIBS) -lm -llog -landroid \
 		-Wl,-rpath,/data/local/tmp -Wl,-rpath,.
 
 # Dynamic server binary (NDK, links against libllama.so on device)
-moltar-server: moltar-server.c $(MEM_SRCS) $(LCVDB_SRCS)
-	$(NDK_CC) $(NDK_CFLAGS) $(LCVDB_INC) $(LLAMA_INC) -o $@ $^ \
+moltar-server: moltar-server.c $(MEM_SRCS) $(LCVDB_SRCS) $(RAG_HEADERS) api_json.h
+	$(NDK_CC) $(NDK_CFLAGS) -pthread $(LCVDB_INC) $(LLAMA_INC) -o $@ $(filter %.c %.S,$^) \
 		$(LLAMA_LIBS) -lm -llog -landroid \
 		-Wl,-rpath,/data/local/tmp -Wl,-rpath,.
 

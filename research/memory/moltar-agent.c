@@ -26,11 +26,13 @@
 #include <string.h>
 #include <stdint.h>
 #include <unistd.h>
+#include <limits.h>
 
 #include "llama.h"
 #include "ggml-backend.h"
 
 #include "project.h"
+#include "rag_client.h"
 #include "../lcvdb/lcvdb.h"
 
 /* ---------- Configuration ---------- */
@@ -47,14 +49,6 @@
 
 /* Projection seed "MOLT" */
 #define PROJ_SEED       0x4D4F4C54
-
-/* RAG defaults (all paths on device) */
-#define RAG_BASE        "/data/local/tmp"
-#define RAG_COLBERT     RAG_BASE "/LFM2-ColBERT-350M-Q4_0.gguf"
-#define RAG_EMBEDDING   RAG_BASE "/llama-embedding"
-#define RAG_SEARCH      RAG_BASE "/moltar_rag"
-#define RAG_INDEX       RAG_BASE "/rag_index"
-#define RAG_TOP_K      5        /* top-K knowledge chunks to retrieve      */
 
 /* ---------- Turn storage ---------- */
 
@@ -145,154 +139,7 @@ static int session_load(const char *path) {
 
 /* ---------- RAG Configuration ---------- */
 
-typedef struct {
-    int   enabled;
-    char  colbert_model[256];
-    char  embedding_bin[256];
-    char  search_bin[256];
-    char  index_dir[256];
-    int   top_k;
-    int   n_chunks;        /* from manifest, 0 = not loaded */
-} rag_config_t;
-
 static rag_config_t rag_cfg;
-
-/* ---------- RAG: Knowledge Retrieval via Subprocess ---------- */
-
-/* Load the chunk count from the index manifest */
-static int rag_load_manifest(rag_config_t *cfg) {
-    char path[512];
-    snprintf(path, sizeof(path), "%s/manifest.txt", cfg->index_dir);
-    FILE *f = fopen(path, "r");
-    if (!f) return 0;
-    int n = 0;
-    if (fscanf(f, "%d", &n) != 1) n = 0;
-    fclose(f);
-    return n;
-}
-
-/* Run ColBERT retrieval for a query. Returns knowledge text in out_buf.
- *
- * Steps:
- *   1. llama-embedding embeds the query → tmp file
- *   2. moltar_rag search finds top-K chunks
- *   3. Read chunk text files and concatenate
- *
- * This shells out to external binaries because the ColBERT model
- * (209 MB) can't coexist in RAM with LFM2-1.2B (661 MB).
- * The OS handles memory pressure via mmap page eviction/fault-in.
- */
-static int rag_retrieve(const rag_config_t *cfg, const char *query,
-                        char *out_buf, int out_max,
-                        const char *llm_model_path) {
-    if (!cfg->enabled || cfg->n_chunks <= 0) return 0;
-
-    char cmd[2048];
-    char emb_path[256];
-    char results_path[256];
-    char query_path[256];
-
-    snprintf(emb_path, sizeof(emb_path), "%s/rag_query_agent.emb", RAG_BASE);
-    snprintf(results_path, sizeof(results_path), "%s/rag_results_agent.txt", RAG_BASE);
-    snprintf(query_path, sizeof(query_path), "%s/rag_query_agent.txt", RAG_BASE);
-
-    /* Write query to temp file to avoid shell injection.
-     * No user input ever touches the shell command string. */
-    FILE *qf = fopen(query_path, "w");
-    if (!qf) {
-        fprintf(stderr, "[rag] WARN: could not write query file %s\n", query_path);
-        return 0;
-    }
-    fputs(query, qf);
-    fclose(qf);
-
-    /* Step 1: Embed query with ColBERT model (read from file, not -p) */
-    fprintf(stderr, "[rag] Embedding query...\n");
-    snprintf(cmd, sizeof(cmd),
-        "export LD_LIBRARY_PATH=%s && "
-        "taskset c0 %s "
-        "-m %s -c 1024 -f %s "
-        "--pooling none --embd-normalize -1 --embd-output-format raw "
-        "-t 2 --no-warmup 2>/dev/null > %s",
-        RAG_BASE, cfg->embedding_bin, cfg->colbert_model, query_path, emb_path);
-
-    int ret = system(cmd);
-    if (ret != 0) {
-        fprintf(stderr, "[rag] WARN: embedding failed (ret=%d)\n", ret);
-        return 0;
-    }
-
-    /* Prefetch LLM model pages back into page cache.
-     * The ColBERT subprocess likely evicted LFM2 mmap pages. Start
-     * a background cat to /dev/null to fault them back in while we
-     * do the MaxSim search. This overlaps I/O with computation. */
-    if (llm_model_path) {
-        snprintf(cmd, sizeof(cmd),
-            "cat %s > /dev/null 2>/dev/null &", llm_model_path);
-        system(cmd);
-        fprintf(stderr, "[rag] Prefetching LLM model pages...\n");
-    }
-
-    /* Step 2: MaxSim search */
-    fprintf(stderr, "[rag] Searching %d chunks...\n", cfg->n_chunks);
-    snprintf(cmd, sizeof(cmd),
-        "taskset c0 %s search %s %s %d %d > %s 2>/dev/null",
-        cfg->search_bin, emb_path, cfg->index_dir,
-        cfg->n_chunks, cfg->top_k, results_path);
-
-    ret = system(cmd);
-    if (ret != 0) {
-        fprintf(stderr, "[rag] WARN: search failed (ret=%d)\n", ret);
-        return 0;
-    }
-
-    /* Step 3: Read results and collect chunk text */
-    FILE *f = fopen(results_path, "r");
-    if (!f) return 0;
-
-    int pos = 0;
-    char line[256];
-    int n_results = 0;
-
-    while (fgets(line, sizeof(line), f) && n_results < cfg->top_k) {
-        int rank, score, chunk_id;
-        if (sscanf(line, "%d|%d|%d", &rank, &score, &chunk_id) != 3)
-            continue;
-
-        /* Read chunk text file */
-        char chunk_path[512];
-        snprintf(chunk_path, sizeof(chunk_path),
-                 "%s/chunk_%d.txt", cfg->index_dir, chunk_id);
-
-        FILE *cf = fopen(chunk_path, "r");
-        if (!cf) continue;
-
-        /* Read chunk text */
-        char chunk_text[2048];
-        int chunk_len = (int)fread(chunk_text, 1, sizeof(chunk_text) - 1, cf);
-        fclose(cf);
-        chunk_text[chunk_len] = '\0';
-
-        /* Strip trailing whitespace */
-        while (chunk_len > 0 &&
-               (chunk_text[chunk_len-1] == '\n' || chunk_text[chunk_len-1] == ' '))
-            chunk_text[--chunk_len] = '\0';
-
-        /* Append to output */
-        if (pos + chunk_len + 10 < out_max) {
-            pos += snprintf(out_buf + pos, out_max - pos,
-                            "- %s\n", chunk_text);
-            n_results++;
-        }
-
-        fprintf(stderr, "[rag]   Chunk %d (score=%d): %.60s...\n",
-                chunk_id, score, chunk_text);
-    }
-
-    fclose(f);
-    fprintf(stderr, "[rag] Retrieved %d knowledge chunks\n", n_results);
-    return pos;
-}
 
 /* ---------- Helpers ---------- */
 
@@ -674,12 +521,7 @@ int main(int argc, char **argv) {
             fprintf(stdout, "Ingesting %s...\n", file_path);
             fflush(stdout);
 
-            char cmd[2048];
-            snprintf(cmd, sizeof(cmd),
-                "taskset c0 %s ingest %s %s %s %s 2>&1",
-                rag_cfg.search_bin, file_path, rag_cfg.index_dir,
-                rag_cfg.embedding_bin, rag_cfg.colbert_model);
-            int ret = system(cmd);
+            int ret = rag_ingest(&rag_cfg, file_path);
 
             if (ret == 0) {
                 /* Reload manifest to pick up new chunks */
@@ -694,10 +536,7 @@ int main(int argc, char **argv) {
                 fprintf(stdout, "ERROR: ingestion failed (ret=%d)\n", ret);
             }
 
-            /* Prefetch LLM model back since ColBERT evicted it */
-            snprintf(cmd, sizeof(cmd),
-                "cat %s > /dev/null 2>/dev/null &", model_path);
-            system(cmd);
+            rag_prefetch_model(model_path);
             continue;
         }
         if (strncmp(input_buf, "/learn ", 7) == 0) {
@@ -709,27 +548,16 @@ int main(int argc, char **argv) {
             }
 
             /* Write text to a temp file, then ingest it */
-            const char *learn_path = RAG_BASE "/learn_tmp.txt";
-            FILE *lf = fopen(learn_path, "w");
-            if (!lf) {
+            char dir[PATH_MAX], learn_path[PATH_MAX + 16];
+            if (rag_temp_directory(dir) != 0) {
                 fprintf(stdout, "ERROR: cannot write temp file\n");
                 continue;
             }
-            fputs(text, lf);
-            fclose(lf);
-
-            fprintf(stdout, "Learning: %.60s%s\n", text,
-                    (int)strlen(text) > 60 ? "..." : "");
-            fflush(stdout);
-
-            char cmd[2048];
-            snprintf(cmd, sizeof(cmd),
-                "taskset c0 %s ingest %s %s %s %s 2>&1",
-                rag_cfg.search_bin, learn_path, rag_cfg.index_dir,
-                rag_cfg.embedding_bin, rag_cfg.colbert_model);
-            int ret = system(cmd);
-
-            remove(learn_path);
+            snprintf(learn_path, sizeof(learn_path), "%s/learn.txt", dir);
+            int ret = rag_write_text(learn_path, text);
+            if (ret == 0) ret = rag_ingest(&rag_cfg, learn_path);
+            unlink(learn_path);
+            rmdir(dir);
 
             if (ret == 0) {
                 rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
@@ -743,10 +571,7 @@ int main(int argc, char **argv) {
                 fprintf(stdout, "ERROR: learning failed (ret=%d)\n", ret);
             }
 
-            /* Prefetch LLM model back */
-            snprintf(cmd, sizeof(cmd),
-                "cat %s > /dev/null 2>/dev/null &", model_path);
-            system(cmd);
+            rag_prefetch_model(model_path);
             continue;
         }
 
