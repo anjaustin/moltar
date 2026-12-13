@@ -2,11 +2,17 @@
  * maxsim_neon.S — NEON-optimized ColBERT primitives for AArch64
  *
  * int32_t colbert_dot_i8(const int8_t *a, const int8_t *b)
- *   128D int8 dot product. Overflow-safe via per-chunk SMULL/SADALP widening.
+ *   128D int8 dot product. SDOT accumulates directly into int32 lanes.
  *
  * int32_t colbert_maxsim_i8(const int8_t *query, const int8_t *doc, int n_q, int n_d)
  *   Full MaxSim score: Σ_i max_j dot(q_i, d_j) for all query tokens i.
  */
+
+#ifdef __APPLE__
+#define COLBERT_SYM(name) _##name
+#else
+#define COLBERT_SYM(name) name
+#endif
 
     .arch armv8.2-a+dotprod
     .text
@@ -21,10 +27,12 @@
  * Uses SDOT (signed dot product) — 4 lanes × 4 bytes per instruction.
  * 128D = 8 × 16-byte loads = 8 SDOT pairs.
  * ──────────────────────────────────────────────────────────────── */
-    .global colbert_dot_i8
+    .global COLBERT_SYM(colbert_dot_i8)
+#ifndef __APPLE__
     .type   colbert_dot_i8, %function
+#endif
     .p2align 4
-colbert_dot_i8:
+COLBERT_SYM(colbert_dot_i8):
     /* Zero accumulator */
     movi    v0.4s, #0
 
@@ -53,7 +61,9 @@ colbert_dot_i8:
     addv    s0, v0.4s
     fmov    w0, s0
     ret
+#ifndef __APPLE__
     .size   colbert_dot_i8, . - colbert_dot_i8
+#endif
 
 /* ────────────────────────────────────────────────────────────────
  * colbert_maxsim_i8: Full MaxSim scoring
@@ -86,18 +96,22 @@ colbert_dot_i8:
  *   w8  = total MaxSim score
  *   x9  = current doc pointer (inner loop)
  * ──────────────────────────────────────────────────────────────── */
-    .global colbert_maxsim_i8
+    .global COLBERT_SYM(colbert_maxsim_i8)
+#ifndef __APPLE__
     .type   colbert_maxsim_i8, %function
+#endif
     .p2align 4
-colbert_maxsim_i8:
+COLBERT_SYM(colbert_maxsim_i8):
     /* Save callee-saved registers */
     stp     x19, x20, [sp, #-32]!
     stp     x21, x22, [sp, #16]
 
     mov     x4, x1              /* x4 = doc base (saved) */
     mov     w8, #0              /* w8 = total score */
-    cbz     w2, .Lms_done       /* if n_q == 0, return 0 */
-    cbz     w3, .Lms_done       /* if n_d == 0, return 0 */
+    cmp     w2, #0
+    b.le    .Lms_done           /* if n_q <= 0, return 0 */
+    cmp     w3, #0
+    b.le    .Lms_done           /* if n_d <= 0, return 0 */
 
     mov     w19, w2             /* w19 = n_q (outer counter) */
     mov     w20, w3             /* w20 = n_d (constant) */
@@ -162,4 +176,7 @@ colbert_maxsim_i8:
     ldp     x21, x22, [sp, #16]
     ldp     x19, x20, [sp], #32
     ret
+#ifndef __APPLE__
     .size   colbert_maxsim_i8, . - colbert_maxsim_i8
+    .section .note.GNU-stack,"",%progbits
+#endif

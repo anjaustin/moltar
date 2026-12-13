@@ -10,6 +10,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
+#include <math.h>
 
 /* ── Helpers ── */
 
@@ -241,6 +242,55 @@ cleanup:
     free(text_buf);
 }
 
+static void test_capacity(void)
+{
+    printf("  %-40s", "caller-provided capacities");
+    colbert_t db;
+    int8_t tokens[2 * COLBERT_EMB_DIM] = {0};
+    int8_t encoded[2 * COLBERT_EMB_DIM] = {0};
+    float floats[2 * COLBERT_EMB_DIM] = {0};
+    colbert_doc_t docs[2];
+    char text[3];
+    uint16_t len;
+    uint32_t seed = 17;
+    fill_random_f32(floats, 2 * COLBERT_EMB_DIM, &seed);
+
+    colbert_init(&db, tokens, 1, docs, 2, text, sizeof(text));
+    if (colbert_add_doc(&db, floats, 2, "abc", 3) != -1 ||
+        colbert_add_doc_i8(&db, encoded, 2, "abc", 3) != -1 ||
+        db.n_docs != 0 || db.n_tokens != 0 || db.text_used != 0) {
+        FAIL("token limit did not preserve the empty index");
+        return;
+    }
+    colbert_init(&db, tokens, 2, docs, 2, text, sizeof(text));
+    if (colbert_add_doc(&db, floats, 1, "abcd", 4) != -1 ||
+        colbert_add_doc_i8(&db, encoded, 1, "abcd", 4) != -1 ||
+        colbert_add_doc(&db, floats, 1, "abc", 3) != 0 ||
+        colbert_get_text(&db, 0, &len) != text || len != 3 || memcmp(text, "abc", 3) != 0 ||
+        colbert_add_doc_i8(&db, encoded, 1, "x", 1) != -1 ||
+        colbert_add_doc_i8(&db, encoded, 1, NULL, 0) != 1) {
+        FAIL("text capacity or exact-fit append");
+        return;
+    }
+    colbert_init(&db, tokens, 2, docs, 1, NULL, 0);
+    if (colbert_add_doc_i8(&db, encoded, 1, NULL, 0) != 0 ||
+        colbert_add_doc_i8(&db, encoded, 1, NULL, 0) != -1 ||
+        colbert_get_text(&db, 0, &len) == NULL || len != 0 ||
+        db.n_docs != 1 || db.n_tokens != 1 || db.text_used != 0) {
+        FAIL("document capacity or empty text");
+        return;
+    }
+    float special[] = {NAN, INFINITY, -INFINITY, 0.25f, -0.5f};
+    int8_t quantized[5];
+    colbert_quantize_f32_to_i8(special, quantized, 5);
+    if (quantized[0] != 0 || quantized[1] != 0 || quantized[2] != 0 ||
+        quantized[3] != 64 || quantized[4] != -127) {
+        FAIL("non-finite inputs affected finite quantization");
+        return;
+    }
+    PASS();
+}
+
 static void test_bench_maxsim(void)
 {
     /* Benchmark MaxSim for realistic sizes */
@@ -311,6 +361,7 @@ int main(void)
     test_maxsim();
     test_quantize();
     test_add_and_search();
+    test_capacity();
 
     test_bench_maxsim();
 
