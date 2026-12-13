@@ -117,8 +117,9 @@ collect_device_info() {
 
     mkdir -p "$info_dir"
 
-    # Collect various device information
-    "$TOOLS_DIR/adb" shell getprop > "$info_dir/device_properties.txt"
+    # Save hardware and OS details without recording device identifiers.
+    local properties='^\[(ro\.product\.(manufacturer|model|device|cpu\.abilist)|ro\.soc\.(manufacturer|model)|ro\.build\.version\.(release|sdk|security_patch)|ro\.hardware)\]:'
+    "$TOOLS_DIR/adb" shell getprop | grep -E "$properties" > "$info_dir/device_properties.txt"
     "$TOOLS_DIR/adb" shell cat /proc/cpuinfo > "$info_dir/cpuinfo.txt" 2>/dev/null || true
     "$TOOLS_DIR/adb" shell cat /proc/meminfo > "$info_dir/meminfo.txt" 2>/dev/null || true
     "$TOOLS_DIR/adb" shell df > "$info_dir/disk_usage.txt" 2>/dev/null || true
