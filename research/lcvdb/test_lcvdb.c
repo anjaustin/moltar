@@ -2,7 +2,7 @@
  * L-Cache VDB — Test Harness (split storage)
  * ==========================================================================
  * Exercises init, insert, delete, and search with new split storage layout.
- * Tests correctness of NEON dot products, HNSW graph build, and search.
+ * Tests correctness of NEON dot products, graph build, and search.
  *
  * Compile:
  *   aarch64-linux-gnu-gcc -O2 -Wall -march=armv8-a -o test_lcvdb \
@@ -98,13 +98,13 @@ int main(void) {
         uint16_t id = lcvdb_insert(&db, vectors[i], (uint32_t)i * 100);
         if (i < 5 || i == num_insert - 1) {
             lcvdb_topo_t *t = &db.topo_array[id];
-            printf("  Inserted node %u (layer=%u, nbrs=%u, payload=%u)\n",
+            printf("  Inserted node %u (entry rank=%u, nbrs=%u, payload=%u)\n",
                    id, t->max_layer, t->neighbor_count, t->payload_id);
         } else if (i == 5) {
             printf("  ...\n");
         }
     }
-    printf("  Total nodes: %u, entry_point: %u, max_level: %u\n",
+    printf("  Total nodes: %u, entry_point: %u, entry rank: %u\n",
            db.node_count, db.entry_point, db.max_level);
 
     /* Verify vectors were stored correctly */

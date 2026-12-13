@@ -84,7 +84,7 @@ On-device retrieval-augmented generation using **LFM2-ColBERT-350M** for late-in
 
 ### L-Cache VDB (`research/lcvdb/`) — Semantic Memory Layer
 
-A cache-resident HNSW vector database designed for sub-25 us associative lookup. Split storage (separate topology + vector arrays), NEON assembly distance functions, 48D int8 embeddings.
+A cache-resident single-layer nearest-neighbor graph. Split storage (separate topology and vector arrays), NEON assembly distance functions, 48D int8 embeddings.
 
 **Role**: LCVDB is not a document retrieval engine — ColBERT handles that. LCVDB is a **semantic register file**: a fast, small, dynamic index for working memory. Natural use cases:
 - **Conversation memory**: embed each turn, recall related prior context during generation
@@ -117,7 +117,7 @@ Beam search during insert (build_ref.c) + NEON dot products. 100% graph connecti
 - `lcvdb.h` — split storage structs and API
 - `distance.S` — NEON int8 dot products (overflow-safe, per-chunk widening)
 - `init_ref.c` — C reference initialization
-- `build_ref.c` — C reference HNSW insert with beam search + diversity heuristic
+- `build_ref.c` — graph insertion with beam search and diversity pruning
 - `search_ref.c` — C reference beam search (NEON dot products via distance.S)
 - `init.S`, `build.S`, `search.S` — old assembly (pre-split-storage, not in use)
 
@@ -289,11 +289,7 @@ system(cmd);
 
 ### P2 — LCVDB: Recall Fix at N=1024+ (if needed)
 
-**Status**: Recall is 100% through N=512 (working memory sweet spot). At N=1024, recall@5 is 93.2% — good but not perfect. Two likely causes:
-1. **Sparse upper layers**: P(layer>=1) = 1/8 vs standard HNSW's ~1/3. Fix: change PRNG layer assignment.
-2. **Aggressive diversity**: `>=` threshold over-prunes edges. Fix: relax to `>`.
-
-Only matters if LCVDB takes on workloads at N>512. For working memory (N=64-512), recall is perfect.
+**Status**: The synthetic recall suite reports 100% recall@5 through N=512 and 92.8% at N=1024. Evaluate beam width and diversity pruning on representative data before expanding the working-memory workload.
 
 ### P3 — GPU Async Search/Scoring
 

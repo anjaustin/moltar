@@ -116,7 +116,7 @@ static int session_valid_header(const session_header *hdr, uint32_t capacity) {
     if (hdr->node_count != hdr->n_turns ||
         hdr->max_nodes == 0 || hdr->max_nodes > MAX_TURNS ||
         hdr->node_count > hdr->max_nodes || hdr->node_count > capacity ||
-        hdr->max_level >= LCVDB_MAX_LAYERS || hdr->M != LCVDB_M ||
+        hdr->max_level >= LCVDB_ENTRY_RANKS || hdr->M != LCVDB_M ||
         hdr->prng_state == 0 || hdr->reserved != 0) return 0;
     if (hdr->node_count == 0)
         return hdr->entry_point == LCVDB_INVALID_ID && hdr->max_level == 0;
