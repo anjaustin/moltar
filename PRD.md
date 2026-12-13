@@ -2,13 +2,13 @@
 
 ## What Moltar Is
 
-Moltar is an embedded AI platform for running LLM inference on a **Motorola Moto G Power 5G (2023)** — a $99 phone with a MediaTek Dimensity 930 SoC. Three memory layers on one device: **LCVDB** for microsecond working memory (conversation recall, entity tracking), **ColBERT** for millisecond knowledge retrieval (document search), and **LFM2** for generation at 21-77 tok/s. Everything runs on 2x Cortex-A78 cores.
+Moltar is an embedded AI platform for the **Motorola Moto G Power 5G (2023)**. It combines **LCVDB** for conversation recall, **ColBERT** for document retrieval, and **LFM2** for generation. The reference Android workload uses the phone's two Cortex-A78 cores.
 
 **Target device**: Motorola Moto G Power 5G 2023 (codename `devonn`, SKU `XT2311-4`)
 - **SoC**: MediaTek MT6855V / Dimensity 930
 - **CPU**: 2x Cortex-A78 @ 2.2 GHz (big) + 6x Cortex-A55 (little)
 - **ISA**: ARMv8.2-a with DOTPROD, FP16, NEON. No I8MM, no SVE.
-- **Memory**: 6 GB LPDDR4X @ 4266 MHz, 15.5 GB/s sustained bandwidth (with Android stopped)
+- **Memory**: 3.51 GiB kernel-visible RAM on the tested Android 14 unit
 - **Cache**: L1D 64 KB/core, L2 256 KB/A78, L3 ~1 MB shared, 64-byte cache lines
 - **GPU**: PowerVR BXM-8-256 — OpenCL 3.0, 128-wide SIMD, 28 KB local mem, 950 MHz
 
@@ -18,7 +18,7 @@ Moltar is an embedded AI platform for running LLM inference on a **Motorola Moto
 
 ### LLM Inference (`research/llama.cpp/`)
 
-Custom llama.cpp fork with hand-tuned kernels for the MT6855V. All optimizations target the DRAM-bandwidth bottleneck of token generation.
+The pinned upstream build runs LFM2-350M Q4_0 at **58.62 ± 1.59 tokens/s** (`tg32`, two threads, Android running). The table below is from the older custom fork; see [Performance](PERFORMANCE.md) for the command and conditions of each benchmark.
 
 | Model | Quant | Size | tok/s (tg32) |
 |-------|-------|------|-------------|
@@ -28,9 +28,7 @@ Custom llama.cpp fork with hand-tuned kernels for the MT6855V. All optimizations
 | LFM2-1.2B | Q4_0 | 661 MiB | **21.3** |
 | LFM2.5-1.2B-Thinking | Q4_0 | 661 MiB | **21.4** |
 
-**Key discovery**: Android framework (SurfaceFlinger, SystemUI) consumes ~4 GB/s of DRAM bandwidth. Running `su -c 'stop'` frees this bandwidth and eliminates the "thermal throttling" we originally diagnosed. A Magisk boot script at `/data/adb/service.d/moltar_perf.sh` auto-stops Android on boot.
-
-**Optimizations shipped** (in `ggml/src/ggml-cpu/`):
+**Historical custom-fork optimizations**:
 1. Row-Scaled Q4_0 format (`block_q4_0x4_rs`) — 64-byte cache-line-aligned blocks
 2. Row-Scaled Q8_0 format (`block_q8_0x4_rs`) — 128-byte blocks
 3. Pure-integer SDOT GEMV kernels — `vdotq_laneq_s32` inner loop
@@ -109,9 +107,9 @@ These workloads require small N (64-512), continuous inserts, instant lookups, a
 | 128 | 13,697 | 73K | 100% | 8 KB | 8 KB | 16 KB | L1D |
 | 256 | 23,437 | 43K | **100%** | 16 KB | 16 KB | 32 KB | L1D (64 KB) |
 | 512 | 27,177 | 37K | **100%** | 32 KB | 32 KB | 64 KB | L1D/L2 |
-| 1024 | 27,125 | 37K | 93.2% | 64 KB | 64 KB | 128 KB | L2 (256 KB) |
+| 1024 | 27,125 | 37K | 92.8% | 64 KB | 64 KB | 128 KB | L2 (256 KB) |
 
-Beam search during insert (build_ref.c) + NEON dot products. 100% graph connectivity at all N. Search is ~10-20% slower than the old brute-force-insert graph, but recall is dramatically better (was 84.8% at N=1024, now 93.2%; was 94.4% at N=512, now 100%).
+The checked-in recall test reached every node through N=1024. Latencies are historical device measurements.
 
 **Files**:
 - `lcvdb.h` — split storage structs and API
@@ -158,7 +156,7 @@ Three timescales of memory on a $99 phone, fully integrated and verified on devi
 
 Confirmed: documented recall numbers were stale (pre-beam-search-fix). Fresh results:
 - **recall@5 = 100% through N=512** (was 94.4% at N=512, 99.6% at N=256)
-- **recall@5 = 93.2% at N=1024** (was 84.8%)
+- **recall@5 = 92.8% at N=1024** in the checked-in synthetic suite
 - **100% graph connectivity at all N**
 - Build switched from scalar to NEON dot product (`lcvdb_dot_i8`)
 - Search ~10-20% slower due to better-connected graph (43K QPS at N=256, was 51K)
