@@ -341,6 +341,7 @@ The main integration binary. ~31 KB, dynamically linked against `libllama.so`, L
 - **Session persistence**: `--session FILE` saves and restores LCVDB graph state + turn text across restarts. Auto-save on exit, auto-load on startup. `/save` and `/load` interactive commands. Binary format: `[magic "MOLT"][version 1][n_turns][vdb scalars 32B][topo array][vec array][turns array]`.
 - **Model prefetch**: bounded advisory read-ahead for the model file on Android/Linux
 - **Prompt structure**: system message + knowledge base (RAG) + relevant prior conversation (LCVDB) + recent turn + current user input
+- **Prompt limits**: the CLI and HTTP server check bytes, tokens, and available model context before decoding. The server uses HTTP `413` for an oversized prompt; shorten the input or reduce the attached context.
 - **Hidden state extraction**: `llama_get_embeddings_ith(ctx, -1)` after final token decode
 - **Memory storage**: projects hidden state → inserts into LCVDB → stores turn text for retrieval
 
