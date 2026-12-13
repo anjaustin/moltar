@@ -18,7 +18,7 @@ The `methodology/` directory contains frameworks for conducting rigorous, audita
 
 ## Where to Start
 
-- **Docs index (start here)**: `INDEX.md`
+- **[Docs index](INDEX.md)**: Start here for the current build and runtime
 - **ExecuTorch + soft‑chip integration**: `EXECUTORCH_SOFT_CHIP_INTEGRATION.md`
 - **Lincoln Manifold Method**: `../LMM.md`
 
@@ -53,7 +53,7 @@ Comprehensive framework covering:
 
 ## Generated Documentation
 
-During device setup, the following are auto-generated:
+The legacy device setup scripts can generate these local files:
 - **QUICK_START.md** - Device-specific setup and workflow guide
 - **deployment_report.md** - Performance metrics and system information
 
@@ -81,7 +81,7 @@ During device setup, the following are auto-generated:
 
 - **[CHANGELOG.md](../CHANGELOG.md)** - Version history and changes
 - **[scripts/README.md](../scripts/README.md)** - Device automation guides
-- **QUICK_START.md** - Auto-generated setup guide (after device connection)
+- **[Quick Start](../README.md#quick-start)** - Checked-in setup guide
 
 ---
 

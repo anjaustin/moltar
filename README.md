@@ -8,14 +8,7 @@ Android Platform-Tools are installed separately. Place them on `PATH` or set `AN
 
 ## Results
 
-**LLM inference** — Liquid AI LFM2 models on MediaTek Dimensity 930 (2x Cortex-A78 @ 2.2 GHz):
-
-| Model | Quant | Size | tok/s (tg32) |
-|-------|-------|------|-------------|
-| LFM2-350M | Q4_0 | 190 MiB | **77.1** |
-| LFM2-350M | Q8_0 | 359 MiB | **40.9** |
-| LFM2-700M | Q4_0 | 423 MiB | **33.0** |
-| LFM2-1.2B | Q4_0 | 661 MiB | **21.3** |
+**LLM inference** — the pinned upstream build averaged **58.62 ± 1.59 tokens/s** for LFM2-350M Q4_0 (`tg32`, two Cortex-A78 cores, Android running). [Performance](PERFORMANCE.md) records the benchmark command and the earlier custom-fork results.
 
 **Semantic working memory** — single-layer graph search with NEON int8 dot products. Recall is from the checked-in suite; latency and QPS are historical device measurements.
 
@@ -25,27 +18,19 @@ Android Platform-Tools are installed separately. Place them on `PATH` or set `AN
 | 512 | 27.2 us | 37K | **100%** | 64 KB (L1D/L2) |
 | 1024 | 27.1 us | 37K | 92.8% | 128 KB (L2) |
 
-**On-device RAG** — ColBERT retrieval + LFM2 generation via `moltar-agent`:
-
-| Step | Time |
-|------|------|
-| ColBERT embedding (cold, model load) | ~0.9 s |
-| Variance-weighted MaxSim search (10 chunks) | ~16 ms |
-| LFM2-1.2B reload (mmap fault-in w/ prefetch) | ~4-5 s |
-| Prompt processing + generation | ~5 s |
-| **Total (RAG-enabled query)** | **~10-14 s** |
+**On-device RAG** — ColBERT ingestion, retrieval, LFM2 generation, and session save were verified through the HTTP server on the phone. The CLI uses the same index and prompt builder.
 
 **Three-layer memory architecture**:
 
 ```
 +----------------------------------------------------------+
-|  LCVDB (Working Memory)     23 us    N=64-512   L1D      |
+|  LCVDB (Working Memory)                                   |
 |  Conversation turns, entities, agent state                |
 +----------------------------------------------------------+
-|  ColBERT (Knowledge Memory) ~1 s     N=10-1000  DRAM     |
+|  ColBERT (Knowledge Memory)                              |
 |  Document retrieval, persistent knowledge base            |
 +----------------------------------------------------------+
-|  LFM2-1.2B (Generation)    21 tok/s  661 MiB    DRAM     |
+|  LFM2 (Generation)                                       |
 |  Prompt with merged working + knowledge context           |
 +----------------------------------------------------------+
 ```
@@ -57,11 +42,11 @@ Android Platform-Tools are installed separately. Place them on `PATH` or set `AN
 - **SoC**: MediaTek MT6855V / Dimensity 930
 - **CPU**: 2x Cortex-A78 @ 2.2 GHz + 6x Cortex-A55
 - **ISA**: ARMv8.2-a with DOTPROD, FP16, NEON (no I8MM, no SVE)
-- **RAM**: 6 GB LPDDR4X @ 4266 MHz — 15.5 GB/s sustained (with Android stopped)
+- **RAM**: 3.51 GiB visible to the kernel on the tested unit (`MemTotal: 3683980 kB`)
 - **Cache**: L1D 64 KB/core, L2 256 KB/A78, L3 ~1 MB shared
 - **GPU**: PowerVR BXM-8-256 — OpenCL 3.0, 128-wide SIMD
 
-Device is rooted via Magisk. Android framework is stopped during inference to reclaim ~4 GB/s of DRAM bandwidth.
+The tested phone runs Android 14 with a 5.10.205 kernel. The current build, retrieval, and inference workflow ran as the ordinary ADB shell user with Android running.
 
 ## Repository Structure
 
@@ -139,9 +124,9 @@ For native agent/server builds, build the submodule with `cmake -S research/llam
 
 ## Key Discoveries
 
-1. **Android framework is the bandwidth bottleneck** — SurfaceFlinger, SystemUI etc. consume ~4 GB/s of DRAM bandwidth. Running `su -c 'stop'` eliminates "thermal throttling" and stabilizes inference at full speed. A Magisk boot script automates this.
+1. **Android services compete for bandwidth** — Earlier experiments measured higher memory bandwidth with Android services stopped. See [historical results](PERFORMANCE.md).
 
-2. **Row-scaled quantization** — Custom Q4_0/Q8_0 block formats aligned to 64-byte cache lines, with pure-integer SDOT accumulation and power-of-2 shift activation quantization. Eliminates all float ops from the GEMV inner loop.
+2. **Row-scaled quantization** — The earlier fork experimented with cache-line-aligned Q4_0/Q8_0 blocks, integer SDOT accumulation, and power-of-two activation scaling.
 
 3. **Split storage for VDB** — Separating topology (64 bytes/node, M=16) from vectors (64 bytes/node) keeps the graph structure in L1D cache during traversal. At N=256, total working set is 32 KB.
 

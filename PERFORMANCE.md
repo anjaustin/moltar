@@ -1,10 +1,24 @@
 # Performance
 
-All numbers measured on Motorola Moto G Power 5G 2023 (MT6855V / Dimensity 930), Cortex-A78 big cores @ 2.2 GHz, Android framework stopped (`su -c 'stop'`), `taskset c0` (cores 6-7).
+## Reproduced on the pinned upstream build
 
-## LLM Inference
+Moto G Power 5G (2023), Android 14 running, with affinity set to the two Cortex-A78 cores. llama.cpp `2cce9fddb`, Android NDK r27c, Liquid AI LFM2-350M Q4_0 (206.87 MiB).
 
-Custom llama.cpp fork with row-scaled quantization and NEON DOTPROD GEMV/GEMM kernels.
+| Workload | Tokens/s (mean ± sample SD) |
+|----------|-----------------------------|
+| Prompt processing, 32 tokens | 236.11 ± 1.01 |
+| Token generation, 32 tokens | 58.62 ± 1.59 |
+
+With the benchmark executable, libraries and GGUF deployed:
+
+```bash
+./tools/android/adb shell 'cd /data/local/tmp && LD_LIBRARY_PATH=. taskset c0 \
+  ./llama-bench -m LFM2-350M-Q4_0.gguf -t 2 -p 32 -n 32 -r 3'
+```
+
+## Historical Custom-Fork LLM Results
+
+Recorded on the same phone family with Android services stopped. The custom fork (`d19f30bd`) and row-scaled weights are unavailable from the configured upstream. These figures describe that build and are not measurements of the pinned baseline.
 
 ### Token Generation (tg32, 2 threads)
 
@@ -114,7 +128,9 @@ During search, only topology is traversed continuously. Vectors are loaded on-de
 
 End-to-end on-device retrieval-augmented generation using LFM2-ColBERT-350M (Q4_0, 209 MB) for embedding and LFM2-1.2B (Q4_0, 661 MB) for generation.
 
-### Latency Budget (standalone pipeline via `moltar_rag.sh`)
+The timing tables below are from the earlier LFM2-1.2B setup. The checked-in pipeline was verified end to end with upstream LFM2-350M and ColBERT on macOS and Android.
+
+### Historical latency (standalone `moltar_rag.sh`)
 
 | Step | Time | Notes |
 |------|------|-------|
@@ -123,14 +139,14 @@ End-to-end on-device retrieval-augmented generation using LFM2-ColBERT-350M (Q4_
 | LLM generate (short answer) | ~1-2 s | LFM2-1.2B Q4_0, ~21 tok/s |
 | **Total (short answer)** | **~2 s** | Both models cold-loaded sequentially |
 
-### Latency Budget (via `moltar-agent` with `--rag`)
+### Historical latency (`moltar-agent --rag`)
 
 When RAG is triggered mid-conversation, the LFM2-1.2B model is already loaded. ColBERT embedding evicts LFM2 pages from the page cache. After search, the LFM2 pages must fault back in.
 
 | Step | Time | Notes |
 |------|------|-------|
 | ColBERT embedding (cold, model load + embed) | ~0.9 s | Subprocess: `llama-embedding` |
-| Background LFM2 prefetch (overlapped) | — | `cat model.gguf > /dev/null &` |
+| LFM2 read-ahead | — | Earlier implementation; current builds use a bounded kernel hint |
 | Variance-weighted MaxSim search (10 chunks) | ~16 ms | `moltar_rag search` |
 | LFM2-1.2B reload (mmap fault-in) | ~4-5 s | Partially hidden by prefetch |
 | Prompt processing (~220 tokens) | ~2.4 s | |
@@ -144,7 +160,7 @@ When RAG is triggered mid-conversation, the LFM2-1.2B model is already loaded. C
 Standard MaxSim treats all query tokens equally. On small corpora, common tokens dominate. `moltar_rag.c` implements variance-weighted mean-centered MaxSim:
 
 1. **Mean-centering**: Per query token, subtract mean score across chunks. Common tokens contribute ~0.
-2. **Variance weighting**: Weight each token by `stdev/max_stdev`. Distinctive tokens get full weight.
+2. **Variance weighting**: Weight each token by `(stdev/max_stdev)^2`. Distinctive tokens get full weight.
 3. **Length normalization**: Divide by `sqrt(n_doc_tokens)`.
 
 **Retrieval quality** (10-chunk corpus):
@@ -162,7 +178,7 @@ Standard MaxSim treats all query tokens equally. On small corpora, common tokens
 
 ### ColBERT Correctness Tests (on device)
 
-All 4 tests pass: dot product, MaxSim scoring, quantization, search ranking.
+The engine suite covers dot products, MaxSim scoring, quantization, search ranking, and caller-provided capacities.
 
 ## DRAM Bandwidth
 
@@ -175,9 +191,9 @@ Measured with custom membw_test using NEON `ld1` streaming loads on big cores:
 
 Theoretical max for LPDDR4X @ 4266 MHz, dual-channel: ~17 GB/s. We achieve 91% of theoretical with Android stopped.
 
-## Methodology
+## Historical Measurement Methodology
 
-- All measurements use `CLOCK_MONOTONIC_RAW` on the device
+- Timings are recorded on the device. The checked-in ColBERT and LCVDB tests use `CLOCK_MONOTONIC`.
 - CPU governors set to `performance` (2.2 GHz locked)
 - `taskset c0` pins to big cores (6-7)
 - Android framework stopped (`su -c 'stop'`)

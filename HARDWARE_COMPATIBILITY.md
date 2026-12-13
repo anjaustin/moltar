@@ -14,26 +14,23 @@
 | **ISA** | ARMv8.2-a |
 | **NEON extensions** | DOTPROD (`asimddp`), FP16 (`fphp`, `asimdhp`) |
 | **Missing extensions** | I8MM, SVE, SVE2 |
-| **RAM** | 6 GB LPDDR4X @ 4266 MHz |
-| **DRAM bandwidth** | 15.5 GB/s sustained (2 threads, Android stopped) |
+| **RAM** | `MemTotal: 3683980 kB` (3.51 GiB visible to Android) |
+| **DRAM bandwidth** | Historical streaming measurement: 15.5 GB/s (2 threads, Android stopped) |
 | **L1D cache** | 64 KB per core |
 | **L2 cache** | 256 KB per A78 core |
 | **L3 cache (DSU)** | ~1 MB shared |
 | **Cache line** | 64 bytes |
 | **GPU** | PowerVR BXM-8-256 |
 | **GPU compute** | OpenCL 3.0, 128-wide SIMD, 28 KB local mem, 950 MHz max |
-| **Storage** | 256 GB |
-| **Android** | 13 |
+| **Data partition** | 111.1 GiB reported by `df -k /data` |
+| **Android** | 14, kernel 5.10.205 |
 | **Root** | Magisk (boot image patched) |
-| **ADB serial** | <device-serial> |
 
 ### CPU Features (`/proc/cpuinfo`)
 
 ```
 Features: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp
-          cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp
-          sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs paca pacg
-          dcpodp svei8mm svebf16 i8mm bf16 dgh rng
+          cpuid asimdrdm lrcpc dcpop asimddp
 ```
 
 Key flags for our kernels:
@@ -41,24 +38,23 @@ Key flags for our kernels:
 - `fphp` / `asimdhp` — FP16 support
 - `asimd` — NEON baseline
 
-Note: despite `i8mm` appearing in cpuinfo, the A78 does NOT have hardware I8MM. The flag comes from the A55 cluster which reports combined features. Our kernels use only DOTPROD.
+The tested kernel does not advertise I8MM or SVE. The Android build targets DOTPROD and FP16.
 
 ### CPU Topology
 
 ```
-Core 0-5: Cortex-A55 (little)  — NOT used for inference
-Core 6-7: Cortex-A78 (big)     — ALL inference runs here (taskset c0)
+Core 0-5: Cortex-A55 (little)
+Core 6-7: Cortex-A78 (big)     — selected by the benchmark affinity mask (taskset c0)
 ```
 
-Governor: set to `performance` via `/sys/devices/system/cpu/cpu{6,7}/cpufreq/scaling_governor`.
+The current baseline benchmark used the device's existing governor configuration.
 
 ### Memory Hierarchy
 
 ```
-L1D:  64 KB per core, 4-way, 64B line     — VDB topo fits at N<=256 (8 KB)
-L2:   256 KB per A78 core, 8-way           — VDB total fits at N<=512 (48 KB)
-L3:   ~1 MB shared (DSU), 16-way           — VDB total fits at N<=4096 (384 KB)
-DRAM: 6 GB LPDDR4X, dual-channel           — LLM weights, large VDB
+LCVDB at N=256:   16 KiB topology + 16 KiB vectors = 32 KiB
+LCVDB at N=512:   32 KiB topology + 32 KiB vectors = 64 KiB
+LCVDB at N=4096: 256 KiB topology + 256 KiB vectors = 512 KiB
 ```
 
 ### DRAM Bandwidth (Measured)
@@ -71,7 +67,7 @@ DRAM: 6 GB LPDDR4X, dual-channel           — LLM weights, large VDB
 | **2 threads, Android stopped** | **15.5 GB/s** |
 | Theoretical max (LPDDR4X 4266 dual) | ~17 GB/s |
 
-Android framework (SurfaceFlinger, SystemUI, etc.) consumes ~4 GB/s of DRAM bandwidth. Stopping it (`su -c 'stop'`) is essential for maximum inference throughput.
+This historical streaming benchmark indicates bandwidth contention from Android services. The current workflow keeps Android running.
 
 ### GPU Details (PowerVR BXM-8-256)
 

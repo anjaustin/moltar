@@ -7,26 +7,26 @@ Moltar has four integrated systems — LLM inference, ColBERT retrieval, vector 
 ```
 MediaTek MT6855V (Dimensity 930)
 ├── CPU Cluster
-│   ├── 2x Cortex-A78 @ 2.2 GHz (big)     ← all inference runs here
+│   ├── 2x Cortex-A78 @ 2.2 GHz (big)     ← selected by the benchmark
 │   │   ├── L1D: 64 KB, L1I: 64 KB
 │   │   ├── L2: 256 KB per core
 │   │   └── Cache line: 64 bytes
-│   ├── 6x Cortex-A55 (little)              ← unused for inference
+│   ├── 6x Cortex-A55 (little)
 │   └── L3 (DSU): ~1 MB shared
 ├── GPU: PowerVR BXM-8-256
 │   ├── OpenCL 3.0, 128-wide SIMD
 │   ├── 28 KB local memory
 │   └── 950 MHz max
 └── DRAM: LPDDR4X @ 4266 MHz
-    ├── 6 GB total
-    └── 15.5 GB/s sustained (Android stopped)
+    ├── 3.51 GiB kernel-visible on the tested unit
+    └── Historical streaming benchmark: 15.5 GB/s (Android stopped)
 ```
 
 ISA: ARMv8.2-a with DOTPROD (`vdotq_laneq_s32`), FP16, NEON. No I8MM, no SVE.
 
 ## LLM Inference Engine
 
-Located in `research/llama.cpp/`. A fork of llama.cpp with custom kernels in `ggml/src/ggml-cpu/`.
+`research/llama.cpp/` pins upstream llama.cpp for reproducible builds. See [Performance](PERFORMANCE.md) for the baseline benchmark. The kernel designs below describe the earlier experimental fork.
 
 ### Quantization Formats
 
@@ -249,7 +249,7 @@ research/lcvdb/
 ├── test_lcvdb.c      # Correctness: distance, insert, vector integrity, payload, connectivity, search, delete
 ├── test_recall.c     # Recall@k at N=32..1024
 ├── test_bench.c      # Latency + throughput at N=32..1024
-└── Makefile          # Cross-compile with aarch64-linux-gnu-gcc
+└── Makefile          # Native, Android NDK, or Linux AArch64 cross-build
 ```
 
 The assembly graph prototypes (`init.S`, `build.S`, `search.S`) and their diagnostic harnesses (`test_debug.c`, `test_diag.c`) are historical pre-split-storage experiments. The supported test targets are defined in `research/lcvdb/Makefile`.
@@ -356,7 +356,7 @@ HTTP server wrapping the full three-layer memory agent in a single process. It c
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/` | GET | Embedded dark-theme web chat UI (HTML/CSS/JS inline in C string) |
-| `/api/chat` | POST | `{"message":"..."}` → `{"response":"...","turn":N}` |
+| `/api/chat` | POST | `{"message":"..."}` → `{"response":"...","turn":N}`; oversized prompts return `413` |
 | `/api/ingest` | POST | `{"file":"..."}` or `{"text":"..."}` → `{"success":true,"chunks":N}` |
 | `/api/status` | GET | `{"turns":N,"rag_chunks":N,"rag":bool,"memory":bool}` |
 | `/api/rag` | POST | `{"enabled":bool}` → toggle RAG |
