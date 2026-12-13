@@ -1,19 +1,23 @@
-CC = aarch64-linux-gnu-gcc
-CFLAGS = -O2 -march=armv8.2-a+dotprod -Wall -Wextra -static
-ASFLAGS = -march=armv8.2-a+dotprod
+include ../toolchain.mk
 
-SRCS_C = colbert.c
-SRCS_S = maxsim_neon.S
+KERNEL = $(if $(HAS_SDOT),maxsim_neon.S,maxsim_ref.c)
+COMMON = colbert.c $(KERNEL)
+PROGRAMS = $(addprefix $(OUT)/,test_colbert moltar_rag)
 
-all: test_colbert moltar_rag
+.PHONY: all test clean
+all: $(PROGRAMS)
 
-test_colbert: test_colbert.c $(SRCS_C) $(SRCS_S) colbert.h
-	$(CC) $(CFLAGS) -o $@ test_colbert.c $(SRCS_C) $(SRCS_S) -lm
+$(OUT):
+	mkdir -p "$@"
 
-moltar_rag: moltar_rag.c $(SRCS_C) $(SRCS_S) colbert.h rag_index.h ../memory/subproc.h
-	$(CC) $(CFLAGS) -o $@ moltar_rag.c $(SRCS_C) $(SRCS_S) -lm
+$(OUT)/test_colbert: test_colbert.c $(COMMON) colbert.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
+
+$(OUT)/moltar_rag: moltar_rag.c $(COMMON) colbert.h rag_index.h ../memory/subproc.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
+
+test: $(OUT)/test_colbert
+	$(RUN) "$(OUT)/test_colbert"
 
 clean:
-	rm -f test_colbert moltar_rag
-
-.PHONY: all clean
+	rm -f $(PROGRAMS)

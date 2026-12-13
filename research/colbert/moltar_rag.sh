@@ -11,7 +11,7 @@
 
 BASE=${MOLTAR_RAG_BASE:-/data/local/tmp}
 COLBERT_MODEL=$BASE/LFM2-ColBERT-350M-Q4_0.gguf
-LLM_MODEL=$BASE/LFM2-1.2B-Q4_0.gguf
+LLM_MODEL=${MOLTAR_LLM_MODEL:-$BASE/LFM2-1.2B-Q4_0.gguf}
 EMBEDDING_BIN=$BASE/llama-embedding
 LLM_BIN=$BASE/llama-cli
 RAG_BIN=$BASE/moltar_rag
@@ -84,9 +84,6 @@ cmd_query() (
     trap 'rm -f "$work/query.txt" "$work/query.emb" "$work/results.txt" "$work/llm.txt"; rmdir "$work"' 0
     printf '%s\n' "$query" > "$work/query.txt" || die "Cannot write query"
     get_embeddings "$work/query.txt" > "$work/query.emb" || die "Embedding failed"
-    local n_qtok=$(wc -l < "$work/query.emb")
-    log "Query embedded: $n_qtok tokens"
-
     # Step 2: MaxSim search — use the C binary
     taskset c0 "$RAG_BIN" search \
         "$work/query.emb" \

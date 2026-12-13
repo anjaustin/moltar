@@ -1,14 +1,14 @@
 #!/bin/bash
 # rebuild_llama_mt6855v.sh - Rebuild llama.cpp with MT6855V DOTPROD Optimization
 #
-# Builds llama-bench and llama-cli for Android arm64-v8a
+# Builds llama-bench, llama-cli and llama-embedding for Android arm64-v8a
 # with armv8.2-a+dotprod+fp16 (SDOT instructions for Q4_0 GEMV)
 #
 # Requirements:
 #   - Android NDK r27c+ at /opt/android-ndk-r27c or $ANDROID_NDK
-#   - cmake 3.16+
+#   - CMake and a supported Android NDK host (macOS or Linux)
 
-set -e
+set -euo pipefail
 
 echo "Rebuilding llama.cpp with MT6855V DOTPROD optimization"
 echo "======================================================="
@@ -23,7 +23,7 @@ if [ ! -f "${LLAMA_DIR}/CMakeLists.txt" ]; then
 fi
 
 # Android NDK detection
-NDK="${ANDROID_NDK:-/opt/android-ndk-r27c}"
+NDK="${ANDROID_NDK:-${ANDROID_NDK_HOME:-/opt/android-ndk-r27c}}"
 if [ ! -d "$NDK" ]; then
     echo "Error: Android NDK not found at $NDK"
     echo "Set ANDROID_NDK or install to /opt/android-ndk-r27c"
@@ -36,43 +36,54 @@ if [ ! -f "$TOOLCHAIN_FILE" ]; then
     exit 1
 fi
 
-BUILD_DIR="${LLAMA_DIR}/build-android"
+BUILD_DIR="${LLAMA_BUILD_DIR:-${LLAMA_DIR}/build-android}"
+CMAKE="${CMAKE:-cmake}"
+JOBS="${JOBS:-$(getconf _NPROCESSORS_ONLN)}"
+case "$(uname -s)" in
+    Darwin) NDK_HOST=darwin-x86_64 ;;
+    Linux)  NDK_HOST=linux-x86_64 ;;
+    *) echo "Unsupported NDK host" >&2; exit 1 ;;
+esac
 
 # MT6855V specific flags: Cortex-A78/A55 with DOTPROD + FP16
 # This enables SDOT instructions which are critical for Q4_0 GEMV performance
-ARCH_FLAGS="-march=armv8.2-a+dotprod+fp16"
+ARM_ARCH="armv8.2-a+dotprod+fp16"
 
 echo "NDK:        $NDK"
 echo "Build dir:  $BUILD_DIR"
-echo "Arch flags: $ARCH_FLAGS"
+echo "ARM arch:   $ARM_ARCH"
 echo ""
 
 # Clean and configure
-if [ "$1" = "clean" ]; then
+if [ "${1:-}" = "clean" ] && [ -f "$BUILD_DIR/CMakeCache.txt" ]; then
     echo "Cleaning previous build..."
-    rm -rf "$BUILD_DIR"
+    "$CMAKE" --build "$BUILD_DIR" --target clean
 fi
 
-mkdir -p "$BUILD_DIR"
-
 echo "Configuring CMake..."
-cmake -S "$LLAMA_DIR" -B "$BUILD_DIR" \
+"$CMAKE" -S "$LLAMA_DIR" -B "$BUILD_DIR" \
     -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_FILE" \
     -DANDROID_ABI=arm64-v8a \
-    -DANDROID_NATIVE_API_LEVEL=24 \
-    -DCMAKE_C_FLAGS="$ARCH_FLAGS" \
-    -DCMAKE_CXX_FLAGS="$ARCH_FLAGS" \
+    -DANDROID_PLATFORM=android-33 \
+    -DANDROID_STL=c++_shared \
     -DCMAKE_BUILD_TYPE=Release \
-    -DGGML_OPENMP=OFF
+    -DGGML_NATIVE=OFF \
+    -DGGML_CPU_ARM_ARCH="$ARM_ARCH" \
+    -DGGML_OPENMP=OFF \
+    -DLLAMA_CURL=OFF \
+    -DLLAMA_BUILD_SERVER=ON
 
 echo ""
-echo "Building ($(nproc) threads)..."
-cmake --build "$BUILD_DIR" --config Release -j$(nproc) -- llama-bench llama-cli
+echo "Building ($JOBS threads)..."
+"$CMAKE" --build "$BUILD_DIR" --config Release --parallel "$JOBS" \
+    --target llama-bench llama-cli llama-embedding
+cp "$NDK/toolchains/llvm/prebuilt/$NDK_HOST/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" \
+   "$BUILD_DIR/bin/"
 
 echo ""
 echo "Build complete!"
 echo ""
 echo "Binaries:"
-ls -lh "$BUILD_DIR/bin/llama-bench" "$BUILD_DIR/bin/llama-cli" 2>/dev/null
+ls -lh "$BUILD_DIR/bin/llama-bench" "$BUILD_DIR/bin/llama-cli" "$BUILD_DIR/bin/llama-embedding"
 echo ""
 echo "Next: ./deploy_to_device.sh"

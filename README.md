@@ -107,51 +107,35 @@ moltar/
 ### Conversational Agent (Full System)
 
 ```bash
-# Build the agent (NDK, links against libllama.so)
-cd research/memory
-make agent
+# Put the LFM2-350M-Q4_0.gguf model in data/ before deploying. Set ANDROID_NDK
+# to the installed NDK directory (the default is /opt/android-ndk-r27c).
+./rebuild_llama_mt6855v.sh
+./deploy_to_device.sh
+make -C research/memory TARGET=android agent server
+./tools/android/adb push research/memory/build/android/moltar-agent /data/local/tmp/
 
-# Push to device
-adb push moltar-agent /data/local/tmp/
-
-# Setup perf mode
-adb shell "su -c 'echo performance > /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor'"
-adb shell "su -c 'echo performance > /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor'"
-
-# Run with working memory + session persistence
-adb shell "su -c 'export LD_LIBRARY_PATH=/data/local/tmp && \
-  taskset c0 /data/local/tmp/moltar-agent /data/local/tmp/LFM2-1.2B-Q4_0.gguf \
-  -t 2 -c 2048 --session /data/local/tmp/session.bin'"
-
-# Run with working memory + ColBERT RAG + session persistence
-adb shell "su -c 'export LD_LIBRARY_PATH=/data/local/tmp && \
-  taskset c0 /data/local/tmp/moltar-agent /data/local/tmp/LFM2-1.2B-Q4_0.gguf \
-  -t 2 -c 2048 --rag --session /data/local/tmp/session.bin'"
+./tools/android/adb shell 'cd /data/local/tmp && LD_LIBRARY_PATH=. taskset c0 \
+  ./moltar-agent LFM2-350M-Q4_0.gguf -t 2 -c 2048 --session session.bin'
 ```
+
+For RAG, build `make -C research/colbert TARGET=android`, deploy `moltar_rag` and the ColBERT GGUF, then add `--rag` or use `/ingest`. See [the RAG guide](research/colbert/README.md) for model and index setup.
 
 ### LLM Inference Only
 
 ```bash
-cd research/llama.cpp
-cmake -B build \
-  -DCMAKE_TOOLCHAIN_FILE=/opt/android-ndk-r27c/build/cmake/android.toolchain.cmake \
-  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-33
-cmake --build build --target llama-cli -j$(nproc)
-
-adb push build/bin/llama-cli /data/local/tmp/
-adb shell "su -c 'stop'"
-adb shell "su -c 'taskset c0 /data/local/tmp/llama-cli \
-  -m /data/local/tmp/LFM2-350M-Q4_0-pure.gguf -t 2 -p \"Hello\"'"
+./run_lfm_mt6855v.sh cli q4 -p 'Hello' --single-turn
+./run_lfm_mt6855v.sh bench q4
 ```
 
-### Vector Database
+### Native Tests
 
 ```bash
-cd research/lcvdb
-make all
-adb push test_lcvdb test_recall test_bench /data/local/tmp/
-adb shell "su -c 'taskset c0 /data/local/tmp/test_lcvdb'"
+make -C research/lcvdb test recall
+make -C research/colbert test
+make -C research/memory test
 ```
+
+For native agent/server builds, build the submodule with `cmake -S research/llama.cpp -B research/llama.cpp/build` and `cmake --build research/llama.cpp/build --target llama`, then run `make -C research/memory agent server`. For Android test executables, use `TARGET=android` and run them via ADB from `build/android/` output.
 
 ## Key Discoveries
 

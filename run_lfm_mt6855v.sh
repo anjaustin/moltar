@@ -7,14 +7,18 @@
 #   Core 0-5: Cortex-A55 (little) - slower, used for background tasks
 #   Core 6-7: Cortex-A78 (big) - faster, optimal for inference
 #
-# Optimal config: 2 threads on big cores + flash attention = ~59.82 tok/s
-
 set -e
 
-DEVICE_DIR="/data/local/tmp"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ADB="${ADB:-${SCRIPT_DIR}/tools/android/adb}"
+DEVICE_DIR="${MOLTAR_DEVICE_DIR:-/data/local/tmp}"
+if ! [[ "$DEVICE_DIR" =~ ^/[a-zA-Z0-9._/-]+$ ]]; then
+    echo "Invalid Android directory: $DEVICE_DIR" >&2
+    exit 1
+fi
 
 # Verify device connection
-if ! adb devices | grep -q "device$"; then
+if [ "$("$ADB" get-state 2>/dev/null)" != device ]; then
     echo "Error: No Android device connected"
     echo "Check USB connection and USB debugging is enabled"
     exit 1
@@ -25,15 +29,21 @@ BIG_CORES="c0"
 THREADS=2
 
 echo "=== MT6855V LFM2-350M Optimal Config ==="
-echo "Device:   $(adb shell getprop ro.product.model 2>/dev/null || echo 'unknown')"
+echo "Device:   $("$ADB" shell getprop ro.product.model 2>/dev/null || echo 'unknown')"
 echo "Affinity: Cortex-A78 big cores (6-7)"
 echo "Threads:  ${THREADS}"
 echo "Flash attn: ON"
-echo "Expected: ~59.82 tok/s (Q4_0), varies by quant"
 echo ""
 
 MODEL_Q4="${DEVICE_DIR}/LFM2-350M-Q4_0.gguf"
 MODEL_Q8="${DEVICE_DIR}/LFM2-350M-Q8_0.gguf"
+
+run_remote() {
+    local command="cd '$DEVICE_DIR' && LD_LIBRARY_PATH=. taskset '$BIG_CORES'" arg
+    local escaped_quote="'\\''"
+    for arg in "$@"; do command+=" '${arg//\'/$escaped_quote}'"; done
+    "$ADB" shell "$command"
+}
 
 if [ "$1" = "bench" ]; then
     MODEL="${2:-q4}"
@@ -42,17 +52,17 @@ if [ "$1" = "bench" ]; then
     else
         GGUF="$MODEL_Q4"
     fi
-    echo "=== Benchmark ($(basename $GGUF)) ==="
-    adb shell "cd ${DEVICE_DIR} && LD_LIBRARY_PATH=. taskset ${BIG_CORES} ./llama-bench -m $(basename $GGUF) -t ${THREADS} -fa 1"
+    echo "=== Benchmark ($(basename "$GGUF")) ==="
+    run_remote ./llama-bench -m "$GGUF" -t "$THREADS" -fa 1
 
 elif [ "$1" = "bench-all" ]; then
     echo "=== Benchmark All Quants ==="
     for gguf in "$MODEL_Q4" "$MODEL_Q8"; do
         name=$(basename "$gguf")
-        if adb shell "test -f ${DEVICE_DIR}/${name}" 2>/dev/null; then
+        if "$ADB" shell "test -f '${DEVICE_DIR}/${name}'" 2>/dev/null; then
             echo ""
             echo "--- ${name} ---"
-            adb shell "cd ${DEVICE_DIR} && LD_LIBRARY_PATH=. taskset ${BIG_CORES} ./llama-bench -m ${name} -t ${THREADS} -fa 1"
+            run_remote ./llama-bench -m "$gguf" -t "$THREADS" -fa 1
         else
             echo "Skipping ${name} (not on device)"
         fi
@@ -69,8 +79,8 @@ elif [ "$1" = "cli" ] || [ "$1" = "chat" ]; then
         # Only shift if it was a model selector, not a real argument
         [ "$MODEL" = "q4" ] && { shift 2>/dev/null || true; }
     fi
-    echo "=== Interactive Chat ($(basename $GGUF)) ==="
-    adb shell "cd ${DEVICE_DIR} && LD_LIBRARY_PATH=. taskset ${BIG_CORES} ./llama-cli -m $(basename $GGUF) -t ${THREADS} -fa 1 $*"
+    echo "=== Interactive Chat ($(basename "$GGUF")) ==="
+    run_remote ./llama-cli -m "$GGUF" -t "$THREADS" -fa on "$@"
 
 else
     echo "Usage: $0 {bench|bench-all|cli|chat} [q4|q8] [options]"
