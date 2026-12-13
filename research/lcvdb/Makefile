@@ -27,18 +27,19 @@ C_SRCS = init_ref.c build_ref.c search_ref.c
 
 # Common sources for all test binaries
 COMMON = $(ASM_SRCS) $(C_SRCS)
+HEADERS = lcvdb.h lcvdb_internal.h
 
 .PHONY: all clean size test recall bench abi
 
 all: test_lcvdb test_recall test_bench
 
-test_lcvdb: test_lcvdb.c $(COMMON) lcvdb.h
+test_lcvdb: test_lcvdb.c $(COMMON) $(HEADERS)
 	$(CC) $(CFLAGS) -o $@ test_lcvdb.c $(COMMON) -static
 
-test_recall: test_recall.c $(COMMON) lcvdb.h
+test_recall: test_recall.c $(COMMON) $(HEADERS)
 	$(CC) $(CFLAGS) -o $@ test_recall.c $(COMMON) -static
 
-test_bench: test_bench.c $(COMMON) lcvdb.h
+test_bench: test_bench.c $(COMMON) $(HEADERS)
 	$(CC) $(CFLAGS) -o $@ test_bench.c $(COMMON) -static
 
 test_abi: test_abi.S distance.S

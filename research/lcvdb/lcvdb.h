@@ -127,7 +127,8 @@ _Static_assert(sizeof(lcvdb_t) == 64, "DB struct must be exactly 1 cache line");
 /* Initialize a new database. Caller provides aligned memory.
  *   topo_buf: 64-byte aligned, at least max_nodes * 64 bytes
  *   vec_buf:  64-byte aligned, at least max_nodes * 64 bytes
- *   max_nodes: capacity (up to 65534; 65535 is reserved as invalid)
+ *   max_nodes: capacity (up to 65535 nodes with IDs 0–65534)
+ * Invalid storage or capacity leaves an empty database with zero capacity.
  */
 void lcvdb_init(lcvdb_t *db, void *topo_buf, void *vec_buf, uint32_t max_nodes);
 

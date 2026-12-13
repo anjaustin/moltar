@@ -31,7 +31,8 @@ LLAMA_LIBS = -L$(LLAMA_LIB_DIR) -lllama -lggml -lggml-base -lggml-cpu
 # Memory layer sources
 MEM_SRCS = project.c
 RAG_HEADERS = rag_client.h subproc.h
-MEM_HEADERS = session.h chat_prompt.h prompt_builder.h ../lcvdb/lcvdb.h
+LCVDB_HEADERS = $(LCVDB_DIR)/lcvdb.h $(LCVDB_DIR)/lcvdb_internal.h
+MEM_HEADERS = session.h chat_prompt.h prompt_builder.h $(LCVDB_HEADERS)
 
 .PHONY: all agent server clean test
 
@@ -42,8 +43,8 @@ agent: moltar-agent
 server: moltar-server
 
 # Static test binary (cross-compiled with GNU toolchain)
-test_project: test_project.c $(MEM_SRCS) $(LCVDB_SRCS)
-	$(CC) $(CFLAGS) $(LCVDB_INC) -o $@ $^ -static -lm
+test_project: test_project.c $(MEM_SRCS) $(LCVDB_SRCS) $(LCVDB_HEADERS)
+	$(CC) $(CFLAGS) $(LCVDB_INC) -o $@ $(filter %.c %.S,$^) -static -lm
 
 test_prompt_builder: test_prompt_builder.c prompt_builder.h
 	$(CC) $(CFLAGS) -o $@ $< -static
