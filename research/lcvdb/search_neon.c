@@ -6,7 +6,7 @@
  */
 #include <string.h>
 #include <stdint.h>
-#include "lcvdb.h"
+#include "lcvdb_internal.h"
 
 /* Inline NEON dot product. Both vectors are loaded inside the asm block, so
  * the compiler is free to use v0-v7 between calls; no cross-asm register
@@ -45,15 +45,17 @@ static inline int32_t dot_i8_inline(const int8_t *a, const int8_t *b) {
 int lcvdb_search(const lcvdb_t *db, const int8_t *query,
                  int k, uint16_t *result_ids, int32_t *result_scores) {
 
-    if (db->node_count == 0 || db->entry_point == LCVDB_INVALID_ID)
+    if (!lcvdb_state_valid(db) || db->node_count == 0 || !query ||
+        !result_ids || !result_scores || k <= 0)
         return 0;
 
+    uint32_t n = db->node_count;
     lcvdb_topo_t *topo = db->topo_array;
     lcvdb_vec_t  *vecs = db->vec_array;
 
     /* Visited bitset — only clear bytes needed */
-    uint8_t visited[8192];
-    memset(visited, 0, (db->node_count + 7) / 8);
+    uint8_t visited[(LCVDB_MAX_NODES + 7) / 8];
+    memset(visited, 0, (n + 7) / 8);
 
     #define VIS_SET(id)  (visited[(id) >> 3] |= (1 << ((id) & 7)))
     #define VIS_TEST(id) (visited[(id) >> 3] & (1 << ((id) & 7)))
@@ -78,8 +80,11 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
         int improved = 1;
         while (improved) {
             improved = 0;
-            for (int i = 0; i < topo[current].neighbor_count; i++) {
+            unsigned int nc = lcvdb_neighbor_limit(&topo[current]);
+            for (unsigned int i = 0; i < nc; i++) {
                 uint16_t nb = topo[current].neighbors[i];
+                if (nb >= n || nb == current)
+                    continue;
                 if (topo[nb].flags & LCVDB_FLAG_DELETED)
                     continue;
                 int32_t s = dot_i8_inline(query, vecs[nb].vector);
@@ -140,8 +145,11 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
 
         /* Expand: evaluate all neighbors of this candidate.
          * Inline dot product — no function call overhead. */
-        for (int i = 0; i < topo[cand].neighbor_count; i++) {
+        unsigned int nc = lcvdb_neighbor_limit(&topo[cand]);
+        for (unsigned int i = 0; i < nc; i++) {
             uint16_t nb = topo[cand].neighbors[i];
+            if (nb >= n || nb == cand)
+                continue;
 
             if (VIS_TEST(nb))
                 continue;

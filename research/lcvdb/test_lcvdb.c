@@ -251,6 +251,28 @@ int main(void) {
         db.topo_array[0].flags &= ~LCVDB_FLAG_DELETED;
     }
 
+    printf("\n--- Test 8: Bounds ---\n");
+    lcvdb_t invalid = db;
+    uint16_t id = LCVDB_INVALID_ID;
+    int32_t score = 0;
+    invalid.node_count = LCVDB_MAX_NODES + 1;
+    int bounds_ok = lcvdb_search(&invalid, vectors[0], 1, &id, &score) == 0 &&
+                    lcvdb_insert(&invalid, vectors[0], 0) == LCVDB_INVALID_ID;
+    invalid = db;
+    invalid.entry_point = (uint16_t)db.node_count;
+    bounds_ok &= lcvdb_search(&invalid, vectors[0], 1, &id, &score) == 0;
+
+    lcvdb_topo_t small_topo;
+    lcvdb_vec_t small_vec;
+    lcvdb_init(&invalid, &small_topo, &small_vec, LCVDB_MAX_NODES + 1);
+    bounds_ok &= invalid.max_nodes == 0;
+    lcvdb_init(&invalid, &small_topo, &small_vec, 1);
+    bounds_ok &= lcvdb_insert(&invalid, vectors[0], 0) == 0 &&
+                 lcvdb_insert(&invalid, vectors[1], 1) == LCVDB_INVALID_ID &&
+                 lcvdb_search(&invalid, vectors[0], 1, &id, &score) == 1 && id == 0;
+    printf("  Capacity, invalid entry, and oversized node count: %s\n", bounds_ok ? "OK" : "FAIL");
+    pass &= bounds_ok;
+
     /* Final summary */
     printf("\n=========================================\n");
     printf("RESULT: %s\n", pass ? "ALL TESTS PASSED" : "SOME TESTS FAILED");

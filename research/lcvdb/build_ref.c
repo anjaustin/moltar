@@ -22,7 +22,7 @@
  */
 #include <string.h>
 #include <stdint.h>
-#include "lcvdb.h"
+#include "lcvdb_internal.h"
 
 /* PRNG: xorshift32 */
 static uint8_t lcvdb_assign_layer_ref(uint32_t *prng) {
@@ -52,8 +52,11 @@ static uint8_t lcvdb_assign_layer_ref(uint32_t *prng) {
 #define dot_i8 lcvdb_dot_i8
 
 uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
+    if (!lcvdb_state_valid(db) || !vector)
+        return LCVDB_INVALID_ID;
+
     uint32_t new_id = db->node_count;
-    if (new_id >= db->max_nodes)
+    if (new_id == db->max_nodes)
         return LCVDB_INVALID_ID;
 
     lcvdb_topo_t *topo = db->topo_array;
@@ -88,8 +91,11 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
         int improved = 1;
         while (improved) {
             improved = 0;
-            for (int i = 0; i < topo[current].neighbor_count; i++) {
+            unsigned int nc = lcvdb_neighbor_limit(&topo[current]);
+            for (unsigned int i = 0; i < nc; i++) {
                 uint16_t nb = topo[current].neighbors[i];
+                if (nb >= new_id || nb == current)
+                    continue;
                 int32_t s = dot_i8(vector, vecs[nb].vector);
                 if (s > best) {
                     best = s;
@@ -114,7 +120,7 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
     #define BEAM_MAX 256  /* max expansion candidates */
 
     /* Visited bitset — stack-allocated, supports up to max_nodes */
-    uint8_t visited[(LCVDB_MAX_NODES + 8) / 8];
+    uint8_t visited[(LCVDB_MAX_NODES + 7) / 8];
     memset(visited, 0, (new_id + 7) / 8);
 
     #define VIS_SET(id)  (visited[(id) >> 3] |= (1 << ((id) & 7)))
@@ -170,8 +176,11 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
         cand_cursor++;
 
         /* Expand: evaluate all neighbors of this candidate */
-        for (int i = 0; i < topo[cand].neighbor_count; i++) {
+        unsigned int nc = lcvdb_neighbor_limit(&topo[cand]);
+        for (unsigned int i = 0; i < nc; i++) {
             uint16_t nb = topo[cand].neighbors[i];
+            if (nb >= new_id || nb == cand)
+                continue;
 
             if (VIS_TEST(nb))
                 continue;
@@ -258,7 +267,7 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
      * With M=16, saturation happens later, reducing orphan risk. */
     for (int i = 0; i < sel_count; i++) {
         uint16_t nb = sel_ids[i];
-        int nc = topo[nb].neighbor_count;
+        unsigned int nc = lcvdb_neighbor_limit(&topo[nb]);
 
         if (nc < LCVDB_M) {
             /* Has room — append */
@@ -271,8 +280,9 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
             uint16_t pool_ids[LCVDB_M + 1];
             int pool_count = 0;
 
-            for (int j = 0; j < LCVDB_M; j++) {
+            for (unsigned int j = 0; j < nc; j++) {
                 uint16_t edge = topo[nb].neighbors[j];
+                if (edge >= new_id || edge == nb) continue;
                 pool_scores[pool_count] = dot_i8(vecs[nb].vector, vecs[edge].vector);
                 pool_ids[pool_count] = edge;
                 pool_count++;
@@ -344,7 +354,7 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
 }
 
 void lcvdb_delete(lcvdb_t *db, uint16_t node_id) {
-    if (node_id < db->node_count) {
+    if (lcvdb_state_valid(db) && node_id < db->node_count) {
         db->topo_array[node_id].flags |= LCVDB_FLAG_DELETED;
     }
 }
