@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Setup persistent LFN350 chat in tmux on Motorola device
 
 echo "🎯 SETTING UP PERSISTENT LFN350 CHAT IN TMUX"
 echo "==========================================="
 
 # Check device connection
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     exit 1
 fi
@@ -17,7 +20,7 @@ echo "📝 Creating tmux setup script for Motorola..."
 
 TMUX_SETUP='/data/local/tmp/setup_lfn350_tmux.sh'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "cat > $TMUX_SETUP << 'EOF'
+"$ADB" shell -T "cat > '$TMUX_SETUP'" <<'EOF'
 #!/system/bin/sh
 # Setup LFN350 chat in tmux on Motorola
 
@@ -76,9 +79,9 @@ echo "Your LFN350 philosophical AI is now persistently available on Motorola!"
 echo ""
 echo "Try asking about reflective recursion and awareness! 🤖💭"
 
-EOF'
+EOF
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell chmod +x $TMUX_SETUP
+"$ADB" shell chmod +x $TMUX_SETUP
 
 echo "✅ Tmux setup script created on Motorola!"
 
@@ -89,7 +92,7 @@ echo "========================"
 
 # Run the tmux setup on device
 echo "Running tmux setup on Motorola..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell sh $TMUX_SETUP
+"$ADB" shell sh $TMUX_SETUP
 
 echo ""
 echo "🎉 PERSISTENT LFN350 CHAT READY ON MOTOROLA!"

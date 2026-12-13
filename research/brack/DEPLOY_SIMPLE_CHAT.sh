@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Deploy ultra-simple terminal chat to Motorola
 
 echo "🚀 SIMPLE TERMINAL CHAT DEPLOYMENT"
 echo "=================================="
 
 # Check device
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Device not connected"
     exit 1
 fi
@@ -17,7 +20,7 @@ echo "📝 Creating simple chat interface..."
 
 CHAT_SCRIPT='/data/local/tmp/simple_chat.sh'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "cat > $CHAT_SCRIPT << 'EOF'
+"$ADB" shell "cat > $CHAT_SCRIPT << 'EOF'
 #!/system/bin/sh
 echo "🤖 LFN350 SIMPLE CHAT"
 echo "===================="
@@ -51,7 +54,7 @@ while true; do
 done
 EOF'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell chmod +x $CHAT_SCRIPT
+"$ADB" shell chmod +x $CHAT_SCRIPT
 
 echo "✅ Simple chat deployed!"
 
@@ -59,7 +62,7 @@ echo "✅ Simple chat deployed!"
 echo ""
 echo "🧪 QUICK TEST:"
 echo "=============="
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "echo 'recursion' | sh $CHAT_SCRIPT | head -5"
+"$ADB" shell "echo 'recursion' | sh $CHAT_SCRIPT | head -5"
 
 echo ""
 echo "🎉 READY TO CHAT!"

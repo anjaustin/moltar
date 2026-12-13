@@ -43,7 +43,7 @@ ls: /dev/apu*: No such file or directory
 
 ```
 Kernel: 5.10.205-android12-9-00035-g264434cb4c98-ab12029476
-Device: Motorola Moto G Power 5G 2023 (ZY22HWSKXX)
+Device: Motorola Moto G Power 5G 2023 (<device-serial>)
 Chip:   MediaTek MT6855/Dimensity 930
 SELinux: Enforcing
 ```

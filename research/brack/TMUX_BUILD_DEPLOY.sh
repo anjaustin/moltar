@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Tmux-powered Android build and deployment
 
 SESSION_NAME="android_build_$(date +%s)"
@@ -19,7 +22,7 @@ if ! docker ps >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     exit 1
 fi
@@ -39,10 +42,10 @@ tmux resize-pane -t "$SESSION_NAME:0.1" -x 40
 # Set up monitoring pane
 tmux send-keys -t "$SESSION_NAME:0.1" "echo '📊 BUILD MONITOR'" C-m
 tmux send-keys -t "$SESSION_NAME:0.1" "echo '=============='" C-m
-tmux send-keys -t "$SESSION_NAME:0.1" "watch -n 10 'date && echo \"Disk: $(df -h / | tail -1 | awk '\''{print $4}'\'') free\" && echo \"Docker: $(docker ps | wc -l) containers\"'" C-m
+tmux send-keys -t "$SESSION_NAME:0.1" 'while :; do date; df -h /; docker ps; sleep 10; done' C-m
 
 # Start build in main pane
-tmux send-keys -t "$SESSION_NAME:0.0" "cd /Users/aaronjosserand-austin/000/Motorola/research/brack" C-m
+tmux send-keys -t "$SESSION_NAME:0.0" "cd \"${MOLTAR_ROOT}/research/brack\"" C-m
 tmux send-keys -t "$SESSION_NAME:0.0" "echo '🏗️ STARTING ANDROID BUILD IN TMUX SESSION'" C-m
 tmux send-keys -t "$SESSION_NAME:0.0" "echo '========================================='" C-m
 

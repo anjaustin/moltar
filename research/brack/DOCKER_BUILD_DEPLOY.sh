@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Build APK using Docker Android SDK and deploy to Motorola
 
 echo "🐳 DOCKER ANDROID BUILD & DEPLOY"
@@ -13,7 +16,7 @@ if ! docker ps >/dev/null 2>&1; then
 fi
 
 # Check device
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     exit 1
 fi
@@ -29,7 +32,7 @@ echo "📁 Build directory: $BUILD_DIR"
 # Copy source code
 echo "📋 Copying source code..."
 # Only copy the specific Android project directory to avoiding copying the whole repo
-cp -r /Users/aaronjosserand-austin/000/Motorola/research/brack/brack_android_deployment_20260131_123053/. "$BUILD_DIR/"
+cp -r "${MOLTAR_ROOT}/research/brack/brack_android_deployment_20260131_123053/." "$BUILD_DIR/"
 
 # Build with Docker
 echo "🏗️ Building APK with Docker Android SDK (Native + Vulkan)..."
@@ -82,7 +85,7 @@ APK_PATH="$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk"
 
 # Install APK on device
 echo "📱 Installing APK on Motorola device..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb install -r "$APK_PATH"
+"$ADB" install -r "$APK_PATH"
 
 if [ $? -ne 0 ]; then
     echo "❌ APK installation failed"
@@ -93,7 +96,7 @@ echo "✅ APK installed successfully!"
 
 # Launch app
 echo "🚀 Launching Brack GGUF Chat app..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell am start -n com.moltar.brack/.GGUFChatActivity
+"$ADB" shell am start -n com.moltar.brack/.GGUFChatActivity
 
 echo ""
 echo "🎉 DEPLOYMENT COMPLETE!"

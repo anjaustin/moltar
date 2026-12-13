@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Simple tmux setup for LFN350 chat on Motorola
 
 echo "🎯 SIMPLE TMUX LFN350 SETUP"
 echo "==========================="
 
 # Check device
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Device not connected"
     exit 1
 fi
@@ -16,14 +19,14 @@ echo "✅ Device connected"
 TMUX_CMD='tmux new-session -d -s lfn350_chat -n chat \; send-keys "echo '\''🤖 LFN350 TMUX CHAT'\''" C-m \; send-keys "echo '\''==================='\''" C-m \; send-keys "echo '\''Commands: r, w, s, q'\''" C-m \; send-keys "echo" C-m \; send-keys "sh /data/local/tmp/lfn350_chat.sh" C-m'
 
 echo "📝 Setting up tmux session on Motorola..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "$TMUX_CMD"
+"$ADB" shell "$TMUX_CMD"
 
 echo "✅ Tmux session created!"
 
 # Test it
 echo ""
 echo "🧪 TESTING TMUX SESSION:"
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell tmux list-sessions 2>/dev/null || echo "tmux sessions check inconclusive"
+"$ADB" shell tmux list-sessions 2>/dev/null || echo "tmux sessions check inconclusive"
 
 echo ""
 echo "🎉 LFN350 TMUX CHAT READY!"

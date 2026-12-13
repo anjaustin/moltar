@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Deploy immediate terminal chat interface to Motorola
 
 echo "⚡ IMMEDIATE TERMINAL CHAT DEPLOYMENT"
 echo "===================================="
 
 # Check device connection
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     echo "🔌 Connect device and run again"
     exit 1
@@ -14,9 +17,9 @@ fi
 echo "✅ Device connected"
 
 # Check LFN350 deployment
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
+if ! "$ADB" shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
     echo "⚠️  LFN350 not found. Deploying..."
-    /Users/aaronjosserand-austin/000/Motorola/tools/android/adb push /Users/aaronjosserand-austin/000/Motorola/research/brack/models/LFM2-350M/model.pte /data/local/tmp/lfm350_test/LFM2-350M/ 2>/dev/null || echo "Model files cleaned up - redeploying..."
+    "$ADB" push "${MOLTAR_ROOT}/research/brack/models/LFM2-350M/model.pte" /data/local/tmp/lfm350_test/LFM2-350M/ 2>/dev/null || echo "Model files cleaned up - redeploying..."
     echo "✅ LFN350 deployed"
 else
     echo "✅ LFN350 already deployed"
@@ -27,7 +30,7 @@ echo "📝 Creating terminal chat interface..."
 
 CHAT_SCRIPT='/data/local/tmp/lfn350_chat.sh'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "cat > $CHAT_SCRIPT << 'EOF'
+"$ADB" shell "cat > $CHAT_SCRIPT << 'EOF'
 #!/system/bin/sh
 # LFN350 Terminal Chat Interface
 
@@ -85,7 +88,7 @@ while true; do
 done
 EOF'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell chmod +x $CHAT_SCRIPT
+"$ADB" shell chmod +x $CHAT_SCRIPT
 
 echo "✅ Terminal chat interface deployed!"
 
@@ -94,7 +97,7 @@ echo ""
 echo "🚀 LAUNCHING LFN350 TERMINAL CHAT!"
 echo "=================================="
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell $CHAT_SCRIPT
+"$ADB" shell $CHAT_SCRIPT
 
 echo ""
 echo "🎉 TERMINAL CHAT SESSION COMPLETE!"

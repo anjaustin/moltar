@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Fast Docker Android build using a smaller, faster image
 
 echo "⚡ FAST DOCKER ANDROID BUILD"
@@ -12,7 +15,7 @@ if ! docker ps >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     exit 1
 fi
@@ -26,7 +29,7 @@ mkdir -p "$BUILD_DIR"
 echo "📁 Fast build directory: $BUILD_DIR"
 
 # Copy source
-cp -r /Users/aaronjosserand-austin/000/Motorola/research/brack/* "$BUILD_DIR/"
+cp -r "${MOLTAR_ROOT}/research/brack/"* "$BUILD_DIR/"
 
 # Use a faster Android Docker image
 echo "🏗️ Building with faster Docker image..."
@@ -71,10 +74,10 @@ if [ -f "$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk" ]; then
 
     # Install and launch
     echo "📱 Installing on Motorola..."
-    /Users/aaronjosserand-austin/000/Motorola/tools/android/adb install -r "$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk"
+    "$ADB" install -r "$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk"
 
     echo "🚀 Launching app..."
-    /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell am start -n com.moltar.brack/.GGUFChatActivity
+    "$ADB" shell am start -n com.moltar.brack/.GGUFChatActivity
 
     echo ""
     echo "🎯 DEPLOYMENT COMPLETE!"

@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Ultra-fast Android build using optimized Docker image
 
 echo "⚡ ULTRA-FAST ANDROID BUILD"
@@ -13,7 +16,7 @@ if ! docker ps >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     exit 1
 fi
@@ -109,7 +112,7 @@ for IMAGE in "${IMAGES[@]}"; do
 
         # Copy successful APK back
         if [ -f "$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk" ]; then
-            cp "$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk" "/Users/aaronjosserand-austin/000/Motorola/research/brack/"
+            cp "$BUILD_DIR/app/build/outputs/apk/debug/app-debug.apk" "${MOLTAR_ROOT}/research/brack/"
             BUILD_SUCCESS=true
             break
         fi
@@ -118,7 +121,7 @@ for IMAGE in "${IMAGES[@]}"; do
     fi
 
     # Clean up failed build
-    cd /Users/aaronjosserand-austin/000/Motorola/research/brack
+    cd "${MOLTAR_ROOT}/research/brack"
     rm -rf "$BUILD_DIR"
 
 done
@@ -129,18 +132,18 @@ if [ "$BUILD_SUCCESS" = false ]; then
 fi
 
 echo "🎯 APK READY FOR DEPLOYMENT!"
-APK_PATH="/Users/aaronjosserand-austin/000/Motorola/research/brack/app-debug.apk"
+APK_PATH="${MOLTAR_ROOT}/research/brack/app-debug.apk"
 
 # Deploy to device
 echo "📱 Deploying to Motorola device..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb install -r "$APK_PATH"
+"$ADB" install -r "$APK_PATH"
 
 if [ $? -eq 0 ]; then
     echo "✅ APP INSTALLED SUCCESSFULLY!"
 
     # Launch app
     echo "🚀 Launching Brack GGUF Chat..."
-    /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell am start -n com.moltar.brack/.GGUFChatActivity
+    "$ADB" shell am start -n com.moltar.brack/.GGUFChatActivity
 
     echo ""
     echo "🎯 DEPLOYMENT COMPLETE!"

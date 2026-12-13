@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Final deployment instructions for Brack GGUF Android App
 
 echo "🚀 FINAL DEPLOYMENT: Brack GGUF Chat App with LFN350"
@@ -7,18 +10,18 @@ echo ""
 
 # Check LFN350 deployment
 echo "📋 Checking LFN350 deployment on Motorola..."
-if /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
+if "$ADB" shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
     echo "✅ LFN350 model found on device"
 else
     echo "❌ LFN350 not found. Deploying..."
-    cd /Users/aaronjosserand-austin/000/Motorola/research/brack
+    cd "${MOLTAR_ROOT}/research/brack"
     ./scripts/deploy_lfm350_device.sh
 fi
 
 echo ""
 echo "📦 DEPLOYMENT PACKAGE LOCATION:"
 echo "=============================="
-echo "File: /Users/aaronjosserand-austin/000/Motorola/research/brack/brack_android_deployment_20260131_123053.tar.gz"
+echo "File: ${MOLTAR_ROOT}/research/brack/brack_android_deployment_20260131_123053.tar.gz"
 echo ""
 echo "Transfer this file to a system with Android Studio installed."
 echo ""

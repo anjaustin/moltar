@@ -5,9 +5,10 @@ Test with forced module reload
 
 import sys
 import importlib
+from pathlib import Path
 
 # Add ExecuTorch to path
-script_dir = '/Users/aaronjosserand-austin/000/Motorola/research/spaceghost'
+script_dir = Path(__file__).resolve().parent
 executorch_lib = f'{script_dir}/executorch/pip-out/lib.macosx-26.0-arm64-cpython-311'
 sys.path.insert(0, executorch_lib)
 

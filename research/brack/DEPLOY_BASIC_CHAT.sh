@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Deploy basic working chat to Motorola
 
 echo "🎯 BASIC CHAT DEPLOYMENT"
 echo "======================="
 
 # Check device
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Device not connected"
     exit 1
 fi
@@ -15,7 +18,7 @@ echo "✅ Device connected"
 # Create basic chat script
 echo "📝 Creating basic chat..."
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "echo '#!/system/bin/sh
+"$ADB" shell "echo '#!/system/bin/sh
 echo \"🤖 LFN350 BASIC CHAT\"
 echo \"===================\"
 echo \"Commands: r (recursion), w (who), s (speed), q (quit)\"
@@ -44,14 +47,14 @@ while true; do
     echo \"\"
 done' > /data/local/tmp/basic_chat.sh"
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell chmod +x /data/local/tmp/basic_chat.sh
+"$ADB" shell chmod +x /data/local/tmp/basic_chat.sh
 
 echo "✅ Basic chat deployed!"
 
 # Test it
 echo ""
 echo "🧪 TEST:"
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "echo 'r' | sh /data/local/tmp/basic_chat.sh | head -3"
+"$ADB" shell "echo 'r' | sh /data/local/tmp/basic_chat.sh | head -3"
 
 echo ""
 echo "🎉 WORKING CHAT READY!"

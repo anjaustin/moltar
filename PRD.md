@@ -409,5 +409,5 @@ adb shell "su -c 'taskset c0 /data/local/tmp/test_bench'"
 
 - **VDB cross-compiler**: `aarch64-linux-gnu-gcc` (static linking)
 - **LLM / GPU cross-compiler**: NDK r27c at `/opt/android-ndk-r27c`
-- **Device**: rooted via Magisk, serial `ZY22HWSKXX`, connected via ADB
+- **Device**: rooted via Magisk, serial `<device-serial>`, connected via ADB
 - **No emulation**: all testing on physical device, no qemu

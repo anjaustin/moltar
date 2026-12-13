@@ -1,27 +1,24 @@
 #!/bin/bash
-echo "🔧 MINIMAL LOCAL BUILD APPROACH"
+set -eu
 
-# Try to build with minimal dependencies
-mkdir -p minimal_build
-cd minimal_build
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUILD_DIR="${MOLTAR_MINIMAL_BUILD_DIR:-$ROOT/build/minimal}"
+EXECUTORCH_BUILD_DIR="${EXECUTORCH_BUILD_DIR:-$ROOT/research/spaceghost/executorch/cmake-out-android-ni}"
+mkdir -p "$BUILD_DIR"
 
-# Create minimal CMakeLists that avoids problematic headers
-cat > CMakeLists.txt << EOF
+cat > "$BUILD_DIR/CMakeLists.txt" << EOF
 cmake_minimum_required(VERSION 3.19)
 project(minimal_integrated_runner)
-
 set(CMAKE_CXX_STANDARD 17)
 
-# Minimal includes
-include_directories(
-  /Users/aaronjosserand-austin/000/Motorola/research/spaceghost/executorch/cmake-out-android-ni/include
+add_library(minimal_runner STATIC
+  "$ROOT/research/brack/executorch_softchip_ops/ni_attention_op.cpp"
 )
-
-# Simple executable without problematic ops
-add_executable(minimal_runner
-  ../executorch_softchip_ops/ni_attention_op.cpp
+target_include_directories(minimal_runner PRIVATE
+  "$EXECUTORCH_BUILD_DIR/include"
 )
-
 target_link_libraries(minimal_runner
-  /Users/aaronjosserand-austin/000/Motorola/research/spaceghost/executorch/cmake-out-android-ni/libexecutorch.a
+  "$EXECUTORCH_BUILD_DIR/libexecutorch.a"
 )
+EOF
+printf 'Generated %s/CMakeLists.txt\n' "$BUILD_DIR"

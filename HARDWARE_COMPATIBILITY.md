@@ -25,7 +25,7 @@
 | **Storage** | 256 GB |
 | **Android** | 13 |
 | **Root** | Magisk (boot image patched) |
-| **ADB serial** | ZY22HWSKXX |
+| **ADB serial** | <device-serial> |
 
 ### CPU Features (`/proc/cpuinfo`)
 

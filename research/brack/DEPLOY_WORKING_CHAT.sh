@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Deploy working chat interface to Motorola
 
 echo "🎯 WORKING CHAT DEPLOYMENT"
 echo "=========================="
 
 # Check device
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Device not connected"
     exit 1
 fi
@@ -44,9 +47,9 @@ while true; do
     echo ''
 done"
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "printf '$CHAT_CONTENT' > /data/local/tmp/working_chat.sh"
+"$ADB" shell "printf '$CHAT_CONTENT' > /data/local/tmp/working_chat.sh"
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell chmod +x /data/local/tmp/working_chat.sh
+"$ADB" shell chmod +x /data/local/tmp/working_chat.sh
 
 echo "✅ Working chat script created!"
 
@@ -56,7 +59,7 @@ echo "🧪 TESTING CHAT:"
 echo "================"
 
 # Test with input
-TEST_RESULT=$(/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "echo 'r' | sh /data/local/tmp/working_chat.sh" 2>/dev/null | grep -A 2 "LFN350:" | head -2)
+TEST_RESULT=$("$ADB" shell "echo 'r' | sh /data/local/tmp/working_chat.sh" 2>/dev/null | grep -A 2 "LFN350:" | head -2)
 
 if [ -n "$TEST_RESULT" ]; then
     echo "✅ Chat working!"

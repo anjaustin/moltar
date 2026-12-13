@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Install pre-built Brack GGUF APK to Motorola device
 
 echo "📦 Installing Brack GGUF Android App to Motorola"
@@ -28,7 +31,7 @@ echo "📏 Size: $(ls -lh "$APK_FILE" | awk '{print $5}')"
 
 # Check device connection
 echo "📱 Checking Motorola device connection..."
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device$"; then
+if ! "$ADB" devices | grep -q "device$"; then
     echo "❌ No device connected"
     echo ""
     echo "🔧 TROUBLESHOOTING:"
@@ -46,12 +49,12 @@ fi
 echo "✅ Motorola device connected"
 
 # Get device info
-DEVICE_MODEL=$(/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell getprop ro.product.model 2>/dev/null || echo "Motorola Device")
+DEVICE_MODEL=$("$ADB" shell getprop ro.product.model 2>/dev/null || echo "Motorola Device")
 echo "📱 Device: $DEVICE_MODEL"
 
 # Install APK
 echo "📦 Installing Brack GGUF Chat app..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb install -r "$APK_FILE"
+"$ADB" install -r "$APK_FILE"
 
 if [ $? -eq 0 ]; then
     echo "✅ App installed successfully!"
@@ -68,7 +71,7 @@ fi
 
 # Launch app
 echo "🚀 Launching Brack GGUF Chat app..."
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell am start -n com.moltar.brack/.GGUFChatActivity
+"$ADB" shell am start -n com.moltar.brack/.GGUFChatActivity
 
 echo ""
 echo "🎉 SUCCESS! Brack GGUF Chat is now installed and running!"

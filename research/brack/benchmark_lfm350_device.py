@@ -12,11 +12,13 @@ import json
 import statistics
 from pathlib import Path
 
+ADB = str(Path(__file__).resolve().parents[2] / "tools/android/adb")
+
 def run_adb_command(cmd, timeout=30):
     """Run ADB command with timeout and return output"""
     try:
         result = subprocess.run(
-            ["/Users/aaronjosserand-austin/000/Motorola/tools/android/adb"] + cmd.split(),
+            [ADB] + cmd.split(),
             capture_output=True, text=True, timeout=timeout
         )
         return result.stdout.strip(), result.stderr.strip()

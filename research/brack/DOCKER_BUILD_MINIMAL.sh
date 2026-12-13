@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Minimal Docker Android build for Brack GGUF Chat
 
 echo "🚀 MINIMAL DOCKER ANDROID BUILD"
@@ -13,7 +16,7 @@ if ! docker ps >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     exit 1
 fi
@@ -73,14 +76,14 @@ if [ -f "app/build/outputs/apk/debug/app-debug.apk" ]; then
 
     # Deploy to device
     echo "📱 Deploying to Motorola device..."
-    /Users/aaronjosserand-austin/000/Motorola/tools/android/adb install -r "$APK_PATH"
+    "$ADB" install -r "$APK_PATH"
 
     if [ $? -eq 0 ]; then
         echo "✅ APP INSTALLED SUCCESSFULLY!"
 
         # Launch app
         echo "🚀 Launching Brack GGUF Chat..."
-        /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell am start -n com.moltar.brack/.GGUFChatActivity
+        "$ADB" shell am start -n com.moltar.brack/.GGUFChatActivity
 
         echo ""
         echo "🎯 DEPLOYMENT COMPLETE!"

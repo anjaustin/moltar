@@ -6,13 +6,13 @@ Convert LFM2-700M to ExecuTorch format using SpaceGhost venv
 import os
 import sys
 import subprocess
+from pathlib import Path
 
 def convert_with_spaceghost_venv():
     """Convert using the SpaceGhost virtual environment"""
 
     # Activate SpaceGhost venv and run conversion
     cmd = """
-cd /Users/aaronjosserand-austin/000/Motorola/research/brack
 source ../spaceghost/venv/bin/activate
 
 python3 -c "
@@ -85,7 +85,10 @@ except Exception as e:
     print("Using SpaceGhost venv with ExecuTorch...")
 
     try:
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=300)
+        result = subprocess.run(
+            ["bash", "-c", cmd], cwd=Path(__file__).resolve().parent,
+            capture_output=True, text=True, timeout=300
+        )
         print("STDOUT:")
         print(result.stdout)
         if result.stderr:

@@ -1,11 +1,14 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # Deploy immediate terminal chat interface to Motorola (fixed for Android shell)
 
 echo "⚡ IMMEDIATE TERMINAL CHAT DEPLOYMENT (FIXED)"
 echo "============================================"
 
 # Check device connection
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device"; then
+if ! "$ADB" devices | grep -q "device"; then
     echo "❌ Motorola device not connected"
     echo "🔌 Connect device and run again"
     exit 1
@@ -14,7 +17,7 @@ fi
 echo "✅ Device connected"
 
 # Check LFN350 deployment
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
+if ! "$ADB" shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
     echo "⚠️  LFN350 not found. Would deploy if available."
     echo "✅ Proceeding with chat interface anyway"
 else
@@ -26,7 +29,7 @@ echo "📝 Creating terminal chat interface..."
 
 CHAT_SCRIPT='/data/local/tmp/lfn350_chat.sh'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "cat > $CHAT_SCRIPT << 'EOF'
+"$ADB" shell "cat > $CHAT_SCRIPT << 'EOF'
 #!/system/bin/sh
 # LFN350 Terminal Chat Interface (Android shell compatible)
 
@@ -84,7 +87,7 @@ while true; do
 done
 EOF'
 
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell chmod +x $CHAT_SCRIPT
+"$ADB" shell chmod +x $CHAT_SCRIPT
 
 echo "✅ Terminal chat interface deployed!"
 
@@ -95,7 +98,7 @@ echo "==========================="
 
 # Send a test command to verify it works
 echo "Test response:"
-/Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell "echo 'test recursion' | sh $CHAT_SCRIPT" | head -10
+"$ADB" shell "echo 'test recursion' | sh $CHAT_SCRIPT" | head -10
 
 echo ""
 echo "🎯 DEPLOYMENT COMPLETE!"

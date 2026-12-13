@@ -4,12 +4,15 @@ Test LFN350 with philosophical question on Motorola device
 """
 
 import subprocess
+from pathlib import Path
+
+ADB = str(Path(__file__).resolve().parents[2] / "tools/android/adb")
 
 def run_adb_command(cmd):
     """Run ADB command and return output"""
     try:
         result = subprocess.run(
-            ["/Users/aaronjosserand-austin/000/Motorola/tools/android/adb"] + cmd.split(),
+            [ADB] + cmd.split(),
             capture_output=True, text=True, check=True, timeout=30
         )
         return result.stdout.strip(), result.stderr.strip()

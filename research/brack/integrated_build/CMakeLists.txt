@@ -7,7 +7,8 @@ if(NOT CMAKE_CXX_STANDARD)
 endif()
 
 # ExecuTorch paths
-set(EXECUTORCH_BUILD_DIR "/Users/aaronjosserand-austin/000/Motorola/research/brack/../spaceghost/executorch/cmake-out-android-ni")
+set(EXECUTORCH_BUILD_DIR "${CMAKE_CURRENT_LIST_DIR}/../../spaceghost/executorch/cmake-out-android-ni"
+    CACHE PATH "ExecuTorch Android build directory")
 
 # Include directories
 set(_common_include_directories
@@ -16,20 +17,20 @@ set(_common_include_directories
   ${EXECUTORCH_BUILD_DIR}/extension/include
   ${EXECUTORCH_BUILD_DIR}/kernels/portable/include
   ${EXECUTORCH_BUILD_DIR}/backends/vulkan/include
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/executorch_softchip_ops
+  "${CMAKE_CURRENT_LIST_DIR}/../executorch_softchip_ops"
 )
 
 add_executable(integrated_runner
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/integrated_runner_main.cpp
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/executorch_softchip_ops/ni_vulkan_shortconv3.cpp
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/executorch_softchip_ops/ni_attention_op.cpp
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/executorch_softchip_ops/ni_channel.cpp
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/executorch_softchip_ops/ni_trix_context.cpp
+  ../integrated_runner_main.cpp
+  ../executorch_softchip_ops/ni_vulkan_shortconv3.cpp
+  ../executorch_softchip_ops/ni_attention_op.cpp
+  ../executorch_softchip_ops/ni_channel.cpp
+  ../executorch_softchip_ops/ni_trix_context.cpp
 )
 
 target_compile_options(integrated_runner PUBLIC -Wno-deprecated-declarations -fPIC)
 target_compile_definitions(integrated_runner PUBLIC C10_USING_CUSTOM_GENERATED_MACROS)
-target_include_directories(integrated_runner PRIVATE $ {_common_include_directories})
+target_include_directories(integrated_runner PRIVATE ${_common_include_directories})
 
 # Link libraries
 target_link_libraries(integrated_runner

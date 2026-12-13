@@ -58,7 +58,7 @@ EOF
 echo "✅ Compatibility headers created"
 
 # Set up build environment
-export ANDROID_NDK="/Users/aaronjosserand-austin/Library/Android/sdk/ndk/28.2.13676358"
+export ANDROID_NDK="${ANDROID_NDK:-${ANDROID_NDK_HOME:-${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}/ndk/28.2.13676358}}"
 export CPLUS_INCLUDE_PATH="$PWD/compat_headers:$CPLUS_INCLUDE_PATH"
 export C_INCLUDE_PATH="$PWD/compat_headers:$C_INCLUDE_PATH"
 

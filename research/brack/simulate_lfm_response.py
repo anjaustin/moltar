@@ -3,6 +3,9 @@
 Simulate LFM2-700M response to philosophical question
 Based on model architecture, training data, and LiquidAI's approach
 """
+from pathlib import Path
+
+ADB = str(Path(__file__).resolve().parents[2] / "tools/android/adb")
 
 def simulate_lfm_response(question):
     """
@@ -128,7 +131,7 @@ echo "🚀 Ready for real GGUF inference when runtime is deployed!"
     def run_adb_command(cmd):
         try:
             result = subprocess.run(
-                ["/Users/aaronjosserand-austin/000/Motorola/tools/android/adb"] + cmd.split(),
+                [ADB] + cmd.split(),
                 capture_output=True, text=True, check=True, timeout=30
             )
             return result.stdout.strip(), result.stderr.strip()
@@ -150,7 +153,7 @@ def run_device_simulation():
     def run_adb_command(cmd):
         try:
             result = subprocess.run(
-                ["/Users/aaronjosserand-austin/000/Motorola/tools/android/adb"] + cmd.split(),
+                [ADB] + cmd.split(),
                 capture_output=True, text=True, check=True, timeout=30
             )
             return result.stdout.strip(), result.stderr.strip()

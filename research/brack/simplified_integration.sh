@@ -155,7 +155,7 @@ echo ""
 echo "🏗️ STEP 2: SETTING UP PROPER BUILD ENVIRONMENT"
 
 # Ensure we have the right paths
-export ANDROID_NDK="/Users/aaronjosserand-austin/Library/Android/sdk/ndk/28.2.13676358"
+export ANDROID_NDK="${ANDROID_NDK:-${ANDROID_NDK_HOME:-${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}/ndk/28.2.13676358}}"
 SCRIPT_DIR="$(pwd)"
 EXECUTORCH_DIR="$SCRIPT_DIR/../spaceghost/executorch/cmake-out-android-ni"
 

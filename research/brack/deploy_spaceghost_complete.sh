@@ -1,4 +1,6 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
 # Complete SpaceGhost Deployment and Falsification
 # Deploys all REQ-XNN-001, REQ-XNN-002, REQ-XNN-003 optimizations to Motorola device
 
@@ -8,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$SCRIPT_DIR/.."
 MOLTAR_ROOT="$PROJECT_ROOT/../.."
 
-ADB="/Users/aaronjosserand-austin/000/Motorola/tools/android/adb"
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 
 log_info() {
     echo -e "\033[0;34m[INFO]\033[0m $(date '+%H:%M:%S') - $1"

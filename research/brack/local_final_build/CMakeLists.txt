@@ -4,11 +4,12 @@ project(final_integrated_runner)
 set(CMAKE_CXX_STANDARD 17)
 
 # ExecuTorch paths
-set(EXECUTORCH_BUILD_DIR "/Users/aaronjosserand-austin/000/Motorola/research/brack/local_final_build/../spaceghost/executorch/cmake-out-android-ni")
+set(EXECUTORCH_BUILD_DIR "${CMAKE_CURRENT_LIST_DIR}/../../spaceghost/executorch/cmake-out-android-ni"
+    CACHE PATH "ExecuTorch Android build directory")
 
 # Include directories with compatibility headers first
 set(_common_include_directories
-  /Users/aaronjosserand-austin/000/Motorola/research/brack/local_final_build/../compat_headers
+  "${CMAKE_CURRENT_LIST_DIR}/../compat_headers"
   ${EXECUTORCH_BUILD_DIR}/include
   ${EXECUTORCH_BUILD_DIR}/schema/include
   ${EXECUTORCH_BUILD_DIR}/extension/include
@@ -26,7 +27,7 @@ add_executable(final_integrated_runner
 
 target_compile_options(final_integrated_runner PUBLIC -Wno-deprecated-declarations -fPIC)
 target_compile_definitions(final_integrated_runner PUBLIC C10_USING_CUSTOM_GENERATED_MACROS)
-target_include_directories(final_integrated_runner PRIVATE $ {_common_include_directories})
+target_include_directories(final_integrated_runner PRIVATE ${_common_include_directories})
 
 # Link libraries
 target_link_libraries(final_integrated_runner

@@ -34,7 +34,7 @@ Deploy the Brack GGUF Chat Android app to your Motorola device with LFN350 confi
 The deployment package has been created and is ready:
 
 ```bash
-cd /Users/aaronjosserand-austin/000/Motorola/research/brack
+cd /path/to/moltar/research/brack
 ls -la *deployment*.tar.gz
 ```
 

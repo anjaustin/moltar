@@ -1,4 +1,7 @@
 #!/bin/bash
+
+MOLTAR_ROOT="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+ADB="${ADB:-$MOLTAR_ROOT/tools/android/adb}"
 # IMMEDIATE DEPLOYMENT: Get APK built and installed NOW
 
 echo "🚀 IMMEDIATE DEPLOYMENT EXECUTION"
@@ -7,21 +10,21 @@ echo ""
 
 # Check device connection
 echo "📱 Checking Motorola device connection..."
-if ! /Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep -q "device$"; then
+if ! "$ADB" devices | grep -q "device$"; then
     echo "❌ Device not connected!"
     echo "🔌 Connect your Motorola device and run this script again"
     exit 1
 fi
-echo "✅ Device connected: $(/Users/aaronjosserand-austin/000/Motorola/tools/android/adb devices | grep device | awk '{print $1}')"
+echo "✅ Device connected: $("$ADB" devices | grep device | awk '{print $1}')"
 
 # Check LFN350 model
 echo ""
 echo "🤖 Checking LFN350 model deployment..."
-if /Users/aaronjosserand-austin/000/Motorola/tools/android/adb shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
+if "$ADB" shell ls /data/local/tmp/lfm350_test/LFM2-350M/model.pte >/dev/null 2>&1; then
     echo "✅ LFN350 model deployed and ready"
 else
     echo "⚠️  LFN350 model not found. Deploying now..."
-    cd /Users/aaronjosserand-austin/000/Motorola/research/brack
+    cd "${MOLTAR_ROOT}/research/brack"
     ./scripts/deploy_lfm350_device.sh
     echo "✅ LFN350 model deployed"
 fi
@@ -30,7 +33,7 @@ echo ""
 echo "📦 DEPLOYMENT PACKAGE READY:"
 echo "============================"
 echo "File: brack_android_deployment_20260131_123053.tar.gz"
-echo "Size: $(ls -lh /Users/aaronjosserand-austin/000/Motorola/research/brack/brack_android_deployment_20260131_123053.tar.gz 2>/dev/null | awk '{print $5}' || echo 'Not found')"
+echo "Size: $(ls -lh "${MOLTAR_ROOT}/research/brack/brack_android_deployment_20260131_123053.tar.gz" 2>/dev/null | awk '{print $5}' || echo 'Not found')"
 echo ""
 
 echo "🏗️ CRITICAL: APK BUILD REQUIRED"
