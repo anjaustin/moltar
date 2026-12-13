@@ -1,6 +1,8 @@
 # Moltar
 
-Embedded AI inference on a $99 phone. Custom llama.cpp kernels, three-layer memory (LCVDB working memory + ColBERT knowledge retrieval + LFM2 generation), and persistent sessions, targeting the Motorola Moto G Power 5G (2023).
+Embedded AI inference on a $99 phone. Three-layer memory (LCVDB working memory + ColBERT knowledge retrieval + LFM2 generation) and persistent sessions, targeting the Motorola Moto G Power 5G (2023).
+
+Initialize the public llama.cpp baseline with `git submodule update --init -- research/llama.cpp`. The earlier optimized fork revision (`d19f30bd`) is unavailable from the configured upstream; its benchmark results are historical.
 
 ## Results
 
@@ -64,7 +66,7 @@ Device is rooted via Magisk. Android framework is stopped during inference to re
 ```
 moltar/
 ├── research/
-│   ├── llama.cpp/              # Custom llama.cpp fork with MT6855V kernels
+│   ├── llama.cpp/              # Pinned upstream build baseline
 │   │   └── ggml/src/ggml-cpu/
 │   │       ├── repack.h        # Row-scaled Q4_0/Q8_0 block structs
 │   │       ├── repack.cpp      # Repack functions, tensor traits, forward_mul_mat
