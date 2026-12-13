@@ -5,6 +5,7 @@
 #include <unistd.h>
 
 #include "subproc.h"
+#include "../colbert/rag_index.h"
 
 #define RAG_BASE      MOLTAR_RAG_BASE
 #define RAG_COLBERT   RAG_BASE "/LFM2-ColBERT-350M-Q4_0.gguf"
@@ -12,7 +13,6 @@
 #define RAG_SEARCH    RAG_BASE "/moltar_rag"
 #define RAG_INDEX     RAG_BASE "/rag_index"
 #define RAG_TOP_K     5
-#define RAG_MAX_FILE  (256 * 1024)
 
 typedef struct {
     int  enabled;
@@ -25,13 +25,11 @@ typedef struct {
 } rag_config_t;
 
 static int rag_load_manifest(const rag_config_t *cfg) {
-    char path[512];
-    snprintf(path, sizeof(path), "%s/manifest.txt", cfg->index_dir);
-    FILE *f = fopen(path, "r");
-    if (!f) return 0;
-    int n = 0;
-    if (fscanf(f, "%d", &n) != 1 || n < 0) n = 0;
-    fclose(f);
+    int n = rag_manifest_count(cfg->index_dir);
+    if (n < 0) {
+        fprintf(stderr, "[rag] invalid manifest in %s\n", cfg->index_dir);
+        return 0;
+    }
     return n;
 }
 
@@ -73,9 +71,11 @@ static int rag_write_text(const char *path, const char *text) {
 }
 
 /* Embed the query and retrieve matching chunks using request-local files. */
-static int rag_retrieve(const rag_config_t *cfg, const char *query,
+static int rag_retrieve(rag_config_t *cfg, const char *query,
                         char *out, int capacity, const char *model_path) {
-    if (!cfg->enabled || cfg->n_chunks <= 0) return 0;
+    if (!cfg->enabled) return 0;
+    cfg->n_chunks = rag_load_manifest(cfg);
+    if (cfg->n_chunks == 0) return 0;
 
     char dir[PATH_MAX];
     if (rag_temp_directory(dir) != 0) {

@@ -27,6 +27,7 @@ extern char **environ;
  * Set up redirections in posix_spawn so this can also run from an HTTP worker. */
 static int moltar_spawn(char *const argv[], const char *output, int quiet) {
     static const char library_path[] = "LD_LIBRARY_PATH=" MOLTAR_RAG_BASE;
+    const char *configured_path = getenv("LD_LIBRARY_PATH");
     size_t count = 0;
     while (environ[count]) count++;
     char **env = malloc((count + 2) * sizeof(*env));
@@ -34,11 +35,12 @@ static int moltar_spawn(char *const argv[], const char *output, int quiet) {
 
     size_t used = 0;
     for (size_t i = 0; i < count; i++) {
-        if (strncmp(environ[i], "LD_LIBRARY_PATH=", 16) != 0 &&
-            strncmp(environ[i], "MOLTAR_TOKEN=", 13) != 0)
+        if (strncmp(environ[i], "MOLTAR_TOKEN=", 13) != 0 &&
+            (strncmp(environ[i], "LD_LIBRARY_PATH=", 16) != 0 || (configured_path && *configured_path)))
             env[used++] = environ[i];
     }
-    env[used++] = (char *)library_path;
+    if (!configured_path || !*configured_path)
+        env[used++] = (char *)library_path;
     env[used] = NULL;
 
     posix_spawn_file_actions_t actions;
