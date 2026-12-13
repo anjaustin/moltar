@@ -1,12 +1,19 @@
 // =============================================================================
 // L-Cache VDB — NEON Distance Functions
 // =============================================================================
-// int8 dot product for 48-dimensional vectors
-// Each vector is 48 bytes (fits in 3 NEON registers)
+// int8 dot product for 48-dimensional vectors.
+// Each vector is 48 bytes (fits in 3 NEON registers).
 //
-// ARM AArch64 NEON assembly
-// Cache-line aware: vectors are 48 bytes within a 64-byte cache line
+// AAPCS64 note: v8-v15 are callee-saved. These routines use only v0-v7 and
+// v16-v31 (all caller-saved), so they do not need a prologue/epilogue and
+// cannot corrupt a caller's live vector state.
 // =============================================================================
+
+#ifdef __APPLE__
+#define LCVDB_SYM(name) _##name
+#else
+#define LCVDB_SYM(name) name
+#endif
 
     .arch armv8-a
     .text
@@ -14,7 +21,7 @@
 
 // =============================================================================
 // lcvdb_dot_i8
-// Compute int8 dot product of two 48D vectors
+// Compute int8 dot product of two 48D vectors.
 //
 // Parameters:
 //   x0 = pointer to vector A (48 x int8)
@@ -26,15 +33,14 @@
 // Registers used:
 //   v0-v2: vector A (3 x 16 x int8)
 //   v3-v5: vector B (3 x 16 x int8)
-//   v6-v8: intermediate products (widened to int16)
-//   v9:    accumulator
-//
-// Cycle estimate: ~12 cycles (fully pipelined)
-// Code size: 72 bytes (18 instructions x 4 bytes)
+//   v6-v7: intermediate int16 products
+//   v16:   int32 accumulator, v17/s17: scalar result
 // =============================================================================
-    .global lcvdb_dot_i8
+    .global LCVDB_SYM(lcvdb_dot_i8)
+#ifndef __APPLE__
     .type lcvdb_dot_i8, %function
-lcvdb_dot_i8:
+#endif
+LCVDB_SYM(lcvdb_dot_i8):
     // Load vector A: 48 bytes = 3 x 16-byte loads
     ld1     {v0.16b, v1.16b, v2.16b}, [x0]
 
@@ -45,190 +51,130 @@ lcvdb_dot_i8:
     smull   v6.8h, v0.8b, v3.8b        // dims 0-7
     smull2  v7.8h, v0.16b, v3.16b      // dims 8-15
     // Widen chunk 0 to int32 immediately (avoid int16 overflow)
-    saddlp  v8.4s, v6.8h               // 8 x int16 -> 4 x int32
-    sadalp  v8.4s, v7.8h               // accumulate
+    saddlp  v16.4s, v6.8h              // 8 x int16 -> 4 x int32
+    sadalp  v16.4s, v7.8h              // accumulate
 
     // Chunk 1 (dims 16-31): int8 x int8 -> int16
     smull   v6.8h, v1.8b, v4.8b        // dims 16-23
     smull2  v7.8h, v1.16b, v4.16b      // dims 24-31
     // Widen and accumulate into int32
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    sadalp  v16.4s, v6.8h
+    sadalp  v16.4s, v7.8h
 
     // Chunk 2 (dims 32-47): int8 x int8 -> int16
     smull   v6.8h, v2.8b, v5.8b        // dims 32-39
     smull2  v7.8h, v2.16b, v5.16b      // dims 40-47
     // Widen and accumulate into int32
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    sadalp  v16.4s, v6.8h
+    sadalp  v16.4s, v7.8h
 
     // Horizontal reduction: 4 x int32 -> 1 x int32
-    addv    s9, v8.4s                   // sum all 4 lanes
-    fmov    w0, s9                      // move to general register
+    addv    s17, v16.4s                 // sum all 4 lanes
+    fmov    w0, s17                     // move to general register
 
     ret
+#ifndef __APPLE__
     .size lcvdb_dot_i8, . - lcvdb_dot_i8
-
-
-// =============================================================================
-// lcvdb_dot_i8_preloaded
-// Compute dot product when query is already in v0-v2
-// (Used in the search inner loop — query stays in registers)
-//
-// Parameters:
-//   x0 = pointer to candidate vector (48 x int8)
-//   Query assumed preloaded in v0, v1, v2
-//
-// Returns:
-//   w0 = int32 dot product
-//   v0-v2 preserved (query stays loaded)
-//
-// Code size: 48 bytes (12 instructions)
-// =============================================================================
-    .global lcvdb_dot_i8_preloaded
-    .type lcvdb_dot_i8_preloaded, %function
-lcvdb_dot_i8_preloaded:
-    // Load candidate vector
-    ld1     {v3.16b, v4.16b, v5.16b}, [x0]
-
-    // Chunk 0: widen immediately to avoid int16 overflow
-    smull   v6.8h, v0.8b, v3.8b
-    smull2  v7.8h, v0.16b, v3.16b
-    saddlp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-
-    // Chunk 1
-    smull   v6.8h, v1.8b, v4.8b
-    smull2  v7.8h, v1.16b, v4.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-
-    // Chunk 2
-    smull   v6.8h, v2.8b, v5.8b
-    smull2  v7.8h, v2.16b, v5.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-
-    // Reduce
-    addv    s9, v8.4s
-    fmov    w0, s9
-
-    ret
-    .size lcvdb_dot_i8_preloaded, . - lcvdb_dot_i8_preloaded
-
-
-// =============================================================================
-// lcvdb_load_query
-// Preload query vector into v0-v2 for repeated use
-//
-// Parameters:
-//   x0 = pointer to query vector (48 x int8)
-//
-// Code size: 8 bytes (2 instructions)
-// =============================================================================
-    .global lcvdb_load_query
-    .type lcvdb_load_query, %function
-lcvdb_load_query:
-    ld1     {v0.16b, v1.16b, v2.16b}, [x0]
-    ret
-    .size lcvdb_load_query, . - lcvdb_load_query
+#endif
 
 
 // =============================================================================
 // lcvdb_dot_i8_batch4
-// Compute dot product of query (in v0-v2) against 4 candidates
-// For evaluating all neighbors of a node at once
+// Compute dot product of one query against 4 candidate vectors.
 //
 // Parameters:
-//   x0 = pointer to candidate 0 vector (48 x int8)
-//   x1 = pointer to candidate 1 vector
-//   x2 = pointer to candidate 2 vector
-//   x3 = pointer to candidate 3 vector
+//   x0 = pointer to query vector (48 x int8)
+//   x1 = pointer to candidate 0 vector (48 x int8)
+//   x2 = pointer to candidate 1 vector
+//   x3 = pointer to candidate 2 vector
+//   x4 = pointer to candidate 3 vector
+//   x5 = output array of 4 int32 scores
 //
 // Returns:
-//   w0 = dot product with candidate 0
-//   w1 = dot product with candidate 1
-//   w2 = dot product with candidate 2
-//   w3 = dot product with candidate 3
+//   out[0..3] = dot products with candidates 0..3
 //
-// Code size: 100 bytes (25 instructions)
+// All vector registers used are caller-saved (v0-v7, v16-v19, v20).
 // =============================================================================
-    .global lcvdb_dot_i8_batch4
+    .global LCVDB_SYM(lcvdb_dot_i8_batch4)
+#ifndef __APPLE__
     .type lcvdb_dot_i8_batch4, %function
-lcvdb_dot_i8_batch4:
-    // Save frame
-    stp     x29, x30, [sp, #-16]!
+#endif
+LCVDB_SYM(lcvdb_dot_i8_batch4):
+    // Load query once
+    ld1     {v0.16b, v1.16b, v2.16b}, [x0]
 
-    // Candidate 0 — widen per-chunk to avoid int16 overflow
-    ld1     {v3.16b, v4.16b, v5.16b}, [x0]
-    smull   v6.8h, v0.8b, v3.8b
-    smull2  v7.8h, v0.16b, v3.16b
-    saddlp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-    smull   v6.8h, v1.8b, v4.8b
-    smull2  v7.8h, v1.16b, v4.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-    smull   v6.8h, v2.8b, v5.8b
-    smull2  v7.8h, v2.16b, v5.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-    addv    s16, v8.4s              // result 0 in s16
-
-    // Candidate 1
+    // Candidate 0 (x1)
     ld1     {v3.16b, v4.16b, v5.16b}, [x1]
     smull   v6.8h, v0.8b, v3.8b
     smull2  v7.8h, v0.16b, v3.16b
-    saddlp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    saddlp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
     smull   v6.8h, v1.8b, v4.8b
     smull2  v7.8h, v1.16b, v4.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
     smull   v6.8h, v2.8b, v5.8b
     smull2  v7.8h, v2.16b, v5.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-    addv    s17, v8.4s              // result 1 in s17
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
+    addv    s16, v20.4s
 
-    // Candidate 2
+    // Candidate 1 (x2)
     ld1     {v3.16b, v4.16b, v5.16b}, [x2]
     smull   v6.8h, v0.8b, v3.8b
     smull2  v7.8h, v0.16b, v3.16b
-    saddlp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    saddlp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
     smull   v6.8h, v1.8b, v4.8b
     smull2  v7.8h, v1.16b, v4.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
     smull   v6.8h, v2.8b, v5.8b
     smull2  v7.8h, v2.16b, v5.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-    addv    s18, v8.4s              // result 2 in s18
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
+    addv    s17, v20.4s
 
-    // Candidate 3
+    // Candidate 2 (x3)
     ld1     {v3.16b, v4.16b, v5.16b}, [x3]
     smull   v6.8h, v0.8b, v3.8b
     smull2  v7.8h, v0.16b, v3.16b
-    saddlp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    saddlp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
     smull   v6.8h, v1.8b, v4.8b
     smull2  v7.8h, v1.16b, v4.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
     smull   v6.8h, v2.8b, v5.8b
     smull2  v7.8h, v2.16b, v5.16b
-    sadalp  v8.4s, v6.8h
-    sadalp  v8.4s, v7.8h
-    addv    s19, v8.4s              // result 3 in s19
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
+    addv    s18, v20.4s
 
-    // Move results to w0-w3
-    fmov    w0, s16
-    fmov    w1, s17
-    fmov    w2, s18
-    fmov    w3, s19
+    // Candidate 3 (x4)
+    ld1     {v3.16b, v4.16b, v5.16b}, [x4]
+    smull   v6.8h, v0.8b, v3.8b
+    smull2  v7.8h, v0.16b, v3.16b
+    saddlp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
+    smull   v6.8h, v1.8b, v4.8b
+    smull2  v7.8h, v1.16b, v4.16b
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
+    smull   v6.8h, v2.8b, v5.8b
+    smull2  v7.8h, v2.16b, v5.16b
+    sadalp  v20.4s, v6.8h
+    sadalp  v20.4s, v7.8h
+    addv    s19, v20.4s
 
-    ldp     x29, x30, [sp], #16
+    // Store results
+    str     s16, [x5]
+    str     s17, [x5, #4]
+    str     s18, [x5, #8]
+    str     s19, [x5, #12]
+
     ret
+#ifndef __APPLE__
     .size lcvdb_dot_i8_batch4, . - lcvdb_dot_i8_batch4
+    .section .note.GNU-stack,"",%progbits
+#endif

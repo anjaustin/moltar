@@ -1,56 +1,45 @@
 /* L-Cache VDB — NEON-optimized HNSW search (split storage, uint16 IDs)
  *
  * Uses inline assembly for dot products to eliminate function call overhead.
- * Query is preloaded into v0-v2 once and stays there for the entire search.
- * Each dot product is ~12 instructions inlined, vs ~20 instructions for bl+ret.
- *
- * Compiled with -ffixed-v0 -ffixed-v1 -ffixed-v2 to prevent the compiler
- * from clobbering the preloaded query.
+ * Both vectors are loaded inside each asm block; no cross-call register state
+ * is assumed, so the compiler may use v0-v5 freely between calls.
  */
 #include <string.h>
 #include <stdint.h>
 #include "lcvdb.h"
 
-/* Inline NEON dot product: query in v0-v2 (preserved), candidate via pointer.
- * Equivalent to lcvdb_dot_i8_preloaded but zero call overhead. */
-static inline int32_t dot_preloaded(const int8_t *cand) {
+/* Inline NEON dot product. Both vectors are loaded inside the asm block, so
+ * the compiler is free to use v0-v7 between calls; no cross-asm register
+ * state is assumed. Only caller-saved v16/v17 are used for the accumulator. */
+static inline int32_t dot_i8_inline(const int8_t *a, const int8_t *b) {
     int32_t result;
     __asm__ __volatile__ (
-        /* Load candidate vector (48 bytes = 3 x 16) */
-        "ld1    {v3.16b, v4.16b, v5.16b}, [%1]\n\t"
+        "ld1    {v0.16b, v1.16b, v2.16b}, [%1]\n\t"
+        "ld1    {v3.16b, v4.16b, v5.16b}, [%2]\n\t"
         /* Chunk 0: widen per-chunk to avoid int16 overflow */
         "smull  v6.8h, v0.8b, v3.8b\n\t"
         "smull2 v7.8h, v0.16b, v3.16b\n\t"
-        "saddlp v8.4s, v6.8h\n\t"
-        "sadalp v8.4s, v7.8h\n\t"
+        "saddlp v16.4s, v6.8h\n\t"
+        "sadalp v16.4s, v7.8h\n\t"
         /* Chunk 1 */
         "smull  v6.8h, v1.8b, v4.8b\n\t"
         "smull2 v7.8h, v1.16b, v4.16b\n\t"
-        "sadalp v8.4s, v6.8h\n\t"
-        "sadalp v8.4s, v7.8h\n\t"
+        "sadalp v16.4s, v6.8h\n\t"
+        "sadalp v16.4s, v7.8h\n\t"
         /* Chunk 2 */
         "smull  v6.8h, v2.8b, v5.8b\n\t"
         "smull2 v7.8h, v2.16b, v5.16b\n\t"
-        "sadalp v8.4s, v6.8h\n\t"
-        "sadalp v8.4s, v7.8h\n\t"
+        "sadalp v16.4s, v6.8h\n\t"
+        "sadalp v16.4s, v7.8h\n\t"
         /* Horizontal reduction */
-        "addv   s9, v8.4s\n\t"
-        "fmov   %w0, s9\n\t"
+        "addv   s17, v16.4s\n\t"
+        "fmov   %w0, s17\n\t"
         : "=r" (result)
-        : "r" (cand)
-        : "v3", "v4", "v5", "v6", "v7", "v8", "v9", "memory"
+        : "r" (a), "r" (b)
+        : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
+          "v16", "v17", "memory"
     );
     return result;
-}
-
-/* Load query into v0-v2. Must be called once before dot_preloaded calls. */
-static inline void load_query(const int8_t *query) {
-    __asm__ __volatile__ (
-        "ld1    {v0.16b, v1.16b, v2.16b}, [%0]\n\t"
-        : /* no outputs */
-        : "r" (query)
-        : "v0", "v1", "v2", "memory"
-    );
 }
 
 int lcvdb_search(const lcvdb_t *db, const int8_t *query,
@@ -82,14 +71,10 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
 
     uint16_t ep = db->entry_point;
 
-    /* Preload query into NEON registers v0-v2.
-     * With -ffixed-v0/v1/v2, the compiler won't touch these. */
-    load_query(query);
-
     /* Phase 1: Greedy descent through upper layers */
     uint16_t current = ep;
     for (int layer = db->max_level; layer > 0; layer--) {
-        int32_t best = dot_preloaded(vecs[current].vector);
+        int32_t best = dot_i8_inline(query, vecs[current].vector);
         int improved = 1;
         while (improved) {
             improved = 0;
@@ -97,7 +82,7 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
                 uint16_t nb = topo[current].neighbors[i];
                 if (topo[nb].flags & LCVDB_FLAG_DELETED)
                     continue;
-                int32_t s = dot_preloaded(vecs[nb].vector);
+                int32_t s = dot_i8_inline(query, vecs[nb].vector);
                 if (s > best) {
                     best = s;
                     current = nb;
@@ -108,7 +93,7 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
     }
 
     /* Phase 2: Beam search on layer 0 */
-    int32_t ep_score = dot_preloaded(vecs[current].vector);
+    int32_t ep_score = dot_i8_inline(query, vecs[current].vector);
     VIS_SET(current);
 
     /* Seed both lists (skip deleted from results) */
@@ -162,8 +147,7 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
                 continue;
             VIS_SET(nb);
 
-            /* Inline NEON dot product — query in v0-v2, candidate loaded */
-            int32_t s = dot_preloaded(vecs[nb].vector);
+            int32_t s = dot_i8_inline(query, vecs[nb].vector);
 
             /* Add to candidate pool for further expansion */
             if (cand_count < MAX_CAND) {

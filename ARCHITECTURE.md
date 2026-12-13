@@ -240,7 +240,7 @@ With the old unified layout (64 bytes/node with M=8), traversing the graph loade
 ```
 research/lcvdb/
 ├── lcvdb.h           # Structs (lcvdb_t, lcvdb_topo_t, lcvdb_vec_t) + API
-├── distance.S        # NEON: lcvdb_dot_i8, lcvdb_dot_i8_preloaded, lcvdb_dot_i8_batch4
+├── distance.S        # ABI-safe NEON dot products (single and four candidates)
 ├── init_ref.c        # C: lcvdb_init()
 ├── build_ref.c       # C: lcvdb_insert(), lcvdb_delete()
 ├── search_ref.c      # C: lcvdb_search() — uses NEON dot products from distance.S

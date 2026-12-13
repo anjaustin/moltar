@@ -28,7 +28,7 @@ C_SRCS = init_ref.c build_ref.c search_ref.c
 # Common sources for all test binaries
 COMMON = $(ASM_SRCS) $(C_SRCS)
 
-.PHONY: all clean size test recall bench
+.PHONY: all clean size test recall bench abi
 
 all: test_lcvdb test_recall test_bench
 
@@ -40,6 +40,12 @@ test_recall: test_recall.c $(COMMON) lcvdb.h
 
 test_bench: test_bench.c $(COMMON) lcvdb.h
 	$(CC) $(CFLAGS) -o $@ test_bench.c $(COMMON) -static
+
+test_abi: test_abi.S distance.S
+	$(CC) $(ASFLAGS) -o $@ $^ -nostdlib -static
+
+abi: test_abi
+	$(RUN) ./test_abi
 
 test: test_lcvdb
 	$(RUN) ./test_lcvdb
@@ -62,4 +68,4 @@ size: $(COMMON)
 	$(NM) --size-sort -S test_lcvdb | grep lcvdb
 
 clean:
-	rm -f test_lcvdb test_recall test_bench *.o
+	rm -f test_lcvdb test_recall test_bench test_abi *.o

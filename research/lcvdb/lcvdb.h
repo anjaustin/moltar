@@ -148,15 +148,12 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
 /* Compute int8 dot product of two 48D vectors. */
 int32_t lcvdb_dot_i8(const int8_t *a, const int8_t *b);
 
-/* Preload query vector into NEON registers v0-v2. */
-void lcvdb_load_query(const int8_t *query);
-
-/* Dot product with query preloaded in v0-v2. */
-int32_t lcvdb_dot_i8_preloaded(const int8_t *candidate);
-
-/* Batch dot product: query (in v0-v2) vs 4 candidates. */
-void lcvdb_dot_i8_batch4(const int8_t *c0, const int8_t *c1,
-                         const int8_t *c2, const int8_t *c3);
+/* Batch dot product: one query vs 4 candidates.
+ * Results are written to out[0..3]. */
+void lcvdb_dot_i8_batch4(const int8_t *query,
+                         const int8_t *c0, const int8_t *c1,
+                         const int8_t *c2, const int8_t *c3,
+                         int32_t out[4]);
 
 /* ---------- Memory Budget ---------- */
 /*
