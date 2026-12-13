@@ -367,6 +367,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* GET /api/status */
     if (strcmp(method, "GET") == 0 && strcmp(path, "/api/status") == 0) {
+        rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
         snprintf(json_buf, sizeof(json_buf),
             "{\"turns\":%d,\"rag_chunks\":%d,\"rag\":%s,\"memory\":%s}",
             n_turns, rag_cfg.n_chunks,
@@ -742,8 +743,13 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--rag") == 0) rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc) g_session_path = argv[++i];
         else if (strcmp(argv[i], "--no-memory") == 0) g_use_memory = 0;
-        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc)
-            snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]);
+        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc) {
+            if (snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]) >=
+                (int)sizeof(rag_cfg.index_dir)) {
+                fprintf(stderr, "[server] RAG index path is too long\n");
+                return 1;
+            }
+        }
         else { fprintf(stderr, "Unknown option: %s\n", argv[i]); return 1; }
     }
 

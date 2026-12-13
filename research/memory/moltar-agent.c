@@ -163,8 +163,13 @@ int main(int argc, char **argv) {
             rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--no-rag") == 0)
             rag_cfg.enabled = 0;
-        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc)
-            snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]);
+        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc) {
+            if (snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]) >=
+                (int)sizeof(rag_cfg.index_dir)) {
+                fprintf(stderr, "[moltar] RAG index path is too long\n");
+                return 1;
+            }
+        }
         else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc)
             session_path = argv[++i];
         else {

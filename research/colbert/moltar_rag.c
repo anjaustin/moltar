@@ -1,586 +1,376 @@
-/*
- * moltar_rag.c — ColBERT MaxSim search tool for RAG pipeline
- *
- * Usage:
- *   moltar_rag search <query.emb> <index_dir> <n_chunks> <top_k>
- *
- * Reads llama-embedding text output (.emb files), parses 128D float embeddings,
- * quantizes to int8, runs IDF-weighted MaxSim search, outputs ranked results.
- *
- * IDF-weighted MaxSim:
- *   Standard MaxSim sums the best dot product for each query token across all
- *   document tokens. This treats all query tokens equally, so common tokens
- *   (matching well in every chunk) dominate the score. IDF weighting computes
- *   how "distinctive" each query token is: tokens that match uniformly across
- *   chunks get downweighted, tokens that match strongly in few chunks get
- *   upweighted. This dramatically improves retrieval quality on small corpora.
- *
- * .emb file format (llama-embedding --pooling none --embd-output-format raw):
- *   f1 f2 f3 ... f128  (128 space-separated floats per line, one per token)
- */
-
-#include "colbert.h"
+/* On-device index for ColBERT late-interaction retrieval. */
+#include "rag_index.h"
 #include "../memory/subproc.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+
+#include <ctype.h>
 #include <math.h>
+#include <sys/file.h>
+#include <sys/stat.h>
 #include <time.h>
 
-#define MAX_CHUNKS     512
-#define MAX_LINE_LEN   8192
-#define MAX_TOKENS_PER_CHUNK 512
+#define MAX_LINE_LEN 8192
+#define MAX_CHUNK_BYTES 1600
+#define MIN_PARAGRAPH_CHUNK 80
 
-/*
- * Parse a raw embedding line (space-separated floats).
- * Format: "f1 f2 f3 ... f128\n"
- * Returns number of floats parsed.
- */
-static int parse_raw_line(const char *line, float *out, int max_dim)
-{
-    const char *p = line;
-    int n = 0;
-
-    while (n < max_dim) {
-        while (*p == ' ' || *p == '\t') p++;
-        if (*p == '\0' || *p == '\n') break;
-
-        char *end;
-        float v = strtof(p, &end);
-        if (end == p) break;
-        out[n++] = v;
-        p = end;
-    }
-    return n;
-}
-
-/*
- * Load embeddings from a .emb file (llama-embedding output).
- * Returns number of token embeddings loaded.
- * Writes quantized int8 embeddings into out_i8.
- */
-static int load_embeddings(const char *path, int8_t *out_i8, int max_tokens)
-{
+/* Load raw float rows from llama-embedding. Search can read a bounded prefix
+ * of a legacy file; new document embeddings have to fit in full. */
+static int load_embeddings(const char *path, int8_t *out, int limit, int allow_prefix) {
     FILE *f = fopen(path, "r");
-    if (!f) return 0;
-
+    if (!f) return -1;
     char line[MAX_LINE_LEN];
-    float fbuf[COLBERT_EMB_DIM];
-    int n_tokens = 0;
-
-    while (fgets(line, sizeof(line), f) && n_tokens < max_tokens) {
-        /* Skip empty lines and lines that don't start with a number or minus */
-        char c = line[0];
-        if (c != '-' && (c < '0' || c > '9')) continue;
-
-        int n = parse_raw_line(line, fbuf, COLBERT_EMB_DIM);
-        if (n != COLBERT_EMB_DIM) continue; /* skip incomplete lines */
-
-        colbert_quantize_f32_to_i8(fbuf, &out_i8[n_tokens * COLBERT_EMB_DIM],
-                                    COLBERT_EMB_DIM);
-        n_tokens++;
-    }
-
-    fclose(f);
-    return n_tokens;
-}
-
-/*
- * Compute the max dot product of a single query token against all tokens
- * in a document chunk. This is the per-query-token MaxSim contribution.
- *
- * Returns max_j dot(query_token, doc_token_j)
- */
-static int32_t max_dot_single(const int8_t *query_token,
-                               const int8_t *doc_tokens, int n_dtokens)
-{
-    int32_t best = -2147483647; /* INT32_MIN+1 to avoid overflow */
-    for (int j = 0; j < n_dtokens; j++) {
-        int32_t d = colbert_dot_i8(query_token,
-                                    &doc_tokens[j * COLBERT_EMB_DIM]);
-        if (d > best) best = d;
-    }
-    return best;
-}
-
-/*
- * Command: search (IDF-weighted MaxSim)
- *
- * moltar_rag search <query.emb> <index_dir> <n_chunks> <top_k>
- *
- * Algorithm:
- *   1. Load all chunk embeddings
- *   2. For each query token q_i, for each chunk c:
- *      per_token_score[i][c] = max_j dot(q_i, doc_c_j)
- *   3. For each query token, compute weight = stdev / mean across chunks
- *      (high = distinctive, low = common)
- *   4. Clamp weights to [0.1, 3.0] to avoid extreme values
- *   5. Final score per chunk = Σ_i weight_i * per_token_score[i][c]
- *
- * Outputs: rank|score|chunk_id  (one per line)
- */
-static int cmd_search(const char *query_emb_path, const char *index_dir,
-                      int n_chunks, int top_k)
-{
-    struct timespec t0, t1;
-    clock_gettime(CLOCK_MONOTONIC, &t0);
-
-    /* Load query embeddings */
-    int8_t query_i8[COLBERT_MAX_QTOKENS * COLBERT_EMB_DIM];
-    int n_qtokens = load_embeddings(query_emb_path, query_i8,
-                                     COLBERT_MAX_QTOKENS);
-    if (n_qtokens == 0) {
-        fprintf(stderr, "moltar_rag: failed to load query embeddings from %s\n",
-                query_emb_path);
-        return 1;
-    }
-
-    /* Load all chunk embeddings into memory */
-    typedef struct {
-        int8_t *emb;        /* token embeddings (heap-allocated) */
-        int     n_tokens;
-        int     chunk_id;
-    } chunk_data_t;
-
-    chunk_data_t chunks[MAX_CHUNKS];
-    int n_loaded = 0;
-
-    for (int c = 0; c < n_chunks && c < MAX_CHUNKS; c++) {
-        char emb_path[512];
-        snprintf(emb_path, sizeof(emb_path), "%s/chunk_%d.emb", index_dir, c);
-
-        int8_t *buf = (int8_t *)malloc(MAX_TOKENS_PER_CHUNK * COLBERT_EMB_DIM);
-        if (!buf) continue;
-
-        int n_dtokens = load_embeddings(emb_path, buf, MAX_TOKENS_PER_CHUNK);
-        if (n_dtokens == 0) { free(buf); continue; }
-
-        chunks[n_loaded].emb = buf;
-        chunks[n_loaded].n_tokens = n_dtokens;
-        chunks[n_loaded].chunk_id = c;
-        n_loaded++;
-    }
-
-    if (n_loaded == 0) {
-        fprintf(stderr, "moltar_rag: no chunks loaded from %s\n", index_dir);
-        return 1;
-    }
-
-    /*
-     * Phase 1: Compute per-query-token, per-chunk max dot products.
-     *
-     * per_token[q][c] = max_j dot(query_token_q, chunk_c_token_j)
-     *
-     * This decomposes MaxSim into individual query token contributions.
-     */
-    /* Heap-allocated: up to 32 query tokens × 512 chunks × 4 bytes = 64 KB */
-    int32_t (*per_token)[MAX_CHUNKS] = (int32_t (*)[MAX_CHUNKS])
-        malloc(COLBERT_MAX_QTOKENS * MAX_CHUNKS * sizeof(int32_t));
-    if (!per_token) {
-        fprintf(stderr, "moltar_rag: failed to allocate per_token array\n");
-        for (int c = 0; c < n_loaded; c++) free(chunks[c].emb);
-        return 1;
-    }
-
-    for (int q = 0; q < n_qtokens; q++) {
-        const int8_t *qt = &query_i8[q * COLBERT_EMB_DIM];
-        for (int c = 0; c < n_loaded; c++) {
-            per_token[q][c] = max_dot_single(qt, chunks[c].emb,
-                                              chunks[c].n_tokens);
-        }
-    }
-
-    /*
-     * Phase 2: Mean-centered MaxSim scoring.
-     *
-     * For each query token, subtract the mean of its per-chunk scores.
-     * This removes the "baseline match" that common tokens contribute
-     * equally to all chunks, leaving only the discriminative signal.
-     *
-     * centered[q][c] = per_token[q][c] - mean(per_token[q][*])
-     *
-     * Then: score(c) = Σ_q centered[q][c]
-     *
-     * Intuition:
-     * - "Moltar" matches well in all chunks → after centering, contributes ~0
-     * - "GPU" matches strongly in chunk 6 → after centering, chunk 6 gets
-     *   a large positive contribution, others get negative
-     *
-     * This is equivalent to IDF weighting where the weight is proportional
-     * to how much a token's match varies across chunks.
-     */
-    float per_token_mean[COLBERT_MAX_QTOKENS];
-    float per_token_std[COLBERT_MAX_QTOKENS];
-
-    for (int q = 0; q < n_qtokens; q++) {
-        double sum = 0.0;
-        for (int c = 0; c < n_loaded; c++)
-            sum += (double)per_token[q][c];
-        per_token_mean[q] = (float)(sum / n_loaded);
-
-        double var_sum = 0.0;
-        for (int c = 0; c < n_loaded; c++) {
-            double diff = (double)per_token[q][c] - per_token_mean[q];
-            var_sum += diff * diff;
-        }
-        per_token_std[q] = (float)sqrt(var_sum / n_loaded);
-    }
-
-    /* Debug: print per-token stats */
-    fprintf(stderr, "moltar_rag: per-token stdev [");
-    for (int q = 0; q < n_qtokens; q++)
-        fprintf(stderr, "%s%.0f", q ? ", " : "", per_token_std[q]);
-    fprintf(stderr, "]\n");
-
-    /*
-     * Phase 3: Compute mean-centered scores per chunk.
-     *
-     * score(c) = Σ_q (per_token[q][c] - mean_q)
-     *
-     * Tokens with high variance naturally contribute more because their
-     * centered values span a wider range. Tokens with near-zero variance
-     * (common matches) contribute near-zero regardless of their absolute
-     * dot product value.
-     */
-    typedef struct {
-        int32_t score;
-        int     chunk_id;
-    } scored_t;
-
-    scored_t scores[MAX_CHUNKS];
-
-    /*
-     * Compute max stdev across all query tokens (for normalization).
-     * Tokens with stdev near max_stdev are "most distinctive".
-     */
-    float max_stdev = 0.0f;
-    for (int q = 0; q < n_qtokens; q++)
-        if (per_token_std[q] > max_stdev) max_stdev = per_token_std[q];
-
-    for (int c = 0; c < n_loaded; c++) {
-        float fscore = 0.0f;
-        for (int q = 0; q < n_qtokens; q++) {
-            float centered = (float)per_token[q][c] - per_token_mean[q];
-
-            /*
-             * Variance weighting: multiply centered score by (stdev / max_stdev)^2.
-             * Squaring amplifies the gap between distinctive and common tokens:
-             * a token with 50% of max stdev gets 25% weight instead of 50%.
-             * This prevents common query tokens from overwhelming rare ones.
-             */
-            float r = (max_stdev > 0.0f) ? (per_token_std[q] / max_stdev) : 1.0f;
-            float w = r * r;
-            fscore += w * centered;
-        }
-
-        /*
-         * Length normalization: divide by sqrt(n_doc_tokens).
-         *
-         * Longer documents get higher MaxSim scores because more tokens
-         * means more chances for high dot products. Dividing by sqrt(N)
-         * compensates for this bias without over-penalizing long docs.
-         */
-        float len_norm = sqrtf((float)chunks[c].n_tokens);
-        if (len_norm > 0.0f)
-            fscore /= len_norm;
-
-        /* Scale to preserve resolution in int32 output */
-        scores[c].score = (int32_t)(fscore * 1000.0f);
-        scores[c].chunk_id = chunks[c].chunk_id;
-    }
-
-    /* Sort by score descending (insertion sort, small N) */
-    for (int i = 1; i < n_loaded; i++) {
-        scored_t key = scores[i];
-        int j = i - 1;
-        while (j >= 0 && scores[j].score < key.score) {
-            scores[j + 1] = scores[j];
-            j--;
-        }
-        scores[j + 1] = key;
-    }
-
-    clock_gettime(CLOCK_MONOTONIC, &t1);
-    int64_t ns = (t1.tv_sec - t0.tv_sec) * 1000000000LL +
-                 (t1.tv_nsec - t0.tv_nsec);
-
-    /* Output top-k results */
-    int k = top_k < n_loaded ? top_k : n_loaded;
-    for (int i = 0; i < k; i++) {
-        printf("%d|%d|%d\n", i + 1, scores[i].score, scores[i].chunk_id);
-    }
-
-    fprintf(stderr, "moltar_rag: searched %d chunks in %lld us "
-            "(%d query tokens, idf-weighted)\n",
-            n_loaded, (long long)(ns / 1000), n_qtokens);
-
-    /* Cleanup */
-    free(per_token);
-    for (int c = 0; c < n_loaded; c++)
-        free(chunks[c].emb);
-
-    return 0;
-}
-
-/*
- * Command: ingest
- *
- * moltar_rag ingest <text_file> <index_dir> <embedding_bin> <colbert_model>
- *
- * Reads a text file, splits into paragraph-delimited chunks (min 100 chars),
- * embeds each chunk with llama-embedding, and writes to the index directory.
- * Appends to existing index if manifest already exists.
- *
- * Output: one line per chunk:  chunk_id|n_tokens|n_chars
- */
-#define INGEST_MAX_CHUNK_CHARS 1600  /* ~400 tokens at 4 chars/tok */
-#define INGEST_MIN_CHUNK_CHARS 80    /* don't embed tiny fragments */
-#define INGEST_MAX_CHUNKS      512
-#define INGEST_MAX_FILE_SIZE   (256 * 1024)  /* 256 KB max input file */
-
-static int cmd_ingest(const char *text_file, const char *index_dir,
-                      const char *embedding_bin, const char *colbert_model)
-{
-    /* Read the entire text file */
-    FILE *f = fopen(text_file, "r");
-    if (!f) {
-        fprintf(stderr, "moltar_rag: cannot open %s\n", text_file);
-        return 1;
-    }
-
-    char *file_buf = (char *)malloc(INGEST_MAX_FILE_SIZE);
-    if (!file_buf) {
-        fprintf(stderr, "moltar_rag: malloc failed\n");
-        fclose(f);
-        return 1;
-    }
-
-    int file_len = (int)fread(file_buf, 1, INGEST_MAX_FILE_SIZE - 1, f);
-    fclose(f);
-    file_buf[file_len] = '\0';
-
-    /* Read existing manifest to get starting chunk ID (append mode) */
-    int start_chunk_id = 0;
-    {
-        char manifest_path[512];
-        snprintf(manifest_path, sizeof(manifest_path), "%s/manifest.txt", index_dir);
-        FILE *mf = fopen(manifest_path, "r");
-        if (mf) {
-            if (fscanf(mf, "%d", &start_chunk_id) != 1) start_chunk_id = 0;
-            fclose(mf);
-        }
-    }
-
-    /*
-     * Split into chunks by paragraph (double newline).
-     *
-     * Strategy: accumulate lines until we hit a blank line and have
-     * enough text (>= INGEST_MIN_CHUNK_CHARS), then flush the chunk.
-     * If a single paragraph exceeds INGEST_MAX_CHUNK_CHARS, split it
-     * at the limit.
-     */
-    typedef struct {
-        char *text;
-        int   len;
-    } chunk_t;
-
-    chunk_t chunks[INGEST_MAX_CHUNKS];
-    int n_chunks = 0;
-
-    char *chunk_start = file_buf;
-    char *p = file_buf;
-
-    while (*p && n_chunks < INGEST_MAX_CHUNKS) {
-        /* Find next double-newline or end of file */
-        char *break_pos = NULL;
-        char *scan = p;
-        while (*scan) {
-            if (scan[0] == '\n' && scan[1] == '\n') {
-                break_pos = scan;
-                break;
-            }
-            scan++;
-        }
-
-        if (!break_pos) {
-            /* End of file — flush remaining text */
-            int remaining = file_len - (int)(p - file_buf);
-            if (remaining >= INGEST_MIN_CHUNK_CHARS) {
-                chunks[n_chunks].text = p;
-                chunks[n_chunks].len = remaining;
-                n_chunks++;
-            }
+    int count = 0;
+    while (fgets(line, sizeof(line), f)) {
+        const char *p = line + strspn(line, " \t\r\n");
+        if (!*p) continue;
+        if (!strchr(line, '\n') && !feof(f)) { count = -1; break; }
+        if (count == limit) {
+            if (allow_prefix) fprintf(stderr, "moltar_rag: using the first %d tokens from %s\n", limit, path);
+            else count = -1;
             break;
         }
-
-        /* We found a paragraph break */
-        int chunk_len = (int)(break_pos - chunk_start);
-
-        if (chunk_len >= INGEST_MIN_CHUNK_CHARS) {
-            /* Check if chunk is too long — split at max */
-            if (chunk_len > INGEST_MAX_CHUNK_CHARS) {
-                /* Split at last space before the limit */
-                int split_at = INGEST_MAX_CHUNK_CHARS;
-                while (split_at > INGEST_MIN_CHUNK_CHARS &&
-                       chunk_start[split_at] != ' ')
-                    split_at--;
-                if (split_at <= INGEST_MIN_CHUNK_CHARS)
-                    split_at = INGEST_MAX_CHUNK_CHARS;
-
-                chunks[n_chunks].text = chunk_start;
-                chunks[n_chunks].len = split_at;
-                n_chunks++;
-
-                /* Remainder becomes next chunk's start */
-                chunk_start = chunk_start + split_at;
-                while (*chunk_start == ' ' || *chunk_start == '\n')
-                    chunk_start++;
-                p = break_pos + 2;
-                continue;
-            }
-
-            chunks[n_chunks].text = chunk_start;
-            chunks[n_chunks].len = chunk_len;
-            n_chunks++;
+        float embedding[COLBERT_EMB_DIM];
+        int dim = 0;
+        for (; dim < COLBERT_EMB_DIM; dim++) {
+            char *end;
+            embedding[dim] = strtof(p, &end);
+            if (end == p || !isfinite(embedding[dim])) break;
+            p = end;
+            if (*p && !isspace((unsigned char)*p)) break;
         }
-
-        /* Skip past the double newline */
-        p = break_pos + 2;
-        while (*p == '\n') p++;  /* skip extra blank lines */
-        chunk_start = p;
+        if (dim != COLBERT_EMB_DIM || p[strspn(p, " \t\r\n")]) {
+            count = -1;
+            break;
+        }
+        if (out) colbert_quantize_f32_to_i8(embedding, out + count * COLBERT_EMB_DIM, COLBERT_EMB_DIM);
+        count++;
     }
+    if (ferror(f)) count = -1;
+    fclose(f);
+    return count;
+}
 
-    if (n_chunks == 0) {
-        fprintf(stderr, "moltar_rag: no chunks found in %s (file too short?)\n",
-                text_file);
-        free(file_buf);
+static void chunk_path(char path[PATH_MAX], const char *dir, int id, const char *extension) {
+    snprintf(path, PATH_MAX, "%s/chunk_%d.%s", dir, id, extension);
+}
+
+typedef struct {
+    int id, tokens;
+    int64_t score;
+} scored_chunk;
+
+static int compare_scores(const void *first, const void *second) {
+    const scored_chunk *a = first, *b = second;
+    if (a->score != b->score) return a->score > b->score ? -1 : 1;
+    return a->id - b->id;
+}
+
+static int cmd_search(const char *query_path, const char *index, int n_chunks, int top_k) {
+    struct timespec start, end;
+    clock_gettime(CLOCK_MONOTONIC, &start);
+    int8_t query[COLBERT_MAX_QTOKENS * COLBERT_EMB_DIM];
+    int n_query = load_embeddings(query_path, query, COLBERT_MAX_QTOKENS, 1);
+    if (n_query <= 0) {
+        fprintf(stderr, "moltar_rag: invalid or empty query embeddings: %s\n", query_path);
         return 1;
     }
 
-    fprintf(stderr, "moltar_rag: split %s into %d chunks (starting at id %d)\n",
-            text_file, n_chunks, start_chunk_id);
-
-    /* Process each chunk: write text, embed, write embeddings */
-    int chunk_id = start_chunk_id;
-    int n_ingested = 0;
-
-    for (int i = 0; i < n_chunks; i++) {
-        char txt_path[512], emb_path[512], tmp_path[512];
-        snprintf(txt_path, sizeof(txt_path), "%s/chunk_%d.txt", index_dir, chunk_id);
-        snprintf(emb_path, sizeof(emb_path), "%s/chunk_%d.emb", index_dir, chunk_id);
-        snprintf(tmp_path, sizeof(tmp_path), "%s/_ingest_tmp.txt", index_dir);
-
-        /* Write chunk text */
-        FILE *tf = fopen(txt_path, "w");
-        if (!tf) {
-            fprintf(stderr, "moltar_rag: cannot write %s\n", txt_path);
-            chunk_id++;
-            continue;
-        }
-        fwrite(chunks[i].text, 1, chunks[i].len, tf);
-        fclose(tf);
-
-        /* Write chunk text to temp file for embedding (avoid shell injection) */
-        FILE *tmpf = fopen(tmp_path, "w");
-        if (!tmpf) {
-            fprintf(stderr, "moltar_rag: cannot write temp file\n");
-            chunk_id++;
-            continue;
-        }
-        fwrite(chunks[i].text, 1, chunks[i].len, tmpf);
-        fclose(tmpf);
-
-        /* Call llama-embedding to produce per-token 128D embeddings.
-         * No shell: the text file path is passed directly as argv. */
-        char *emb_argv[] = {
-            MOLTAR_RAG_AFFINITY (char *)embedding_bin,
-            "-m", (char *)colbert_model,
-            "-c", "1024", "-f", tmp_path,
-            "--pooling", "none", "--embd-normalize", "-1",
-            "--embd-output-format", "raw", "-t", "2", "--no-warmup",
-            NULL
-        };
-        int ret = moltar_spawn(emb_argv, emb_path, 1);
-        if (ret != 0) {
-            fprintf(stderr, "moltar_rag: embedding failed for chunk %d (ret=%d)\n",
-                    chunk_id, ret);
-            chunk_id++;
-            continue;
-        }
-
-        /* Count token embeddings (one per line in .emb file) */
-        FILE *ef = fopen(emb_path, "r");
-        int n_tok = 0;
-        if (ef) {
-            char line[MAX_LINE_LEN];
-            while (fgets(line, sizeof(line), ef)) {
-                char c = line[0];
-                if (c == '-' || (c >= '0' && c <= '9')) n_tok++;
+    /* Retain token scores, not every document's embeddings. */
+    int32_t (*per_token)[COLBERT_MAX_QTOKENS] = malloc((size_t)n_chunks * sizeof(*per_token));
+    scored_chunk *chunks = malloc((size_t)n_chunks * sizeof(*chunks));
+    if (!per_token || !chunks) {
+        free(per_token);
+        free(chunks);
+        fprintf(stderr, "moltar_rag: cannot allocate search workspace\n");
+        return 1;
+    }
+    int8_t tokens[COLBERT_MAX_DTOKENS * COLBERT_EMB_DIM];
+    int loaded = 0;
+    for (int id = 0; id < n_chunks; id++) {
+        char path[PATH_MAX];
+        chunk_path(path, index, id, "emb");
+        int count = load_embeddings(path, tokens, COLBERT_MAX_DTOKENS, 1);
+        if (count <= 0) continue;
+        chunks[loaded] = (scored_chunk){.id = id, .tokens = count};
+        for (int q = 0; q < n_query; q++) {
+            int32_t best = INT32_MIN;
+            for (int d = 0; d < count; d++) {
+                int32_t score = colbert_dot_i8(query + q * COLBERT_EMB_DIM,
+                                               tokens + d * COLBERT_EMB_DIM);
+                if (score > best) best = score;
             }
-            fclose(ef);
+            per_token[loaded][q] = best;
         }
-
-        printf("%d|%d|%d\n", chunk_id, n_tok, chunks[i].len);
-        fprintf(stderr, "moltar_rag: chunk %d: %d chars, %d tokens\n",
-                chunk_id, chunks[i].len, n_tok);
-
-        n_ingested++;
-        chunk_id++;
+        loaded++;
+    }
+    if (loaded != n_chunks) {
+        fprintf(stderr, "moltar_rag: skipped %d missing or invalid chunks in %s\n",
+                n_chunks - loaded, index);
+    }
+    if (loaded == 0) {
+        free(per_token);
+        free(chunks);
+        return 1;
     }
 
-    /* Remove temp file */
-    {
-        char tmp_path[512];
-        snprintf(tmp_path, sizeof(tmp_path), "%s/_ingest_tmp.txt", index_dir);
-        remove(tmp_path);
-    }
-
-    /* Update manifest with new total count */
-    {
-        char manifest_path[512];
-        snprintf(manifest_path, sizeof(manifest_path), "%s/manifest.txt", index_dir);
-        FILE *mf = fopen(manifest_path, "w");
-        if (mf) {
-            fprintf(mf, "%d\n", chunk_id);
-            fclose(mf);
+    /* Mean-center each query token's scores and emphasize tokens with high variance. */
+    float mean[COLBERT_MAX_QTOKENS], stddev[COLBERT_MAX_QTOKENS];
+    float max_stddev = 0.0f;
+    for (int q = 0; q < n_query; q++) {
+        double sum = 0.0;
+        for (int c = 0; c < loaded; c++) sum += per_token[c][q];
+        mean[q] = (float)(sum / loaded);
+        double variance = 0.0;
+        for (int c = 0; c < loaded; c++) {
+            double diff = (double)per_token[c][q] - mean[q];
+            variance += diff * diff;
         }
+        stddev[q] = (float)sqrt(variance / loaded);
+        if (stddev[q] > max_stddev) max_stddev = stddev[q];
     }
+    for (int c = 0; c < loaded; c++) {
+        float score = 0.0f;
+        for (int q = 0; q < n_query; q++) {
+            float weight = max_stddev > 0.0f ? stddev[q] / max_stddev : 1.0f;
+            score += (weight * weight) * ((float)per_token[c][q] - mean[q]);
+        }
+        chunks[c].score = (int64_t)(1000.0f * (score / sqrtf((float)chunks[c].tokens)));
+    }
+    free(per_token);
+    qsort(chunks, (size_t)loaded, sizeof(*chunks), compare_scores);
 
-    fprintf(stderr, "moltar_rag: ingested %d chunks, index now has %d total\n",
-            n_ingested, chunk_id);
-
-    free(file_buf);
+    for (int rank = 0; rank < top_k && rank < loaded; rank++) {
+        int64_t score = chunks[rank].score;
+        if (score > INT32_MAX) score = INT32_MAX;
+        if (score < INT32_MIN) score = INT32_MIN;
+        printf("%d|%d|%d\n", rank + 1, (int32_t)score, chunks[rank].id);
+    }
+    free(chunks);
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    int64_t ns = (end.tv_sec - start.tv_sec) * INT64_C(1000000000) + end.tv_nsec - start.tv_nsec;
+    fprintf(stderr, "moltar_rag: searched %d chunks in %lld us (%d query tokens, variance-weighted)\n",
+            loaded, (long long)(ns / 1000), n_query);
     return 0;
 }
 
-int main(int argc, char *argv[])
-{
-    if (argc < 2) {
-        fprintf(stderr,
-            "Usage:\n"
-            "  moltar_rag search  <query.emb> <index_dir> <n_chunks> <top_k>\n"
-            "  moltar_rag ingest  <text_file> <index_dir> <embedding_bin> <colbert_model>\n");
+typedef struct {
+    const char *text;
+    size_t len;
+    int tokens;
+} text_chunk;
+
+static int split_chunks(char *text, size_t length, text_chunk *chunks, int capacity) {
+    const char *finish = text + length;
+    int count = 0;
+    for (const char *p = text; p < finish; ) {
+        while (p < finish && isspace((unsigned char)*p)) p++;
+        if (p == finish) break;
+        if (count == capacity) return -1;
+
+        size_t remaining = (size_t)(finish - p);
+        const char *end = p + (remaining > MAX_CHUNK_BYTES ? MAX_CHUNK_BYTES : remaining);
+        const char *paragraph = p + (remaining < MIN_PARAGRAPH_CHUNK ? remaining : MIN_PARAGRAPH_CHUNK);
+        while (end - paragraph > 1 && !(paragraph[0] == '\n' && paragraph[1] == '\n'))
+            paragraph++;
+        if (paragraph < end && end - paragraph > 1) {
+            end = paragraph;
+        } else if (end != finish) {
+            const char *word = end;
+            while (word - p > MIN_PARAGRAPH_CHUNK && !isspace((unsigned char)word[-1]))
+                word--;
+            if (word - p > MIN_PARAGRAPH_CHUNK) end = word;
+            else {
+                /* Avoid bisecting a UTF-8 character when a word exceeds the limit. */
+                const char *boundary = end;
+                for (int i = 0; i < 3 && ((unsigned char)*boundary & 0xc0) == 0x80; i++)
+                    boundary--;
+                end = boundary;
+            }
+        }
+        chunks[count++] = (text_chunk){.text = p, .len = (size_t)(end - p)};
+        p = end;
+    }
+    return count;
+}
+
+static int write_file(const char *path, const char *bytes, size_t len) {
+    int fd = open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
+    if (fd < 0) return -1;
+    FILE *f = fdopen(fd, "wb");
+    if (!f) {
+        close(fd);
+        return -1;
+    }
+    int ok = fwrite(bytes, 1, len, f) == len && fflush(f) == 0 && fsync(fd) == 0;
+    return fclose(f) == 0 && ok ? 0 : -1;
+}
+
+static int stage_chunk(const char *dir, int id, text_chunk *chunk,
+                       const char *embedding_bin, const char *model) {
+    char text_path[PATH_MAX], embed_path[PATH_MAX];
+    chunk_path(text_path, dir, id, "txt");
+    chunk_path(embed_path, dir, id, "emb");
+    if (write_file(text_path, chunk->text, chunk->len) != 0) return -1;
+    char *argv[] = {
+        MOLTAR_RAG_AFFINITY (char *)embedding_bin, "-m", (char *)model,
+        "-c", "1024", "-f", text_path, "--pooling", "none", "--embd-normalize", "-1",
+        "--embd-output-format", "raw", "-t", "2", "--no-warmup", NULL
+    };
+    if (moltar_spawn(argv, embed_path, 1) != 0) return -1;
+    chunk->tokens = load_embeddings(embed_path, NULL, COLBERT_MAX_DTOKENS, 0);
+    if (chunk->tokens <= 0) return -1;
+    int fd = open(embed_path, O_RDWR | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) return -1;
+    int result = fsync(fd);
+    if (close(fd) != 0) result = -1;
+    return result;
+}
+
+static int publish_chunks(const char *stage, const char *index, int first, int count) {
+    char manifest[PATH_MAX], staged_manifest[PATH_MAX], content[32];
+    snprintf(manifest, sizeof(manifest), "%s/manifest.txt", index);
+    snprintf(staged_manifest, sizeof(staged_manifest), "%s/manifest.txt", stage);
+    int len = snprintf(content, sizeof(content), "%d\n", first + count);
+    if (write_file(staged_manifest, content, (size_t)len) != 0) return -1;
+
+    int moved = 0;
+    for (int id = first; id < first + count; id++) {
+        char from[PATH_MAX], to[PATH_MAX];
+        chunk_path(from, stage, id, "txt");
+        chunk_path(to, index, id, "txt");
+        if (rename(from, to) != 0) break;
+        moved++;
+        chunk_path(from, stage, id, "emb");
+        chunk_path(to, index, id, "emb");
+        if (rename(from, to) != 0) goto rollback;
+    }
+    if (moved == count && rename(staged_manifest, manifest) == 0) return 0;
+
+rollback:
+    for (int id = first; id < first + moved; id++) {
+        char path[PATH_MAX];
+        chunk_path(path, index, id, "txt");
+        unlink(path);
+        chunk_path(path, index, id, "emb");
+        unlink(path);
+    }
+    return -1;
+}
+
+static int ingest_locked(const char *index, char *text, size_t len,
+                         const char *embedding_bin, const char *model) {
+    int first = rag_manifest_count(index);
+    if (first < 0) {
+        fprintf(stderr, "moltar_rag: invalid manifest in %s\n", index);
+        return 1;
+    }
+    int capacity = COLBERT_MAX_DOCS - first;
+    text_chunk *chunks = malloc((size_t)(capacity + 1) * sizeof(*chunks));
+    if (!chunks) return 1;
+    int count = split_chunks(text, len, chunks, capacity);
+    if (count <= 0) {
+        fprintf(stderr, "moltar_rag: %s\n", count == 0 ? "no text to index" : "index capacity exceeded");
+        free(chunks);
         return 1;
     }
 
-    if (strcmp(argv[1], "search") == 0) {
-        if (argc < 6) {
-            fprintf(stderr, "Usage: moltar_rag search <query.emb> <index_dir> "
-                    "<n_chunks> <top_k>\n");
-            return 1;
-        }
-        return cmd_search(argv[2], argv[3], atoi(argv[4]), atoi(argv[5]));
+    char stage[PATH_MAX];
+    snprintf(stage, sizeof(stage), "%s/.ingest-XXXXXX", index);
+    if (!mkdtemp(stage)) {
+        perror("moltar_rag: create ingest workspace");
+        free(chunks);
+        return 1;
     }
-
-    if (strcmp(argv[1], "ingest") == 0) {
-        if (argc < 6) {
-            fprintf(stderr, "Usage: moltar_rag ingest <text_file> <index_dir> "
-                    "<embedding_bin> <colbert_model>\n");
-            return 1;
+    int result = 1;
+    int prepared = 0;
+    for (; prepared < count; prepared++) {
+        if (stage_chunk(stage, first + prepared, &chunks[prepared], embedding_bin, model) != 0) {
+            fprintf(stderr, "moltar_rag: chunk %d embedding failed or exceeded %d tokens\n",
+                    first + prepared, COLBERT_MAX_DTOKENS);
+            break;
         }
+    }
+    if (prepared == count) {
+        if (publish_chunks(stage, index, first, count) == 0) {
+            for (int i = 0; i < count; i++)
+                printf("%d|%d|%zu\n", first + i, chunks[i].tokens, chunks[i].len);
+            fprintf(stderr, "moltar_rag: ingested %d chunks (%d total)\n", count, first + count);
+            result = 0;
+        } else {
+            fprintf(stderr, "moltar_rag: cannot publish index update in %s\n", index);
+        }
+    }
+    char path[PATH_MAX + 16];
+    snprintf(path, sizeof(path), "%s/manifest.txt", stage);
+    unlink(path);
+    for (int i = 0; i < count && i <= prepared; i++) {
+        chunk_path(path, stage, first + i, "txt");
+        unlink(path);
+        chunk_path(path, stage, first + i, "emb");
+        unlink(path);
+    }
+    rmdir(stage);
+    free(chunks);
+    return result;
+}
+
+static int cmd_ingest(const char *file, const char *index,
+                      const char *embedding_bin, const char *model) {
+    int input = open(file, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+    if (input < 0) { perror("moltar_rag: open input"); return 1; }
+    struct stat st;
+    if (fstat(input, &st) != 0 || !S_ISREG(st.st_mode)) {
+        fprintf(stderr, "moltar_rag: expected a regular input file\n");
+        close(input);
+        return 1;
+    }
+    FILE *f = fdopen(input, "rb");
+    if (!f) { close(input); return 1; }
+    char *text = malloc(RAG_MAX_FILE + 1);
+    if (!text) { fclose(f); return 1; }
+    size_t len = fread(text, 1, RAG_MAX_FILE + 1, f);
+    int ok = !ferror(f) && len > 0 && len <= RAG_MAX_FILE && !memchr(text, '\0', len);
+    fclose(f);
+    if (!ok) {
+        fprintf(stderr, "moltar_rag: expected nonempty text up to 256 KiB\n");
+        free(text);
+        return 1;
+    }
+    if (mkdir(index, 0700) != 0 && errno != EEXIST) {
+        perror("moltar_rag: create index directory");
+        free(text);
+        return 1;
+    }
+    char path[PATH_MAX];
+    snprintf(path, sizeof(path), "%s/.ingest.lock", index);
+    int lock = open(path, O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK, 0600);
+    int status = 1;
+    if (lock >= 0 && flock(lock, LOCK_EX) == 0)
+        status = ingest_locked(index, text, len, embedding_bin, model);
+    else
+        perror("moltar_rag: lock index");
+    if (lock >= 0) close(lock);
+    free(text);
+    return status;
+}
+
+int main(int argc, char **argv) {
+    if (argc != 6 || !*argv[3] || strlen(argv[3]) >= PATH_MAX - 64) {
+        fprintf(stderr,
+            "Usage:\n"
+            "  moltar_rag search <query.emb> <index_dir> <n_chunks> <top_k>\n"
+            "  moltar_rag ingest <text_file> <index_dir> <embedding_bin> <colbert_model>\n");
+        return 1;
+    }
+    if (strcmp(argv[1], "ingest") == 0)
         return cmd_ingest(argv[2], argv[3], argv[4], argv[5]);
+    if (strcmp(argv[1], "search") == 0) {
+        int n_chunks = rag_parse_count(argv[4], COLBERT_MAX_DOCS);
+        int top_k = rag_parse_count(argv[5], COLBERT_MAX_DOCS);
+        if (n_chunks > 0 && top_k > 0)
+            return cmd_search(argv[2], argv[3], n_chunks, top_k);
+        fprintf(stderr, "moltar_rag: n_chunks and top_k must be between 1 and %d\n", COLBERT_MAX_DOCS);
+        return 1;
     }
-
-    fprintf(stderr, "Unknown command: %s\n", argv[1]);
+    fprintf(stderr, "moltar_rag: unknown command '%s'\n", argv[1]);
     return 1;
 }

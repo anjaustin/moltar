@@ -30,7 +30,7 @@ LLAMA_LIBS = -L$(LLAMA_LIB_DIR) -lllama -lggml -lggml-base -lggml-cpu
 
 # Memory layer sources
 MEM_SRCS = project.c
-RAG_HEADERS = rag_client.h subproc.h
+RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
 LCVDB_HEADERS = $(LCVDB_DIR)/lcvdb.h $(LCVDB_DIR)/lcvdb_internal.h
 MEM_HEADERS = session.h chat_prompt.h prompt_builder.h $(LCVDB_HEADERS)
 
