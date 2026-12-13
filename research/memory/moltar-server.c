@@ -1,7 +1,7 @@
 /* ==========================================================================
  * Moltar Server — HTTP API for Three-Layer Memory Agent
  * ==========================================================================
- * Single-threaded HTTP server embedding the full moltar-agent:
+ * Thread-per-connection HTTP server embedding the full moltar-agent:
  *   - LFM2-1.2B inference via libllama.so
  *   - LCVDB working memory (semantic turn recall)
  *   - ColBERT RAG knowledge retrieval (via subprocess)
@@ -20,20 +20,36 @@
  * Run:   moltar-server <model.gguf> [options] [-p PORT]
  * ========================================================================== */
 
+#if defined(__linux__) && !defined(_GNU_SOURCE)
+#define _GNU_SOURCE
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <stdint.h>
 #include <unistd.h>
+#include <errno.h>
+#include <limits.h>
+#include <ctype.h>
+#include <fcntl.h>
+#include <signal.h>
+#include <pthread.h>
+#include <poll.h>
+#include <time.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/time.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
-#include <signal.h>
 
 #include "llama.h"
 #include "ggml-backend.h"
 
 #include "project.h"
+#include "rag_client.h"
+#include "api_json.h"
 #include "../lcvdb/lcvdb.h"
 
 /* ---------- Agent Configuration (same as moltar-agent.c) ---------- */
@@ -49,16 +65,10 @@
 #define MAX_PROMPT_BUF  16384
 #define PROJ_SEED       0x4D4F4C54
 
-#define RAG_BASE        "/data/local/tmp"
-#define RAG_COLBERT     RAG_BASE "/LFM2-ColBERT-350M-Q4_0.gguf"
-#define RAG_EMBEDDING   RAG_BASE "/llama-embedding"
-#define RAG_SEARCH      RAG_BASE "/moltar_rag"
-#define RAG_INDEX       RAG_BASE "/rag_index"
-#define RAG_TOP_K      5
-
 /* ---------- HTTP Configuration ---------- */
 
 #define DEFAULT_PORT    8080
+#define DEFAULT_INGEST_ROOT RAG_BASE "/ingest"
 #define HTTP_BUF_SIZE   65536
 #define MAX_HEADERS     64
 
@@ -122,86 +132,95 @@ static int session_load(const char *path) {
 
 /* ---------- RAG Configuration ---------- */
 
-typedef struct {
-    int   enabled;
-    char  colbert_model[256];
-    char  embedding_bin[256];
-    char  search_bin[256];
-    char  index_dir[256];
-    int   top_k;
-    int   n_chunks;
-} rag_config_t;
-
 static rag_config_t rag_cfg;
 
-static int rag_load_manifest(rag_config_t *cfg) {
-    char path[512];
-    snprintf(path, sizeof(path), "%s/manifest.txt", cfg->index_dir);
-    FILE *f = fopen(path, "r");
-    if (!f) return 0;
-    int n = 0;
-    if (fscanf(f, "%d", &n) != 1) n = 0;
-    fclose(f);
-    return n;
+/* ---------- Server security configuration ---------- */
+
+static const char *g_token;
+static char g_ingest_root[PATH_MAX];
+static int g_ingest_fd = -1;
+static char g_listen_ip[INET_ADDRSTRLEN];
+
+/* Hold the directory open and walk it without following symlinks. The
+ * descriptor that passes the size/type checks is also the one we read. */
+static int open_ingest_file(const char *path) {
+    if (g_ingest_fd < 0 || !*path) return -1;
+    char relative[PATH_MAX];
+    if (*path == '/') {
+        char absolute[PATH_MAX];
+        if (!realpath(path, absolute)) return -1;
+        size_t root_len = strlen(g_ingest_root);
+        if (root_len == 1) root_len = 0; /* "/" */
+        if (strncmp(absolute, g_ingest_root, root_len) != 0 ||
+            absolute[root_len] != '/') return -1;
+        strcpy(relative, absolute + root_len + 1);
+    } else {
+        if (strlen(path) >= sizeof(relative)) return -1;
+        strcpy(relative, path);
+    }
+
+    int current = fcntl(g_ingest_fd, F_DUPFD_CLOEXEC, 0);
+    if (current < 0) return -1;
+    for (char *part = relative; ; ) {
+        char *slash = strchr(part, '/');
+        if (slash) *slash = '\0';
+        if (!*part || strcmp(part, "..") == 0) {
+            close(current);
+            return -1;
+        }
+        int flags = slash ? O_DIRECTORY : O_NONBLOCK;
+        int next = openat(current, part, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | flags);
+        close(current);
+        if (!slash || next < 0) return next;
+        current = next;
+        part = slash + 1;
+    }
 }
 
-static int rag_retrieve(const rag_config_t *cfg, const char *query,
-                        char *out_buf, int out_max,
-                        const char *llm_model_path) {
-    if (!cfg->enabled || cfg->n_chunks <= 0) return 0;
-    char cmd[2048], emb_path[256], results_path[256], query_path[256];
-    snprintf(emb_path, sizeof(emb_path), "%s/rag_query_server.emb", RAG_BASE);
-    snprintf(results_path, sizeof(results_path), "%s/rag_results_server.txt", RAG_BASE);
-    snprintf(query_path, sizeof(query_path), "%s/rag_query_server.txt", RAG_BASE);
-
-    FILE *qf = fopen(query_path, "w");
-    if (!qf) return 0;
-    fputs(query, qf);
-    fclose(qf);
-
-    snprintf(cmd, sizeof(cmd),
-        "export LD_LIBRARY_PATH=%s && taskset c0 %s -m %s -c 1024 -f %s "
-        "--pooling none --embd-normalize -1 --embd-output-format raw "
-        "-t 2 --no-warmup 2>/dev/null > %s",
-        RAG_BASE, cfg->embedding_bin, cfg->colbert_model, query_path, emb_path);
-    if (system(cmd) != 0) return 0;
-
-    if (llm_model_path) {
-        snprintf(cmd, sizeof(cmd), "cat %s > /dev/null 2>/dev/null &", llm_model_path);
-        system(cmd);
+static int snapshot_ingest_file(const char *file, const char *snapshot) {
+    int fd = open_ingest_file(file);
+    if (fd < 0) return 403;
+    struct stat st;
+    if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) ||
+        st.st_size <= 0 || st.st_size > RAG_MAX_FILE) {
+        close(fd);
+        return 403;
     }
 
-    snprintf(cmd, sizeof(cmd),
-        "taskset c0 %s search %s %s %d %d > %s 2>/dev/null",
-        cfg->search_bin, emb_path, cfg->index_dir,
-        cfg->n_chunks, cfg->top_k, results_path);
-    if (system(cmd) != 0) return 0;
-
-    FILE *f = fopen(results_path, "r");
-    if (!f) return 0;
-    int pos = 0;
-    char line[256];
-    int n_results = 0;
-    while (fgets(line, sizeof(line), f) && n_results < cfg->top_k) {
-        int rank, score, chunk_id;
-        if (sscanf(line, "%d|%d|%d", &rank, &score, &chunk_id) != 3) continue;
-        char chunk_path[512];
-        snprintf(chunk_path, sizeof(chunk_path), "%s/chunk_%d.txt", cfg->index_dir, chunk_id);
-        FILE *cf = fopen(chunk_path, "r");
-        if (!cf) continue;
-        char chunk_text[2048];
-        int chunk_len = (int)fread(chunk_text, 1, sizeof(chunk_text) - 1, cf);
-        fclose(cf);
-        chunk_text[chunk_len] = '\0';
-        while (chunk_len > 0 && (chunk_text[chunk_len-1] == '\n' || chunk_text[chunk_len-1] == ' '))
-            chunk_text[--chunk_len] = '\0';
-        if (pos + chunk_len + 10 < out_max) {
-            pos += snprintf(out_buf + pos, out_max - pos, "- %s\n", chunk_text);
-            n_results++;
-        }
+    FILE *input = fdopen(fd, "r");
+    if (!input) {
+        close(fd);
+        return 500;
     }
-    fclose(f);
-    return pos;
+    FILE *output = fopen(snapshot, "w");
+    if (!output) {
+        fclose(input);
+        return 500;
+    }
+    char buf[8192];
+    size_t n, total = 0;
+    int status = 0;
+    while ((n = fread(buf, 1, sizeof(buf), input)) > 0) {
+        total += n;
+        if (total > RAG_MAX_FILE || memchr(buf, '\0', n)) { status = 400; break; }
+        if (fwrite(buf, 1, n, output) != n) { status = 500; break; }
+    }
+    if (ferror(input)) status = 500;
+    if (fclose(output) != 0) status = 500;
+    fclose(input);
+    return total == 0 && status == 0 ? 400 : status;
+}
+
+static int request_is_authorized(const char *authorization) {
+    if (!*g_token) return 1;
+    if (!authorization || strncasecmp(authorization, "Bearer ", 7) != 0) return 0;
+    const char *candidate = authorization + 7;
+    size_t len = strlen(g_token);
+    if (strlen(candidate) != len) return 0;
+    unsigned int mismatch = 0;
+    for (size_t i = 0; i < len; i++)
+        mismatch |= (unsigned char)candidate[i] ^ (unsigned char)g_token[i];
+    return mismatch == 0;
 }
 
 /* ---------- Prompt Builder ---------- */
@@ -309,7 +328,7 @@ static int do_chat(const char *user_input, char *response_out, int response_max)
     struct llama_batch batch = llama_batch_get_one(g_prompt_tokens, n_tokens);
     if (llama_decode(g_ctx, batch) != 0) return -1;
 
-    int response_len = 0, n_generated = 0;
+    int response_len = 0;
     for (int i = 0; i < g_n_predict; i++) {
         llama_token new_token = llama_sampler_sample(g_smpl, g_ctx, -1);
         if (llama_vocab_is_eog(g_vocab, new_token)) break;
@@ -320,7 +339,6 @@ static int do_chat(const char *user_input, char *response_out, int response_max)
             memcpy(response_out + response_len, piece, piece_len);
             response_len += piece_len;
         }
-        n_generated++;
 
         batch = llama_batch_get_one(&new_token, 1);
         if (llama_decode(g_ctx, batch) != 0) break;
@@ -342,56 +360,6 @@ static int do_chat(const char *user_input, char *response_out, int response_max)
     }
 
     return n_turns;
-}
-
-/* ---------- JSON helpers (minimal, no deps) ---------- */
-
-/* Extract a string value for a key from a JSON object. Returns ptr into buf. */
-static const char *json_get_string(const char *json, const char *key,
-                                    char *out, int out_max) {
-    char search[128];
-    snprintf(search, sizeof(search), "\"%s\"", key);
-    const char *p = strstr(json, search);
-    if (!p) return NULL;
-    p += strlen(search);
-    while (*p == ' ' || *p == ':') p++;
-    if (*p != '"') return NULL;
-    p++;
-    int i = 0;
-    while (*p && *p != '"' && i < out_max - 1) {
-        if (*p == '\\' && p[1]) { p++; } /* skip escapes simply */
-        out[i++] = *p++;
-    }
-    out[i] = '\0';
-    return out;
-}
-
-static int json_get_bool(const char *json, const char *key, int default_val) {
-    char search[128];
-    snprintf(search, sizeof(search), "\"%s\"", key);
-    const char *p = strstr(json, search);
-    if (!p) return default_val;
-    p += strlen(search);
-    while (*p == ' ' || *p == ':') p++;
-    if (strncmp(p, "true", 4) == 0) return 1;
-    if (strncmp(p, "false", 5) == 0) return 0;
-    return default_val;
-}
-
-/* Escape a string for JSON output. Returns length written. */
-static int json_escape(const char *src, char *dst, int dst_max) {
-    int j = 0;
-    for (int i = 0; src[i] && j < dst_max - 2; i++) {
-        char c = src[i];
-        if (c == '"' || c == '\\') { dst[j++] = '\\'; dst[j++] = c; }
-        else if (c == '\n') { dst[j++] = '\\'; dst[j++] = 'n'; }
-        else if (c == '\r') { dst[j++] = '\\'; dst[j++] = 'r'; }
-        else if (c == '\t') { dst[j++] = '\\'; dst[j++] = 't'; }
-        else if ((unsigned char)c < 0x20) { /* skip control chars */ }
-        else { dst[j++] = c; }
-    }
-    dst[j] = '\0';
-    return j;
 }
 
 /* ---------- Embedded Web UI ---------- */
@@ -426,16 +394,26 @@ static const char *WEB_UI =
 "</div>\n"
 "<script>\n"
 "const chat=document.getElementById('chat'),input=document.getElementById('msg-input'),btn=document.getElementById('send-btn'),status=document.getElementById('status');\n"
+"let token='';\n"
+"async function api(path,options={}){\n"
+"  const headers=new Headers(options.headers);\n"
+"  if(token)headers.set('Authorization','Bearer '+token);\n"
+"  let r=await fetch(path,{...options,headers});\n"
+"  if(r.status===401){\n"
+"    token=window.prompt('Moltar access token')||'';\n"
+"    if(token){headers.set('Authorization','Bearer '+token);r=await fetch(path,{...options,headers});}\n"
+"  }\n"
+"  const data=await r.json();if(!r.ok)throw new Error(data.error||r.statusText);return data;\n"
+"}\n"
 "function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}\n"
-"async function refreshStatus(){try{const r=await fetch('/api/status');const s=await r.json();status.textContent='Turns: '+s.turns+' | RAG: '+(s.rag?'ON ('+s.rag_chunks+')':'OFF');}catch(e){status.textContent='Disconnected';}}\n"
+"async function refreshStatus(){try{const s=await api('/api/status');status.textContent='Turns: '+s.turns+' | RAG: '+(s.rag?'ON ('+s.rag_chunks+')':'OFF');}catch(e){status.textContent=e.message;}}\n"
 "async function send(){\n"
 "  const text=input.value.trim();if(!text)return;\n"
 "  input.value='';btn.disabled=true;\n"
 "  addMsg(text,'user');\n"
 "  const thinking=addMsg('Thinking...','thinking');\n"
 "  try{\n"
-"    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});\n"
-"    const j=await r.json();\n"
+"    const j=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});\n"
 "    thinking.remove();\n"
 "    addMsg(j.response,'bot');\n"
 "    refreshStatus();\n"
@@ -449,52 +427,65 @@ static const char *WEB_UI =
 
 /* ---------- HTTP Server ---------- */
 
+static int write_all(int fd, const char *buf, size_t len) {
+    while (len) {
+        ssize_t n = write(fd, buf, len);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) return -1;
+        buf += n;
+        len -= (size_t)n;
+    }
+    return 0;
+}
+
 static void http_respond(int fd, int code, const char *content_type,
                          const char *body, int body_len) {
-    const char *status_text = (code == 200) ? "OK" : (code == 400) ? "Bad Request" : "Not Found";
+    const char *status_text =
+        (code == 200) ? "OK" :
+        (code == 400) ? "Bad Request" :
+        (code == 401) ? "Unauthorized" :
+        (code == 403) ? "Forbidden" :
+        (code == 404) ? "Not Found" :
+        (code == 408) ? "Request Timeout" :
+        (code == 413) ? "Payload Too Large" :
+        (code == 500) ? "Internal Server Error" :
+        (code == 503) ? "Service Unavailable" : "Error";
     char header[512];
     int hlen = snprintf(header, sizeof(header),
         "HTTP/1.1 %d %s\r\n"
         "Content-Type: %s\r\n"
         "Content-Length: %d\r\n"
-        "Access-Control-Allow-Origin: *\r\n"
-        "Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n"
-        "Access-Control-Allow-Headers: Content-Type\r\n"
+        "Cache-Control: no-store\r\n"
+        "X-Content-Type-Options: nosniff\r\n"
         "Connection: close\r\n"
+        "%s"
         "\r\n",
-        code, status_text, content_type, body_len);
-    write(fd, header, hlen);
-    if (body_len > 0) write(fd, body, body_len);
+        code, status_text, content_type, body_len,
+        code == 401 ? "WWW-Authenticate: Bearer\r\n" : "");
+    if (hlen > 0 && (size_t)hlen < sizeof(header) &&
+        write_all(fd, header, (size_t)hlen) == 0)
+        (void)write_all(fd, body, (size_t)body_len);
 }
 
 static void http_json(int fd, int code, const char *json) {
     http_respond(fd, code, "application/json", json, (int)strlen(json));
 }
 
-static volatile int g_running = 1;
+static volatile sig_atomic_t g_running = 1;
 
 static void handle_signal(int sig) {
     (void)sig;
     g_running = 0;
 }
 
+static void http_body_error(int fd, int code) {
+    http_json(fd, code, code == 413 ? "{\"error\":\"request too large\"}" :
+                                    "{\"error\":\"invalid JSON body\"}");
+}
+
 static void handle_request(int client_fd, const char *method, const char *path,
                            const char *body) {
-    char json_buf[MAX_TURN_TEXT * 2];
-    char escaped[MAX_TURN_TEXT * 2];
-
-    /* OPTIONS (CORS preflight) */
-    if (strcmp(method, "OPTIONS") == 0) {
-        http_respond(client_fd, 200, "text/plain", "", 0);
-        return;
-    }
-
-    /* GET / — Web UI */
-    if (strcmp(method, "GET") == 0 && strcmp(path, "/") == 0) {
-        http_respond(client_fd, 200, "text/html; charset=utf-8",
-                     WEB_UI, (int)strlen(WEB_UI));
-        return;
-    }
+    char json_buf[MAX_TURN_TEXT * 6 + 128];
 
     /* GET /api/status */
     if (strcmp(method, "GET") == 0 && strcmp(path, "/api/status") == 0) {
@@ -510,15 +501,15 @@ static void handle_request(int client_fd, const char *method, const char *path,
     /* POST /api/chat */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/chat") == 0) {
         char message[MAX_INPUT];
-        if (!json_get_string(body, "message", message, sizeof(message))) {
-            http_json(client_fd, 400, "{\"error\":\"missing 'message' field\"}");
+        api_json_field field = {.name = "message", .text = message, .capacity = sizeof(message)};
+        int error = api_json_read(body, &field, 1);
+        if (error || !field.present || !*message) {
+            http_body_error(client_fd, error ? error : 400);
             return;
         }
 
-        fprintf(stderr, "[server] Chat: %.60s%s\n", message,
-                (int)strlen(message) > 60 ? "..." : "");
-
         char response[MAX_TURN_TEXT];
+        char escaped[MAX_TURN_TEXT * 6];
         int turn = do_chat(message, response, sizeof(response));
 
         if (turn < 0) {
@@ -526,7 +517,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
             return;
         }
 
-        json_escape(response, escaped, sizeof(escaped));
+        api_json_escape(response, escaped);
         snprintf(json_buf, sizeof(json_buf),
             "{\"response\":\"%s\",\"turn\":%d}", escaped, turn);
         http_json(client_fd, 200, json_buf);
@@ -535,7 +526,13 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* POST /api/rag */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/rag") == 0) {
-        rag_cfg.enabled = json_get_bool(body, "enabled", !rag_cfg.enabled);
+        api_json_field field = {.name = "enabled", .boolean = !rag_cfg.enabled};
+        int error = *body ? api_json_read(body, &field, 1) : 0;
+        if (error) {
+            http_body_error(client_fd, error);
+            return;
+        }
+        rag_cfg.enabled = field.boolean;
         if (rag_cfg.enabled && rag_cfg.n_chunks == 0)
             rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
         snprintf(json_buf, sizeof(json_buf),
@@ -547,48 +544,48 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* POST /api/ingest */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/ingest") == 0) {
-        char file_path[512], text_buf[MAX_INPUT];
-        int have_file = (json_get_string(body, "file", file_path, sizeof(file_path)) != NULL);
-        int have_text = (json_get_string(body, "text", text_buf, sizeof(text_buf)) != NULL);
-
-        if (!have_file && !have_text) {
-            http_json(client_fd, 400, "{\"error\":\"need 'file' or 'text'\"}");
+        char file_path[PATH_MAX], text_buf[MAX_INPUT];
+        api_json_field fields[] = {
+            {.name = "file", .text = file_path, .capacity = sizeof(file_path)},
+            {.name = "text", .text = text_buf, .capacity = sizeof(text_buf)}
+        };
+        int error = api_json_read(body, fields, 2);
+        if (error) {
+            http_body_error(client_fd, error);
+            return;
+        }
+        int have_file = fields[0].present, have_text = fields[1].present;
+        if (have_file == have_text || (have_text && !*text_buf)) {
+            http_json(client_fd, 400, "{\"error\":\"provide one nonempty 'file' or 'text'\"}");
             return;
         }
 
-        const char *ingest_path = file_path;
-        if (have_text) {
-            ingest_path = RAG_BASE "/learn_server_tmp.txt";
-            FILE *tf = fopen(ingest_path, "w");
-            if (!tf) {
-                http_json(client_fd, 500, "{\"error\":\"cannot write temp file\"}");
-                return;
-            }
-            fputs(text_buf, tf);
-            fclose(tf);
+        char dir[PATH_MAX], snapshot[PATH_MAX + 16];
+        if (rag_temp_directory(dir) != 0) {
+            http_json(client_fd, 500, "{\"error\":\"cannot create ingest workspace\"}");
+            return;
         }
-
-        char cmd[2048];
-        snprintf(cmd, sizeof(cmd),
-            "taskset c0 %s ingest %s %s %s %s 2>&1",
-            rag_cfg.search_bin, ingest_path, rag_cfg.index_dir,
-            rag_cfg.embedding_bin, rag_cfg.colbert_model);
-        int ret = system(cmd);
-
-        if (have_text) remove(ingest_path);
-
-        if (ret == 0) {
+        snprintf(snapshot, sizeof(snapshot), "%s/input.txt", dir);
+        int status = have_file ? snapshot_ingest_file(file_path, snapshot) :
+                                 (rag_write_text(snapshot, text_buf) == 0 ? 0 : 500);
+        int ok = status == 0 && rag_ingest(&rag_cfg, snapshot) == 0;
+        unlink(snapshot);
+        rmdir(dir);
+        if (status) {
+            http_json(client_fd, status,
+                      "{\"error\":\"ingest requires text or a regular file under the ingest root\"}");
+            return;
+        }
+        if (ok) {
             rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-            if (!rag_cfg.enabled) rag_cfg.enabled = 1;
-            /* Prefetch LLM model */
-            snprintf(cmd, sizeof(cmd), "cat %s > /dev/null 2>/dev/null &", g_model_path);
-            system(cmd);
+            rag_cfg.enabled = 1;
+            rag_prefetch_model(g_model_path);
         }
 
         snprintf(json_buf, sizeof(json_buf),
             "{\"success\":%s,\"chunks\":%d}",
-            ret == 0 ? "true" : "false", rag_cfg.n_chunks);
-        http_json(client_fd, 200, json_buf);
+            ok ? "true" : "false", rag_cfg.n_chunks);
+        http_json(client_fd, ok ? 200 : 500, json_buf);
         return;
     }
 
@@ -622,6 +619,184 @@ static void handle_request(int client_fd, const char *method, const char *path,
     http_json(client_fd, 404, "{\"error\":\"not found\"}");
 }
 
+/* ---------- Connection workers ---------- */
+
+typedef struct {
+    int fd;
+} conn_t;
+
+static pthread_mutex_t g_infer_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t g_conn_mutex  = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t g_conn_idle = PTHREAD_COND_INITIALIZER;
+static int g_active_conns = 0;
+#define MAX_CONNS 16
+#define REQUEST_TIMEOUT_MS 10000
+
+typedef struct {
+    char *method, *path, *body;
+    const char *host, *origin, *authorization;
+    size_t body_len;
+} http_request;
+
+static int http_parse_headers(char *buf, char *end, http_request *req) {
+    if (memchr(buf, '\0', (size_t)(end - buf))) return 400;
+    *end = '\0';
+    char *first_end = strstr(buf, "\r\n");
+    if (!first_end) return 400;
+    *first_end = '\0';
+
+    char *target = strchr(buf, ' ');
+    if (!target || target == buf) return 400;
+    *target++ = '\0';
+    char *version = strchr(target, ' ');
+    if (!version || *target != '/') return 400;
+    *version++ = '\0';
+    if (strcmp(version, "HTTP/1.1") != 0 && strcmp(version, "HTTP/1.0") != 0) return 400;
+    for (const char *p = target; *p; p++)
+        if ((unsigned char)*p < 0x21 || (unsigned char)*p > 0x7e) return 400;
+    req->method = buf;
+    req->path = target;
+    req->body = end + 4;
+
+    int count = 0, have_length = 0;
+    for (char *line = first_end + 2; line < end; ) {
+        if (++count > MAX_HEADERS) return 413;
+        char *line_end = strstr(line, "\r\n");
+        if (!line_end) line_end = end;
+        char *next_line = line_end + 2;
+        *line_end = '\0';
+        char *value = strchr(line, ':');
+        if (!value || value == line) return 400;
+        *value++ = '\0';
+        const char *name_chars = "!#$%&'*+-.^_`|~0123456789"
+                                 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        if (line[strspn(line, name_chars)]) return 400;
+        value += strspn(value, " \t");
+        for (char *p = value; *p; p++)
+            if (((unsigned char)*p < 0x20 && *p != '\t') || *p == 0x7f) return 400;
+        while (line_end > value && (line_end[-1] == ' ' || line_end[-1] == '\t'))
+            *--line_end = '\0';
+
+        const char **slot = NULL;
+        if (strcasecmp(line, "Host") == 0) slot = &req->host;
+        else if (strcasecmp(line, "Origin") == 0) slot = &req->origin;
+        else if (strcasecmp(line, "Authorization") == 0) slot = &req->authorization;
+        else if (strcasecmp(line, "Transfer-Encoding") == 0) return 400;
+        else if (strcasecmp(line, "Content-Length") == 0) {
+            if (have_length++ || !*value) return 400;
+            for (const char *p = value; *p; p++) {
+                if (*p < '0' || *p > '9') return 400;
+                req->body_len = req->body_len * 10 + (size_t)(*p - '0');
+                if (req->body_len >= HTTP_BUF_SIZE) return 413;
+            }
+        }
+        if (slot) {
+            if (*slot || !*value) return 400;
+            *slot = value;
+        }
+        line = next_line;
+    }
+    return req->host ? 0 : 400;
+}
+
+static int64_t monotonic_ms(void) {
+    struct timespec time;
+    if (clock_gettime(CLOCK_MONOTONIC, &time) != 0) return -1;
+    return (int64_t)time.tv_sec * 1000 + time.tv_nsec / 1000000;
+}
+
+static int http_read_request(int fd, char *buf, http_request *req) {
+    int64_t start = monotonic_ms();
+    if (start < 0) return 500;
+    size_t have = 0, expected = 0;
+    while (have < HTTP_BUF_SIZE - 1) {
+        int64_t now = monotonic_ms();
+        if (now < 0) return 500;
+        int64_t remaining = start + REQUEST_TIMEOUT_MS - now;
+        if (remaining <= 0) return 408;
+
+        struct pollfd input = {.fd = fd, .events = POLLIN};
+        int ready = poll(&input, 1, (int)remaining);
+        if (ready < 0 && errno == EINTR) continue;
+        if (ready <= 0) return ready == 0 ? 408 : 400;
+        size_t search_from = have > 3 ? have - 3 : 0;
+        ssize_t n = read(fd, buf + have, HTTP_BUF_SIZE - 1 - have);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) return 400;
+        have += (size_t)n;
+        buf[have] = '\0';
+        if (!expected) {
+            char *end = strstr(buf + search_from, "\r\n\r\n");
+            if (!end) continue;
+            int error = http_parse_headers(buf, end, req);
+            if (error) return error;
+            expected = (size_t)(req->body - buf) + req->body_len;
+            if (expected >= HTTP_BUF_SIZE) return 413;
+        }
+        if (have >= expected) {
+            if (memchr(req->body, '\0', req->body_len)) return 400;
+            buf[expected] = '\0';
+            return 0;
+        }
+    }
+    return 413;
+}
+
+static int local_host(const char *host) {
+    size_t len = strcspn(host, ":");
+    if (!((len == 9 && strncasecmp(host, "localhost", len) == 0) ||
+          (len == strlen(g_listen_ip) && strncmp(host, g_listen_ip, len) == 0)))
+        return 0;
+    /* Also accept ports assigned by adb forwarding. */
+    if (!host[len]) return 1;
+    const char *port = host + len + 1;
+    size_t digits = strspn(port, "0123456789");
+    return digits > 0 && digits <= 5 && port[digits] == '\0';
+}
+
+static int same_origin(const http_request *req) {
+    const char *origin = req->origin;
+    if (!origin) return 1;
+    if (strncmp(origin, "http://", 7) == 0) origin += 7;
+    else if (strncmp(origin, "https://", 8) == 0) origin += 8;
+    else return 0;
+    return strcasecmp(origin, req->host) == 0;
+}
+
+static void *conn_worker(void *arg) {
+    conn_t *conn = arg;
+    int fd = conn->fd;
+    free(conn);
+
+    char *buf = malloc(HTTP_BUF_SIZE);
+    http_request req = {0};
+    int error = buf ? http_read_request(fd, buf, &req) : 503;
+    if (error) {
+        http_json(fd, error,
+                  error == 413 ? "{\"error\":\"request too large\"}" :
+                  error == 408 ? "{\"error\":\"request timed out\"}" :
+                  "{\"error\":\"cannot read request\"}");
+    } else if ((!*g_token && !local_host(req.host)) || !same_origin(&req)) {
+        http_json(fd, 403, "{\"error\":\"invalid Host or Origin\"}");
+    } else if (strcmp(req.method, "GET") == 0 && strcmp(req.path, "/") == 0) {
+        http_respond(fd, 200, "text/html; charset=utf-8", WEB_UI, (int)strlen(WEB_UI));
+    } else if (!request_is_authorized(req.authorization)) {
+        http_json(fd, 401, "{\"error\":\"unauthorized\"}");
+    } else {
+        pthread_mutex_lock(&g_infer_mutex);
+        handle_request(fd, req.method, req.path, req.body);
+        pthread_mutex_unlock(&g_infer_mutex);
+    }
+
+    free(buf);
+    close(fd);
+    pthread_mutex_lock(&g_conn_mutex);
+    g_active_conns--;
+    if (g_active_conns == 0) pthread_cond_signal(&g_conn_idle);
+    pthread_mutex_unlock(&g_conn_mutex);
+    return NULL;
+}
+
 /* ---------- Main ---------- */
 
 int main(int argc, char **argv) {
@@ -630,14 +805,17 @@ int main(int argc, char **argv) {
             "Usage: moltar-server <model.gguf> [options]\n\n"
             "Options:\n"
             "  -t N         threads (default: 2)\n"
-            "  -c N         context size (default: 4096)\n"
+            "  -c N         context size (default: 3072)\n"
             "  -n N         max tokens per response (default: %d)\n"
             "  -p PORT      HTTP port (default: %d)\n"
-            "  --temp F     temperature (default: 0.7)\n"
+            "  --host HOST  IPv4 bind address (default: 127.0.0.1)\n"
+            "  --token T    API bearer token (or set MOLTAR_TOKEN)\n"
+            "  --ingest-root DIR  only ingest regular files under DIR (default: %s)\n"
+            "  --temp F     temperature (default: 0.4)\n"
             "  --rag        enable ColBERT RAG\n"
             "  --session F  session file for persistence\n"
             "  --no-memory  disable working memory\n",
-            MAX_RESPONSE, DEFAULT_PORT);
+            MAX_RESPONSE, DEFAULT_PORT, DEFAULT_INGEST_ROOT);
         return 1;
     }
 
@@ -647,6 +825,11 @@ int main(int argc, char **argv) {
     int top_k = 40;
     float top_p = 0.9f;
     g_session_path = NULL;
+
+    const char *host = "127.0.0.1";
+    const char *ingest_root = NULL;
+    g_token = getenv("MOLTAR_TOKEN");
+    if (!g_token) g_token = "";
 
     rag_cfg.enabled = 0;
     snprintf(rag_cfg.colbert_model, sizeof(rag_cfg.colbert_model), "%s", RAG_COLBERT);
@@ -661,6 +844,12 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) n_ctx = atoi(argv[++i]);
         else if (strcmp(argv[i], "-n") == 0 && i + 1 < argc) g_n_predict = atoi(argv[++i]);
         else if (strcmp(argv[i], "-p") == 0 && i + 1 < argc) port = atoi(argv[++i]);
+        else if (strcmp(argv[i], "--host") == 0 && i + 1 < argc)
+            host = argv[++i];
+        else if (strcmp(argv[i], "--token") == 0 && i + 1 < argc)
+            g_token = argv[++i];
+        else if (strcmp(argv[i], "--ingest-root") == 0 && i + 1 < argc)
+            ingest_root = argv[++i];
         else if (strcmp(argv[i], "--temp") == 0 && i + 1 < argc) temp = (float)atof(argv[++i]);
         else if (strcmp(argv[i], "--top-k") == 0 && i + 1 < argc) top_k = atoi(argv[++i]);
         else if (strcmp(argv[i], "--top-p") == 0 && i + 1 < argc) top_p = (float)atof(argv[++i]);
@@ -670,6 +859,47 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc)
             snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]);
         else { fprintf(stderr, "Unknown option: %s\n", argv[i]); return 1; }
+    }
+
+    if (port <= 0 || port > 65535) {
+        fprintf(stderr, "[server] ERROR: invalid port %d\n", port);
+        return 1;
+    }
+    if (n_ctx < 512 || n_ctx > 131072) {
+        fprintf(stderr, "[server] ERROR: invalid context size %d\n", n_ctx);
+        return 1;
+    }
+    if (n_threads < 1 || n_threads > 64) {
+        fprintf(stderr, "[server] ERROR: invalid thread count %d\n", n_threads);
+        return 1;
+    }
+
+    if (strcmp(host, "localhost") == 0) host = "127.0.0.1";
+    struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port)};
+    if (inet_pton(AF_INET, host, &addr.sin_addr) != 1) {
+        fprintf(stderr, "[server] invalid IPv4 bind address '%s'\n", host);
+        return 1;
+    }
+    snprintf(g_listen_ip, sizeof(g_listen_ip), "%s", host);
+    for (const unsigned char *p = (const unsigned char *)g_token; *p; p++) {
+        if (*p < 0x21 || *p > 0x7e || p - (const unsigned char *)g_token >= 255) {
+            fprintf(stderr, "[server] token must be at most 255 printable ASCII bytes without spaces\n");
+            return 1;
+        }
+    }
+    if ((ntohl(addr.sin_addr.s_addr) >> 24) != 127 && !*g_token) {
+        fprintf(stderr,
+            "[server] ERROR: refusing to bind %s without --token/MOLTAR_TOKEN\n",
+            host);
+        return 1;
+    }
+
+    const char *root = ingest_root ? ingest_root : DEFAULT_INGEST_ROOT;
+    if (realpath(root, g_ingest_root))
+        g_ingest_fd = open(g_ingest_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
+    if (ingest_root && g_ingest_fd < 0) {
+        fprintf(stderr, "[server] cannot open ingest root '%s'\n", ingest_root);
+        return 1;
     }
 
     /* Initialize RAG */
@@ -737,75 +967,112 @@ int main(int argc, char **argv) {
 
     int server_fd = socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd < 0) { perror("socket"); return 1; }
+    if (fcntl(server_fd, F_SETFD, FD_CLOEXEC) < 0 ||
+        fcntl(server_fd, F_SETFL, O_NONBLOCK) < 0) {
+        perror("configure listener"); close(server_fd); return 1;
+    }
 
     int opt = 1;
     setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
-    struct sockaddr_in addr;
-    memset(&addr, 0, sizeof(addr));
-    addr.sin_family = AF_INET;
-    addr.sin_addr.s_addr = INADDR_ANY;
-    addr.sin_port = htons((uint16_t)port);
-
     if (bind(server_fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
         perror("bind"); close(server_fd); return 1;
     }
-    if (listen(server_fd, 4) < 0) {
+    if (listen(server_fd, 16) < 0) {
         perror("listen"); close(server_fd); return 1;
     }
 
-    fprintf(stderr, "\n[server] Moltar listening on http://0.0.0.0:%d\n", port);
+    fprintf(stderr, "\n[server] Moltar listening on http://%s:%d\n", host, port);
+    fprintf(stderr, "[server] Auth: %s | Ingest root: %s\n",
+            g_token[0] ? "bearer token" : "disabled (loopback only)",
+            g_ingest_fd >= 0 ? g_ingest_root : "disabled");
     fprintf(stderr, "[server] Memory: %s | RAG: %s | Threads: %d | Temp: %.1f\n\n",
             g_use_memory ? "ON" : "OFF", rag_cfg.enabled ? "ON" : "OFF", n_threads, temp);
 
-    /* Accept loop */
+    /* Accept loop. Each connection gets its own worker so that a slow client
+     * cannot block new connections; model state is serialized by
+     * g_infer_mutex. */
+    pthread_attr_t attr;
+    if (pthread_attr_init(&attr) != 0 ||
+        pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED) != 0 ||
+        pthread_attr_setstacksize(&attr, 2 * 1024 * 1024) != 0) {
+        fprintf(stderr, "[server] cannot configure HTTP workers\n");
+        close(server_fd);
+        return 1;
+    }
+
+    int exit_status = 0;
     while (g_running) {
-        struct sockaddr_in client_addr;
-        socklen_t client_len = sizeof(client_addr);
-        int client_fd = accept(server_fd, (struct sockaddr *)&client_addr, &client_len);
-        if (client_fd < 0) continue;
+        struct pollfd listener = {.fd = server_fd, .events = POLLIN};
+        int ready = poll(&listener, 1, 250);
+        if (ready < 0 && errno == EINTR) continue;
+        if (ready < 0 || (listener.revents & (POLLERR | POLLHUP | POLLNVAL))) {
+            fprintf(stderr, "[server] listener failed\n");
+            exit_status = 1;
+            break;
+        }
+        if (!g_running || !(listener.revents & POLLIN)) continue;
 
-        /* Read request */
-        char *buf = (char *)malloc(HTTP_BUF_SIZE);
-        if (!buf) { close(client_fd); continue; }
-
-        int total = 0;
-        while (total < HTTP_BUF_SIZE - 1) {
-            int n = (int)read(client_fd, buf + total, HTTP_BUF_SIZE - 1 - total);
-            if (n <= 0) break;
-            total += n;
-            buf[total] = '\0';
-            /* Check if we have the full request */
-            char *hdr_end = strstr(buf, "\r\n\r\n");
-            if (hdr_end) {
-                int hdr_len = (int)(hdr_end - buf) + 4;
-                /* Check Content-Length for body */
-                char *cl = strstr(buf, "Content-Length:");
-                if (!cl) cl = strstr(buf, "content-length:");
-                if (cl) {
-                    int content_len = atoi(cl + 15);
-                    if (total >= hdr_len + content_len) break;
-                } else {
-                    break; /* no body expected */
-                }
-            }
+#if defined(__linux__)
+        int client_fd = accept4(server_fd, NULL, NULL, SOCK_CLOEXEC);
+#else
+        int client_fd = accept(server_fd, NULL, NULL);
+#endif
+        if (client_fd < 0) {
+            if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR ||
+                errno == ECONNABORTED)
+                continue;
+            perror("accept");
+            exit_status = 1;
+            break;
         }
 
-        /* Parse request line */
-        char method[16] = "", path[256] = "";
-        sscanf(buf, "%15s %255s", method, path);
+        const struct timeval tv = {.tv_sec = REQUEST_TIMEOUT_MS / 1000};
+        if (fcntl(client_fd, F_SETFD, FD_CLOEXEC) < 0 ||
+            fcntl(client_fd, F_SETFL, 0) < 0 ||
+            setsockopt(client_fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)) < 0 ||
+            setsockopt(client_fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv)) < 0) {
+            close(client_fd);
+            continue;
+        }
 
-        /* Find body */
-        const char *body = "";
-        char *hdr_end = strstr(buf, "\r\n\r\n");
-        if (hdr_end) body = hdr_end + 4;
+        pthread_mutex_lock(&g_conn_mutex);
+        if (g_active_conns >= MAX_CONNS) {
+            pthread_mutex_unlock(&g_conn_mutex);
+            http_json(client_fd, 503, "{\"error\":\"busy\"}");
+            close(client_fd);
+            continue;
+        }
+        g_active_conns++;
+        pthread_mutex_unlock(&g_conn_mutex);
 
-        fprintf(stderr, "[server] %s %s (%d bytes)\n", method, path, total);
-        handle_request(client_fd, method, path, body);
+        conn_t *conn = (conn_t *)malloc(sizeof(*conn));
+        if (!conn) {
+            pthread_mutex_lock(&g_conn_mutex);
+            g_active_conns--;
+            pthread_mutex_unlock(&g_conn_mutex);
+            close(client_fd);
+            continue;
+        }
+        conn->fd = client_fd;
 
-        close(client_fd);
-        free(buf);
+        pthread_t tid;
+        if (pthread_create(&tid, &attr, conn_worker, conn) != 0) {
+            free(conn);
+            pthread_mutex_lock(&g_conn_mutex);
+            g_active_conns--;
+            pthread_mutex_unlock(&g_conn_mutex);
+            close(client_fd);
+        }
     }
+    close(server_fd);
+    pthread_attr_destroy(&attr);
+
+    /* Let in-flight requests finish before tearing down the model. */
+    pthread_mutex_lock(&g_conn_mutex);
+    while (g_active_conns > 0)
+        pthread_cond_wait(&g_conn_idle, &g_conn_mutex);
+    pthread_mutex_unlock(&g_conn_mutex);
 
     /* Cleanup */
     fprintf(stderr, "\n[server] Shutting down...\n");
@@ -814,7 +1081,7 @@ int main(int argc, char **argv) {
             fprintf(stderr, "[server] Session saved: %d turns\n", n_turns);
     }
 
-    close(server_fd);
+    if (g_ingest_fd >= 0) close(g_ingest_fd);
     free(g_prompt_tokens);
     free(g_prompt_buf);
     llama_sampler_free(g_smpl);
@@ -823,5 +1090,5 @@ int main(int argc, char **argv) {
     llama_backend_free();
     if (g_use_memory) { free(topo_buf); free(vec_buf); }
 
-    return 0;
+    return exit_status;
 }

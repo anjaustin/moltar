@@ -298,11 +298,11 @@ User input
 
 ### ColBERT RAG Subprocess Architecture
 
-The ColBERT model (209 MB) and LFM2-1.2B (661 MB) cannot coexist in RAM. `moltar-agent` shells out via `system()` to run embedding and search as subprocesses:
+`moltar-agent` and `moltar-server` run ColBERT embedding and search as subprocesses to limit the inference process's memory use:
 
-1. **Write query to temp file** — user input is written to `/data/local/tmp/rag_query_agent.txt`, never passed on the command line. This prevents shell injection from metacharacters in user queries.
+1. **Write query to temp file** — user input is written to a private, per-query directory. Tools receive arguments directly as `argv` entries.
 2. **`llama-embedding -f <file>`** loads ColBERT model via mmap, embeds query from file, writes `.emb` file, exits
-3. **Background prefetch** — immediately after embedding exits, `cat model.gguf > /dev/null &` starts faulting LFM2 pages back into the page cache while MaxSim runs. Overlaps I/O with computation.
+3. **Model prefetch** — after embedding exits, Linux/Android receives a bounded advisory read-ahead hint for the start of the LFM2 model.
 4. **`moltar_rag search`** reads query `.emb` + chunk `.emb` files, runs variance-weighted MaxSim, writes ranked results
 5. **`moltar-agent`** reads chunk `.txt` files for top-K results, injects as knowledge context
 
@@ -337,16 +337,16 @@ The main integration binary. ~31 KB, dynamically linked against `libllama.so`, L
 - **Sampling**: configurable temperature, top-k, top-p (default: greedy)
 - **ChatML format**: `<|im_start|>system/user/assistant<|im_end|>` — matches LFM2 tokenizer chat template
 - **Working memory**: LCVDB search injects top-3 related prior turns into system message
-- **Knowledge retrieval**: optional ColBERT RAG via subprocess (`--rag` flag, `/rag` toggle). Variance-weighted MaxSim for retrieval quality. Query sanitization via temp file (no user input in shell commands).
+- **Knowledge retrieval**: optional ColBERT RAG via subprocess (`--rag` flag, `/rag` toggle). Variance-weighted MaxSim for retrieval quality.
 - **Session persistence**: `--session FILE` saves and restores LCVDB graph state + turn text across restarts. Auto-save on exit, auto-load on startup. `/save` and `/load` interactive commands. Binary format: `[magic "MOLT"][version 1][n_turns][vdb scalars 32B][topo array][vec array][turns array]`.
-- **Model prefetch**: background `cat` of LFM2 model file after ColBERT embedding exits, overlapping I/O with MaxSim computation
+- **Model prefetch**: bounded advisory read-ahead for the model file on Android/Linux
 - **Prompt structure**: system message + knowledge base (RAG) + relevant prior conversation (LCVDB) + recent turn + current user input
 - **Hidden state extraction**: `llama_get_embeddings_ith(ctx, -1)` after final token decode
 - **Memory storage**: projects hidden state → inserts into LCVDB → stores turn text for retrieval
 
 ### `moltar-server` (`moltar-server.c`)
 
-HTTP server wrapping the full three-layer memory agent in a single process. Single-threaded (one request at a time — inference is single-threaded anyway). 810 lines of C, ~37 KB binary.
+HTTP server wrapping the full three-layer memory agent in a single process. It caps the number of concurrent connections, applies request deadlines, and serializes access to inference, the RAG index, and session state.
 
 **API endpoints**:
 
@@ -354,13 +354,15 @@ HTTP server wrapping the full three-layer memory agent in a single process. Sing
 |----------|--------|-------------|
 | `/` | GET | Embedded dark-theme web chat UI (HTML/CSS/JS inline in C string) |
 | `/api/chat` | POST | `{"message":"..."}` → `{"response":"...","turn":N}` |
-| `/api/ingest` | POST | `{"file":"..."}` or `{"text":"..."}` → `{"chunks":N}` |
+| `/api/ingest` | POST | `{"file":"..."}` or `{"text":"..."}` → `{"success":true,"chunks":N}` |
 | `/api/status` | GET | `{"turns":N,"rag_chunks":N,"rag":bool,"memory":bool}` |
 | `/api/rag` | POST | `{"enabled":bool}` → toggle RAG |
 | `/api/save` | POST | Save session to disk |
 | `/api/load` | POST | Load session from disk |
 
-**Architecture**: Embeds the same `do_chat()` logic as `moltar-agent` but callable per-HTTP-request instead of per-interactive-line. Same RAG subprocess calls, same LCVDB working memory, same session persistence. CORS headers included (`Access-Control-Allow-Origin: *`).
+**Access**: The default bind is `127.0.0.1`. An explicit non-loopback `--host` requires an API bearer token from `MOLTAR_TOKEN` or `--token`. Use `Authorization: Bearer <token>` for API requests when a token is configured; the browser UI prompts for it. For remote access, put the HTTP listener behind TLS or use a tunnel such as ADB forwarding.
+
+**File ingestion**: `file` is relative to `--ingest-root` or an absolute path inside it. The default root is `/data/local/tmp/ingest`; create it and populate it with files intended for indexing, or pass a dedicated directory. Only nonempty regular text files up to 256 KiB are accepted. `text` ingestion works without a file root. Put the RAG index in a directory owned and writable by the server account.
 
 **Web UI**: Embedded as a C string constant. Dark theme chat interface with user/bot message bubbles, "Thinking..." indicator during inference, status bar showing turn count and RAG state. Auto-refreshes status after each chat.
 

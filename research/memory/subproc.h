@@ -1,0 +1,72 @@
+#ifndef MOLTAR_SUBPROC_H
+#define MOLTAR_SUBPROC_H
+
+#include <errno.h>
+#include <fcntl.h>
+#include <spawn.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#ifndef MOLTAR_RAG_BASE
+#define MOLTAR_RAG_BASE "/data/local/tmp"
+#endif
+
+/* The big cores on the target phone are CPUs 6 and 7. */
+#if defined(__linux__)
+#define MOLTAR_RAG_AFFINITY "taskset", "c0",
+#else
+#define MOLTAR_RAG_AFFINITY
+#endif
+
+extern char **environ;
+
+/* Run a configured tool directly, with each argument in its own argv slot.
+ * Set up redirections in posix_spawn so this can also run from an HTTP worker. */
+static int moltar_spawn(char *const argv[], const char *output, int quiet) {
+    static const char library_path[] = "LD_LIBRARY_PATH=" MOLTAR_RAG_BASE;
+    size_t count = 0;
+    while (environ[count]) count++;
+    char **env = malloc((count + 2) * sizeof(*env));
+    if (!env) return -1;
+
+    size_t used = 0;
+    for (size_t i = 0; i < count; i++) {
+        if (strncmp(environ[i], "LD_LIBRARY_PATH=", 16) != 0 &&
+            strncmp(environ[i], "MOLTAR_TOKEN=", 13) != 0)
+            env[used++] = environ[i];
+    }
+    env[used++] = (char *)library_path;
+    env[used] = NULL;
+
+    posix_spawn_file_actions_t actions;
+    int err = posix_spawn_file_actions_init(&actions);
+    pid_t child;
+    if (!err) {
+        if (output) {
+            err = posix_spawn_file_actions_addopen(&actions, STDOUT_FILENO, output,
+                O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600);
+        }
+        if (!err && quiet) {
+            err = posix_spawn_file_actions_addopen(&actions, STDERR_FILENO,
+                                                  "/dev/null", O_WRONLY, 0);
+        }
+        if (!err) err = posix_spawnp(&child, argv[0], &actions, NULL, argv, env);
+        posix_spawn_file_actions_destroy(&actions);
+    }
+    free(env);
+    if (err) {
+        fprintf(stderr, "[rag] cannot start %s: %s\n", argv[0], strerror(err));
+        return -1;
+    }
+
+    int status;
+    while (waitpid(child, &status, 0) < 0) {
+        if (errno != EINTR) return -1;
+    }
+    return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+}
+
+#endif
