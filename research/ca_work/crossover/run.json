@@ -1,0 +1,24 @@
+{
+  "build": "motorola/devonn_g_sys/devonn:14/U1TO34.1-157-5/2804ae-5eee1:user/release-keys",
+  "capture": "55c96bb3f0863691432642d54b26108b8c1f00e8c59971cebd88400bd7833b01",
+  "client": "3ddf1eacbb6c183184c1acd104d00ae5259972908b804b1d4ec2515ad076ff9d",
+  "compiler": "NDK r27d aarch64-linux-android34-clang 18.0.4",
+  "cpu": 6,
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-ident"
+  ],
+  "header": "0a2df66e0947b0f169722aa9626256841f852c3ea25b9544e8fcabb42eeaa272",
+  "source": "ad45cac2d02384d4accfcca12d34b6730636a2f0c30bd049fd8da709f8b322fe",
+  "temp_tenths_c": [
+    240,
+    240
+  ],
+  "timeout_seconds": 20,
+  "uid": 2000,
+  "untimed_prefix": "0304890e67c1a9323219d54e3a6c763d3a727e37f7842e1b0697d3b2208f8675"
+}
