@@ -121,10 +121,34 @@ const char *colbert_get_text(const colbert_t *db, uint16_t doc_id, uint16_t *out
 
 /* ── Search ── */
 
-/*
- * Insert into a top-k min-heap (sorted descending by score).
- * We maintain a min-heap so we can efficiently replace the minimum element.
- */
+static float inverse_norm(const int8_t *v) {
+    int32_t sq = colbert_dot_i8(v, v);
+    return sq ? 1.0f / sqrtf((float)sq) : 0.0f;
+}
+
+int32_t colbert_cosine_maxsim(const int8_t *query, const int8_t *doc, int n_q, int n_d) {
+    if (!query || !doc || n_q < 1 || n_d < 1 ||
+        n_q > COLBERT_MAX_QTOKENS || n_d > COLBERT_MAX_DTOKENS) return 0;
+    float dscale[COLBERT_MAX_DTOKENS];
+    for (int d = 0; d < n_d; d++)
+        dscale[d] = inverse_norm(doc + d * COLBERT_EMB_DIM);
+    double sum = 0;
+    for (int q = 0; q < n_q; q++, query += COLBERT_EMB_DIM) {
+        float best = -INFINITY;
+        for (int d = 0; d < n_d; d++) {
+            float dot = colbert_dot_i8(query, doc + d * COLBERT_EMB_DIM) * dscale[d];
+            if (dot > best) best = dot;
+        }
+        sum += best * inverse_norm(query);
+    }
+    return (int32_t)lround(sum * 1000000.0);
+}
+
+/* Keep the worst hit at the root; match the disk index's ID tie-break. */
+static int worse(colbert_result_t a, colbert_result_t b) {
+    return a.score < b.score || (a.score == b.score && a.doc_id > b.doc_id);
+}
+
 static void topk_insert(colbert_result_t *heap, int *heap_size, int k,
                          uint16_t doc_id, int32_t score)
 {
@@ -138,7 +162,7 @@ static void topk_insert(colbert_result_t *heap, int *heap_size, int k,
         /* Sift up (min-heap: parent <= children) */
         while (i > 0) {
             int parent = (i - 1) / 2;
-            if (heap[parent].score <= heap[i].score) break;
+            if (!worse(heap[i], heap[parent])) break;
             colbert_result_t tmp = heap[parent];
             heap[parent] = heap[i];
             heap[i] = tmp;
@@ -154,9 +178,9 @@ static void topk_insert(colbert_result_t *heap, int *heap_size, int k,
             int left  = 2 * i + 1;
             int right = 2 * i + 2;
             int smallest = i;
-            if (left < k && heap[left].score < heap[smallest].score)
+            if (left < k && worse(heap[left], heap[smallest]))
                 smallest = left;
-            if (right < k && heap[right].score < heap[smallest].score)
+            if (right < k && worse(heap[right], heap[smallest]))
                 smallest = right;
             if (smallest == i) break;
             colbert_result_t tmp = heap[smallest];
@@ -173,7 +197,7 @@ static void sort_results_desc(colbert_result_t *results, int n)
     for (int i = 1; i < n; i++) {
         colbert_result_t key = results[i];
         int j = i - 1;
-        while (j >= 0 && results[j].score < key.score) {
+        while (j >= 0 && worse(results[j], key)) {
             results[j + 1] = results[j];
             j--;
         }
@@ -218,8 +242,7 @@ int colbert_search_i8(const colbert_t *db,
             doc->token_count > db->n_tokens - doc->token_offset) continue;
         const int8_t *doc_embs = &db->token_embs[doc->token_offset * COLBERT_EMB_DIM];
 
-        /* Compute MaxSim score using NEON assembly */
-        int32_t score = colbert_maxsim_i8(query_embs, doc_embs,
+        int32_t score = colbert_cosine_maxsim(query_embs, doc_embs,
                                            n_qtokens, doc->token_count);
 
         topk_insert(results, &heap_size, k, (uint16_t)d, score);

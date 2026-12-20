@@ -1,0 +1,300 @@
+"""Local, opt-in tests with the pinned LFM2-350M Q4_0 checkpoint."""
+import argparse
+from contextlib import contextmanager
+import http.client
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import struct
+import subprocess as sp
+import tempfile
+
+# A separate conversation, fixed before scoring. Report generated answers
+# separately from the saved exchanges actually selected by the prompt builder.
+FRESH = [
+    ("Our parrot is named Juniper.", "What is our parrot called?", "Juniper"),
+    ("The pottery class meets on Thursday.", "When is the pottery class?", "Thursday"),
+    ("The upstairs office has green walls.", "What color are the office walls?", "green"),
+    ("Marta lives in Lisbon.", "Where does Marta live?", "Lisbon"),
+    ("The missing flashlight was in the pantry.", "Where was the flashlight found?", "pantry"),
+    ("The guest room has yellow curtains.", "What color are the guest room curtains?", "yellow"),
+    ("The cello lesson is on Tuesday.", "Which day is the cello lesson?", "Tuesday"),
+    ("Our rabbit is named Pepper.", "What is our rabbit called?", "Pepper"),
+]
+
+
+def records(path):
+    data = path.read_bytes()
+    magic, version, count = struct.unpack_from("<III", data)
+    assert (magic, version) == (0x4D4F4C54, 3)
+    off = 32 + 128 * count
+    turns = []
+    for _ in range(count):
+        user, answer, valid = struct.unpack_from("<III", data, off)
+        assert valid == 1
+        off += 12
+        turns.append((data[off:off+user].decode(), data[off+user:off+user+answer].decode()))
+        off += user + answer
+    assert off == len(data)
+    return turns
+
+
+def exercise(tools, model, tmp, full=None):
+    env = dict(os.environ, TMPDIR=str(tmp))
+    env.pop("MOLTAR_TOKEN", None)
+    opts = [model, "-t", "3", "--rag-index", tmp/"index"]
+    report = {}
+
+    def cli(file, lines, n=4, context=4096, success=True):
+        cmd = [tools/"moltar-agent", *opts, "-c", str(context), "-n", str(n), "--session", file]
+        r = sp.run(cmd, input="\n".join(lines + ["quit", ""]), capture_output=True,
+                   text=True, errors="replace", timeout=120, env=env)
+        assert r.returncode == (0 if success else 1), r.stderr[-1000:]
+        return r
+
+    invalid = (["-c", "512", "-n", "512"], ["-n", "0"], ["-n", "abc"], ["-t", "0"],
+               ["-t", "4294967298"], ["--temp", "nan"], ["--temp", "0.4abc"],
+               ["--top-p", "0.92%"], ["--top-k", ""], ["-c", "4096.5"])
+    for tool in ("moltar-agent", "moltar-server"):
+        for opt in invalid:
+            r = sp.run([tools/tool, tmp/"missing.gguf", *opt], capture_output=True, timeout=10, env=env)
+            assert r.returncode == 1 and b"Invalid inference settings" in r.stderr, (tool, opt)
+    r = sp.run([tools/"moltar-server", tmp/"missing.gguf", "-p", "8080abc"],
+               capture_output=True, timeout=10, env=env)
+    assert r.returncode == 1 and b"invalid port" in r.stderr
+    report["invalid_settings"] = 2 * len(invalid) + 1
+
+    @contextmanager
+    def server(file, *extra, n=8, context=4096, binary="moltar-server", status=0):
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        cmd = [tools/binary, *opts, "-c", str(context), "-n", str(n), "-p", str(port),
+               "--session", file, *extra]
+
+        def request(path, body=None, expect=200):
+            conn = http.client.HTTPConnection("127.0.0.1", port, timeout=90)
+            try:
+                conn.request("GET" if body is None else "POST", "/api/" + path,
+                             None if body is None else json.dumps(body).encode(),
+                             {"Content-Type": "application/json"})
+                response = conn.getresponse()
+                data = json.loads(response.read())
+                assert response.status == expect, (path, response.status, data)
+                return data
+            finally:
+                conn.close()
+
+        with sp.Popen(cmd, env=env, text=True, errors="replace", stderr=sp.PIPE, stdout=sp.DEVNULL) as p:
+            try:
+                log = []
+                for line in p.stderr:
+                    log.append(line)
+                    if "Moltar listening on " in line:
+                        break
+                else:
+                    raise AssertionError(log[-10:])
+                yield request
+            finally:
+                p.terminate()
+                _, err = p.communicate(timeout=60)
+                assert p.returncode == status, err[-1000:]
+
+    fixture = tmp/"full.bin"
+    test = sp.run([tools/"test_chat", model, fixture], timeout=60, env=env, capture_output=True)
+    assert test.returncode == 0, test.stderr[-1200:]
+    if full:
+        fixture.write_bytes(full.read_bytes())
+    original = fixture.read_bytes()
+    assert len(records(fixture)) == 256
+    with server(fixture) as api:
+        for msg in ["My new bicycle color is chartreuse.", "What color is my new bicycle?"]:
+            assert not api("chat", {"message": msg}, 409)["stored"]
+        assert api("save", {})["turns"] == 256
+    assert "Moltar: " not in cli(fixture, ["extra"], success=False).stdout
+    assert fixture.read_bytes() == original
+    report["full"] = "two HTTP 409, CLI 1, unchanged"
+
+    path = tmp/"shared"
+    cli(path, ["My favorite tree is the oak."])
+    with server(path) as api:
+        assert api("status")["turns"] == 1
+        cli(path, ["I just bought a blue vase."])
+        newer = path.read_bytes()
+    assert path.read_bytes() == newer and len(records(path)) == 2
+    with server(path, status=1) as api:
+        api("chat", {"message": "My coat is pink."})
+        cli(path, ["My coat is blue."])
+        assert not api("save", {}, 409)["success"]
+    assert records(path)[-1][0] == "My coat is blue."
+    backup, = tmp.glob("shared.conflict.*")
+    assert records(backup)[-1][0] == "My coat is pink."
+    report["concurrency"] = "idle preserved; equal-length conflict retained both snapshots"
+
+    path = tmp/"transcript"
+    text = "This is a line from the orchard inspection report. " * 52 + "The newly planted pear tree is named Juniper."
+    quote = "Please summarize this excerpt:\nUser: Hi!\nAssistant: Good morning.\nUser: Bye!"
+    with server(path) as api:
+        replies = [api("chat", {"message": msg}) for msg in (text, quote)]
+        assert api("save", {})["success"] and api("load", {})["success"]
+        assert api("chat", {"message": "What was the pear tree named?"})["history_ids"] == [0]
+        api("chat", {"message": "🌲" * 1024}, 413)
+    assert records(path)[:2] == [(msg, r["response"]) for msg, r in zip([text, quote], replies)]
+    report["roundtrip"] = [len(s.encode()) for s in (text, quote)]
+
+    report["long_answers"] = []
+    for i, question in enumerate([
+        "Write a detailed 2,000 word essay about the geography and environment of Antarctica. Include at least 20 paragraphs.",
+        "Describe the process of photosynthesis in great detail, including the structure and functions of the photosystems. Give an exhaustive answer.",
+    ]):
+        path = tmp/f"essay{i}"
+        result = cli(path, [question], n=512)
+        printed = result.stdout.split("Moltar: ", 1)[1].rsplit("\n\nYou: ", 1)[0]
+        assert records(path) == [(question, printed)] and len(printed.encode()) > 2048
+        report["long_answers"].append(len(printed.encode()))
+
+    missing = tmp/"missing"/"state"
+    with server(missing, status=1) as api:
+        api("chat", {"message": "I am learning to play the piano."})
+        assert not api("save", {}, 500)["success"]
+        assert not api("load", {}, 404)["success"]
+        assert api("status")["dirty"]
+    cli(missing, ["hello"], success=False)
+    assert not missing.exists()
+    report["io_errors"] = "save 500; load 404; shutdown 1; CLI 1"
+
+    path = tmp/"context"
+    large = [" ".join([c]*n) for c, n in zip("xyza", (491, 491, 491, 483))]
+    with server(path, n=1) as api:
+        report["prompt_tokens"] = [api("chat", {"message": msg})["prompt_tokens"] for msg in large + ["hi"]]
+    with server(path, n=1) as api:
+        assert api("chat", {"message": "?"})["turn"] == 6
+    with server(path, n=16, context=512) as api:
+        api("chat", {"message": large[0]}, 413)
+        assert api("chat", {"message": "x"})["history_turns"] == 0
+    assert len(records(path)) == 7
+    cli(tmp/"cli-context", large + ["hi", "?"], n=1)
+    assert len(records(tmp/"cli-context")) == 6
+
+    path = tmp/"partial"
+    with server(path, binary="test_interrupted", n=24) as api:
+        assert not api("chat", {"message": "What is the capital of France?"}, 500)["stored"]
+        assert not api("status")["turns"]
+    assert not path.exists()
+    report["interrupted"] = "HTTP 500; zero committed turns"
+
+    if env.get("MOLTAR_RAG_BASE"):
+        path = tmp/"rag"
+        with server(path, "--no-memory", "--rag", n=24) as api:
+            q = {"message": "What color are the tulips in the test garden?"}
+            api("chat", q, 503)
+            assert api("status")["rag_status"] == "empty"
+            assert api("ingest", {"text": "The tulips in the test garden are blue."})["chunks"] == 1
+            healthy = api("chat", q)
+            assert "blue" in healthy["response"].lower() and not healthy["stored"]
+            assert healthy["passage_ids"] == [0] and not healthy["history_ids"]
+            (tmp/"index/chunk_0.emb").rename(tmp/"missing.emb")
+            api("chat", q, 503)
+            assert not api("ingest", {"text": "A second document."}, 500)["success"]
+            api("ingest", {"text": "x" * 4096}, 413)
+            api("ingest", {}, 400)
+            assert api("status")["rag_status"] == "failed"
+            report["grounding"] = healthy
+        assert not path.exists()
+        failed = cli(path, [q["message"], "/rag status"], success=False)
+        assert "RAG: FAILED" in failed.stdout and "Moltar: " not in failed.stdout
+        with server(path) as api:
+            assert api("status")["rag_status"] == "failed"
+            assert not api("chat", q, 503)["stored"]
+        (tmp/"missing.emb").rename(tmp/"index/chunk_0.emb")
+        with server(path, "--no-memory", n=24) as api:
+            assert api("status")["rag_status"] == "enabled"
+            assert api("chat", q)["passage_ids"] == [0]
+        with server(path, "--no-rag") as api:
+            assert api("status")["rag_status"] == "disabled"
+        for flags, enabled in [([], True), (["--no-rag"], False)]:
+            r = sp.run([tools/"moltar-agent", *opts, *flags, "--prompt", "/learn literal",
+                        "--session", tmp/"literal", "-n", "4"], env=env,
+                       capture_output=True, timeout=60, check=True)
+            # Backend diagnostics may truncate a UTF-8 token; stdout must decode exactly.
+            assert (b"searched 1 chunks" in r.stderr) == enabled and b"Temp: 0.0" in r.stderr
+            message, response = records(tmp/"literal")[-1]
+            assert message == "/learn literal" and r.stdout.decode() == response + "\n"
+        report["rag_startup"] = "both frontends: auto, damaged, explicit opt-out"
+        # The one retrieved passage is required. Reserve exactly the remaining
+        # context for response tokens, then ask for a single extra token.
+        remaining = 512 - healthy["prompt_tokens"]
+        with server(path, "--no-memory", "--rag", context=512, n=remaining) as api:
+            assert api("chat", q)["passage_ids"] == [0]
+        with server(path, "--rag", context=512, n=remaining+1) as api:
+            assert not api("chat", q, 413)["stored"]
+            assert not api("status")["turns"]
+        assert not path.exists()
+        report["passage_budget"] = {"context": 512, "fits": remaining, "413": remaining+1}
+        learned = cli(path, ["/learn The telescope is in the attic.", "/rag status"])
+        assert "Learned." in learned.stdout and "RAG: ON" in learned.stdout
+        # Even if the subprocess exits successfully, incomplete or duplicated
+        # output must never silently generate an ungrounded answer.
+        bad = tmp/"broken-tools"
+        bad.mkdir()
+        fake = bad/"moltar_rag"
+        env["MOLTAR_RAG_BASE"] = str(bad)
+        with server(path, "--rag") as api:
+            for lines in ["1|2|0", "1|2|0\n2|1|0", "1|2|0\n2|1|1\n3|0|2",
+                          "1|2|0\n2|3|1", "1|2|1\n2|2|0", "1|2|0\n2|1|4294967297",
+                          "1|2|0\n2|1|1 extra", "1|2|0\n3|1|1"]:
+                fake.write_text("#!/bin/sh\nprintf '%s\\n' '" + lines + "'\n")
+                fake.chmod(0o700)
+                assert not api("chat", q, 503)["stored"]
+                assert not api("status")["turns"]
+        env["MOLTAR_RAG_BASE"] = os.environ["MOLTAR_RAG_BASE"]
+        report["partial_retrieval"] = "short, duplicate, excess, unsorted, malformed hits: 503"
+        (tmp/"index").rename(tmp/"completed-index")
+
+    path = tmp/"cabin"
+    names = "Aida Ben Clara Dara Edgar Fatima Gilbert Hazel Imani John Kate Liam Mira Ned Olivia Pam".split()
+    cabins = "Spruce Ash Maple Pine Elm Cedar Birch Alder Walnut Beech Willow Oak Poplar Juniper Cherry Fir".split()
+    facts = [f"{name} is staying in the {cabin} cabin." for name, cabin in zip(names, cabins)]
+    cli(path, facts, 8, 2048)
+    snapshot = path.read_bytes()
+    answers = []
+    for i, (name, cabin) in enumerate(zip(names, cabins)):
+        path.write_bytes(snapshot)
+        question = f"Which cabin is {name} staying in? Answer with just the cabin name."
+        r = cli(path, [question], 24, 2048)
+        ids = re.search(r"history=([0-9,]+)", r.stderr)[1].split(",")
+        assert str(i) in ids, (name, ids)
+        reply = records(path)[-1][1]
+        answers.append(dict(question=question, target=cabin, history=ids, answer=reply,
+                            hit=bool(re.search(r"\b"+cabin+r"\b", reply, re.I))))
+    report["cabins"] = answers
+    report["answer_hits"] = sum(row["hit"] for row in answers)
+    assert report["answer_hits"] == len(names), answers
+    path = tmp/"fresh"
+    cli(path, [fact for fact, _, _ in FRESH], 8, 2048)
+    snapshot = path.read_bytes()
+    report["fresh"] = []
+    for i, (_, question, target) in enumerate(FRESH):
+        path.write_bytes(snapshot)
+        r = cli(path, [question + " Answer in one word."], 24, 2048)
+        ids = re.search(r"history=([0-9,]+)", r.stderr)[1].split(",")
+        answer = records(path)[-1][1]
+        report["fresh"].append(dict(question=question, history=ids, selected=str(i) in ids,
+                                    answer=answer, hit=bool(re.search(r"\b"+target+r"\b", answer, re.I))))
+    assert all(r["selected"] for r in report["fresh"]), report["fresh"]
+    assert all(r["hit"] for r in report["fresh"]), report["fresh"]
+    return report
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O; checks use assertions")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bin", type=Path, required=True)
+    parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--full", type=Path, help="optional 256-turn snapshot to copy")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        print(json.dumps(exercise(args.bin, args.model, Path(folder), args.full), indent=2))

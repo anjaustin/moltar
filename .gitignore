@@ -16,8 +16,12 @@ research/lcvdb/test_bench_ref
 research/lcvdb/test_lcvdb_ref
 research/colbert/test_colbert
 research/colbert/moltar_rag
+research/colbert/moltar_rag_native
 research/memory/test_project
 /research/memory/test_prompt_builder
+/research/memory/test_session
+/research/memory/test_chat
+/research/memory/test_interrupted
 research/memory/moltar-agent
 research/memory/moltar-server
 
@@ -311,6 +315,9 @@ research/*/models/
 *.gguf
 *.pte
 *.bin
+*.bin.lock
+*.bin.conflict.*
+*.bin.tmp.*
 *.pt
 *.img
 /mtkclient/

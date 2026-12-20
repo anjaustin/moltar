@@ -37,6 +37,39 @@ static int32_t ref_dot(const int8_t *a, const int8_t *b) {
     return sum;
 }
 
+/* Exercise the entire ID space without paying for 65,535 graph insertions
+ * in every unit-test run. Score ties span deletions and the heap boundary. */
+static int full_scan(void) {
+    static lcvdb_topo_t topo[LCVDB_MAX_NODES];
+    static lcvdb_vec_t vec[LCVDB_MAX_NODES];
+    static uint16_t ids[LCVDB_MAX_NODES];
+    static int32_t scores[LCVDB_MAX_NODES];
+    lcvdb_t db;
+    lcvdb_init(&db, topo, vec, LCVDB_MAX_NODES);
+    db.node_count = LCVDB_MAX_NODES;
+    db.entry_point = 0;
+    int8_t q[LCVDB_VEC_DIM] = {1};
+    for (int i = 0; i < LCVDB_MAX_NODES; ++i) vec[i].vector[0] = (i % 31) - 15;
+    if (lcvdb_insert(&db, q, 0) != LCVDB_INVALID_ID) return 0;
+    const int widths[] = {LCVDB_MAX_NODES, 1, 128, 129, 4096, LCVDB_MAX_NODES};
+    for (size_t t = 0; t < sizeof(widths)/sizeof(widths[0]); ++t) {
+        if (t == 1)
+            for (int i = 0; i < LCVDB_MAX_NODES; i += 7) lcvdb_delete(&db, i);
+        int k = widths[t];
+        int found = lcvdb_search(&db, q, k, ids, scores);
+        int pos = 0;
+        for (int group = 30; group >= 0 && pos < k; --group) {
+            for (int i = group; i < LCVDB_MAX_NODES && pos < k; i += 31) {
+                if (t && i % 7 == 0) continue;
+                if (pos >= found || ids[pos] != i || scores[pos] != group - 15) return 0;
+                ++pos;
+            }
+        }
+        if (found != pos) return 0;
+    }
+    return 1;
+}
+
 int main(void) {
     int pass = 1;
     printf("L-Cache VDB Test Harness (Split Storage)\n");
@@ -166,7 +199,8 @@ int main(void) {
 
         printf("  Reachable: %d/%d\n", reachable, num_insert);
         if (reachable < num_insert) {
-            printf("  WARN: not fully connected\n");
+            printf("  FAIL: not fully connected\n");
+            pass = 0;
         }
 
         free(bfs_visited);
@@ -183,6 +217,7 @@ int main(void) {
         int32_t result_scores[8];
         int k = 5;
         int nresults = lcvdb_search(&db, query, k, result_ids, result_scores);
+        if (nresults != k) pass = 0;
 
         printf("  Query results (k=%d, returned=%d):\n", k, nresults);
         for (int i = 0; i < nresults; i++) {
@@ -210,6 +245,7 @@ int main(void) {
                 }
             }
             printf("    #%d: node=%d  score=%d\n", i, best_idx, best_score);
+            if (i >= nresults || result_scores[i] != best_score) pass = 0;
             all_scores[best_idx] = -999999;
         }
         free(all_scores);
@@ -272,6 +308,39 @@ int main(void) {
                  lcvdb_search(&invalid, vectors[0], 1, &id, &score) == 1 && id == 0;
     printf("  Capacity, invalid entry, and oversized node count: %s\n", bounds_ok ? "OK" : "FAIL");
     pass &= bounds_ok;
+
+    printf("\n--- Test 9: Duplicate vectors, deletion and wide requests ---\n");
+    uint16_t all_ids[512];
+    int32_t all_scores[512];
+    if (lcvdb_search(&db, vectors[0], 129, all_ids, all_scores) != 129) return 1;
+    for (int i = 0; i < 129; ++i) {
+        if (all_ids[i] >= num_insert || all_scores[i] != ref_dot(vectors[0], vectors[all_ids[i]]))
+            return 1;
+        if (i) pass &= all_scores[i-1] > all_scores[i] ||
+                       (all_scores[i-1] == all_scores[i] && all_ids[i-1] < all_ids[i]);
+    }
+    lcvdb_init(&db, topo_buf, vec_buf, max_nodes);
+    for (int i = 0; i < max_nodes; i++)
+        if (lcvdb_insert(&db, vectors[0], i) != i) return 1;
+    for (int i = 0; i < max_nodes; ++i) {
+        int prev = i == 0, next = i == max_nodes-1;
+        for (int j = 0; j < db.topo_array[i].neighbor_count; ++j) {
+            prev |= db.topo_array[i].neighbors[j] == i-1;
+            next |= db.topo_array[i].neighbors[j] == i+1;
+        }
+        pass &= prev && next;
+    }
+    if (lcvdb_search(&db, vectors[0], 512, all_ids, all_scores) != 512) return 1;
+    for (int i = 0; i < max_nodes; ++i) pass &= all_ids[i] == i;
+    pass &= lcvdb_search_graph(&db, vectors[0], 512, all_ids, all_scores) == 512;
+    for (int i = 0; i < 500; ++i) lcvdb_delete(&db, i);
+    pass &= lcvdb_search(&db, vectors[0], 16, all_ids, all_scores) == 12;
+    pass &= lcvdb_search_graph(&db, vectors[0], 16, all_ids, all_scores) == 12;
+    for (int i = 0; i < 12; ++i) pass &= all_ids[i] == 500+i;
+    pass &= lcvdb_search(&db, vectors[0], 4, all_ids, all_scores) == 4;
+    for (int i = 0; i < 4; ++i) pass &= all_ids[i] >= 500;
+    printf("\n--- Test 10: Full ID space, exact scores and tie order ---\n");
+    pass &= full_scan();
 
     /* Final summary */
     printf("\n=========================================\n");

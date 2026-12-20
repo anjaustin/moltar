@@ -5,21 +5,13 @@ LCVDB_SRC = $(addprefix $(LCVDB_DIR)/,init_ref.c build_ref.c search_ref.c \
              $(if $(ARM64),distance.S,distance_ref.c))
 LCVDB_HEADERS = $(addprefix $(LCVDB_DIR)/,lcvdb.h lcvdb_internal.h)
 COMMON = project.c $(LCVDB_SRC)
-MEM_HEADERS = project.h session.h chat_prompt.h prompt_builder.h $(LCVDB_HEADERS)
+MEM_HEADERS = project.h prompt_builder.h session.h recall.h utf8.h $(LCVDB_HEADERS)
+SESSION_SRC = session.c recall.c $(LCVDB_SRC)
 RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
 
-LLAMA_DIR ?= ../llama.cpp
-LLAMA_LIB_DIR ?= $(LLAMA_DIR)/$(if $(filter host,$(TARGET)),build,build-$(TARGET))/bin
-LLAMA_INC = -I"$(LLAMA_DIR)/include" -I"$(LLAMA_DIR)/ggml/include"
-LLAMA_LIBS = -L"$(LLAMA_LIB_DIR)" -lllama -lggml -lggml-base
-ifeq ($(TARGET),android)
-    LLAMA_LIBS += -Wl,-rpath,'$$ORIGIN' -Wl,-rpath,/data/local/tmp
-else
-    LLAMA_LIBS += -Wl,-rpath,"$(abspath $(LLAMA_LIB_DIR))"
-endif
-
-.PHONY: all agent server test clean
-all: $(OUT)/test_project $(OUT)/test_prompt_builder
+.PHONY: all agent server test check-model clean
+TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session
+all: agent server $(TESTS)
 agent: $(OUT)/moltar-agent
 server: $(OUT)/moltar-server
 
@@ -33,13 +25,30 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
-$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c $(COMMON) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h | $(OUT)
+$(OUT)/test_session: test_session.c $(SESSION_SRC) $(MEM_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) \
+		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
+
+$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(SESSION_SRC) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" $(filter %.c %.S,$^) $(LLAMA_LIBS) $(LDLIBS) -lm
 
-test: all
+$(OUT)/test_chat: test_chat.c chat.c chat.h $(SESSION_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LLAMA_INC) $(LDFLAGS) -pthread \
+		-o "$@" test_chat.c $(SESSION_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
+
+$(OUT)/test_interrupted: test_chat.c moltar-server.c api_json.h chat.c chat.h $(SESSION_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -DTEST_INTERRUPTED_SERVER $(LLAMA_INC) $(LDFLAGS) -pthread \
+		-o "$@" test_chat.c $(SESSION_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
+
+check-model: agent server $(OUT)/test_chat $(OUT)/test_interrupted
+	python3 test_chat.py --bin "$(abspath $(OUT))" --model "$(MODEL)"
+
+test: $(TESTS)
 	$(RUN) "$(OUT)/test_project"
 	$(RUN) "$(OUT)/test_prompt_builder"
+	$(RUN) "$(OUT)/test_session"
 
 clean:
-	rm -f "$(OUT)/test_project" "$(OUT)/test_prompt_builder" "$(OUT)/moltar-agent" "$(OUT)/moltar-server"
+	rm -f "$(OUT)/test_project" "$(OUT)/test_prompt_builder" "$(OUT)/test_session" "$(OUT)/test_chat" \
+		"$(OUT)/test_interrupted" "$(OUT)/moltar-agent" "$(OUT)/moltar-server"

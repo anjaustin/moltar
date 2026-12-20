@@ -1,121 +1,97 @@
 # Moltar
 
-Moltar runs native inference and retrieval on a $99 phone. The CLI agent and HTTP server combine LFM2 generation, LCVDB conversation memory, ColBERT document retrieval and persistent sessions. The primary target is the Motorola Moto G Power 5G (2023).
+Moltar runs a local chat agent and HTTP server on the Motorola Moto G Power 5G (2023). Both use the pinned [llama.cpp](research/llama.cpp) runtime, recall prior exchanges by the current question, and can retrieve passages from a local ColBERT index. The host build runs the same C code.
 
-[Quick start](#quick-start) · [Retrieval guide](research/colbert/README.md) · [HTTP API](ARCHITECTURE.md#moltar-server-moltar-serverc) · [Research archive](archive/README.md)
+[Measurements](PERFORMANCE.md) · [Architecture and HTTP API](ARCHITECTURE.md) · [Retrieval and recovery](research/colbert/README.md) · [Acceptance criteria](PRD.md) · [Hardware](HARDWARE_COMPATIBILITY.md)
 
-## Results
+The tested Moto (`devonn`, Android 14, UID 2000) generated **64.64 tokens/s** on `llama-bench tg32` with two threads and Android running. On 32 prespecified retrieval questions, the designated passage ranked first **30/32** times and appeared in the first five **32/32** times. These are separate generation throughput and passage selection measurements. [Performance](PERFORMANCE.md) also reports generated-answer checks and misses.
 
-**LLM inference** — the pinned upstream build averaged **58.62 ± 1.59 tokens/s** for LFM2-350M Q4_0 (`tg32`, two Cortex-A78 cores, Android running). [Performance](PERFORMANCE.md) records the benchmark command and the earlier custom-fork results.
+Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto). [Historical experiments](archive/README.md) are outside the build and test paths.
 
-**Semantic working memory** — single-layer graph search with NEON int8 dot products. Recall is from the checked-in suite; latency and QPS are historical device measurements.
+## Quick start
 
-| N nodes | Search latency | QPS | Recall@5 | Working set |
-|---------|---------------|-----|----------|-------------|
-| 256 | 23.4 us | 43K | **100%** | 32 KB (L1D) |
-| 512 | 27.2 us | 37K | **100%** | 64 KB (L1D/L2) |
-| 1024 | 27.1 us | 37K | 92.8% | 128 KB (L2) |
-
-**On-device RAG** — ColBERT ingestion, retrieval, LFM2 generation, and session save were verified through the HTTP server on the phone. The CLI uses the same index and prompt builder.
-
-**Three-layer memory architecture**:
-
-```
-+----------------------------------------------------------+
-|  LCVDB (Working Memory)                                   |
-|  Conversation turns, entities, agent state                |
-+----------------------------------------------------------+
-|  ColBERT (Knowledge Memory)                              |
-|  Document retrieval, persistent knowledge base            |
-+----------------------------------------------------------+
-|  LFM2 (Generation)                                       |
-|  Prompt with merged working + knowledge context           |
-+----------------------------------------------------------+
-```
-
-## Hardware
-
-**Device**: Motorola Moto G Power 5G 2023 (codename `devonn`, SKU `XT2311-4`)
-
-- **SoC**: MediaTek MT6855V / Dimensity 930
-- **CPU**: 2x Cortex-A78 @ 2.2 GHz + 6x Cortex-A55
-- **ISA**: ARMv8.2-a with DOTPROD, FP16, NEON (no I8MM, no SVE)
-- **RAM**: 3.51 GiB visible to the kernel on the tested unit (`MemTotal: 3683980 kB`)
-- **Cache**: L1D 64 KB/core, L2 256 KB/A78, L3 ~1 MB shared
-- **GPU**: PowerVR BXM-8-256 — OpenCL 3.0, 128-wide SIMD
-
-The tested phone runs Android 14 with a 5.10.205 kernel. The current build, retrieval, and inference workflow ran as the ordinary ADB shell user with Android running.
-
-## Repository Structure
-
-| Path | Purpose |
-|------|---------|
-| [research/llama.cpp](research/llama.cpp) | Pinned upstream inference and embedding runtime |
-| [research/memory](research/memory) | `moltar-agent`, `moltar-server`, prompt assembly, projection and session storage |
-| [research/colbert](research/colbert) | Document ingestion, MaxSim search, `moltar_rag` and sample knowledge |
-| [research/lcvdb](research/lcvdb) | Working-memory graph, scalar and NEON distance kernels, tests and benchmarks |
-| [research/toolchain.mk](research/toolchain.mk) | Shared host and cross-compilation settings |
-| [tools/android](tools/android) | Android Platform-Tools wrappers |
-
-Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto). The [archive](archive/README.md) holds the original experiments, captures and earlier prototypes. All builds and tests below run independently of it.
-
-## Quick Start
-
-### Native Tests
-
-Run from the repository root with Make and a C compiler. These tests need no models or Android device.
+From the repository root, run model-free tests with Bash, Make, a C compiler and Python 3:
 
 ```bash
-make -C research/lcvdb test recall
-make -C research/colbert test
-make -C research/memory test
+make check
 ```
 
-### Native Agent and Server
-
-Initialize the pinned llama.cpp submodule before building for the host or Android. For a host build:
+This builds in a disposable directory, tests the host and scalar kernels, simulates index failures and checks deployment prerequisites. To add host sanitizers:
 
 ```bash
+CFLAGS='-O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all' make check
+```
+
+### Checkpoints
+
+Put both files in `data/` for the full installation. Generation alone needs only the first checkpoint. These are the tested revisions and SHA-256 digests:
+
+| GGUF | SHA-256 |
+|---|---|
+| [LFM2-350M-Q4_0.gguf](https://huggingface.co/LiquidAI/LFM2-350M-GGUF/resolve/8fdc9d526b7ed346b19257551b05816c7912ecc2/LFM2-350M-Q4_0.gguf) | `8e3ebc1c608dc8683adf8c3b3e6a40e2f4eab22aa33b908bff2ac03a1c16d796` |
+| [LFM2-ColBERT-350M-Q4_0.gguf](https://huggingface.co/LiquidAI/LFM2-ColBERT-350M-GGUF/resolve/fb69df0f183f45d48f8775bd4170e9f0522c9f6e/LFM2-ColBERT-350M-Q4_0.gguf) | `82e64c8fbd047a5ac7187be5f7d11bddc122c190a7bfcbd8bbfece42bc8fa5e7` |
+
+```bash
+shasum -a 256 data/*.gguf
 git submodule update --init -- research/llama.cpp
-cmake -S research/llama.cpp -B research/llama.cpp/build
-cmake --build research/llama.cpp/build --target llama
-make -C research/memory agent server
-make -C research/colbert
 ```
 
-### Conversational Agent (Full System)
+### Host
 
-For Android, install Platform-Tools on `PATH` or set `ANDROID_PLATFORM_TOOLS` to their directory. The `tools/android/adb` and `tools/android/fastboot` wrappers use that installation. Supply your own GGUF checkpoints.
+With CMake and a C/C++ toolchain installed, `make` builds the pinned runtime, linked ColBERT encoder, chat agent and HTTP server. The launch targets include that build step.
 
 ```bash
-# Put the LFM2-350M-Q4_0.gguf model in data/ before deploying. Set ANDROID_NDK
-# to the installed NDK directory (the default is /opt/android-ndk-r27c).
-./rebuild_llama_mt6855v.sh
+make
+make chat
+```
+
+Try `/learn The tulips in the test garden are blue.`, then `What color are the tulips in the test garden?`. A successful `/learn` or `/ingest FILE` enables retrieval. `/rag` toggles it; `/rag status` shows the index. `/memory`, `/save`, `/load` and `quit` manage the session. **A successful `/load` discards unsaved local edits.** `make chat` uses `data/chat.bin`. For the web UI at `http://127.0.0.1:8080/`, run `make server` (separate `data/server.bin`).
+
+Both frontends start with greedy decoding (`--temp 0`), conversation memory, and retrieval when an index is populated. An empty or absent index starts with retrieval off. A broken index produces an error on chat. Pass `--rag` to require retrieval even if the index is missing, or `--no-rag` to start without it. Use the executables directly for custom options:
+
+```bash
+G="$PWD/data/LFM2-350M-Q4_0.gguf"
+research/memory/moltar-agent "$G" --prompt "What color are the tulips in the test garden?"
+research/memory/moltar-server "$G" --session data/other.bin --no-rag --temp 0.4
+```
+
+`--prompt` sends one literal message and exits. Without `--session FILE`, the executables keep conversation history only for the running process. The default host paths assume the repository root as the current directory. Both frontends share `data/rag_index`. For a separate installation set `MOLTAR_RAG_BASE` to the directory containing `moltar_rag_native` and the ColBERT GGUF. `--rag-index DIR` overrides just the index location.
+
+**Upgrading:** back up sessions before the first edit. V1 and V2 load in memory; subsequent changes save as V3. If another writer changes the file, read [session recovery](ARCHITECTURE.md#session-format-and-recovery) before reloading. Rebuild older float indices in a **new directory** before using `--rag` or appending. See [index migration and recovery](research/colbert/README.md#migration-and-recovery).
+
+### Android
+
+Use a compatible NDK host, CMake, NDK r27c (`ANDROID_NDK`, default `/opt/android-ndk-r27c`) and Android Platform-Tools on `PATH` or in `ANDROID_PLATFORM_TOOLS`. Initialize the submodule and verify the checkpoints as above. This example creates a separate directory on the connected device. Keep the printed path for subsequent shells. If you set `LLAMA_BUILD_DIR` to a custom build directory, export it for both build and deployment.
+
+```bash
+ADB=./tools/android/adb
+export MOLTAR_DEVICE_DIR="$("$ADB" shell 'mktemp -d /data/local/tmp/moltar.XXXXXXXX' | tr -d '\r')"
+test -n "$MOLTAR_DEVICE_DIR" || exit 1
+echo "$MOLTAR_DEVICE_DIR"
+make android
 ./deploy_to_device.sh
-make -C research/memory TARGET=android agent server
-./tools/android/adb push research/memory/build/android/moltar-agent /data/local/tmp/
-
-./tools/android/adb shell 'cd /data/local/tmp && LD_LIBRARY_PATH=. taskset c0 \
-  ./moltar-agent LFM2-350M-Q4_0.gguf -t 2 -c 2048 --session session.bin'
+./run_lfm_mt6855v.sh
 ```
 
-For RAG, build `make -C research/colbert TARGET=android`, deploy `moltar_rag` and the ColBERT GGUF, then add `--rag` or use `/ingest`. See [the RAG guide](research/colbert/README.md) for model and index setup.
+Deployment checks all binaries, libraries, scripts and both selected checkpoints before contacting ADB. It sends both frontends, the linked retriever, launchers, upstream tools, libraries and models. It leaves sessions and indices in place. It runs tokenization, a generation benchmark and a one-token Moltar smoke test. `./deploy_to_device.sh --generation-only` skips copying the ColBERT checkpoint. To ignore an existing index use `./run_lfm_mt6855v.sh chat --no-rag`. Export `MOLTAR_MODEL` to select a different `LFM2-350M-*.gguf` for deployment and launch. Without `MOLTAR_DEVICE_DIR` the scripts use `/data/local/tmp`.
 
-### LLM Inference Only
+The runner starts Moltar chat by default, saves to `chat.bin` and uses the device's `rag_index/`. `./run_lfm_mt6855v.sh chat --prompt "Hello"` sends one message. For upstream benchmarking or direct inference use `./run_lfm_mt6855v.sh bench q4` or `./run_lfm_mt6855v.sh cli q4 -p Hello --single-turn`.
+
+For Android retrieval, follow the [RAG guide](research/colbert/README.md#android). For the server, keep this foreground command running:
 
 ```bash
-./run_lfm_mt6855v.sh cli q4 -p 'Hello' --single-turn
-./run_lfm_mt6855v.sh bench q4
+"$ADB" forward tcp:8080 tcp:8080
+./run_lfm_mt6855v.sh server
 ```
 
-For Android test executables, use `TARGET=android` and run the outputs from `build/android/` via ADB.
+Connect through `http://127.0.0.1:8080/`. The server uses `session.bin` and shares the knowledge index with chat. The launcher leaves Android services running. SIGTERM and SIGINT on the device allow the server to finish pending work and save changes. Use `/api/save` before disconnecting ADB. Remove the forward with `./tools/android/adb forward --remove tcp:8080` when finished.
 
-## Documentation
+### Real-model tests
 
-| Document | What it covers |
-|----------|---------------|
-| [PRD.md](PRD.md) | Current state, next steps, acceptance criteria |
-| [PERFORMANCE.md](PERFORMANCE.md) | All benchmark data with methodology |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | System design: kernels, VDB, RAG, memory layers |
-| [CHANGELOG.md](CHANGELOG.md) | Commit-level history of what changed |
-| [HARDWARE_COMPATIBILITY.md](HARDWARE_COMPATIBILITY.md) | MT6855V specs, cache hierarchy, ISA details |
+With both checkpoints in `data/` (or `MOLTAR_DATA_DIR`), run the full host chat, persistence and document retrieval tests:
+
+```bash
+make check-model
+```
+
+The tests create their own sessions and indices. The retrieval test prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.

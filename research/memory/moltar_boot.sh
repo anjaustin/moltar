@@ -1,28 +1,15 @@
-#!/data/data/com.termux/files/usr/bin/sh
-# Moltar Server — Termux boot script
-# Place in ~/.termux/boot/moltar_boot.sh (requires Termux:Boot add-on)
-#
-# Starts moltar-server on the big cores with performance governors,
-# RAG enabled, and session persistence.
-
-LOG=/data/local/tmp/moltar-server.log
-
-# Set big cores (A78) to performance mode
-su -c 'echo performance > /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor' 2>/dev/null
-su -c 'echo performance > /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor' 2>/dev/null
-
-# Kill any existing server
-su -c 'pkill -f moltar-server' 2>/dev/null
-sleep 1
-
-# Start moltar-server on big cores
-export LD_LIBRARY_PATH=/data/local/tmp
-su -c "export LD_LIBRARY_PATH=/data/local/tmp && \
-  taskset c0 /data/local/tmp/moltar-server \
-    /data/local/tmp/LFM2-1.2B-Q4_0.gguf \
-    -t 2 -c 2048 -p 8080 \
-    --rag --session /data/local/tmp/session.bin \
-    --temp 0.7 \
-    >> $LOG 2>&1 &"
-
-echo "Moltar server starting on port 8080 (log: $LOG)"
+#!/system/bin/sh
+# Foreground launcher for a shell or service manager with access to the files.
+# Leave Android services, CPU governors and any existing server alone.
+set -eu
+base=${MOLTAR_RAG_BASE:-/data/local/tmp}
+export MOLTAR_RAG_BASE="$base"
+export LD_LIBRARY_PATH="$base${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+model=${MOLTAR_LLM_MODEL:-$base/LFM2-350M-Q4_0.gguf}
+session=${MOLTAR_SESSION:-$base/session.bin}
+if [ ! -x "$base/moltar-server" ] || [ ! -s "$model" ]; then
+    echo "Missing moltar-server or generation model in $base" >&2
+    exit 1
+fi
+# A populated index is used automatically. Pass --rag to require one.
+exec taskset c0 "$base/moltar-server" "$model" -t 2 -c 3072 -p 8080 --session "$session" "$@"

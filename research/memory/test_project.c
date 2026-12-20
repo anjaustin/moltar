@@ -232,7 +232,7 @@ int main(void) {
                 for (int j = 0; j < n_embd; j++)
                     hiddens[idx][j] = topic_bases[t][j] + 0.2f * rand_float();
                 moltar_proj_apply(&proj, hiddens[idx], projected[idx]);
-                lcvdb_insert(&db, projected[idx], (uint32_t)idx);
+                if (lcvdb_insert(&db, projected[idx], (uint32_t)idx) != idx) return 1;
             }
         }
 
@@ -247,14 +247,20 @@ int main(void) {
             uint16_t result_ids[4];
             int32_t result_scores[4];
             int nresults = lcvdb_search(&db, projected[q], 4, result_ids, result_scores);
+            if (nresults != 4) {
+                fprintf(stderr, "Expected four projected neighbors, got %d\n", nresults);
+                return 1;
+            }
 
             if (nresults > 0 && result_ids[0] == (uint16_t)q)
                 self_top1++;
 
             int q_topic = q / N_TURNS;
             /* Skip self (result_ids[0] should be self), check rest */
-            for (int r = 0; r < nresults; r++) {
+            int other = 0;
+            for (int r = 0; r < nresults && other < 3; r++) {
                 if (result_ids[r] == (uint16_t)q) continue;
+                other++;
                 total_retrieved++;
                 int r_topic = result_ids[r] / N_TURNS;
                 if (r_topic == q_topic) same_topic++;
@@ -263,6 +269,7 @@ int main(void) {
 
         printf("  Self-as-top-1: %d/%d (%.1f%%)\n", self_top1, N,
                100.0f * self_top1 / N);
+        if (total_retrieved != 3*N) return 1;
         float topic_recall = 100.0f * same_topic / total_retrieved;
         printf("  Same-topic in top-3 neighbors: %d/%d (%.1f%%)\n",
                same_topic, total_retrieved, topic_recall);
@@ -277,14 +284,14 @@ int main(void) {
                    i, result_ids[i], result_ids[i] / N_TURNS, result_scores[i]);
         }
 
-        /* Topic recall is the meaningful metric for working memory.
+        /* This measures the synthetic projection, independent of chat recall.
          * Self-as-top-1 may be low when same-topic turns have near-identical
          * int8 projections (max-abs quantization collapses them). That's OK —
          * the goal is to retrieve *related* turns, not the exact same one.
          *
          * We check: (1) sample search returns same-topic results
          *           (2) overall topic recall >= 25% (random baseline = 3/31 ≈ 10%) */
-        int sample_topic_ok = 1;
+        int sample_topic_ok = nresults == 4;
         for (int i = 0; i < nresults; i++) {
             if (result_ids[i] / N_TURNS != 0) { sample_topic_ok = 0; break; }
         }
@@ -294,7 +301,7 @@ int main(void) {
         } else {
             printf("  OK: sample search — all results from correct topic\n");
         }
-        if (topic_recall < 25.0f) {
+        if (!isfinite(topic_recall) || topic_recall < 25.0f) {
             printf("  FAIL: topic recall too low (random baseline ~10%%)\n");
             pass = 0;
         } else {

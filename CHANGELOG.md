@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Made `make`, `make chat`, `make server` and the Android deployment use the native frontends and linked retriever. The Android runner defaults to Moltar; `cli` selects upstream llama.cpp. Both frontends use greedy decoding and automatically reopen populated knowledge indices. Use `--temp 0.4` for the former sampling setting and `--no-rag` to skip startup discovery.
+- Added conflict-aware V3 session storage, question-dependent conversation recall, shared CLI/HTTP inference and explicit capacity, retrieval and generation errors. Back up V1/V2 sessions before editing; older binaries cannot read V3.
+- Added the linked ColBERT encoder and versioned int8 index. Rebuild older knowledge indices in a fresh directory using the [migration guide](research/colbert/README.md#migration-and-recovery).
+- Made exact LCVDB search the default and exposed approximate graph search separately. Added host, scalar, index fault and real-model checks. Updated the [measurements](PERFORMANCE.md) and Android workflow.
 - Moved cellular and AIE studies, earlier prototypes, device setup scripts and research records to the [archive](archive/README.md). Cellular development continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto).
 - Kept the pinned llama.cpp submodule, working memory, document retrieval, agent, HTTP server and Android build tools at their existing paths. Historical paths below refer to the layout at the time of each change.
 

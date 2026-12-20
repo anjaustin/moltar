@@ -1,104 +1,31 @@
-/* ==========================================================================
- * Moltar Agent — Multi-turn LLM with Three-Layer Memory
- * ==========================================================================
- * Links against libllama.so (LFM2 inference) + LCVDB (semantic working memory).
- * Optionally calls ColBERT RAG pipeline via subprocess for knowledge retrieval.
- *
- * Three memory layers:
- *   1. LCVDB working memory  (23 us)  — conversation turn recall
- *   2. ColBERT knowledge     (80 ms)  — document retrieval via subprocess
- *   3. LFM2-1.2B generation  (21 tok/s) — with merged context
- *
- * Each conversation turn:
- *   1. Read user input
- *   2. Search LCVDB for top-3 related prior turns
- *   3. (Optional) Run ColBERT retrieval for knowledge context
- *   4. Build ChatML prompt merging working memory + knowledge
- *   5. Generate response via llama_decode + sampling
- *   6. Extract hidden state → project → insert into LCVDB
- *   7. Print response, loop
- *
- * Build with NDK clang, link against libllama.so + LCVDB (static).
- * ========================================================================== */
+/* Interactive frontend. Inference, retrieval and persistence are shared with HTTP. */
+#include "chat.h"
+#include "utf8.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdint.h>
-#include <unistd.h>
-#include <limits.h>
+static session_t memory;
 
-#include "llama.h"
-#include "ggml-backend.h"
-
-#include "project.h"
-#include "rag_client.h"
-#include "session.h"
-
-/* ---------- Configuration ---------- */
-
-#undef  MAX_INPUT
-#define MAX_INPUT       1024     /* max user input chars                    */
-#define MAX_RESPONSE    512      /* max generated tokens per turn           */
-#define MAX_KNOWLEDGE   4096     /* max chars of RAG knowledge context      */
-
-/* Projection seed "MOLT" */
-#define PROJ_SEED       0x4D4F4C54
-
-/* ---------- Turn storage ---------- */
-
-static turn_t     turns[MAX_TURNS];
-static int        n_turns = 0;
-
-/* ---------- LCVDB working memory ---------- */
-
-static lcvdb_t    vdb __attribute__((aligned(64)));
-static void      *topo_buf;
-static void      *vec_buf;
-
-/* ---------- Projection ---------- */
-
-static moltar_proj_t proj;
-
-/* ---------- RAG Configuration ---------- */
-
-static rag_config_t rag_cfg;
-
-/* ---------- Helpers ---------- */
-
-static void print_usage(const char *argv0) {
+static int usage(const char *program) {
     fprintf(stderr,
         "Usage: %s <model.gguf> [options]\n"
-        "\n"
-        "Options:\n"
-        "  -t N         threads for generation (default: 2)\n"
-        "  -c N         context size (default: 3072)\n"
-        "  -n N         max tokens per response (default: %d)\n"
-        "  --temp F     temperature (default: 0.4)\n"
-        "  --top-k N    top-k sampling (default: 40)\n"
-        "  --top-p F    top-p sampling (default: 0.9)\n"
-        "  --no-memory  disable LCVDB working memory\n"
-        "  --no-think   suppress <think> block in thinking models\n"
-        "  --rag        enable ColBERT knowledge retrieval\n"
-        "  --no-rag     disable ColBERT knowledge retrieval (default)\n"
-        "  --rag-index DIR  RAG index directory (default: %s)\n"
-        "  --session FILE   session file for persistent memory\n"
-        "\n"
-        "Commands (during conversation):\n"
-        "  /memory      show working memory status\n"
-        "  /rag         toggle RAG on/off\n"
-        "  /rag status  show RAG configuration\n"
-        "  /save        save session to file (requires --session)\n"
-        "  /load        reload session from file (requires --session)\n"
-        "  /ingest FILE ingest a text file into the knowledge base\n"
-        "  /learn TEXT  learn a piece of text (added as a knowledge chunk)\n"
-        "\n"
-        "Runs a multi-turn conversation with three-layer memory.\n"
-        "Type your message and press Enter. Ctrl-D or 'quit' to exit.\n",
-        argv0, MAX_RESPONSE, RAG_INDEX);
+        "  -t N           threads (2)\n"
+        "  -c N           context size (3072)\n"
+        "  -n N           response token budget (%d)\n"
+        "  --temp F       temperature (0, greedy)\n"
+        "  --top-k N      top-k sampling (40)\n"
+        "  --top-p F      top-p sampling (0.9)\n"
+        "  --no-memory    disable turn storage and recall\n"
+        "  --no-think     suppress the thinking block\n"
+        "  --rag          require retrieval even for an empty index\n"
+        "  --no-rag       skip automatic retrieval at startup\n"
+        "  --rag-index D  index directory\n"
+        "  --prompt TEXT  answer one literal message and exit\n"
+        "  --session F    load F and save changes on normal exit\n"
+        "Commands: /memory, /rag, /rag status, /save, /load, /ingest FILE, /learn TEXT, quit\n",
+        program, MAX_RESPONSE);
+    return 1;
 }
 
-/* Consume one complete input line, even when it cannot fit in the buffer. */
+/* Consume one complete input line even on overflow. */
 static int read_input(char *buf, size_t capacity) {
     size_t len = 0;
     int c, invalid = 0;
@@ -106,454 +33,144 @@ static int read_input(char *buf, size_t capacity) {
         if (len == capacity - 1 || c == '\0') invalid = 1;
         else buf[len++] = (char)c;
     }
-    if (c == EOF && len == 0 && !invalid) return 0;
-    while (len && buf[len - 1] == '\r') len--;
-    buf[len] = '\0';
-    return invalid ? -1 : 1;
+    if (c == EOF && !len && !invalid) return 0;
+    while (len && buf[len-1] == '\r') len--;
+    buf[len] = 0;
+    return invalid || !utf8_valid(buf) ? -1 : 1;
 }
 
-/* ---------- Main ---------- */
+static int learn(rag_config_t *rag, const char *arg, int file) {
+    while (*arg == ' ') ++arg;
+    if (!*arg) return -1;
+    if (file) return rag_ingest(rag, arg);
+    char dir[PATH_MAX], path[PATH_MAX+16];
+    if (rag_temp_directory(dir)) return -1;
+    snprintf(path, sizeof(path), "%s/learn.txt", dir);
+    int status = rag_write_text(path, arg);
+    if (!status) status = rag_ingest(rag, path);
+    unlink(path);
+    rmdir(dir);
+    return status;
+}
 
 int main(int argc, char **argv) {
-    if (argc < 2) {
-        print_usage(argv[0]);
+    if (argc < 2) return usage(argv[0]);
+    rag_config_t rag;
+    if (rag_config_init(&rag)) return usage(argv[0]);
+    chat_t chat = {.model_path = argv[1], .predict = MAX_RESPONSE, .memory = &memory, .rag = &rag};
+    int threads = 2, context = 3072, top_k = 40;
+    float temp = DEFAULT_TEMPERATURE, top_p = 0.9f;
+    const char *path = NULL, *prompt = NULL;
+    for (int i = 2; i < argc; ++i) {
+        const char *opt = argv[i];
+        if (!strcmp(opt, "--no-memory")) chat.memory = NULL;
+        else if (!strcmp(opt, "--no-think")) chat.no_think = 1;
+        else if (!strcmp(opt, "--rag")) rag.enabled = 1;
+        else if (!strcmp(opt, "--no-rag")) rag.enabled = 0;
+        else if (++i == argc) return usage(argv[0]);
+        else if (!strcmp(opt, "-t")) threads = chat_integer(argv[i]);
+        else if (!strcmp(opt, "-c")) context = chat_integer(argv[i]);
+        else if (!strcmp(opt, "-n")) chat.predict = chat_integer(argv[i]);
+        else if (!strcmp(opt, "--temp")) temp = chat_real(argv[i]);
+        else if (!strcmp(opt, "--top-k")) top_k = chat_integer(argv[i]);
+        else if (!strcmp(opt, "--top-p")) top_p = chat_real(argv[i]);
+        else if (!strcmp(opt, "--session") && *argv[i]) path = argv[i];
+        else if (!strcmp(opt, "--prompt") && *argv[i]) prompt = argv[i];
+        else if (!strcmp(opt, "--rag-index") && *argv[i] && strlen(argv[i]) < sizeof(rag.index_dir))
+            strcpy(rag.index_dir, argv[i]);
+        else return usage(argv[0]);
+    }
+    session_init(&memory, chat.memory ? path : NULL);
+    if (memory.path && session_load(&memory) == SESSION_INVALID) {
+        fprintf(stderr, "[moltar] Cannot read session %s\n", path);
         return 1;
     }
-
-    const char *model_path = argv[1];
-    int n_threads   = 2;
-    int n_ctx       = 3072;
-    int n_predict   = MAX_RESPONSE;
-    float temp      = 0.4f;
-    int top_k       = 40;
-    float top_p     = 0.9f;
-    int use_memory  = 1;
-    int no_think    = 0;
-    const char *session_path = NULL;  /* --session FILE for persistence */
-    int autosave = 1;
-
-    /* RAG defaults */
-    rag_cfg.enabled = 0;
-    snprintf(rag_cfg.colbert_model, sizeof(rag_cfg.colbert_model), "%s", RAG_COLBERT);
-    snprintf(rag_cfg.embedding_bin, sizeof(rag_cfg.embedding_bin), "%s", RAG_EMBEDDING);
-    snprintf(rag_cfg.search_bin, sizeof(rag_cfg.search_bin), "%s", RAG_SEARCH);
-    snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", RAG_INDEX);
-    rag_cfg.top_k = RAG_TOP_K;
-    rag_cfg.n_chunks = 0;
-
-    /* Parse options */
-    for (int i = 2; i < argc; i++) {
-        if (strcmp(argv[i], "-t") == 0 && i + 1 < argc)
-            n_threads = atoi(argv[++i]);
-        else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc)
-            n_ctx = atoi(argv[++i]);
-        else if (strcmp(argv[i], "-n") == 0 && i + 1 < argc)
-            n_predict = atoi(argv[++i]);
-        else if (strcmp(argv[i], "--temp") == 0 && i + 1 < argc)
-            temp = (float)atof(argv[++i]);
-        else if (strcmp(argv[i], "--top-k") == 0 && i + 1 < argc)
-            top_k = atoi(argv[++i]);
-        else if (strcmp(argv[i], "--top-p") == 0 && i + 1 < argc)
-            top_p = (float)atof(argv[++i]);
-        else if (strcmp(argv[i], "--no-memory") == 0)
-            use_memory = 0;
-        else if (strcmp(argv[i], "--no-think") == 0)
-            no_think = 1;
-        else if (strcmp(argv[i], "--rag") == 0)
-            rag_cfg.enabled = 1;
-        else if (strcmp(argv[i], "--no-rag") == 0)
-            rag_cfg.enabled = 0;
-        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc) {
-            if (snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]) >=
-                (int)sizeof(rag_cfg.index_dir)) {
-                fprintf(stderr, "[moltar] RAG index path is too long\n");
-                return 1;
-            }
-        }
-        else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc)
-            session_path = argv[++i];
-        else {
-            fprintf(stderr, "Unknown option: %s\n", argv[i]);
-            print_usage(argv[0]);
-            return 1;
-        }
-    }
-    if (n_ctx <= 0 || n_threads <= 0 || n_predict < 0) {
-        fprintf(stderr, "[moltar] invalid context size, thread count, or response length\n");
+    rag_start(&rag);
+    if (chat_init(&chat, context, threads, temp, top_k, top_p)) {
+        session_destroy(&memory);
         return 1;
     }
-
-    /* ---------- Initialize RAG ---------- */
-    if (rag_cfg.enabled) {
-        rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-        if (rag_cfg.n_chunks > 0) {
-            fprintf(stderr, "[moltar] RAG enabled: %d indexed chunks in %s\n",
-                    rag_cfg.n_chunks, rag_cfg.index_dir);
-        } else {
-            fprintf(stderr, "[moltar] WARN: RAG enabled but no index found at %s\n",
-                    rag_cfg.index_dir);
-            rag_cfg.enabled = 0;
-        }
+    if (!prompt) fprintf(stderr, "[moltar] Ready. Type your message (Ctrl-D or 'quit' to exit).\n");
+    fprintf(stderr, "[moltar] Memory: %s | RAG: %s | Session: %s | Threads: %d | Temp: %.1f\n",
+            chat.memory ? "ON" : "OFF", rag.enabled ? "ON" : "OFF",
+            memory.path ? path : "none", threads, temp);
+    int failed = 0;
+    if (prompt) {
+        chat_reply reply;
+        int error = chat_turn(&chat, prompt, &reply, NULL);
+        if (error) {
+            fprintf(stderr, "[moltar] ERROR: %s; turn not stored\n", chat_error(error));
+            failed = 1;
+        } else if (puts(reply.text) == EOF || fflush(stdout)) failed = 1;
     }
-
-    /* ---------- Initialize backends ---------- */
-    fprintf(stderr, "[moltar] Loading backends...\n");
-    ggml_backend_load_all();
-
-    /* ---------- Load model ---------- */
-    fprintf(stderr, "[moltar] Loading model: %s\n", model_path);
-
-    struct llama_model_params model_params = llama_model_default_params();
-    model_params.n_gpu_layers = 0;  /* CPU only */
-
-    struct llama_model *model = llama_model_load_from_file(model_path, model_params);
-    if (!model) {
-        fprintf(stderr, "[moltar] ERROR: failed to load model\n");
-        return 1;
-    }
-
-    const struct llama_vocab *vocab = llama_model_get_vocab(model);
-    int n_embd = llama_model_n_embd(model);
-    fprintf(stderr, "[moltar] Model loaded: n_embd=%d\n", n_embd);
-
-    /* ---------- Create context with embeddings ---------- */
-    struct llama_context_params ctx_params = llama_context_default_params();
-    ctx_params.n_ctx        = n_ctx;
-    ctx_params.n_batch      = n_ctx;
-    ctx_params.n_threads     = n_threads;
-    ctx_params.n_threads_batch = n_threads;
-    ctx_params.embeddings   = 1;  /* KEY: enable hidden state extraction */
-    ctx_params.no_perf      = 1;
-
-    struct llama_context *ctx = llama_init_from_model(model, ctx_params);
-    if (!ctx) {
-        fprintf(stderr, "[moltar] ERROR: failed to create context\n");
-        llama_model_free(model);
-        return 1;
-    }
-
-    /* ---------- Create sampler ---------- */
-    struct llama_sampler_chain_params sparams = llama_sampler_chain_default_params();
-    sparams.no_perf = 1;
-    struct llama_sampler *smpl = llama_sampler_chain_init(sparams);
-
-    if (temp < 0.01f) {
-        /* Greedy */
-        llama_sampler_chain_add(smpl, llama_sampler_init_greedy());
-    } else {
-        llama_sampler_chain_add(smpl, llama_sampler_init_top_k(top_k));
-        llama_sampler_chain_add(smpl, llama_sampler_init_top_p(top_p, 1));
-        llama_sampler_chain_add(smpl, llama_sampler_init_min_p(0.05f, 1));
-        llama_sampler_chain_add(smpl, llama_sampler_init_temp(temp));
-        llama_sampler_chain_add(smpl, llama_sampler_init_penalties(
-            64,     /* penalty_last_n: penalize repeats in last 64 tokens */
-            1.1f,   /* penalty_repeat: 1.1 = mild repetition penalty     */
-            0.0f,   /* penalty_freq:   disabled                          */
-            0.0f    /* penalty_present: disabled                         */
-        ));
-        llama_sampler_chain_add(smpl, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
-    }
-
-    /* ---------- Initialize projection + LCVDB ---------- */
-    if (use_memory) {
-        fprintf(stderr, "[moltar] Initializing working memory (LCVDB + projection)\n");
-        moltar_proj_init(&proj, n_embd, PROJ_SEED);
-
-        if (posix_memalign(&topo_buf, 64, MAX_TURNS * sizeof(lcvdb_topo_t)) != 0 ||
-            posix_memalign(&vec_buf, 64, MAX_TURNS * sizeof(lcvdb_vec_t)) != 0) {
-            fprintf(stderr, "[moltar] ERROR: failed to allocate LCVDB buffers\n");
-            llama_free(ctx);
-            llama_model_free(model);
-            return 1;
-        }
-        lcvdb_init(&vdb, topo_buf, vec_buf, MAX_TURNS);
-
-        fprintf(stderr, "[moltar] Projection: %dD -> 48D int8 (%.1f KB matrix)\n",
-                n_embd, (float)(48 * n_embd) / 1024.0f);
-
-        /* Restore session if file exists */
-        if (session_path) {
-            int result = session_load(session_path, &vdb, turns, &n_turns);
-            if (result == 0) {
-                fprintf(stderr, "[moltar] Session restored: %d turns from %s\n",
-                        n_turns, session_path);
-            } else if (result != SESSION_MISSING) {
-                autosave = 0;
-                fprintf(stderr, "[moltar] Cannot read session %s; autosave disabled\n", session_path);
-            }
-        }
-    }
-
-    /* ---------- Token buffers ---------- */
-    llama_token prompt_tokens[MAX_PROMPT_TOKENS];
-    char prompt_buf[MAX_PROMPT_BUF];
-    char input_buf[MAX_INPUT];
-    char response_buf[MAX_TURN_TEXT];
-    char knowledge_buf[MAX_KNOWLEDGE];
-
-    fprintf(stderr, "[moltar] Ready. Type your message (Ctrl-D or 'quit' to exit).\n");
-    fprintf(stderr, "[moltar] Memory: %s | RAG: %s | Session: %s | Threads: %d | Temp: %.1f\n\n",
-            use_memory ? "ON" : "OFF",
-            rag_cfg.enabled ? "ON" : "OFF",
-            session_path ? session_path : "none",
-            n_threads, temp);
-
-    /* ---------- Conversation loop ---------- */
-    while (1) {
-        /* Read user input */
-        fprintf(stdout, "\nYou: ");
+    char input[MAX_USER_BYTES + 1];
+    while (!prompt) {
+        fputs("\nYou: ", stdout);
         fflush(stdout);
-
-        int input_status = read_input(input_buf, sizeof(input_buf));
-        if (input_status == 0) {
-            fprintf(stdout, "\n");
-            break;  /* EOF */
-        }
-        if (input_status < 0) {
-            fprintf(stderr, "[moltar] ERROR: input must fit in %zu bytes and contain no NUL\n",
-                    sizeof(input_buf) - 1);
+        int status = read_input(input, sizeof(input));
+        if (!status) break;
+        if (status < 0) {
+            fprintf(stderr, "ERROR: expected UTF-8 up to %d bytes without NUL\n", MAX_USER_BYTES);
+            failed = 1;
             continue;
         }
-        if (!*input_buf) continue;
-        if (strcmp(input_buf, "quit") == 0 || strcmp(input_buf, "exit") == 0) break;
-
-        /* Special commands */
-        if (strcmp(input_buf, "/memory") == 0) {
-            fprintf(stdout, "Working memory: %d turns stored", n_turns);
-            if (use_memory)
-                fprintf(stdout, ", %u nodes in LCVDB graph\n", vdb.node_count);
-            else
-                fprintf(stdout, " (memory disabled)\n");
-            continue;
-        }
-        if (strcmp(input_buf, "/rag") == 0) {
-            rag_cfg.enabled = !rag_cfg.enabled;
-            if (rag_cfg.enabled && rag_cfg.n_chunks == 0) {
-                rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-            }
-            fprintf(stdout, "RAG: %s (%d chunks indexed)\n",
-                    rag_cfg.enabled ? "ON" : "OFF", rag_cfg.n_chunks);
-            continue;
-        }
-        if (strcmp(input_buf, "/rag status") == 0) {
-            fprintf(stdout, "RAG: %s\n", rag_cfg.enabled ? "ON" : "OFF");
-            fprintf(stdout, "  Index: %s (%d chunks)\n",
-                    rag_cfg.index_dir, rag_cfg.n_chunks);
-            fprintf(stdout, "  ColBERT: %s\n", rag_cfg.colbert_model);
-            fprintf(stdout, "  Top-K: %d\n", rag_cfg.top_k);
-            continue;
-        }
-        if (strcmp(input_buf, "/save") == 0) {
-            if (!use_memory) {
-                fprintf(stdout, "Working memory is disabled.\n");
-            } else if (!session_path) {
-                fprintf(stdout, "No session file configured. Use --session FILE\n");
-            } else if (session_save(session_path, &vdb, turns, n_turns) == 0) {
-                autosave = 1;
-                fprintf(stdout, "Session saved: %d turns -> %s\n", n_turns, session_path);
+        if (!*input) continue;
+        if (!strcmp(input, "quit") || !strcmp(input, "exit")) break;
+        if (!strcmp(input, "/memory")) {
+            printf("Working memory: %u turns stored (%s)\n", memory.db.node_count,
+                   chat.memory ? "enabled" : "disabled");
+        } else if (!strcmp(input, "/rag") || !strcmp(input, "/rag status")) {
+            if (!strcmp(input, "/rag")) rag.enabled = !rag.enabled;
+            rag.n_chunks = rag_load_manifest(&rag);
+            printf("RAG: %s\n  Index: %s (%d chunks)\n  ColBERT: %s\n  Top-K: %d\n",
+                   !rag.enabled ? "OFF" : rag.n_chunks < 0 || rag.failed ? "FAILED" :
+                   rag.n_chunks == 0 ? "EMPTY" : "ON", rag.index_dir,
+                   rag.n_chunks < 0 ? 0 : rag.n_chunks, rag.colbert_model, rag.top_k);
+        } else if (!strcmp(input, "/save") || !strcmp(input, "/load")) {
+            int save = !strcmp(input, "/save");
+            int result = save ? session_save(&memory) : session_load(&memory);
+            if (result) {
+                fprintf(stderr, "ERROR: %s: %s\n", input, !memory.path ? "no session configured" :
+                        result == SESSION_CONFLICT ? "session changed on disk" : "session I/O failed");
+                failed = 1;
             } else {
-                fprintf(stdout, "ERROR: failed to save session to %s\n", session_path);
+                printf("Session %s: %u turns, %s\n", save ? "saved" : "loaded", memory.db.node_count, path);
             }
-            continue;
-        }
-        if (strcmp(input_buf, "/load") == 0) {
-            if (!use_memory) {
-                fprintf(stdout, "Working memory is disabled.\n");
-            } else if (!session_path) {
-                fprintf(stdout, "No session file configured. Use --session FILE\n");
+        } else if (!strncmp(input, "/ingest ", 8) || !strncmp(input, "/learn ", 7)) {
+            int file = input[1] == 'i';
+            if (learn(&rag, input + (file ? 8 : 7), file) ||
+                (rag.n_chunks = rag_load_manifest(&rag)) <= 0) {
+                fprintf(stderr, "ERROR: ingestion failed\n");
+                failed = 1;
             } else {
-                int result = session_load(session_path, &vdb, turns, &n_turns);
-                if (result == 0) {
-                    autosave = 1;
-                    fprintf(stdout, "Session loaded: %d turns from %s\n", n_turns, session_path);
-                } else {
-                    if (result == SESSION_INVALID) autosave = 0;
-                    fprintf(stdout, "ERROR: failed to load session from %s\n", session_path);
-                }
+                rag.enabled = 1;
+                rag.failed = 0;
+                printf("%s. Index now has %d chunks.\n", file ? "Ingestion complete" : "Learned", rag.n_chunks);
+                rag_prefetch_model(chat.model_path);
             }
-            continue;
-        }
-        if (strncmp(input_buf, "/ingest ", 8) == 0) {
-            const char *file_path = input_buf + 8;
-            while (*file_path == ' ') file_path++;
-            if (*file_path == '\0') {
-                fprintf(stdout, "Usage: /ingest <file_path>\n");
-                continue;
-            }
-            fprintf(stdout, "Ingesting %s...\n", file_path);
-            fflush(stdout);
-
-            int ret = rag_ingest(&rag_cfg, file_path);
-
-            if (ret == 0) {
-                /* Reload manifest to pick up new chunks */
-                rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-                fprintf(stdout, "Ingestion complete. Index now has %d chunks.\n",
-                        rag_cfg.n_chunks);
-                if (!rag_cfg.enabled) {
-                    rag_cfg.enabled = 1;
-                    fprintf(stdout, "RAG auto-enabled.\n");
-                }
-            } else {
-                fprintf(stdout, "ERROR: ingestion failed (ret=%d)\n", ret);
-            }
-
-            rag_prefetch_model(model_path);
-            continue;
-        }
-        if (strncmp(input_buf, "/learn ", 7) == 0) {
-            const char *text = input_buf + 7;
-            while (*text == ' ') text++;
-            if (*text == '\0') {
-                fprintf(stdout, "Usage: /learn <text to remember>\n");
-                continue;
-            }
-
-            /* Write text to a temp file, then ingest it */
-            char dir[PATH_MAX], learn_path[PATH_MAX + 16];
-            if (rag_temp_directory(dir) != 0) {
-                fprintf(stdout, "ERROR: cannot write temp file\n");
-                continue;
-            }
-            snprintf(learn_path, sizeof(learn_path), "%s/learn.txt", dir);
-            int ret = rag_write_text(learn_path, text);
-            if (ret == 0) ret = rag_ingest(&rag_cfg, learn_path);
-            unlink(learn_path);
-            rmdir(dir);
-
-            if (ret == 0) {
-                rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-                fprintf(stdout, "Learned. Index now has %d chunks.\n",
-                        rag_cfg.n_chunks);
-                if (!rag_cfg.enabled) {
-                    rag_cfg.enabled = 1;
-                    fprintf(stdout, "RAG auto-enabled.\n");
-                }
-            } else {
-                fprintf(stdout, "ERROR: learning failed (ret=%d)\n", ret);
-            }
-
-            rag_prefetch_model(model_path);
-            continue;
-        }
-
-        /* ---------- ColBERT knowledge retrieval ---------- */
-        knowledge_buf[0] = '\0';
-        if (rag_cfg.enabled) {
-            rag_retrieve(&rag_cfg, input_buf, knowledge_buf, MAX_KNOWLEDGE,
-                        model_path);
-        }
-
-        /* Build prompt with working memory + knowledge context */
-        int prompt_len = build_prompt(prompt_buf, sizeof(prompt_buf), input_buf,
-                                      knowledge_buf, use_memory ? &vdb : NULL, turns,
-                                      n_turns, no_think);
-        int n_gen = n_predict;
-        int n_tokens = tokenize_prompt(ctx, vocab, prompt_buf, prompt_len, prompt_tokens, &n_gen);
-        if (n_tokens == PROMPT_TOO_LONG) {
-            fprintf(stderr, "[moltar] ERROR: prompt too long; shorten the input or disable RAG\n");
-            continue;
-        }
-        if (n_tokens < 0) {
-            fprintf(stderr, "[moltar] ERROR: tokenization failed\n");
-            continue;
-        }
-
-        /* Clear KV cache for fresh generation */
-        llama_memory_clear(llama_get_memory(ctx), 1);
-
-        /* Process prompt */
-        struct llama_batch batch = llama_batch_get_one(prompt_tokens, n_tokens);
-        if (llama_decode(ctx, batch) != 0) {
-            fprintf(stderr, "[moltar] ERROR: failed to decode prompt\n");
-            continue;
-        }
-
-        /* Generate response */
-        fprintf(stdout, "Moltar: ");
-        fflush(stdout);
-
-        int response_len = 0;
-        int n_generated = 0;
-
-        for (int i = 0; i < n_gen; i++) {
-            /* Sample next token */
-            llama_token new_token = llama_sampler_sample(smpl, ctx, -1);
-
-            /* Check for end of generation */
-            if (llama_vocab_is_eog(vocab, new_token)) break;
-
-            /* Detokenize and print */
-            char piece[128];
-            int piece_len = llama_token_to_piece(vocab, new_token,
-                                                  piece, sizeof(piece) - 1, 0, 1);
-            if (piece_len > 0) {
-                piece[piece_len] = '\0';
-                fprintf(stdout, "%s", piece);
-                fflush(stdout);
-
-                /* Accumulate response text */
-                if (response_len + piece_len < MAX_TURN_TEXT - 1) {
-                    memcpy(response_buf + response_len, piece, piece_len);
-                    response_len += piece_len;
-                }
-            }
-
-            n_generated++;
-
-            /* Decode the new token */
-            batch = llama_batch_get_one(&new_token, 1);
-            if (llama_decode(ctx, batch) != 0) {
-                fprintf(stderr, "\n[moltar] ERROR: decode failed at token %d\n", i);
-                break;
-            }
-        }
-
-        response_buf[response_len] = '\0';
-        fprintf(stdout, "\n");
-
-        /* ---------- Store in working memory ---------- */
-        if (use_memory && n_turns < MAX_TURNS) {
-            /* Extract hidden state from the last generated token */
-            float *embd = llama_get_embeddings_ith(ctx, -1);
-
-            if (embd) {
-                /* Project 2048D float -> 48D int8 */
-                int8_t vec48[48];
-                moltar_proj_apply(&proj, embd, vec48);
-
-                if (session_add_turn(&vdb, turns, &n_turns, vec48, input_buf, response_buf) == 0)
-                    fprintf(stderr, "[moltar] Turn %d stored (%d tokens, %d generated)\n",
-                            n_turns, n_tokens, n_generated);
-            } else {
-                fprintf(stderr, "[moltar] WARN: could not extract embeddings\n");
-            }
-        }
-    }
-
-    /* ---------- Cleanup ---------- */
-    fprintf(stderr, "\n[moltar] Session: %d turns\n", n_turns);
-
-    /* Auto-save session on exit */
-    if (session_path && use_memory && autosave && n_turns > 0) {
-        if (session_save(session_path, &vdb, turns, n_turns) == 0) {
-            fprintf(stderr, "[moltar] Session saved: %d turns -> %s\n",
-                    n_turns, session_path);
         } else {
-            fprintf(stderr, "[moltar] WARN: failed to save session to %s\n",
-                    session_path);
+            chat_reply reply;
+            int error = chat_turn(&chat, input, &reply, stdout);
+            if (error) {
+                fprintf(stderr, "\n[moltar] ERROR: %s; turn not stored\n", chat_error(error));
+                failed = 1;
+                continue;
+            }
+            fprintf(stderr, "[moltar] Turn %u %s (%d tokens, %d generated, %s); passages=%d; history=",
+                    memory.db.node_count, chat.memory ? "stored" : "memory disabled", reply.prompt_tokens,
+                    reply.generated, reply.stopped ? "stop" : "length", reply.passages);
+            for (int i = 0; i < reply.history_count; ++i)
+                fprintf(stderr, "%s%d", i ? "," : "", reply.history[i]);
+            if (reply.passages) {
+                fputs("; chunks=", stderr);
+                for (int i = 0; i < reply.passages; ++i)
+                    fprintf(stderr, "%s%d", i ? "," : "", reply.passage_ids[i]);
+            }
+            fputc('\n', stderr);
         }
     }
-
-    llama_sampler_free(smpl);
-    llama_free(ctx);
-    llama_model_free(model);
-    llama_backend_free();
-
-    if (use_memory) {
-        free(topo_buf);
-        free(vec_buf);
-    }
-
-    return 0;
+    fprintf(stderr, "\n[moltar] Session: %u turns\n", memory.db.node_count);
+    if (session_finish(&memory)) failed = 1;
+    chat_close(&chat);
+    return failed || ferror(stdin);
 }

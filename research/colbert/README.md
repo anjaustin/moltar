@@ -1,109 +1,60 @@
-# ColBERT RAG Pipeline
+# ColBERT retrieval
 
-On-device retrieval-augmented generation for the Motorola Moto G Power 5G (2023). Uses ColBERT late-interaction embeddings for retrieval and LFM2 for generation.
+Moltar embeds the current question and scores each stored passage. The agent and server use up to five ranked passages that fit the generation budget. Both enable retrieval on startup with a populated index and after successful ingestion. With retrieval enabled, a missing or incompatible index, unavailable encoder, failed search or incomplete result list stops the turn. `--no-rag` skips startup detection. `--rag` requires an index from the first turn.
 
-## How It Works
+## Host
 
-1. **Ingest**: Chunk documents and store raw 128D token embeddings from LFM2-ColBERT-350M. Each file is appended to the index only after all its chunks have valid embeddings.
-2. **Query**: Embed query tokens, run MaxSim scoring against all document chunks, retrieve top-k
-3. **Generate**: Inject retrieved context into prompt, generate answer with LFM2-1.2B
-
-## Historical Performance (on device)
-
-| Step | Time |
-|------|------|
-| Embed query (8-15 tokens) | ~66 ms |
-| MaxSim search (10 chunks) | ~15 ms |
-| LLM generate (short answer) | ~1-2 s |
-| **Total** | **~2 s** |
-
-## Models
-
-| Model | File | Size | Purpose |
-|-------|------|------|---------|
-| LFM2-ColBERT-350M | `LFM2-ColBERT-350M-Q4_0.gguf` | 209 MB | Embedding (128D per token) |
-| LFM2-1.2B | `LFM2-1.2B-Q4_0.gguf` | 661 MB | Generation (~21 tok/s) |
-
-Models run sequentially (not enough RAM for both + KV cache simultaneously).
-
-## Files
-
-| File | Description |
-|------|-------------|
-| `colbert.h` | Index structs: 128D int8 token embeddings, document entries, MaxSim API |
-| `colbert.c` | C implementation: init, quantize f32->i8, add_doc, search with top-k heap |
-| `maxsim_neon.S` | NEON assembly: `colbert_dot_i8` (128D SDOT), `colbert_maxsim_i8` (full MaxSim) |
-| `test_colbert.c` | Correctness and capacity tests plus benchmark |
-| `moltar_rag.c` | Search binary: parses raw embedding files, runs MaxSim, outputs ranked results |
-| `moltar_rag.sh` | Shell orchestrator: `ingest`, `query`, `demo` commands |
-| `knowledge/moltar.txt` | Sample knowledge base about the Moltar project |
-| `Makefile` | Native or Android builds of `test_colbert` and `moltar_rag` |
-
-## Build
+Follow the [build instructions and checkpoint links](../../README.md#host). Run from the repository root. Use a new directory for the first import; repeating ingestion appends documents.
 
 ```bash
-make test                     # Native tests on macOS or Linux
-make TARGET=android           # Android NDK build for arm64-v8a
-adb push build/android/test_colbert build/android/moltar_rag moltar_rag.sh /data/local/tmp/
+R=research/colbert/moltar_rag_native
+C="$PWD/data/LFM2-ColBERT-350M-Q4_0.gguf"
+index=$(mktemp -d)
+for source in research/colbert/knowledge/*.txt; do
+    "$R" ingest "$source" "$index" native "$C" || exit 1
+done
+printf '%s\n' 'What does ADB stand for?' > "$index/question.txt"
+"$R" query "$index/question.txt" "$index" native "$C" 5
+research/memory/moltar-agent data/LFM2-350M-Q4_0.gguf --rag --rag-index "$index"
 ```
 
-## Usage
+The five knowledge files are a frozen test corpus. Several passages describe earlier experiments, models and device configurations. Use [current measurements](../../PERFORMANCE.md) for performance claims.
 
-### Run Tests
+`ingest` prints `id|stored_token_count|text_bytes`. `query` prints `rank|score|id` in descending order, with lower IDs first on ties. IDs start at zero. Scores are summed cosine MaxSim in millionths. The search time on stderr excludes query encoding and process startup. Set `MOLTAR_VERBOSE=1` for backend logs and `LLAMA_ARG_N_GPU_LAYERS=0` to request CPU encoding on the linked build.
+
+## Android
+
+After the [Android quick start](../../README.md#android), use the same `MOLTAR_DEVICE_DIR`. This example assumes a new index:
 
 ```bash
-adb shell "su -c 'taskset c0 /data/local/tmp/test_colbert'"
+ADB=./tools/android/adb
+"$ADB" push research/colbert/knowledge "$MOLTAR_DEVICE_DIR/rag_knowledge"
+"$ADB" shell "cd '$MOLTAR_DEVICE_DIR' && MOLTAR_RAG_BASE='$MOLTAR_DEVICE_DIR' \
+    sh moltar_rag.sh ingest rag_knowledge"
+./run_lfm_mt6855v.sh chat --prompt 'What does ADB stand for?'
 ```
 
-The tests cover dot products, MaxSim, quantization, search ranking, and caller-provided capacities.
+`moltar_rag.sh query` sends a single literal question to the deployed agent with `--rag --no-memory`. On standalone installations without the agent it falls back to upstream `llama-cli` with a 4,096-token context. A directory import commits each `.txt` file separately. When switching between the demo, CLI and server, point all three at the same base and use its `rag_index/` directory.
 
-### Full RAG Demo
+## Encoding and storage
 
-```bash
-# Requires models + llama-cli + libs already on device at /data/local/tmp/
-adb shell "su -c 'sh /data/local/tmp/moltar_rag.sh demo'"
-```
+- The linked executable loads the model once per invocation, reuses its context across chunks and clears model memory between sequences. The parent chat process keeps the generation model loaded. Configure paths using `MOLTAR_RAG_BASE`, `--rag-index` and `TMPDIR`. The runtime prefers `moltar_rag_native` when present.
+- `make -C research/colbert all` also builds `moltar_rag`, which calls upstream executables. Replace `native` in the command arguments with the path to `llama-embedding`, with `llama-tokenize` beside it. Build both targets from the pinned submodule. This version uses a per-request workspace and disables line splitting with a separator absent from the text.
+- The [model-card protocol](https://huggingface.co/LiquidAI/LFM2-ColBERT-350M-GGUF/blob/fb69df0f183f45d48f8775bd4170e9f0522c9f6e/README.md) uses `[Q] ` and `[D] ` prefixes. Queries use the first 32 tokens, padded with `<|im_end|>` if shorter. Documents retain at most 512 input tokens, then filter token IDs for standalone ASCII punctuation. Internal newlines belong to a single sequence.
+- Input files must be nonempty UTF-8 regular files without NUL, at most 256 KiB each. The chunker uses paragraphs, a 1,600-byte ceiling and UTF-8 boundaries. It splits again when tokenization exceeds 512 tokens. The directory holds at most 4,096 pairs. The `query` command accepts up to 4,096 input bytes.
+- Each `chunk_N.emb` starts with a 24-byte little-endian header: `MCB1`, `uint32` row count, `uint64` model fingerprint and `uint64` fingerprint of the paired text and vector bytes. Each row is 128 signed bytes. `MCB1` identifies this preprocessing and scoring format. The fingerprints check accidental mismatches; verify a downloaded GGUF with SHA-256 separately.
+- `colbert_cosine_maxsim` normalizes each quantized row before the maximum, removing the different per-row quantization scales. A zero vector contributes zero similarity. Both disk and in-memory search use this scorer. `colbert_maxsim_i8` remains a raw integer primitive for callers with common scales.
 
-### Ingest a Knowledge Base
+## Migration and recovery
 
-```bash
-# Push knowledge base to device
-adb push knowledge/moltar.txt /data/local/tmp/rag_knowledge/moltar.txt
+1. Stop writers. Keep a copy of the complete old index, including the manifest, text, embeddings and any `.ingest-*` staging directories. Never infer the committed count from the largest filename.
+2. Prefer reimporting the original documents into a new empty directory. If only `chunk_N.txt` survives, review the files first. Import each confirmed passage once in numeric ID order. A file left by an interrupted publication may be uncommitted. Treat any missing source as a gap to resolve before switching.
+3. Compare the new manifest and text with your reviewed sources. Run known questions and inspect the returned `chunk_N.txt` files. Switch `--rag-index` only after validation. Retain the old directory for rollback.
 
-# Ingest (chunks text, embeds, builds index)
-adb shell "su -c 'sh /data/local/tmp/moltar_rag.sh ingest /data/local/tmp/rag_knowledge/moltar.txt'"
-```
+Writers hold `.ingest.lock`, validate a contiguous set of complete pairs and verify every existing embedding against the model and text. Each file is staged privately and published without replacing occupied chunk paths. The manifest is renamed last. A failed publication rolls back its own links. An interruption after some links become visible can leave orphans: normal queries and writes then fail until recovery. An abandoned private staging directory alone does not change the committed set.
 
-### Query
+The low-level `moltar_rag search QUERY.emb INDEX COUNT K` diagnostic accepts raw float query rows and can read older float documents. Its caller supplies the count and assumes responsibility for model compatibility. Normal `query` and `ingest` reject old embeddings. Re-encode them to recover multiline context.
 
-```bash
-adb shell "su -c 'sh /data/local/tmp/moltar_rag.sh query \"How fast is LLM inference?\"'"
-```
+## Verification
 
-## ColBERT Scoring
-
-ColBERT uses **late interaction** — per-token embeddings instead of a single vector per document.
-
-**MaxSim**:
-```
-score(Q, D) = sum over query tokens q of: max over document tokens d of: dot(q, d)
-```
-
-Each query token finds its best-matching document token, then scores are summed. This captures fine-grained token-level semantic matching that single-vector models miss.
-
-**Quantization**: float32 embeddings from `llama-embedding --embd-output-format raw` are quantized to int8 via per-vector max-abs scaling. This preserves relative ordering for ranking while enabling integer NEON dot products.
-
-## Dependencies
-
-- `llama-embedding` — for embedding queries and documents (from `research/llama.cpp/`)
-- `llama-cli` — for text generation (from `research/llama.cpp/`)
-- Shared libraries: `libggml-base.so`, `libggml-cpu.so`, `libggml.so`, `libllama.so`, `libmtmd.so`
-- All must be at `/data/local/tmp/` on device
-
-## Known Limitations
-
-- **Sequential model loading**: Can't run embedding + generation simultaneously
-- **Index limits**: Up to 4,096 chunks per index and 256 KiB of text per input file. New chunks have at most 512 document tokens; queries score the first 32 tokens. A capacity or embedding failure leaves the previous index available for search.
-- **Brute-force search**: MaxSim scans all requested chunks. It holds one chunk's embeddings in memory at a time.
-- **`llama-cli` output parsing**: Conversation mode is default; uses `--single-turn` + `--no-display-prompt` with banner filtering
-- **Android shell**: Device uses mksh/toybox, no bash-isms. Script avoids arrays, `[[ ]]`, process substitution
+`make -C research/colbert test` includes synthetic ranking, quantization, capacity and publication fault tests. The [real-model suite](../../README.md#real-model-tests) reports 20 exploratory and 32 prespecified questions separately, eight questions on a separate corpus, and four swapped-room probes. These are passage rankings. See [performance](../../PERFORMANCE.md) for limitations and answer-level checks.

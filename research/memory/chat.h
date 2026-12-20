@@ -1,0 +1,38 @@
+#ifndef MOLTAR_CHAT_H
+#define MOLTAR_CHAT_H
+
+#include "llama.h"
+#include "recall.h"
+#include "rag_client.h"
+
+#define MAX_RESPONSE 512
+#define DEFAULT_TEMPERATURE 0.0f
+
+typedef struct {
+    const char *model_path;
+    struct llama_model *model;
+    struct llama_context *ctx;
+    struct llama_sampler *sampler;
+    const struct llama_vocab *vocab;
+    session_t *memory;
+    rag_config_t *rag;
+    int limit, predict, no_think;
+    llama_token *tokens;
+} chat_t;
+
+typedef struct {
+    char text[MAX_ANSWER_BYTES + 1];
+    int history[MAX_HISTORY], history_count, passages, prompt_tokens, generated, stopped;
+    int passage_ids[RAG_TOP_K];
+} chat_reply;
+
+/* Malformed command-line numbers return -1, outside all supported ranges. */
+int chat_integer(const char *arg);
+float chat_real(const char *arg);
+int chat_init(chat_t *chat, int context, int threads, float temp, int top_k, float top_p);
+void chat_close(chat_t *chat);
+/* Return zero only for a complete turn, otherwise an HTTP error code. */
+int chat_turn(chat_t *chat, const char *input, chat_reply *out, FILE *stream);
+const char *chat_error(int status);
+
+#endif

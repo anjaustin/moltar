@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include "utf8.h"
 
 typedef struct {
     const char *name;
@@ -15,19 +16,6 @@ typedef struct {
 
 static void json_space(const char **at) {
     *at += strspn(*at, " \t\r\n");
-}
-
-/* Return the byte length of a UTF-8 character, or zero for invalid UTF-8. */
-static size_t json_utf8_length(const unsigned char *p) {
-    unsigned char first = *p;
-    if (first < 0x80) return 1;
-    if (first < 0xc2 || first > 0xf4) return 0;
-    size_t len = first < 0xe0 ? 2 : first < 0xf0 ? 3 : 4;
-    for (size_t i = 1; i < len; i++)
-        if ((p[i] & 0xc0) != 0x80) return 0;
-    if ((first == 0xe0 && p[1] < 0xa0) || (first == 0xed && p[1] >= 0xa0) ||
-        (first == 0xf0 && p[1] < 0x90) || (first == 0xf4 && p[1] >= 0x90)) return 0;
-    return len;
 }
 
 static int json_hex4(const char **at, uint32_t *value) {
@@ -69,7 +57,7 @@ static int json_read_string(const char **at, char *out, size_t capacity) {
         const char *bytes = p;
         if ((unsigned char)*p < 0x20) return 400;
         if (*p != '\\') {
-            len = json_utf8_length((const unsigned char *)p);
+            len = utf8_length((const unsigned char *)p);
             if (!len) return 400;
             p += len;
         } else {
@@ -154,7 +142,7 @@ static int api_json_read(const char *p, api_json_field *fields, size_t count) {
 static void api_json_escape(const char *src, char *dst) {
     const unsigned char *p = (const unsigned char *)src;
     while (*p) {
-        size_t len = json_utf8_length(p);
+        size_t len = utf8_length(p);
         if (!len) {
             memcpy(dst, "\\ufffd", 6);
             dst += 6;
