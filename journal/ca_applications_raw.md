@@ -1,0 +1,11 @@
+# Where could a switching grid do useful work?
+
+**20 December 2026 · Application brief · [Lincoln Manifold Method](https://github.com/anjaustin/lmm)**
+
+A useful test begins at a connector. Suppose a row of contacts fires. A technician wants the addresses of the active contacts, a camera wants to keep an edge, a controller wants to know whether enough contacts agree, and a musician wants several coincident triggers to make one sound. The same collision could ruin the vote and produce exactly the desired musical event. Can the choice between those behaviors live in the signals at the connector?
+
+There are other natural inputs. A delay can stand for a sample. A single clock edge can present an entire binary image. A test fixture can present controlled inputs and observe one wire whose identity is unknown. A stream of repeated events can advance a counter, spread work between two destinations, divide a beat, or open a gate occasionally. A trace of a switch network can also be a test pattern for another computer. Which outputs can an instrument read directly? Which need a processor to reconstruct them?
+
+Three uncertainties matter. First, useful machines usually have to work twice. What will the next input encounter after the last pulse has left? Second, if the lesson was wrong, writing it permanently can make every subsequent answer worse. What should be checked before the write, and can the machine decline a decision? Third, a CPU can count bits, select a median, or decode a small fixture with very little machinery. What does the grid actually contribute once the input schedule, intermediate copies, clock, readout and clean-up are charged to the design?
+
+For the Moto, a particularly useful target would take two ticks, consume an ordinary binary pattern, and leave its answer in a channel the [existing encoding](../research/ca_routing/paired.py) already exposes. For longer computations, the [open grid](../research/ca_routing/fabric.py), the [wired learner](../research/ca_routing/identify.py) and the [GPU feedback experiment](ca_physical_synth.md) have different capabilities. Keep those distinctions visible. Use the published experiments unchanged, work offline and include cases where the simplest alternative wins.
