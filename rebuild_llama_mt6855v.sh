@@ -1,7 +1,7 @@
 #!/bin/bash
 # rebuild_llama_mt6855v.sh - Rebuild llama.cpp with MT6855V DOTPROD Optimization
 #
-# Builds llama-bench, llama-cli and llama-embedding for Android arm64-v8a
+# Builds Moltar and the llama.cpp tools for Android arm64-v8a
 # with armv8.2-a+dotprod+fp16 (SDOT instructions for Q4_0 GEMV)
 #
 # Requirements:
@@ -37,6 +37,10 @@ if [ ! -f "$TOOLCHAIN_FILE" ]; then
 fi
 
 BUILD_DIR="${LLAMA_BUILD_DIR:-${LLAMA_DIR}/build-android}"
+mkdir -p "$BUILD_DIR"
+BUILD_DIR="$(cd "$BUILD_DIR" && pwd)"
+NDK="$(cd "$NDK" && pwd)"
+TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake"
 CMAKE="${CMAKE:-cmake}"
 JOBS="${JOBS:-$(getconf _NPROCESSORS_ONLN)}"
 case "$(uname -s)" in
@@ -66,6 +70,7 @@ echo "Configuring CMake..."
     -DANDROID_ABI=arm64-v8a \
     -DANDROID_PLATFORM=android-33 \
     -DANDROID_STL=c++_shared \
+    -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_BUILD_TYPE=Release \
     -DGGML_NATIVE=OFF \
     -DGGML_CPU_ARM_ARCH="$ARM_ARCH" \
@@ -76,14 +81,18 @@ echo "Configuring CMake..."
 echo ""
 echo "Building ($JOBS threads)..."
 "$CMAKE" --build "$BUILD_DIR" --config Release --parallel "$JOBS" \
-    --target llama-bench llama-cli llama-embedding
+    --target llama-bench llama-cli llama-embedding llama-tokenize
 cp "$NDK/toolchains/llvm/prebuilt/$NDK_HOST/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" \
    "$BUILD_DIR/bin/"
+
+options=(TARGET=android ANDROID_NDK="$NDK" OUT="$BUILD_DIR/bin" LLAMA_LIB_DIR="$BUILD_DIR/bin")
+make -C "$SCRIPT_DIR/research/colbert" "${options[@]}" native
+make -C "$SCRIPT_DIR/research/memory" "${options[@]}" agent server
 
 echo ""
 echo "Build complete!"
 echo ""
 echo "Binaries:"
-ls -lh "$BUILD_DIR/bin/llama-bench" "$BUILD_DIR/bin/llama-cli" "$BUILD_DIR/bin/llama-embedding"
+ls -lh "$BUILD_DIR/bin/"{moltar-agent,moltar-server,moltar_rag_native,llama-bench,llama-cli,llama-embedding,llama-tokenize}
 echo ""
 echo "Next: ./deploy_to_device.sh"

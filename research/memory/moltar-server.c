@@ -2,8 +2,8 @@
  * Moltar Server — HTTP API for Three-Layer Memory Agent
  * ==========================================================================
  * Thread-per-connection HTTP server embedding the full moltar-agent:
- *   - LFM2-1.2B inference via libllama.so
- *   - LCVDB working memory (semantic turn recall)
+ *   - LFM2 inference via libllama.so
+ *   - LCVDB working memory (question-dependent lexical recall)
  *   - ColBERT RAG knowledge retrieval (via subprocess)
  *   - Session persistence (save/load LCVDB + turns)
  *
@@ -44,41 +44,19 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#include "llama.h"
-#include "ggml-backend.h"
-
-#include "project.h"
-#include "rag_client.h"
+#include "chat.h"
 #include "api_json.h"
-#include "session.h"
-
-/* ---------- Agent Configuration (same as moltar-agent.c) ---------- */
-
-#undef  MAX_INPUT
-#define MAX_INPUT       4096     /* larger for HTTP payloads */
-#define MAX_RESPONSE    512
-#define MAX_KNOWLEDGE   4096
-#define PROJ_SEED       0x4D4F4C54
 
 /* ---------- HTTP Configuration ---------- */
 
 #define DEFAULT_PORT    8080
-#define DEFAULT_INGEST_ROOT RAG_BASE "/ingest"
 #define HTTP_BUF_SIZE   65536
 #define MAX_HEADERS     64
 
 /* ---------- Turn storage ---------- */
 
-static turn_t     turns[MAX_TURNS];
-static int        n_turns = 0;
-
-/* ---------- LCVDB working memory ---------- */
-
-static lcvdb_t    vdb __attribute__((aligned(64)));
-static void      *topo_buf;
-static void      *vec_buf;
-
-static moltar_proj_t proj;
+static session_t memory;
+static chat_t chat;
 
 /* ---------- RAG Configuration ---------- */
 
@@ -173,73 +151,6 @@ static int request_is_authorized(const char *authorization) {
     return mismatch == 0;
 }
 
-/* ---------- Global LLM state ---------- */
-
-static struct llama_model   *g_model;
-static struct llama_context *g_ctx;
-static struct llama_sampler *g_smpl;
-static const struct llama_vocab *g_vocab;
-static llama_token           g_prompt_tokens[MAX_PROMPT_TOKENS];
-static char                  g_prompt_buf[MAX_PROMPT_BUF];
-static int                   g_n_embd;
-static int                   g_use_memory = 1;
-static const char           *g_model_path;
-static const char           *g_session_path;
-static int                   g_autosave = 1;
-static int                   g_n_predict = MAX_RESPONSE;
-
-/* ---------- Chat turn (core logic) ---------- */
-
-static int do_chat(const char *user_input, char *response_out, int response_max) {
-    char knowledge_buf[MAX_KNOWLEDGE];
-    knowledge_buf[0] = '\0';
-
-    if (rag_cfg.enabled)
-        rag_retrieve(&rag_cfg, user_input, knowledge_buf, MAX_KNOWLEDGE, g_model_path);
-
-    int prompt_len = build_prompt(g_prompt_buf, MAX_PROMPT_BUF, user_input, knowledge_buf,
-                                  g_use_memory ? &vdb : NULL, turns, n_turns, 0);
-    int n_predict = g_n_predict;
-    int n_tokens = tokenize_prompt(g_ctx, g_vocab, g_prompt_buf, prompt_len,
-                                   g_prompt_tokens, &n_predict);
-    if (n_tokens < 0) return n_tokens;
-
-    llama_memory_clear(llama_get_memory(g_ctx), 1);
-
-    struct llama_batch batch = llama_batch_get_one(g_prompt_tokens, n_tokens);
-    if (llama_decode(g_ctx, batch) != 0) return -1;
-
-    int response_len = 0;
-    for (int i = 0; i < n_predict; i++) {
-        llama_token new_token = llama_sampler_sample(g_smpl, g_ctx, -1);
-        if (llama_vocab_is_eog(g_vocab, new_token)) break;
-
-        char piece[128];
-        int piece_len = llama_token_to_piece(g_vocab, new_token, piece, sizeof(piece) - 1, 0, 1);
-        if (piece_len > 0 && piece_len < (int)sizeof(piece) &&
-            piece_len < response_max - response_len) {
-            memcpy(response_out + response_len, piece, piece_len);
-            response_len += piece_len;
-        }
-
-        batch = llama_batch_get_one(&new_token, 1);
-        if (llama_decode(g_ctx, batch) != 0) break;
-    }
-    response_out[response_len] = '\0';
-
-    /* Store in working memory */
-    if (g_use_memory && n_turns < MAX_TURNS) {
-        float *embd = llama_get_embeddings_ith(g_ctx, -1);
-        if (embd) {
-            int8_t vec48[48];
-            moltar_proj_apply(&proj, embd, vec48);
-            (void)session_add_turn(&vdb, turns, &n_turns, vec48, user_input, response_out);
-        }
-    }
-
-    return n_turns;
-}
-
 /* ---------- Embedded Web UI ---------- */
 
 static const char *WEB_UI =
@@ -284,7 +195,7 @@ static const char *WEB_UI =
 "  const data=await r.json();if(!r.ok)throw new Error(data.error||r.statusText);return data;\n"
 "}\n"
 "function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}\n"
-"async function refreshStatus(){try{const s=await api('/api/status');status.textContent='Turns: '+s.turns+' | RAG: '+(s.rag?'ON ('+s.rag_chunks+')':'OFF');}catch(e){status.textContent=e.message;}}\n"
+"async function refreshStatus(){try{const s=await api('/api/status');status.textContent='Turns: '+s.turns+' | RAG: '+s.rag_status;}catch(e){status.textContent=e.message;}}\n"
 "async function send(){\n"
 "  const text=input.value.trim();if(!text)return;\n"
 "  input.value='';btn.disabled=true;\n"
@@ -295,7 +206,7 @@ static const char *WEB_UI =
 "    thinking.remove();\n"
 "    addMsg(j.response,'bot');\n"
 "    refreshStatus();\n"
-"  }catch(e){thinking.textContent='Error: '+e.message;}\n"
+"  }catch(e){thinking.textContent='Error: '+e.message;refreshStatus();}\n"
 "  btn.disabled=false;input.focus();\n"
 "}\n"
 "btn.onclick=send;\n"
@@ -325,6 +236,7 @@ static void http_respond(int fd, int code, const char *content_type,
         (code == 403) ? "Forbidden" :
         (code == 404) ? "Not Found" :
         (code == 408) ? "Request Timeout" :
+        (code == 409) ? "Conflict" :
         (code == 413) ? "Payload Too Large" :
         (code == 500) ? "Internal Server Error" :
         (code == 503) ? "Service Unavailable" : "Error";
@@ -361,25 +273,38 @@ static void http_body_error(int fd, int code) {
                                     "{\"error\":\"invalid JSON body\"}");
 }
 
+/* IDs are bounded by MAX_TURNS and COLBERT_MAX_DOCS. Leave room for
+ * an arbitrary int, the comma and the terminating NUL per element. */
+static void json_ids(char *dst, const int *ids, int count) {
+    *dst = 0;
+    for (int i = 0; i < count; ++i) {
+        snprintf(dst, 13, "%s%d", i ? "," : "", ids[i]);
+        dst += strlen(dst);
+    }
+}
+
 static void handle_request(int client_fd, const char *method, const char *path,
                            const char *body) {
-    char json_buf[MAX_TURN_TEXT * 6 + 128];
+    char json_buf[512];
 
     /* GET /api/status */
     if (strcmp(method, "GET") == 0 && strcmp(path, "/api/status") == 0) {
         rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
         snprintf(json_buf, sizeof(json_buf),
-            "{\"turns\":%d,\"rag_chunks\":%d,\"rag\":%s,\"memory\":%s}",
-            n_turns, rag_cfg.n_chunks,
+            "{\"turns\":%u,\"rag_chunks\":%d,\"rag\":%s,\"memory\":%s,"
+            "\"dirty\":%s,\"rag_status\":\"%s\"}",
+            memory.db.node_count, rag_cfg.n_chunks < 0 ? 0 : rag_cfg.n_chunks,
             rag_cfg.enabled ? "true" : "false",
-            g_use_memory ? "true" : "false");
+            chat.memory ? "true" : "false", memory.dirty ? "true" : "false",
+            !rag_cfg.enabled ? "disabled" : rag_cfg.n_chunks < 0 || rag_cfg.failed ? "failed" :
+            !rag_cfg.n_chunks ? "empty" : "enabled");
         http_json(client_fd, 200, json_buf);
         return;
     }
 
     /* POST /api/chat */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/chat") == 0) {
-        char message[MAX_INPUT];
+        char message[MAX_USER_BYTES + 1];
         api_json_field field = {.name = "message", .text = message, .capacity = sizeof(message)};
         int error = api_json_read(body, &field, 1);
         if (error || !field.present || !*message) {
@@ -387,23 +312,31 @@ static void handle_request(int client_fd, const char *method, const char *path,
             return;
         }
 
-        char response[MAX_TURN_TEXT];
-        char escaped[MAX_TURN_TEXT * 6];
-        int turn = do_chat(message, response, sizeof(response));
-
-        if (turn == PROMPT_TOO_LONG) {
-            http_json(client_fd, 413, "{\"error\":\"prompt too long; shorten the input or disable RAG\"}");
+        chat_reply reply;
+        char *json = malloc(6 * MAX_ANSWER_BYTES + 512);
+        if (!json) {
+            http_json(client_fd, 503, "{\"error\":\"out of memory\"}");
             return;
         }
-        if (turn < 0) {
-            http_json(client_fd, 500, "{\"error\":\"inference failed\"}");
-            return;
+        int rc = chat_turn(&chat, message, &reply, NULL);
+        if (rc) {
+            snprintf(json, 512, "{\"error\":\"%s\",\"stored\":false}", chat_error(rc));
+        } else {
+            char chunks[13 * RAG_TOP_K], history[13 * MAX_HISTORY];
+            json_ids(chunks, reply.passage_ids, reply.passages);
+            json_ids(history, reply.history, reply.history_count);
+            int start = snprintf(json, 512,
+                "{\"turn\":%u,\"stored\":%s,\"finish_reason\":\"%s\","
+                "\"passages\":%d,\"history_turns\":%d,\"prompt_tokens\":%d,"
+                "\"passage_ids\":[%s],\"history_ids\":[%s],\"response\":\"",
+                memory.db.node_count, chat.memory ? "true" : "false",
+                reply.stopped ? "stop" : "length", reply.passages, reply.history_count,
+                reply.prompt_tokens, chunks, history);
+            api_json_escape(reply.text, json + start);
+            strcat(json + start, "\"}");
         }
-
-        api_json_escape(response, escaped);
-        snprintf(json_buf, sizeof(json_buf),
-            "{\"response\":\"%s\",\"turn\":%d}", escaped, turn);
-        http_json(client_fd, 200, json_buf);
+        http_json(client_fd, rc ? rc : 200, json);
+        free(json);
         return;
     }
 
@@ -416,18 +349,21 @@ static void handle_request(int client_fd, const char *method, const char *path,
             return;
         }
         rag_cfg.enabled = field.boolean;
-        if (rag_cfg.enabled && rag_cfg.n_chunks == 0)
-            rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
+        rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
+        if (rag_cfg.enabled && rag_cfg.n_chunks <= 0) {
+            http_json(client_fd, 503, "{\"error\":\"index empty or invalid\",\"rag\":true}");
+            return;
+        }
         snprintf(json_buf, sizeof(json_buf),
             "{\"rag\":%s,\"rag_chunks\":%d}",
-            rag_cfg.enabled ? "true" : "false", rag_cfg.n_chunks);
+            rag_cfg.enabled ? "true" : "false", rag_cfg.n_chunks < 0 ? 0 : rag_cfg.n_chunks);
         http_json(client_fd, 200, json_buf);
         return;
     }
 
     /* POST /api/ingest */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/ingest") == 0) {
-        char file_path[PATH_MAX], text_buf[MAX_INPUT];
+        char file_path[PATH_MAX], text_buf[MAX_USER_BYTES + 1];
         api_json_field fields[] = {
             {.name = "file", .text = file_path, .capacity = sizeof(file_path)},
             {.name = "text", .text = text_buf, .capacity = sizeof(text_buf)}
@@ -459,46 +395,37 @@ static void handle_request(int client_fd, const char *method, const char *path,
                       "{\"error\":\"ingest requires text or a regular file under the ingest root\"}");
             return;
         }
+        if (ok) ok = (rag_cfg.n_chunks = rag_load_manifest(&rag_cfg)) > 0;
         if (ok) {
-            rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
             rag_cfg.enabled = 1;
-            rag_prefetch_model(g_model_path);
+            rag_cfg.failed = 0;
+            rag_prefetch_model(chat.model_path);
         }
 
-        snprintf(json_buf, sizeof(json_buf),
-            "{\"success\":%s,\"chunks\":%d}",
-            ok ? "true" : "false", rag_cfg.n_chunks);
-        http_json(client_fd, ok ? 200 : 500, json_buf);
+        if (ok) {
+            snprintf(json_buf, sizeof(json_buf), "{\"success\":true,\"chunks\":%d}", rag_cfg.n_chunks);
+            http_json(client_fd, 200, json_buf);
+        } else {
+            http_json(client_fd, 500, "{\"success\":false,\"error\":\"ingestion failed; check index, model and input\"}");
+        }
         return;
     }
 
-    /* POST /api/save */
-    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/save") == 0) {
-        if (!g_use_memory || !g_session_path) {
+    /* POST /api/save or /api/load */
+    if (!strcmp(method, "POST") && (!strcmp(path, "/api/save") || !strcmp(path, "/api/load"))) {
+        if (!memory.path) {
             http_json(client_fd, 400, "{\"error\":\"working memory and a session file are required\"}");
             return;
         }
-        int ok = session_save(g_session_path, &vdb, turns, n_turns) == 0;
-        if (ok) g_autosave = 1;
-        snprintf(json_buf, sizeof(json_buf),
-            "{\"success\":%s,\"turns\":%d}", ok ? "true" : "false", n_turns);
-        http_json(client_fd, 200, json_buf);
-        return;
-    }
-
-    /* POST /api/load */
-    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/load") == 0) {
-        if (!g_use_memory || !g_session_path) {
-            http_json(client_fd, 400, "{\"error\":\"working memory and a session file are required\"}");
-            return;
-        }
-        int result = session_load(g_session_path, &vdb, turns, &n_turns);
-        int ok = result == 0;
-        if (ok) g_autosave = 1;
-        else if (result == SESSION_INVALID) g_autosave = 0;
-        snprintf(json_buf, sizeof(json_buf),
-            "{\"success\":%s,\"turns\":%d}", ok ? "true" : "false", n_turns);
-        http_json(client_fd, 200, json_buf);
+        int result = !strcmp(path, "/api/save") ? session_save(&memory) : session_load(&memory);
+        int code = !result ? 200 : result == SESSION_CONFLICT ? 409 : result == SESSION_MISSING ? 404 : 500;
+        if (result)
+            snprintf(json_buf, sizeof(json_buf), "{\"success\":false,\"turns\":%u,\"error\":\"%s\"}",
+                     memory.db.node_count, result == SESSION_CONFLICT ? "session changed on disk" :
+                     result == SESSION_MISSING ? "session missing" : "session I/O or validation failed");
+        else
+            snprintf(json_buf, sizeof(json_buf), "{\"success\":true,\"turns\":%u}", memory.db.node_count);
+        http_json(client_fd, code, json_buf);
         return;
     }
 
@@ -697,53 +624,52 @@ int main(int argc, char **argv) {
             "  -p PORT      HTTP port (default: %d)\n"
             "  --host HOST  IPv4 bind address (default: 127.0.0.1)\n"
             "  --token T    API bearer token (or set MOLTAR_TOKEN)\n"
-            "  --ingest-root DIR  only ingest regular files under DIR (default: %s)\n"
-            "  --temp F     temperature (default: 0.4)\n"
-            "  --rag        enable ColBERT RAG\n"
+            "  --ingest-root DIR  only ingest regular files under DIR (default: %s/ingest)\n"
+            "  --rag-index DIR  knowledge index directory\n"
+            "  --temp F     temperature (default: 0, greedy)\n"
+            "  --top-k N    top-k sampling (default: 40)\n"
+            "  --top-p F    top-p sampling (default: 0.9)\n"
+            "  --rag        require retrieval even for an empty index\n"
+            "  --no-rag     skip automatic retrieval at startup\n"
             "  --session F  session file for persistence\n"
             "  --no-memory  disable working memory\n",
-            MAX_RESPONSE, DEFAULT_PORT, DEFAULT_INGEST_ROOT);
+            MAX_RESPONSE, DEFAULT_PORT, rag_base());
         return 1;
     }
 
-    g_model_path = argv[1];
+    chat = (chat_t){.model_path = argv[1], .memory = &memory, .rag = &rag_cfg, .predict = MAX_RESPONSE};
     int n_threads = 2, n_ctx = 3072, port = DEFAULT_PORT;
-    float temp = 0.4f;
+    float temp = DEFAULT_TEMPERATURE;
     int top_k = 40;
     float top_p = 0.9f;
-    g_session_path = NULL;
+    const char *session_path = NULL;
 
     const char *host = "127.0.0.1";
     const char *ingest_root = NULL;
     g_token = getenv("MOLTAR_TOKEN");
     if (!g_token) g_token = "";
 
-    rag_cfg.enabled = 0;
-    snprintf(rag_cfg.colbert_model, sizeof(rag_cfg.colbert_model), "%s", RAG_COLBERT);
-    snprintf(rag_cfg.embedding_bin, sizeof(rag_cfg.embedding_bin), "%s", RAG_EMBEDDING);
-    snprintf(rag_cfg.search_bin, sizeof(rag_cfg.search_bin), "%s", RAG_SEARCH);
-    snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", RAG_INDEX);
-    rag_cfg.top_k = RAG_TOP_K;
-    rag_cfg.n_chunks = 0;
+    if (rag_config_init(&rag_cfg)) return 1;
 
     for (int i = 2; i < argc; i++) {
-        if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) n_threads = atoi(argv[++i]);
-        else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) n_ctx = atoi(argv[++i]);
-        else if (strcmp(argv[i], "-n") == 0 && i + 1 < argc) g_n_predict = atoi(argv[++i]);
-        else if (strcmp(argv[i], "-p") == 0 && i + 1 < argc) port = atoi(argv[++i]);
+        if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) n_threads = chat_integer(argv[++i]);
+        else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) n_ctx = chat_integer(argv[++i]);
+        else if (strcmp(argv[i], "-n") == 0 && i + 1 < argc) chat.predict = chat_integer(argv[++i]);
+        else if (strcmp(argv[i], "-p") == 0 && i + 1 < argc) port = chat_integer(argv[++i]);
         else if (strcmp(argv[i], "--host") == 0 && i + 1 < argc)
             host = argv[++i];
         else if (strcmp(argv[i], "--token") == 0 && i + 1 < argc)
             g_token = argv[++i];
         else if (strcmp(argv[i], "--ingest-root") == 0 && i + 1 < argc)
             ingest_root = argv[++i];
-        else if (strcmp(argv[i], "--temp") == 0 && i + 1 < argc) temp = (float)atof(argv[++i]);
-        else if (strcmp(argv[i], "--top-k") == 0 && i + 1 < argc) top_k = atoi(argv[++i]);
-        else if (strcmp(argv[i], "--top-p") == 0 && i + 1 < argc) top_p = (float)atof(argv[++i]);
+        else if (strcmp(argv[i], "--temp") == 0 && i + 1 < argc) temp = chat_real(argv[++i]);
+        else if (strcmp(argv[i], "--top-k") == 0 && i + 1 < argc) top_k = chat_integer(argv[++i]);
+        else if (strcmp(argv[i], "--top-p") == 0 && i + 1 < argc) top_p = chat_real(argv[++i]);
         else if (strcmp(argv[i], "--rag") == 0) rag_cfg.enabled = 1;
-        else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc) g_session_path = argv[++i];
-        else if (strcmp(argv[i], "--no-memory") == 0) g_use_memory = 0;
-        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc) {
+        else if (strcmp(argv[i], "--no-rag") == 0) rag_cfg.enabled = 0;
+        else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc && *argv[i+1]) session_path = argv[++i];
+        else if (strcmp(argv[i], "--no-memory") == 0) chat.memory = NULL;
+        else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc && *argv[i+1]) {
             if (snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]) >=
                 (int)sizeof(rag_cfg.index_dir)) {
                 fprintf(stderr, "[server] RAG index path is too long\n");
@@ -755,18 +681,6 @@ int main(int argc, char **argv) {
 
     if (port <= 0 || port > 65535) {
         fprintf(stderr, "[server] ERROR: invalid port %d\n", port);
-        return 1;
-    }
-    if (n_ctx < 512 || n_ctx > 131072) {
-        fprintf(stderr, "[server] ERROR: invalid context size %d\n", n_ctx);
-        return 1;
-    }
-    if (n_threads < 1 || n_threads > 64) {
-        fprintf(stderr, "[server] ERROR: invalid thread count %d\n", n_threads);
-        return 1;
-    }
-    if (g_n_predict < 0) {
-        fprintf(stderr, "[server] maximum response tokens must be nonnegative\n");
         return 1;
     }
 
@@ -790,7 +704,9 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    const char *root = ingest_root ? ingest_root : DEFAULT_INGEST_ROOT;
+    char default_root[PATH_MAX];
+    snprintf(default_root, sizeof(default_root), "%s/ingest", rag_base());
+    const char *root = ingest_root ? ingest_root : default_root;
     if (realpath(root, g_ingest_root))
         g_ingest_fd = open(g_ingest_root, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     if (ingest_root && g_ingest_fd < 0) {
@@ -798,66 +714,15 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    /* Initialize RAG */
-    if (rag_cfg.enabled) {
-        rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-        if (rag_cfg.n_chunks > 0)
-            fprintf(stderr, "[server] RAG: %d chunks in %s\n", rag_cfg.n_chunks, rag_cfg.index_dir);
-        else { fprintf(stderr, "[server] WARN: RAG enabled but no index\n"); rag_cfg.enabled = 0; }
+    rag_start(&rag_cfg);
+    session_init(&memory, chat.memory ? session_path : NULL);
+    if (memory.path && session_load(&memory) == SESSION_INVALID) {
+        fprintf(stderr, "[server] Cannot read session %s\n", session_path);
+        return 1;
     }
-
-    /* Initialize LLM */
-    fprintf(stderr, "[server] Loading backends...\n");
-    ggml_backend_load_all();
-
-    fprintf(stderr, "[server] Loading model: %s\n", g_model_path);
-    struct llama_model_params mp = llama_model_default_params();
-    mp.n_gpu_layers = 0;
-    g_model = llama_model_load_from_file(g_model_path, mp);
-    if (!g_model) { fprintf(stderr, "[server] ERROR: model load failed\n"); return 1; }
-
-    g_vocab = llama_model_get_vocab(g_model);
-    g_n_embd = llama_model_n_embd(g_model);
-
-    struct llama_context_params cp = llama_context_default_params();
-    cp.n_ctx = n_ctx; cp.n_batch = n_ctx;
-    cp.n_threads = n_threads; cp.n_threads_batch = n_threads;
-    cp.embeddings = 1; cp.no_perf = 1;
-    g_ctx = llama_init_from_model(g_model, cp);
-    if (!g_ctx) { fprintf(stderr, "[server] ERROR: context init failed\n"); return 1; }
-
-    struct llama_sampler_chain_params sp = llama_sampler_chain_default_params();
-    sp.no_perf = 1;
-    g_smpl = llama_sampler_chain_init(sp);
-    if (temp < 0.01f) {
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_greedy());
-    } else {
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_top_k(top_k));
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_top_p(top_p, 1));
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_min_p(0.05f, 1));
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_temp(temp));
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_penalties(
-            64, 1.1f, 0.0f, 0.0f));
-        llama_sampler_chain_add(g_smpl, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
-    }
-
-    /* Initialize memory */
-    if (g_use_memory) {
-        moltar_proj_init(&proj, g_n_embd, PROJ_SEED);
-        if (posix_memalign(&topo_buf, 64, MAX_TURNS * sizeof(lcvdb_topo_t)) != 0 ||
-            posix_memalign(&vec_buf, 64, MAX_TURNS * sizeof(lcvdb_vec_t)) != 0) {
-            fprintf(stderr, "[server] ERROR: LCVDB alloc failed\n"); return 1;
-        }
-        lcvdb_init(&vdb, topo_buf, vec_buf, MAX_TURNS);
-        if (g_session_path) {
-            int result = session_load(g_session_path, &vdb, turns, &n_turns);
-            if (result == 0) {
-                fprintf(stderr, "[server] Session restored: %d turns\n", n_turns);
-            } else if (result != SESSION_MISSING) {
-                g_autosave = 0;
-                fprintf(stderr, "[server] Cannot read session %s; autosave disabled\n", g_session_path);
-            }
-        }
+    if (chat_init(&chat, n_ctx, n_threads, temp, top_k, top_p)) {
+        session_destroy(&memory);
+        return 1;
     }
 
     /* Start HTTP server */
@@ -887,7 +752,7 @@ int main(int argc, char **argv) {
             g_token[0] ? "bearer token" : "disabled (loopback only)",
             g_ingest_fd >= 0 ? g_ingest_root : "disabled");
     fprintf(stderr, "[server] Memory: %s | RAG: %s | Threads: %d | Temp: %.1f\n\n",
-            g_use_memory ? "ON" : "OFF", rag_cfg.enabled ? "ON" : "OFF", n_threads, temp);
+            chat.memory ? "ON" : "OFF", rag_cfg.enabled ? "ON" : "OFF", n_threads, temp);
 
     /* Accept loop. Each connection gets its own worker so that a slow client
      * cannot block new connections; model state is serialized by
@@ -976,18 +841,9 @@ int main(int argc, char **argv) {
 
     /* Cleanup */
     fprintf(stderr, "\n[server] Shutting down...\n");
-    if (g_session_path && g_use_memory && g_autosave && n_turns > 0) {
-        if (session_save(g_session_path, &vdb, turns, n_turns) == 0)
-            fprintf(stderr, "[server] Session saved: %d turns\n", n_turns);
-        else fprintf(stderr, "[server] Cannot save session %s\n", g_session_path);
-    }
-
+    if (session_finish(&memory)) exit_status = 1;
     if (g_ingest_fd >= 0) close(g_ingest_fd);
-    llama_sampler_free(g_smpl);
-    llama_free(g_ctx);
-    llama_model_free(g_model);
-    llama_backend_free();
-    if (g_use_memory) { free(topo_buf); free(vec_buf); }
+    chat_close(&chat);
 
     return exit_status;
 }

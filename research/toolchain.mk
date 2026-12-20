@@ -1,4 +1,4 @@
-# Native tests by default; TARGET=android builds for the phone.
+# Native host build by default; TARGET=android builds for the phone.
 TARGET ?= host
 HOST_OS := $(shell uname -s)
 HOST_ARCH := $(shell uname -m)
@@ -31,4 +31,15 @@ else ifeq ($(TARGET),host)
     endif
 else
     $(error Unknown TARGET '$(TARGET)' (expected host, android, or linux-arm64))
+endif
+
+# Shared by the generation frontends and the linked ColBERT encoder.
+LLAMA_DIR ?= ../llama.cpp
+LLAMA_LIB_DIR ?= $(LLAMA_DIR)/$(if $(filter host,$(TARGET)),build,build-$(TARGET))/bin
+LLAMA_INC = -I"$(LLAMA_DIR)/include" -I"$(LLAMA_DIR)/ggml/include"
+LLAMA_LIBS = -L"$(LLAMA_LIB_DIR)" -lllama -lggml -lggml-base
+ifeq ($(TARGET),android)
+    LLAMA_LIBS += -Wl,-rpath,'$$ORIGIN'
+else
+    LLAMA_LIBS += -Wl,-rpath,"$(abspath $(LLAMA_LIB_DIR))"
 endif

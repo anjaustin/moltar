@@ -35,16 +35,16 @@ int main(void) {
 
     int test_sizes[] = {32, 64, 128, 256, 512, 1024};
     int num_sizes = 6;
-    int k_values[] = {1, 5, 10};
-    int num_k = 3;
+    int k_values[] = {1, 4, 5, 10};
+    int num_k = sizeof(k_values) / sizeof(k_values[0]);
 
     /* Verify timer works */
     {
         int64_t a = now_ns();
-        volatile int x = 0;
+        volatile uint32_t x = 0;
         for (int i = 0; i < 1000000; i++) x += i;
         int64_t b = now_ns();
-        printf("Timer check: diff=%lld ns (expect ~ms)\n\n", (long long)(b - a));
+        printf("Timer check: diff=%lld ns\n\n", (long long)(b - a));
     }
 
     int warmup = 2000;
@@ -111,11 +111,10 @@ int main(void) {
 
             int64_t elapsed = t1 - t0;
             int64_t ns_per = elapsed / iters;
-            int64_t cycles = ns_per * 22 / 10;  /* 2.2 GHz A78 */
             int64_t qps = (int64_t)iters * 1000000000LL / elapsed;
 
-            printf("  k=%2d: %5lld ns  %5lld cyc  %7lld qps\n",
-                   k, (long long)ns_per, (long long)cycles, (long long)qps);
+            printf("  k=%2d: %5lld ns  %7lld qps\n",
+                   k, (long long)ns_per, (long long)qps);
 
             free(queries);
         }

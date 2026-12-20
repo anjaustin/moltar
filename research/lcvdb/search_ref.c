@@ -1,4 +1,4 @@
-/* L-Cache VDB — single-layer graph search (split storage, uint16 IDs)
+/* L-Cache VDB — exact scan and optional single-layer graph search
  *
  * C control flow with NEON dot products via distance.S.
  * Uses separate candidate and result lists (standard two-list approach).
@@ -12,14 +12,91 @@
 /* Use NEON dot product from distance.S */
 #define dot_i8_ref lcvdb_dot_i8
 
+/* Wide requests use the caller's buffers as a heap, with the worst result
+ * at the root. Avoid shifting up to 65535 results on each insertion. */
+static int worse(const uint16_t *ids, const int32_t *scores, int a, int b) {
+    return scores[a] < scores[b] || (scores[a] == scores[b] && ids[a] > ids[b]);
+}
+
+static void swap(uint16_t *ids, int32_t *scores, int a, int b) {
+    uint16_t id = ids[a]; ids[a] = ids[b]; ids[b] = id;
+    int32_t score = scores[a]; scores[a] = scores[b]; scores[b] = score;
+}
+
+static void sift_down(uint16_t *ids, int32_t *scores, int n) {
+    for (int i = 0; 2*i+1 < n;) {
+        int child = 2*i+1;
+        if (child+1 < n && worse(ids, scores, child+1, child)) ++child;
+        if (!worse(ids, scores, child, i)) break;
+        swap(ids, scores, i, child);
+        i = child;
+    }
+}
+
+static int wide_search(const lcvdb_t *db, const int8_t *query, int k,
+                       uint16_t *ids, int32_t *scores) {
+    int count = 0;
+    for (uint32_t id = 0; id < db->node_count; ++id) {
+        if (db->topo_array[id].flags & LCVDB_FLAG_DELETED) continue;
+        int32_t score = lcvdb_dot_i8(query, db->vec_array[id].vector);
+        if (count < k) {
+            int i = count++;
+            ids[i] = (uint16_t)id;
+            scores[i] = score;
+            while (i && worse(ids, scores, i, (i-1)/2)) {
+                swap(ids, scores, i, (i-1)/2);
+                i = (i-1)/2;
+            }
+        } else if (score > scores[0]) {
+            ids[0] = (uint16_t)id;
+            scores[0] = score;
+            sift_down(ids, scores, count);
+        }
+    }
+    for (int i = count-1; i > 0; --i) {
+        swap(ids, scores, 0, i);
+        sift_down(ids, scores, i);
+    }
+    return count;
+}
+
+/* Small k: maintain a sorted result array and reject worse scores early. */
+static int exact_search(const lcvdb_t *db, const int8_t *query, int k,
+                        uint16_t *ids, int32_t *scores) {
+    if (k > LCVDB_EF_SEARCH) return wide_search(db, query, k, ids, scores);
+    int count = 0;
+    for (uint32_t id = 0; id < db->node_count; ++id) {
+        if (db->topo_array[id].flags & LCVDB_FLAG_DELETED) continue;
+        int32_t score = lcvdb_dot_i8(query, db->vec_array[id].vector);
+        if (count == k && score <= scores[k-1]) continue;
+        int pos = count < k ? count++ : k-1;
+        while (pos && score > scores[pos-1]) {
+            ids[pos] = ids[pos-1];
+            scores[pos] = scores[pos-1];
+            --pos;
+        }
+        ids[pos] = (uint16_t)id;
+        scores[pos] = score;
+    }
+    return count;
+}
+
 int lcvdb_search(const lcvdb_t *db, const int8_t *query,
                  int k, uint16_t *result_ids, int32_t *result_scores) {
+    if (!lcvdb_state_valid(db) || !query || !result_ids || !result_scores || k <= 0)
+        return 0;
+    return exact_search(db, query, k, result_ids, result_scores);
+}
 
+int lcvdb_search_graph(const lcvdb_t *db, const int8_t *query,
+                       int k, uint16_t *result_ids, int32_t *result_scores) {
     if (!lcvdb_state_valid(db) || db->node_count == 0 || !query ||
         !result_ids || !result_scores || k <= 0)
         return 0;
 
     uint32_t n = db->node_count;
+    if (k > LCVDB_EF_SEARCH)
+        return exact_search(db, query, k, result_ids, result_scores);
     lcvdb_topo_t *topo = db->topo_array;
     lcvdb_vec_t  *vecs = db->vec_array;
 
@@ -34,7 +111,7 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
      *   candidates: nodes to expand, unordered, pick best each step
      *   results:    top-ef results sorted descending by score
      */
-    #define MAX_CAND 256
+    #define MAX_CAND (LCVDB_EF_SEARCH * LCVDB_M)
     int32_t cand_scores[MAX_CAND];
     uint16_t cand_ids[MAX_CAND];
     int cand_count = 0;
@@ -151,6 +228,9 @@ int lcvdb_search(const lcvdb_t *db, const int8_t *query,
             }
         }
     }
+
+    if (res_count < k)
+        return exact_search(db, query, k, result_ids, result_scores);
 
     /* Copy results */
     int out_count = 0;

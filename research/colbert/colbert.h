@@ -9,9 +9,9 @@
  *   - Document index: maps doc_id -> (token_offset, token_count, text_offset, text_len)
  *   - Text store: flat char array of document text chunks
  *
- * MaxSim scoring:
- *   score(q, d) = Σ_i max_j dot(q_i, d_j)
- *   where q has n_q token vectors and d has n_d token vectors.
+ * Index scoring: sum of per-query-token maximum cosine similarities.
+ * Scores are reported in millionths. The raw dot primitives below retain
+ * their integer semantics for callers with a common scale.
  */
 
 #ifndef COLBERT_H
@@ -27,7 +27,7 @@
 #define COLBERT_MAX_TEXT    (4 * 1024 * 1024)          /* 4 MB text store */
 #define COLBERT_MAX_QTOKENS 32      /* max query tokens (ColBERT spec) */
 #define COLBERT_MAX_DTOKENS 512     /* max doc tokens (ColBERT spec) */
-#define COLBERT_TOP_K       10      /* default top-k results */
+#define COLBERT_TOP_K       10      /* maximum results for the in-memory API */
 
 /* ── Data Structures ── */
 
@@ -49,7 +49,7 @@ typedef struct {
 typedef struct {
     uint16_t doc_id;        /* document index */
     uint16_t reserved;
-    int32_t  score;         /* MaxSim score (sum of max dot products) */
+    int32_t  score;         /* cosine MaxSim in millionths */
 } colbert_result_t;
 
 /*
@@ -120,8 +120,8 @@ int colbert_add_doc_i8(colbert_t *db,
  * query_embs:  query token embeddings, float32 [n_qtokens][COLBERT_EMB_DIM]
  *              Will be quantized to int8 internally.
  * n_qtokens:   number of query token embeddings (1..COLBERT_MAX_QTOKENS)
- * results:     output array of top-k results (sorted by score, descending)
- * k:           number of results to return
+ * results:     output array sorted by descending score, ties by ascending ID
+ * k:           number of results to return, capped at COLBERT_TOP_K
  *
  * Returns: number of results written (may be < k if fewer docs exist).
  */
@@ -153,6 +153,10 @@ const char *colbert_get_text(const colbert_t *db, uint16_t doc_id, uint16_t *out
  * dim:  vector dimension
  */
 void colbert_quantize_f32_to_i8(const float *in, int8_t *out, int dim);
+
+/* L2-normalize each quantized token before taking its maximum. This cancels
+ * the per-token absmax multiplier without storing the original scales. */
+int32_t colbert_cosine_maxsim(const int8_t *query, const int8_t *doc, int n_q, int n_d);
 
 /* ── NEON-optimized primitives (defined in maxsim_neon.S) ── */
 

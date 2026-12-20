@@ -3,6 +3,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,7 +16,7 @@
 #endif
 
 /* The big cores on the target phone are CPUs 6 and 7. */
-#if defined(__linux__)
+#if defined(__ANDROID__)
 #define MOLTAR_RAG_AFFINITY "taskset", "c0",
 #else
 #define MOLTAR_RAG_AFFINITY
@@ -23,10 +24,27 @@
 
 extern char **environ;
 
+static inline const char *rag_base(void) {
+    const char *env = getenv("MOLTAR_RAG_BASE");
+    return env && *env ? env : MOLTAR_RAG_BASE;
+}
+
+static inline const char *rag_tmp_root(void) {
+    const char *tmp = getenv("TMPDIR");
+    if (tmp && *tmp) return tmp;
+#ifdef __ANDROID__
+    return rag_base();
+#else
+    return "/tmp";
+#endif
+}
+
 /* Run a configured tool directly, with each argument in its own argv slot.
  * Set up redirections in posix_spawn so this can also run from an HTTP worker. */
-static int moltar_spawn(char *const argv[], const char *output, int quiet) {
-    static const char library_path[] = "LD_LIBRARY_PATH=" MOLTAR_RAG_BASE;
+static inline int moltar_spawn(char *const argv[], const char *output, int quiet) {
+    char library_path[PATH_MAX + 32];
+    if (snprintf(library_path, sizeof(library_path), "LD_LIBRARY_PATH=%s", rag_base()) >=
+        (int)sizeof(library_path)) return -1;
     const char *configured_path = getenv("LD_LIBRARY_PATH");
     size_t count = 0;
     while (environ[count]) count++;

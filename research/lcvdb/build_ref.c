@@ -210,6 +210,16 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
         }
     }
 
+    /* Keep a bidirectional chain through insertion order. Without it, many
+     * equal scores can prune every incoming edge to a newly inserted node. */
+    int have_previous = 0;
+    for (int i = 0; i < sel_count; ++i)
+        have_previous |= sel_ids[i] == new_id - 1;
+    if (!have_previous) {
+        if (sel_count == LCVDB_M) --sel_count;
+        sel_ids[sel_count++] = (uint16_t)(new_id - 1);
+    }
+
     /* Phase 4: Connect forward edges (new node -> selected neighbors) */
     topo[new_id].neighbor_count = (uint8_t)sel_count;
     for (int i = 0; i < sel_count; i++) {
@@ -292,6 +302,18 @@ uint16_t lcvdb_insert(lcvdb_t *db, const int8_t *vector, uint32_t payload_id) {
                 }
             }
 
+            /* Preserve the chain in both directions on every re-prune. */
+            int tail = new_nc;
+            for (int delta = -1; delta <= 1; delta += 2) {
+                int adjacent = nb + delta;
+                if (adjacent < 0 || (uint32_t)adjacent > new_id) continue;
+                int present = 0;
+                for (int j = 0; j < new_nc; ++j) present |= new_edges[j] == adjacent;
+                if (present) continue;
+                while (tail && (new_edges[tail-1] == nb+1 || new_edges[tail-1] == nb-1))
+                    --tail;
+                if (tail) new_edges[--tail] = (uint16_t)adjacent;
+            }
             topo[nb].neighbor_count = (uint8_t)new_nc;
             for (int j = 0; j < new_nc; j++)
                 topo[nb].neighbors[j] = new_edges[j];

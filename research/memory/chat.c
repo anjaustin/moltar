@@ -1,0 +1,215 @@
+#include "chat.h"
+#include "ggml-backend.h"
+#include "prompt_builder.h"
+#include "utf8.h"
+#include <errno.h>
+#include <limits.h>
+#include <math.h>
+#include <stdlib.h>
+
+int chat_integer(const char *arg) {
+    char *end;
+    errno = 0;
+    long n = strtol(arg, &end, 10);
+    return errno || end == arg || *end || n < 0 || n > INT_MAX ? -1 : (int)n;
+}
+
+float chat_real(const char *arg) {
+    char *end;
+    errno = 0;
+    float n = strtof(arg, &end);
+    return errno || end == arg || *end || !isfinite(n) || n < 0 ? -1 : n;
+}
+
+int chat_init(chat_t *c, int context, int threads, float temp, int top_k, float top_p) {
+    if (context < 512 || context > 131072 || threads < 1 || threads > 64 ||
+        c->predict < 1 || c->predict >= context || !isfinite(temp) || temp < 0 ||
+        !isfinite(top_p) || top_p <= 0 || top_p > 1 || top_k < 0) {
+        fprintf(stderr, "Invalid inference settings: check numeric options; require 1 <= -n < -c\n");
+        return -1;
+    }
+    ggml_backend_load_all();
+    struct llama_model_params mp = llama_model_default_params();
+    mp.n_gpu_layers = 0;
+    c->model = llama_model_load_from_file(c->model_path, mp);
+    if (!c->model) goto fail;
+    c->vocab = llama_model_get_vocab(c->model);
+    struct llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = cp.n_batch = context;
+    cp.n_threads = cp.n_threads_batch = threads;
+    cp.embeddings = false;
+    cp.no_perf = true;
+    c->ctx = llama_init_from_model(c->model, cp);
+    if (!c->ctx) goto fail;
+    c->limit = context - c->predict;
+    if (c->limit > (int)llama_n_batch(c->ctx)) c->limit = llama_n_batch(c->ctx);
+    c->tokens = malloc(2 * c->limit * sizeof(llama_token));
+    if (!c->tokens) goto fail;
+    struct llama_sampler_chain_params sp = llama_sampler_chain_default_params();
+    sp.no_perf = true;
+    c->sampler = llama_sampler_chain_init(sp);
+    if (temp < 0.01f) {
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_greedy());
+    } else {
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_top_k(top_k));
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_top_p(top_p, 1));
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_min_p(0.05f, 1));
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_temp(temp));
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_penalties(64, 1.1f, 0, 0));
+        llama_sampler_chain_add(c->sampler, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
+    }
+    return 0;
+fail:
+    chat_close(c);
+    return -1;
+}
+
+void chat_close(chat_t *c) {
+    free(c->tokens);
+    if (c->sampler) llama_sampler_free(c->sampler);
+    if (c->ctx) llama_free(c->ctx);
+    if (c->model) llama_model_free(c->model);
+    llama_backend_free();
+}
+
+/* Stage the question before spending tokens on optional material. In a
+ * grounded prompt the passages go between the prefix and question. */
+static int question(token_buf *b, const char *input, int grounded, int no_think,
+                    const char *quote, int *prefix) {
+    int rc = append(b, "<|im_start|>user\n", 1, 0);
+    if (!rc && grounded) rc = append(b, "Context:\n", 0, 0);
+    *prefix = b->length;
+    if (!rc && quote) rc = append(b, quote, 0, 0);
+    if (!rc && quote) rc = append(b, "\n", 0, 0);
+    if (!rc && grounded) rc = append(b, "\nQuestion: ", 0, 0);
+    if (!rc) rc = append(b, input, 0, 0);
+    if (!rc && grounded) rc = append(b, "\nAnswer using only the context. Be concise.", 0, 0);
+    if (!rc) rc = append(b, "<|im_end|>\n<|im_start|>assistant\n", 1, 0);
+    if (!rc && no_think) rc = append(b, "<think>\n</think>\n", 1, 0);
+    return rc;
+}
+
+static int passage(token_buf *b, const char *text) {
+    int start = b->length;
+    int rc = append(b, text, 0, 0);
+    if (!rc) rc = append(b, "\n", 0, 0);
+    if (rc) b->length = start;
+    return rc;
+}
+
+static void emit(token_buf *out, const token_buf *work, int offset, int length) {
+    memcpy(out->data + out->length, work->data + offset, length * sizeof(llama_token));
+    out->length += length;
+}
+
+static int prompt(chat_t *c, const char *input, chat_reply *out) {
+    token_buf head = {c->vocab, c->tokens, 0, c->limit};
+    token_buf tail = {c->vocab, c->tokens + c->limit, 0, c->limit};
+    int rc = append(&head, "<|im_start|>system\n"
+        "You are Moltar, a concise and accurate AI assistant. "
+        "Answer based on the provided reference information when available. "
+        "If the reference does not answer the question, say so. "
+        "Do not make up facts.", 1, 1);
+    if (!rc) rc = append(&head, "<|im_end|>\n", 1, 0);
+    if (rc) return rc;
+    tail.capacity -= head.length;
+    int prefix;
+    rc = question(&tail, input, c->rag->enabled, c->no_think, NULL, &prefix);
+    if (rc) return rc;
+    int required = tail.length;
+
+    rag_hits_t hits;
+    if (rag_retrieve(c->rag, input, &hits, c->model_path)) return 503;
+    for (int i = 0; i < hits.count; ++i) {
+        rc = passage(&tail, hits.text[i]);
+        if (rc == 500) return rc;
+        if (rc) break;
+        out->passage_ids[out->passages++] = hits.ids[i];
+    }
+    if (hits.count && !out->passages) return 413;
+    int end_passages = tail.length;
+    int ids[MAX_HISTORY], offsets[MAX_HISTORY], lengths[MAX_HISTORY], matched = 0;
+    int n = c->memory ? recall_rank(c->memory, input, ids, &matched) : 0;
+    if (n < 0) return 500;
+    /* Pack whole exchanges in priority order, then emit them chronologically. */
+    for (int i = 0; i < n; ++i) {
+        const turn_t *t = &c->memory->turns[ids[i]];
+        int start = tail.length;
+        rc = exchange(&tail, t->user, t->answer);
+        if (rc == 500) return rc;
+        if (rc) continue;
+        int j = out->history_count++;
+        while (j && out->history[j-1] > ids[i]) {
+            out->history[j] = out->history[j-1];
+            offsets[j] = offsets[j-1];
+            lengths[j] = lengths[j-1];
+            --j;
+        }
+        out->history[j] = ids[i];
+        offsets[j] = start;
+        lengths[j] = tail.length - start;
+    }
+    for (int i = 0; i < out->history_count; ++i)
+        emit(&head, &tail, offsets[i], lengths[i]);
+    /* When one user statement matches a question, quote that statement
+     * beside the question. The earlier generated answer may be wrong.
+     * Never displace history or the question for this optional quotation. */
+    if (!hits.count && matched == 1 && out->history_count == 1 && strchr(input, '?')) {
+        const char *user = c->memory->turns[ids[0]].user;
+        if (!strchr(user, '?')) {
+            int start = head.length, unused;
+            rc = question(&head, input, 1, c->no_think, user, &unused);
+            if (!rc) { out->prompt_tokens = head.length; return 0; }
+            if (rc == 500) return rc;
+            head.length = start;
+        }
+    }
+    emit(&head, &tail, 0, prefix);
+    emit(&head, &tail, required, end_passages - required);
+    emit(&head, &tail, prefix, required - prefix);
+    out->prompt_tokens = head.length;
+    return 0;
+}
+
+int chat_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream) {
+    *out = (chat_reply){0};
+    if (c->memory && c->memory->db.node_count == MAX_TURNS) return 409;
+    if (strlen(input) > MAX_USER_BYTES) return 413;
+    if (!utf8_valid(input)) return 400;
+    int rc = prompt(c, input, out);
+    if (rc) return rc;
+
+    llama_sampler_reset(c->sampler);
+    llama_memory_clear(llama_get_memory(c->ctx), true);
+    struct llama_batch batch = llama_batch_get_one(c->tokens, out->prompt_tokens);
+    if (llama_decode(c->ctx, batch)) return 500;
+    if (stream) { fputs("Moltar: ", stream); fflush(stream); }
+    int used = 0;
+    for (; out->generated < c->predict; ++out->generated) {
+        llama_token tok = llama_sampler_sample(c->sampler, c->ctx, -1);
+        if (llama_vocab_is_eog(c->vocab, tok)) { out->stopped = 1; break; }
+        int n = llama_token_to_piece(c->vocab, tok, out->text + used, MAX_ANSWER_BYTES - used, 0, true);
+        if (n < 0 || memchr(out->text + used, 0, n)) return 500;
+        if (llama_decode(c->ctx, llama_batch_get_one(&tok, 1))) return 500;
+        if (stream) {
+            fwrite(out->text + used, 1, n, stream);
+            fflush(stream);
+        }
+        used += n;
+    }
+    out->text[used] = 0;
+    if (stream) fputc('\n', stream);
+    if (!utf8_valid(out->text)) return 500;
+    if (c->memory && session_add_turn(c->memory, input, out->text)) return 500;
+    return 0;
+}
+
+const char *chat_error(int status) {
+    switch (status) {
+        case 400: return "invalid UTF-8";
+        case 409: return "session full (256 turns); start a new session";
+        case 413: return "prompt too long; shorten input or reduce response budget";
+        case 503: return "retrieval unavailable; check index, model and tools";
+        default: return "inference or turn storage failed";
+    }
+}

@@ -1,10 +1,10 @@
 /* ==========================================================================
- * L-Cache VDB — A Vector Database That Fits in L-Cache
+ * L-Cache VDB — 48D signed-byte vectors
  * ==========================================================================
- * Single-layer graph search engine with split storage.
+ * Exact search and an optional single-layer graph with split storage.
  *
  * Split storage: topology and vectors in separate arrays.
- *   - Topology array (graph structure) stays cache-hot during traversal
+ *   - Topology array holds neighbors, deletion flags and payload IDs
  *   - Vector array touched only for distance computation
  *   - Payload ID maps to user's external data
  *
@@ -20,20 +20,6 @@
  *   [0..47]   int8 vector (48D)
  *   [48..63]  padding
  *
- * Memory budget (N=256):
- *   Topology: 64 * 256  =  16 KB → L1D
- *   Vectors:  64 * 256  =  16 KB → L1D
- *   Total:     32 KB + code + stack → L1D (64 KB)
- *
- * Memory budget (N=1024):
- *   Topology: 64 * 1024 =  64 KB → L2
- *   Vectors:  64 * 1024 =  64 KB → L2
- *   Total:    128 KB → L2 (256 KB)
- *
- * Memory budget (N=4096):
- *   Topology: 64 * 4096 = 256 KB → L2/L3
- *   Vectors:  64 * 4096 = 256 KB → L2/L3
- *   Total:    512 KB + code + stack
  * ========================================================================== */
 
 #ifndef LCVDB_H
@@ -46,7 +32,7 @@
 #define LCVDB_VEC_SLOT      64      /* bytes per vector slot (padded)       */
 #define LCVDB_TOPO_SIZE     64      /* bytes per topology node (1 cache line)*/
 #define LCVDB_M             16      /* max neighbors per node               */
-#define LCVDB_EF_SEARCH     64      /* beam width during search             */
+#define LCVDB_EF_SEARCH     128     /* beam width during search             */
 #define LCVDB_EF_CONSTRUCT  64      /* beam width during insert             */
 #define LCVDB_ENTRY_RANKS   4       /* number of entry promotion ranks      */
 #define LCVDB_MAX_LAYERS    LCVDB_ENTRY_RANKS /* legacy name for saved graph fields */
@@ -141,10 +127,16 @@ void lcvdb_delete(lcvdb_t *db, uint16_t node_id);
 /* Search for k nearest neighbors (skips deleted nodes).
  *   result_ids:    output array of k node IDs (uint16)
  *   result_scores: output array of k dot-product scores (int32)
- *   Returns actual number of results found.
+ *   Returns min(k, live nodes) for a valid database. Exact, sorted by
+ *   descending score, breaking ties by ascending ID.
  */
 int lcvdb_search(const lcvdb_t *db, const int8_t *query,
                  int k, uint16_t *result_ids, int32_t *result_scores);
+
+/* Opt-in approximate search for large graphs. Same buffer/count contract.
+ * Falls back to a scan for k > LCVDB_EF_SEARCH or insufficient candidates. */
+int lcvdb_search_graph(const lcvdb_t *db, const int8_t *query,
+                       int k, uint16_t *result_ids, int32_t *result_scores);
 
 /* Compute int8 dot product of two 48D vectors. */
 int32_t lcvdb_dot_i8(const int8_t *a, const int8_t *b);
@@ -160,16 +152,12 @@ void lcvdb_dot_i8_batch4(const int8_t *query,
 /*
  * Split storage: Topology (64B each) + Vectors (64B each) = 128B/node
  *
- *   N=256:    Topo=16KB + Vec=16KB  =  32 KB → L1D (64 KB)
- *   N=512:    Topo=32KB + Vec=32KB  =  64 KB → L1D/L2
- *   N=1024:   Topo=64KB + Vec=64KB  = 128 KB → L2 (256 KB)
- *   N=4096:   Topo=256KB + Vec=256KB = 512 KB → L2/L3
- *   N=16384:  Topo=1MB + Vec=1MB    =   2 MB → L3/DRAM
- *   N=65535:  Topo=4MB + Vec=4MB    =   8 MB → DRAM
+ *   N=256:    Topo=16 KiB + Vec=16 KiB = 32 KiB
+ *   N=4096:   Topo=256 KiB + Vec=256 KiB = 512 KiB
+ *   N=65535:  8,388,480 bytes
  *
- * During search, only topology is traversed continuously.
- * Vectors loaded on-demand for distance computation.
- * Effective hot working set = topology only.
+ * The exact scan reads all live vectors. Graph traversal reads the vectors
+ * of visited neighbors. These sizes exclude stack and application data.
  */
 
 #endif /* LCVDB_H */

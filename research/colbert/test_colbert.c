@@ -168,6 +168,26 @@ static void test_quantize(void)
     PASS();
 }
 
+static void test_token_scales(void) {
+    TEST("per-token scales before MaxSim");
+    float exact[128] = {.8f, .6f}, near[128] = {.70710678f, .70710678f};
+    int8_t storage[256];
+    colbert_doc_t docs[2];
+    colbert_t db;
+    colbert_result_t results[2];
+    colbert_init(&db, storage, 2, docs, 2, NULL, 0);
+    if (colbert_add_doc(&db, near, 1, NULL, 0) != 0 ||
+        colbert_add_doc(&db, exact, 1, NULL, 0) != 1 ||
+        colbert_search(&db, exact, 1, results, 2) != 2 ||
+        results[0].doc_id != 1 || results[0].score != 1000000 ||
+        results[1].score >= results[0].score ||
+        colbert_cosine_maxsim(storage+128, storage, 1, 2) != 1000000) {
+        FAIL("exact match must outrank near match");
+        return;
+    }
+    PASS();
+}
+
 static void test_add_and_search(void)
 {
     TEST("add docs + search");
@@ -291,10 +311,33 @@ static void test_capacity(void)
     PASS();
 }
 
+static void test_ties(void)
+{
+    printf("  %-40s", "ID tie-break at top-k boundary");
+    colbert_t db;
+    int8_t tokens[4 * COLBERT_EMB_DIM];
+    int8_t query[COLBERT_EMB_DIM] = {127}, other[COLBERT_EMB_DIM] = {0, 127};
+    colbert_doc_t docs[4];
+    colbert_result_t hits[3];
+    colbert_init(&db, tokens, 4, docs, 4, NULL, 0);
+    for (int i = 0; i < 4; ++i) {
+        if (colbert_add_doc_i8(&db, i < 3 ? other : query, 1, NULL, 0) != i) {
+            FAIL("append");
+            return;
+        }
+    }
+    if (colbert_search_i8(&db, query, 1, hits, 3) != 3 ||
+        hits[0].doc_id != 3 || hits[1].doc_id != 0 || hits[2].doc_id != 1) {
+        FAIL("tied scores displaced an earlier document");
+        return;
+    }
+    PASS();
+}
+
 static void test_bench_maxsim(void)
 {
     /* Benchmark MaxSim for realistic sizes */
-    printf("\n  MaxSim Benchmarks:\n");
+    printf("\n  Cosine MaxSim benchmarks (in memory):\n");
     printf("  %-12s %-8s %-8s %-12s %-12s\n",
            "n_q x n_d", "docs", "time_us", "docs/sec", "score");
 
@@ -318,7 +361,7 @@ static void test_bench_maxsim(void)
 
         /* Warm up */
         for (int d = 0; d < n_docs; d++) {
-            colbert_maxsim_i8(query, &doc_embs[d * n_d_per_doc * COLBERT_EMB_DIM],
+            colbert_cosine_maxsim(query, &doc_embs[d * n_d_per_doc * COLBERT_EMB_DIM],
                               n_q, n_d_per_doc);
         }
 
@@ -330,7 +373,7 @@ static void test_bench_maxsim(void)
         int reps = 5;
         for (int r = 0; r < reps; r++) {
             for (int d = 0; d < n_docs; d++) {
-                int32_t s = colbert_maxsim_i8(query,
+                int32_t s = colbert_cosine_maxsim(query,
                     &doc_embs[d * n_d_per_doc * COLBERT_EMB_DIM],
                     n_q, n_d_per_doc);
                 if (s > best_score) best_score = s;
@@ -344,7 +387,7 @@ static void test_bench_maxsim(void)
         int64_t docs_per_sec = (int64_t)n_docs * reps * 1000000000LL / ns;
 
         printf("  %-12s %-8d %-8lld %-12lld %d\n",
-               "", n_docs, (long long)us_per_search,
+               "8 x 100", n_docs, (long long)us_per_search,
                (long long)docs_per_sec, best_score);
 
         free(doc_embs);
@@ -360,8 +403,10 @@ int main(void)
     test_dot_product();
     test_maxsim();
     test_quantize();
+    test_token_scales();
     test_add_and_search();
     test_capacity();
+    test_ties();
 
     test_bench_maxsim();
 

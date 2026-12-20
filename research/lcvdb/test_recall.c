@@ -44,7 +44,7 @@ static void brute_force_topk(const int8_t *query, const int8_t *vecs,
     for (int i = 0; i < k && i < n; i++) {
         int best = i;
         for (int j = i + 1; j < n; j++) {
-            if (scores[j] > scores[best])
+            if (scores[j] > scores[best] || (scores[j] == scores[best] && ids[j] < ids[best]))
                 best = j;
         }
         if (best != i) {
@@ -58,12 +58,13 @@ static void brute_force_topk(const int8_t *query, const int8_t *vecs,
 }
 
 int main(void) {
+    int failed = 0;
     printf("L-Cache VDB Recall Benchmark (Split Storage)\n");
     printf("=============================================\n");
     printf("ef_search=%d, M=%d\n\n", LCVDB_EF_SEARCH, LCVDB_M);
 
-    int test_sizes[] = {32, 64, 128, 256, 512, 1024};
-    int num_sizes = 6;
+    int test_sizes[] = {32, 64, 128, 256, 512, 1024, 2048, 4096};
+    int num_sizes = sizeof(test_sizes) / sizeof(test_sizes[0]);
     int num_queries = 50;
     int k_values[] = {1, 5, 10};
     int num_k = 3;
@@ -91,7 +92,7 @@ int main(void) {
             int8_t v[LCVDB_VEC_DIM];
             rand_vector(v);
             memcpy(vecs_flat + i * LCVDB_VEC_DIM, v, LCVDB_VEC_DIM);
-            lcvdb_insert(&db, v, (uint32_t)i);
+            if (lcvdb_insert(&db, v, (uint32_t)i) != i) return 1;
         }
 
         /* Check graph connectivity */
@@ -117,6 +118,7 @@ int main(void) {
         int reachable = 0;
         for (int i = 0; i < N; i++)
             if (bfs_visited[i >> 3] & (1 << (i & 7))) reachable++;
+        if (reachable != N) failed = 1;
 
         /* Count bidirectional edges and neighbor stats */
         int bidir = 0, total_edges = 0;
@@ -152,28 +154,38 @@ int main(void) {
             int k = k_values[ki];
             if (k > N) continue;
 
-            int total_hits = 0;
+            int total_hits = 0, graph_hits = 0;
             int total_possible = 0;
 
             for (int q = 0; q < num_queries; q++) {
                 int8_t query[LCVDB_VEC_DIM];
                 rand_vector(query);
 
-                /* HNSW search */
-                uint16_t hnsw_ids[16];
-                int32_t hnsw_scores[16];
-                memset(hnsw_ids, 0xFF, sizeof(hnsw_ids));
-                int nresults = lcvdb_search(&db, query, k, hnsw_ids, hnsw_scores);
+                uint16_t ids[16], graph_ids[16];
+                int32_t scores[16], graph_scores[16];
+                int nresults = lcvdb_search(&db, query, k, ids, scores);
+                if (nresults != k) {
+                    fprintf(stderr, "Expected %d results, received %d\n", k, nresults);
+                    return 1;
+                }
 
                 /* Brute force */
                 uint16_t bf_ids[16];
                 brute_force_topk(query, vecs_flat, N, k, bf_ids);
 
-                /* Count hits */
+                if (lcvdb_search_graph(&db, query, k, graph_ids, graph_scores) != k) return 1;
                 for (int i = 0; i < k; i++) {
+                    if (graph_ids[i] >= N ||
+                        graph_scores[i] != ref_dot(query, vecs_flat + graph_ids[i] * LCVDB_VEC_DIM) ||
+                        (i && graph_scores[i] > graph_scores[i-1])) return 1;
+                    for (int j = 0; j < i; ++j)
+                        if (graph_ids[j] == graph_ids[i]) return 1;
+                    if (ids[i] != bf_ids[i] ||
+                        scores[i] != ref_dot(query, vecs_flat + bf_ids[i] * LCVDB_VEC_DIM)) failed = 1;
+                    else ++total_hits;
                     for (int j = 0; j < nresults; j++) {
-                        if (hnsw_ids[j] == bf_ids[i]) {
-                            total_hits++;
+                        if (graph_ids[j] == bf_ids[i]) {
+                            graph_hits++;
                             break;
                         }
                     }
@@ -181,9 +193,9 @@ int main(void) {
                 total_possible += k;
             }
 
-            int recall_pct_x10 = (int)(1000LL * total_hits / total_possible);
-            printf("        recall@%d = %d.%d%% (%d/%d)\n",
-                   k, recall_pct_x10 / 10, recall_pct_x10 % 10, total_hits, total_possible);
+            if (graph_hits * 10 < 9 * total_possible) failed = 1;
+            printf("        exact@%d = %d/%d; graph recall@%d = %d/%d\n",
+                   k, total_hits, total_possible, k, graph_hits, total_possible);
         }
 
         printf("\n");
@@ -194,5 +206,5 @@ int main(void) {
         free(vec_buf);
     }
 
-    return 0;
+    return failed;
 }
