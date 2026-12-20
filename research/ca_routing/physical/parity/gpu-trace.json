@@ -1,0 +1,114 @@
+{
+  "build": "motorola/devonn_g_sys/devonn:14/U1TO34.1-157-5/2804ae-5eee1:user/release-keys",
+  "capture": "2c8951ce93fb5fabbd77caf30b7950d1bfa8dc435e5ffde803410cf621df6956",
+  "events": [
+    [
+      153771502299,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153771502330,
+      7,
+      "result 0"
+    ],
+    [
+      153771502334,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153771502343,
+      7,
+      "result 0"
+    ],
+    [
+      153771502344,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153771502349,
+      7,
+      "result 0"
+    ],
+    [
+      153771502353,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153771502356,
+      7,
+      "result 0"
+    ],
+    [
+      153771502528,
+      7,
+      "out S"
+    ],
+    [
+      153771532338,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153771532369,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153771532721,
+      4,
+      "in"
+    ],
+    [
+      153771532786,
+      4,
+      "ioctl 8 c0305700"
+    ],
+    [
+      153771532815,
+      4,
+      "result 0"
+    ],
+    [
+      153771532896,
+      4,
+      "out S"
+    ],
+    [
+      153771532964,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153771532992,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153771535353,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153771535415,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153771537134,
+      4,
+      "in"
+    ]
+  ],
+  "pid": 31142,
+  "plan": "1cdf72cf189d0c304195be79c037006d7501aba9f8a54ed7fd3e04e8406e621a",
+  "raw_sha256": "d4e27b1022deea082e6d7b5ba758a55fe75eacf970e9597ce7abe944f2e6c773",
+  "temp_tenths_c": [
+    260,
+    260
+  ],
+  "written": 956
+}

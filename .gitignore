@@ -211,6 +211,16 @@ flycheck_*.el
 *.xlsx
 *.xls
 *.json
+# Pinned synthetic captures, their predictions and sanitized trace metadata.
+!/research/aie_file_input/evidence/predictions.json
+!/research/ca_routing/physical/manifest.json
+!/research/ca_routing/physical/predictions.json
+!/research/ca_routing/physical/gpu.json
+!/research/ca_routing/physical/gpu-trace.json
+!/research/ca_routing/physical/parity/gpu.json
+!/research/ca_routing/physical/parity/gpu-trace.json
+!/research/ca_routing/paired/manifest.json
+!/research/ca_routing/paired/predictions.json
 *.xml
 research/data/raw/
 research/data/interim/

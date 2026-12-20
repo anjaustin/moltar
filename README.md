@@ -45,14 +45,21 @@ Android Platform-Tools are installed separately. Place them on `PATH` or set `AN
 - **RAM**: 3.51 GiB visible to the kernel on the tested unit (`MemTotal: 3683980 kB`)
 - **Cache**: L1D 64 KB/core, L2 256 KB/A78, L3 ~1 MB shared
 - **GPU**: PowerVR BXM-8-256 — OpenCL 3.0, 128-wide SIMD
+- **Camera AIE 2.0**: [two programmable convolution stages](research/aie_file_input/README.md) within the factory detector schedule. A [seven-job follow-up](research/aie_file_input/red_team.md) verified predicted coefficient and input changes against kernel traces and complete feature maps. The direct experiments used existing root access; the captures replay offline.
 
 The tested phone runs Android 14 with a 5.10.205 kernel. The current build, retrieval, and inference workflow ran as the ordinary ADB shell user with Android running.
+
+**Cellular computation research** — [State-dependent routing](research/ca_routing/README.md) includes a nine-cell programmable gate, a connected adder and learning circuits. [On the Moto](journal/ca_physical_synth.md), the MediaTek AIE computed two logical ticks per frame. Five frames ran a prepared learning example and query, with the host copying measured bits between frames. The PowerVR GPU ran feedback inside one dispatch and learned from labeled examples in another. [Research report](reports/Computing%20with%20cellular%20routing.md) · [Proofs and offline replay](journal/ca_physical_turbo.md).
+
+Follow-up experiments: [What does one site actually do?](journal/ca_changes_synth.md) · [Can memory change a decision without changing the evidence?](journal/ca_prior_synth.md) · [A corrected result stays frozen](journal/ca_frozen_synth.md) · [When can a frozen answer change?](journal/ca_proofs_synth.md)
 
 ## Repository Structure
 
 ```
 moltar/
 ├── research/
+│   ├── aie_file_input/         # Camera-independent AIE client, captures and replay tests
+│   ├── ca_routing/             # Cellular routing, learning, Lean proofs and Moto captures
 │   ├── llama.cpp/              # Pinned upstream build baseline
 │   │   └── ggml/src/ggml-cpu/
 │   │       ├── repack.h        # Row-scaled Q4_0/Q8_0 block structs

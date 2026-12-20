@@ -1,0 +1,53 @@
+{
+  "client": "538a6ae7d1fcc324cab2fad6ffdf9fb0c5949b2cd2d0b28462d2463f9587704e",
+  "copies": 884736,
+  "input": "0ed54803f3f77c255f8f88b0baaebac438f628df4f783217d979323a4ede97d9",
+  "kernel": "c2fd055d16e6b9bbcfb2ed6ca3c1c6362f001ef84cfd8e7a666ad805c5e05af5",
+  "lanes": 2048,
+  "library": "7b35a7dab9947814b76c7f83797292067f8b4393c432df21383c8b789478c4f6",
+  "scores": {
+    "cut": {
+      "ambiguous": 5376,
+      "ambiguous_errors": 2688,
+      "candidate_pairs": 73728,
+      "errors": 6144,
+      "forced": 9024,
+      "forced_errors": 2712,
+      "frozen_bit_ticks": 0,
+      "histories": 1024,
+      "identifying_prefixes": 384,
+      "lookup_one_errors": 7200,
+      "lookup_zero_errors": 7200,
+      "queries": 16384,
+      "training_errors": 768,
+      "unique_errors": 1920,
+      "unique_unseen": 5376,
+      "unseen": 14400,
+      "unseen_errors": 5400,
+      "writes": 0
+    },
+    "intact": {
+      "ambiguous": 5376,
+      "ambiguous_errors": 2688,
+      "candidate_pairs": 73728,
+      "errors": 2688,
+      "forced": 9024,
+      "forced_errors": 0,
+      "frozen_bit_ticks": 565248,
+      "histories": 1024,
+      "identifying_prefixes": 384,
+      "lookup_one_errors": 7200,
+      "lookup_zero_errors": 7200,
+      "queries": 16384,
+      "training_errors": 672,
+      "unique_errors": 0,
+      "unique_unseen": 5376,
+      "unseen": 14400,
+      "unseen_errors": 2688,
+      "writes": 2304
+    }
+  },
+  "source": "e88db232ba31f3eb26433829982b957ad95d3e4a5453849c1b18e7fd64df7165",
+  "ticks": 565248,
+  "trace": "62739aeb12822d7018ba20447e3aa4eb8ff55cb140f04abd951c7e304a4eedc5"
+}

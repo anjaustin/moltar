@@ -1,0 +1,74 @@
+{
+  "client": "538a6ae7d1fcc324cab2fad6ffdf9fb0c5949b2cd2d0b28462d2463f9587704e",
+  "copies": 334080,
+  "input": "d08542e6f15e06d9f5da50e2053ac90ad9b3e75227abcda7fc703f69d6cd4ee3",
+  "kernel": "c2fd055d16e6b9bbcfb2ed6ca3c1c6362f001ef84cfd8e7a666ad805c5e05af5",
+  "lanes": 2048,
+  "library": "7b35a7dab9947814b76c7f83797292067f8b4393c432df21383c8b789478c4f6",
+  "scores": {
+    "basis": {
+      "online_mistakes": 512,
+      "queries": 256,
+      "unseen": 192,
+      "wrong": 0,
+      "wrong_unseen": 0
+    },
+    "live": {
+      "checks": 1536,
+      "locked_ticks": 47556,
+      "repairs": 282,
+      "wrong_core": 0,
+      "wrong_decisions": 0,
+      "wrong_issued": 0,
+      "wrong_working": 0
+    },
+    "no-error": {
+      "checks": 1536,
+      "locked_ticks": 53760,
+      "repairs": 0,
+      "wrong_core": 690,
+      "wrong_decisions": 282,
+      "wrong_issued": 399,
+      "wrong_working": 591
+    },
+    "no-return": {
+      "checks": 1536,
+      "locked_ticks": 47094,
+      "repairs": 303,
+      "wrong_core": 45,
+      "wrong_decisions": 21,
+      "wrong_issued": 336,
+      "wrong_working": 573
+    },
+    "online": {
+      "online_mistakes": 364,
+      "queries": 256,
+      "unseen": 0,
+      "wrong": 0,
+      "wrong_unseen": 0
+    },
+    "reverse": {
+      "online_mistakes": 512,
+      "queries": 256,
+      "unseen": 192,
+      "wrong": 0,
+      "wrong_unseen": 0
+    },
+    "withhold": {
+      "queries": 256,
+      "unseen": 225,
+      "wrong": 65,
+      "wrong_unseen": 41
+    },
+    "witness": {
+      "online_mistakes": 384,
+      "queries": 256,
+      "unseen": 225,
+      "wrong": 0,
+      "wrong_unseen": 0
+    }
+  },
+  "source": "e88db232ba31f3eb26433829982b957ad95d3e4a5453849c1b18e7fd64df7165",
+  "ticks": 281088,
+  "trace": "05fdabee92b3d4e241ffc7c860fc2457cd59c12062a252c019f563d5bf771bc6"
+}

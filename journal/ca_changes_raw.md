@@ -1,0 +1,10 @@
+# What crosses a connection? Experimental brief
+
+Start from the [tick implementation](../research/ca_routing/fabric.py#L112-L148). Remove the truth tables, word layouts, names of input variables, and assignments of meaning to individual pulses. A trial gets an initial arrangement, a list of occupied input sites per tick and a fixed pattern of connections. A detector can record activity at a particular site and tick. A separate check can inspect every switch after traffic stops.
+
+1. **What does an active site contribute?** Record the switch immediately before and after the update. Can those two readings recover occupancy and both outgoing signals, even when two arrivals coincide? Include idle sites in both positions. Test whether a switch can change without activity and whether activity can leave its switch unchanged in the normal rule.
+2. **How much of the past is needed?** Compare two descriptions of an ongoing run. One carries a pending pulse field. The other keeps two successive switch configurations. Require agreement through every input tick, including the pending activity at the end of an arbitrary prefix. Test the stronger claim that a single switch picture suffices while traffic is moving.
+3. **Which distinctions survive?** Remove the identities of senders and events. Keep the places and relative order at which changes could occur, including exact ties. Require this description to predict each detector reading, every merger location and the final field. Check the effect of changing the spacing between events while preserving that order.
+4. **Can a hidden change have a visible consequence?** Give two runs the same initial switches, input sites and counts. Move only one launch by one tick. Look for identical first output histories, completely drained fields differing at one site, and different responses to the very same subsequent drive.
+
+Scope: the synchronous binary model with open exits. The external runner rejects injection into an occupied site. No phone, timing tolerance or performance claim enters these tests.

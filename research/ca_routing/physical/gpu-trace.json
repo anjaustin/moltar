@@ -1,0 +1,594 @@
+{
+  "build": "motorola/devonn_g_sys/devonn:14/U1TO34.1-157-5/2804ae-5eee1:user/release-keys",
+  "capture": "ec5602e5dc53bd461cbfb4f52492f956c0cddcbc4beaae9db93e5e108a612ece",
+  "events": [
+    [
+      153594670952,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153594670987,
+      7,
+      "result 0"
+    ],
+    [
+      153594670993,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153594671003,
+      7,
+      "result 0"
+    ],
+    [
+      153594671004,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153594671010,
+      7,
+      "result 0"
+    ],
+    [
+      153594671014,
+      7,
+      "ioctl 3 c0206440"
+    ],
+    [
+      153594671017,
+      7,
+      "result 0"
+    ],
+    [
+      153594671125,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594671146,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594671162,
+      7,
+      "out S"
+    ],
+    [
+      153594672913,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594672947,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594672996,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594673026,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594673280,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594673303,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594673350,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594673369,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594674336,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594674375,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594674963,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594675005,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594675302,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594675332,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594676042,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594676057,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594676200,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594676208,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594676491,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594676514,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594677611,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594677661,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594677966,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594677993,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594678113,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594678151,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594678634,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594678654,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594678826,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594678845,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594679001,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594679015,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594679867,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594679884,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594680718,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594680742,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594680873,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594680888,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594681010,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594681026,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594681157,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594681170,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594681286,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594681303,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594682256,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594682271,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594682834,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594682864,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594683362,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594683394,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594683462,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594683468,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594683997,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594684010,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594684190,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594684195,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594684547,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594684551,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594685066,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594685069,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594685305,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594685308,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594685556,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594685559,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594685684,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594685689,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594685917,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594685925,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594686625,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594686661,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594686934,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594686962,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594687043,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594687061,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594687339,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594687355,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594687371,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594687374,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594687563,
+      7,
+      "in"
+    ],
+    [
+      153594687595,
+      7,
+      "ioctl 8 c0305700"
+    ],
+    [
+      153594687606,
+      7,
+      "result 0"
+    ],
+    [
+      153594687635,
+      7,
+      "out S"
+    ],
+    [
+      153594687677,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594687692,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594687941,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594687954,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594687984,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594687995,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594688332,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594688352,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594689191,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594689237,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594689536,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594689565,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594689587,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594689591,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594689677,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594689685,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594689803,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594689827,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594690579,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594690593,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ],
+    [
+      153594691102,
+      0,
+      "irq_handler_entry irq=94 name=pvrsrvkm"
+    ],
+    [
+      153594691122,
+      5,
+      "in"
+    ],
+    [
+      153594691135,
+      0,
+      "irq_handler_exit irq=94 ret=handled"
+    ]
+  ],
+  "pid": 30446,
+  "plan": "d5adc72ed318a8214739ceb989fdf298bc1630bcd6c038c3644a708dee5fbf22",
+  "raw_sha256": "45d3be457d03ed954ed594815b63a27b874cc0dc224309abde454cf164c2f883",
+  "temp_tenths_c": [
+    260,
+    260
+  ],
+  "written": 1318
+}
