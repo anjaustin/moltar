@@ -1,18 +1,16 @@
-# Docs Index
+# Archived documentation
 
-## Start Here
+[Research archive](../README.md) · [Current Moltar quick start](../../README.md#quick-start)
 
-- **[../README.md](../README.md)** — Project overview, results, quick start
-- **[../PRD.md](../PRD.md)** — Current state + prioritized next steps
-- **[../PERFORMANCE.md](../PERFORMANCE.md)** — Reproducible benchmark and historical measurements
-- **[../ARCHITECTURE.md](../ARCHITECTURE.md)** — System design: LLM kernels, ColBERT RAG, VDB, device setup
-- **[../HARDWARE_COMPATIBILITY.md](../HARDWARE_COMPATIBILITY.md)** — MT6855V specs, cache hierarchy, ISA
-- **[../CHANGELOG.md](../CHANGELOG.md)** — Commit-level history
+## Current native workflow
 
-## Component Docs
-
-- **[../research/colbert/README.md](../research/colbert/README.md)** — ColBERT RAG pipeline: build, usage, architecture
-- **[HTTP API](../ARCHITECTURE.md#moltar-server-moltar-serverc)** — Routes, token configuration, and ingestion rules
+- [Product requirements](../../PRD.md)
+- [Performance](../../PERFORMANCE.md)
+- [Architecture](../../ARCHITECTURE.md)
+- [Hardware compatibility](../../HARDWARE_COMPATIBILITY.md)
+- [Changelog](../../CHANGELOG.md)
+- [ColBERT RAG pipeline](../../research/colbert/README.md)
+- [HTTP API](../../ARCHITECTURE.md#moltar-server-moltar-serverc)
 
 ## Historical Device Setup
 

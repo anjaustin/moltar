@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Moved cellular and AIE studies, earlier prototypes, device setup scripts and research records to the [archive](archive/README.md). Cellular development continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto).
+- Kept the pinned llama.cpp submodule, working memory, document retrieval, agent, HTTP server and Android build tools at their existing paths. Historical paths below refer to the layout at the time of each change.
+
 ## 44ac2ab — Knowledge base expansion (2026-02-09)
 
 ### Added

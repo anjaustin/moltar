@@ -1,0 +1,26 @@
+# Keep the original captures, predictions and sanitized trace metadata.
+!/research/aie_file_input/evidence/predictions.json
+!/research/ca_routing/physical/manifest.json
+!/research/ca_routing/physical/predictions.json
+!/research/ca_routing/physical/gpu.json
+!/research/ca_routing/physical/gpu-trace.json
+!/research/ca_routing/physical/parity/gpu.json
+!/research/ca_routing/physical/parity/gpu-trace.json
+!/research/ca_routing/paired/manifest.json
+!/research/ca_routing/paired/predictions.json
+
+# Historical device records and benchmark executable.
+!/logs/setup_20260126_*.log
+!/research/data/
+/research/data/*
+!/research/data/device_info_20260126_181405/
+!/research/yinsen_neon/membw_test
+
+# Local outputs from the old workflows.
+/research/lcvdb/gpu_probe
+/research/lcvdb/gpu_bench
+/research/*/models/
+/research/qdrant
+/research/qdrant-client/
+/mtkclient/
+/tools/android/platform-tools/

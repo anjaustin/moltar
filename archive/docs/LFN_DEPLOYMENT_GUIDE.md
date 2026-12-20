@@ -384,8 +384,8 @@ adb logcat -v time | grep -E "(SpaceGhost|latency|inference)" > performance_log.
 
 ### Documentation
 - **[SpaceGhost + Brack Integration](../docs/SPACEGHOST_BRACK_INTEGRATION.md)** - Technical integration details
-- **[Performance Guide](../PERFORMANCE.md)** - Benchmarking and optimization metrics
-- **[Troubleshooting Guide](../TROUBLESHOOTING.md)** - Common issues and solutions
+- **[Performance Guide](../../PERFORMANCE.md)** - Benchmarking and optimization metrics
+- **[Troubleshooting Guide](TROUBLESHOOTING_GUIDE.md)** - Common issues and solutions
 
 ### Validation Scripts
 - **Performance Testing**: `research/brack/scripts/falsify_performance_claims.sh`

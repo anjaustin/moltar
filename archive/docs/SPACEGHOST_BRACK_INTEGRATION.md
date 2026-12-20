@@ -235,7 +235,7 @@ cd ../brack
 ### Documentation
 - **[SpaceGhost README](../research/spaceghost/README.md)** - Detailed optimization documentation
 - **[Brack README](../research/brack/README.md)** - LFN deployment guide
-- **[Performance Guide](../PERFORMANCE.md)** - Benchmarking and optimization details
+- **[Performance Guide](../../PERFORMANCE.md)** - Benchmarking and optimization details
 
 ### Validation Scripts
 - **Falsification Tests**: `research/spaceghost/falsification_req_xnn_*.py`

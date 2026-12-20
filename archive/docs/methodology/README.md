@@ -81,7 +81,7 @@ This document provides the comprehensive framework for conducting auditable, rep
 ## Related Documentation
 
 - **[../README.md](../README.md)** - Repository overview and getting started
-- **[../../CHANGELOG.md](../../CHANGELOG.md)** - Version history and methodological changes
+- **[Changelog](../../../CHANGELOG.md)** - Version history and methodological changes
 - **[../../scripts/README.md](../../scripts/README.md)** - Technical implementation guides
 
 ---

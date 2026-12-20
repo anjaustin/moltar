@@ -252,7 +252,7 @@ research/lcvdb/
 └── Makefile          # Native, Android NDK, or Linux AArch64 cross-build
 ```
 
-The assembly graph prototypes (`init.S`, `build.S`, `search.S`) and their diagnostic harnesses (`test_debug.c`, `test_diag.c`) are historical pre-split-storage experiments. The supported test targets are defined in `research/lcvdb/Makefile`.
+The [LCVDB archive](archive/research/lcvdb/) contains the pre-split-storage graph assembly, diagnostic harnesses, alternate NEON search and OpenCL experiments. The [active Makefile](research/lcvdb/Makefile) defines the supported builds and tests.
 
 ## Memory Integration Layer
 
@@ -423,8 +423,8 @@ adb forward tcp:8080 tcp:8080
 # Then open http://localhost:8080 in browser
 ```
 
-## GPU
+## Historical GPU experiments
 
-PowerVR BXM-8-256, confirmed working via OpenCL probe (`gpu_probe.c`). Int8 dot product kernel written and benchmarked (`gpu_bench.c` + `gpu_dot.cl`). Correct at all N.
+The [OpenCL probe](archive/research/lcvdb/gpu_probe.c) confirmed PowerVR BXM-8-256 support. The [benchmark](archive/research/lcvdb/gpu_bench.c) tested the [int8 dot product kernel](archive/research/lcvdb/gpu_dot.cl) at each graph size.
 
 GPU dispatch overhead is ~40 us, which makes it slower than CPU for standalone VDB queries. Useful for async search while CPU does LLM inference (dispatch overhead is free when overlapped with 12-50 ms token generation).
