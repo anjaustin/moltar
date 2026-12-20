@@ -49,7 +49,16 @@ Android Platform-Tools are installed separately. Place them on `PATH` or set `AN
 
 The tested phone runs Android 14 with a 5.10.205 kernel. The current build, retrieval, and inference workflow ran as the ordinary ADB shell user with Android running.
 
-**Cellular computation research** — [State-dependent routing](research/ca_routing/README.md) includes a nine-cell programmable gate, a connected adder and learning circuits. [On the Moto](journal/ca_physical_synth.md), the MediaTek AIE computed two logical ticks per frame. Five frames ran a prepared learning example and query, with the host copying measured bits between frames. The PowerVR GPU ran feedback inside one dispatch and learned from labeled examples in another. [Research report](reports/Computing%20with%20cellular%20routing.md) · [Proofs and offline replay](journal/ca_physical_turbo.md).
+## Cellular computing and Spacio Ghosto
+
+[Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto) grew out of Moltar’s [experiments with pulses and persistent switches](reports/Computing%20with%20cellular%20routing.md). On 20 December 2026, we extracted the architecture into a standalone project. The extraction preserved all 167 files in `research/aie_file_input/` and the four `research/ca_*/` directories byte for byte.
+
+The standalone project now has a [native C runtime](https://github.com/anjaustin/spacio-ghosto/blob/main/RUNTIME.md) with ARM64 NEON, a scalar reference, OpenCL, and a MediaTek AIE model and transport. Its [CLI and C examples](https://github.com/anjaustin/spacio-ghosto/blob/main/USAGE.md) cover learning, recovery and answering after a restart. The [verification record](https://github.com/anjaustin/spacio-ghosto/blob/main/journal/native_turbo.md) distinguishes new Apple M4 measurements from the original Moto captures. Run `make check` in the Spacio Ghosto checkout to reproduce the native tests and offline comparisons.
+
+Two Moltar commits document the lineage:
+
+- **[Routing and hardware experiments · `1aec399`](https://github.com/anjaustin/moltar/commit/1aec399ea7ac83e155ff7a976fb57caf0716939b)** — [Cellular routing](research/ca_routing/README.md) produced a nine-cell programmable gate, a connected adder and learning circuits. [On the Moto](journal/ca_physical_synth.md), the MediaTek AIE ran a prepared learning example and query in five frames at two logical ticks per frame. The host copied measured bits between frames. The PowerVR GPU ran feedback and parity learning in separate dispatches. [Proofs and offline replay](journal/ca_physical_turbo.md).
+- **[Spacio Ghosto source snapshot · `090bebb`](https://github.com/anjaustin/moltar/tree/090bebbf3a407e14bad2e50ebe7cebebf98599da)** — Added [applications](research/ca_applications/README.md), the [learning and computational activity study](reports/Learning%20and%20computational%20activity.md) and [red-team corrections](journal/ca_redteam_synth.md). Moltar retains the [original Moto CPU captures](research/ca_work/README.md#captures) and [adversarial experiments](research/ca_redteam/README.md) for offline reproduction.
 
 Follow-up experiments: [What does one site actually do?](journal/ca_changes_synth.md) · [Can memory change a decision without changing the evidence?](journal/ca_prior_synth.md) · [A corrected result stays frozen](journal/ca_frozen_synth.md) · [When can a frozen answer change?](journal/ca_proofs_synth.md)
 
@@ -60,6 +69,9 @@ moltar/
 ├── research/
 │   ├── aie_file_input/         # Camera-independent AIE client, captures and replay tests
 │   ├── ca_routing/             # Cellular routing, learning, Lean proofs and Moto captures
+│   ├── ca_applications/        # Voting, calibration, imaging and other cellular examples
+│   ├── ca_work/                # Learning costs, recovery and Moto CPU measurements
+│   ├── ca_redteam/             # Fault injections, timing controls and counterexamples
 │   ├── llama.cpp/              # Pinned upstream build baseline
 │   │   └── ggml/src/ggml-cpu/
 │   │       ├── repack.h        # Row-scaled Q4_0/Q8_0 block structs
