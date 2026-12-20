@@ -79,9 +79,9 @@ The legacy device setup scripts can generate these local files:
 
 ## Related Documentation
 
-- **[CHANGELOG.md](../CHANGELOG.md)** - Version history and changes
+- **[CHANGELOG.md](../../CHANGELOG.md)** - Version history and changes
 - **[scripts/README.md](../scripts/README.md)** - Device automation guides
-- **[Quick Start](../README.md#quick-start)** - Checked-in setup guide
+- **[Quick Start](../../README.md#quick-start)** - Checked-in setup guide
 
 ---
 

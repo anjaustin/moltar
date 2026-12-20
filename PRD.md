@@ -117,7 +117,7 @@ The checked-in recall test reached every node through N=1024. Latencies are hist
 - `init_ref.c` — C reference initialization
 - `build_ref.c` — graph insertion with beam search and diversity pruning
 - `search_ref.c` — C reference beam search (NEON dot products via distance.S)
-- `init.S`, `build.S`, `search.S` — old assembly (pre-split-storage, not in use)
+- [Archived graph experiments](archive/research/lcvdb/) — pre-split-storage assembly and alternative search kernels
 
 ---
 
@@ -316,7 +316,7 @@ Moltar currently targets exactly one phone. Future devices:
 
 ### Lincoln Manifold Analysis
 
-Full exploration of LCVDB's role and architecture in `journal/scratchpad/lcvdb_{raw,nodes,reflect,synth}.md`. Key insight: LCVDB was miscast as a document retrieval engine. Its architecture (sub-25 us, L1D-resident, 48D coarse embeddings) maps to working memory, not knowledge retrieval. ColBERT and LCVDB serve different memory timescales, not competing use cases.
+The [original LCVDB analysis](archive/journal/scratchpad/lcvdb_synth.md) explains the division of work. LCVDB uses a small, cache-resident graph of 48D embeddings for working memory. ColBERT retrieves documents from the knowledge base.
 
 ---
 

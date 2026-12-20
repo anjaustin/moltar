@@ -658,7 +658,7 @@ print("ARM64 support:", 'arm' in machine or 'aarch64' in machine)
 - **[SpaceGhost Architecture](../docs/SPACEGHOST_ARCHITECTURE.md)** - Technical details
 - **[SpaceGhost Examples](../docs/SPACEGHOST_EXAMPLES.md)** - Code examples
 - **[Troubleshooting Guide](../docs/TROUBLESHOOTING_GUIDE.md)** - Common issues
-- **[API Reference](../API.md)** - Function documentation
+- **[SpaceGhost project](../research/spaceghost/README.md)** - Implementation and usage
 
 ### Support
 - Check SpaceGhost status: `python -c "import research.spaceghost; print('OK')"`

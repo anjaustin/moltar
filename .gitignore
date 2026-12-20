@@ -12,8 +12,6 @@ research/lcvdb/test_lcvdb
 research/lcvdb/test_recall
 research/lcvdb/test_bench
 /research/lcvdb/test_abi
-research/lcvdb/gpu_probe
-research/lcvdb/gpu_bench
 research/lcvdb/test_bench_ref
 research/lcvdb/test_lcvdb_ref
 research/colbert/test_colbert
@@ -52,16 +50,14 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Log files (but track setup logs)
+# Log files
 *.log
-!logs/*.log
 
 # Temporary files
 *.tmp
 *.temp
 
-# Archives (we have our own archive/ directory)
-archive/
+# Compressed archives
 *.zip
 *.tar.gz
 *.tar.bz2
@@ -211,16 +207,6 @@ flycheck_*.el
 *.xlsx
 *.xls
 *.json
-# Pinned synthetic captures, their predictions and sanitized trace metadata.
-!/research/aie_file_input/evidence/predictions.json
-!/research/ca_routing/physical/manifest.json
-!/research/ca_routing/physical/predictions.json
-!/research/ca_routing/physical/gpu.json
-!/research/ca_routing/physical/gpu-trace.json
-!/research/ca_routing/physical/parity/gpu.json
-!/research/ca_routing/physical/parity/gpu-trace.json
-!/research/ca_routing/paired/manifest.json
-!/research/ca_routing/paired/predictions.json
 *.xml
 research/data/raw/
 research/data/interim/

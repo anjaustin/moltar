@@ -4,12 +4,12 @@ Use the [docs index](INDEX.md) to find the checked-in guides. The table below di
 
 | Topic | Where it is documented |
 |-------|------------------------|
-| Setup, Android NDK builds, native tests | [README quick start](../README.md#quick-start) |
-| Inference and retrieval architecture | [Architecture](../ARCHITECTURE.md) |
-| HTTP endpoints, bearer authentication, and file ingestion | [Moltar server](../ARCHITECTURE.md#moltar-server-moltar-serverc) |
-| ColBERT models, index limits, and CLI | [ColBERT RAG guide](../research/colbert/README.md) |
-| Tested hardware and software | [Hardware compatibility](../HARDWARE_COMPATIBILITY.md) |
-| Measured baseline and historical benchmark results | [Performance](../PERFORMANCE.md) |
+| Setup, Android NDK builds, native tests | [README quick start](../../README.md#quick-start) |
+| Inference and retrieval architecture | [Architecture](../../ARCHITECTURE.md) |
+| HTTP endpoints, bearer authentication, and file ingestion | [Moltar server](../../ARCHITECTURE.md#moltar-server-moltar-serverc) |
+| ColBERT models, index limits, and CLI | [ColBERT RAG guide](../../research/colbert/README.md) |
+| Tested hardware and software | [Hardware compatibility](../../HARDWARE_COMPATIBILITY.md) |
+| Measured baseline and historical benchmark results | [Performance](../../PERFORMANCE.md) |
 | Research methodology | [Methodology](methodology/RESEARCH_METHODOLOGY.md) |
 | Troubleshooting earlier device deployments | [Troubleshooting guide](TROUBLESHOOTING_GUIDE.md) |
 
