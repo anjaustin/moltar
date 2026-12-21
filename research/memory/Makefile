@@ -13,7 +13,7 @@ RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
 CHAT_SRC = $(SESSION_SRC) ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
-TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session
+TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client
 all: agent server $(TESTS)
 agent: $(OUT)/moltar-agent
 server: $(OUT)/moltar-server
@@ -26,6 +26,9 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
 
 $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
+
+$(OUT)/test_rag_client: test_rag_client.c rag_client.h subproc.h utf8.h ../colbert/rag_index.h ../colbert/colbert.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
 $(OUT)/test_session: test_session.c $(SESSION_SRC) $(MEM_HEADERS) | $(OUT)
@@ -51,7 +54,8 @@ test: $(TESTS)
 	$(RUN) "$(OUT)/test_project"
 	$(RUN) "$(OUT)/test_prompt_builder"
 	$(RUN) "$(OUT)/test_session"
+	$(RUN) "$(OUT)/test_rag_client"
 
 clean:
-	rm -f "$(OUT)/test_project" "$(OUT)/test_prompt_builder" "$(OUT)/test_session" "$(OUT)/test_chat" \
+	rm -f $(foreach program,$(TESTS),"$(program)") "$(OUT)/test_chat" \
 		"$(OUT)/test_interrupted" "$(OUT)/moltar-agent" "$(OUT)/moltar-server"

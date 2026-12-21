@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/moltar-check.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 export TMPDIR="$work"
-unset MOLTAR_MODEL MOLTAR_DEVICE_DIR
+unset MOLTAR_MODEL MOLTAR_MODEL_SHA256 MOLTAR_DEVICE_DIR
 for script in ./*.sh research/check*.sh; do bash -n "$script"; done
 for script in research/{memory/moltar_boot,colbert/moltar_rag}.sh; do sh -n "$script"; done
 
@@ -33,10 +33,35 @@ for name in LFM2-350M-Q4_0.gguf LFM2-ColBERT-350M-Q4_0.gguf; do
     done
     printf x > "$work/data/$name"
 done
+deploy() {
+    LLAMA_BUILD_DIR="$work/fake" MOLTAR_DATA_DIR="$work/data" ADB="$work/adb" \
+        bash deploy_to_device.sh "$@" >"$work/deploy" 2>&1
+}
+if deploy; then exit 1; fi
+grep -q 'SHA-256 mismatch.*LFM2-350M-Q4_0' "$work/deploy"
+cp "$work/data/LFM2-350M-Q4_0.gguf" "$work/data/LFM2-350M-test.gguf"
+if MOLTAR_MODEL=LFM2-350M-test.gguf deploy; then exit 1; fi
+grep -q 'MOLTAR_MODEL_SHA256' "$work/deploy"
+# Give only the alternate generation fixture its real digest. The placeholder
+# encoder must still fail the pinned check, before any host/device interaction.
+if MOLTAR_MODEL=LFM2-350M-test.gguf \
+   MOLTAR_MODEL_SHA256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 deploy; then exit 1; fi
+grep -q 'SHA-256 mismatch.*LFM2-ColBERT' "$work/deploy"
 test ! -e "$work/called"
-echo 'PASS: deployment stopped before ADB for missing tools, libraries and checkpoints'
+echo 'PASS: deployment stopped before ADB for missing inputs and wrong checkpoint hashes'
 
 # Capture selections without accessing a device. No user data should be pushed.
+source research/checkpoints.sh
+export generation_sha256 colbert_sha256
+cat > "$work/fake/sha256sum" <<'EOF'
+#!/bin/sh
+case "$1" in
+    *LFM2-350M-Q4_0.gguf) echo "$generation_sha256  $1" ;;
+    *LFM2-ColBERT-350M-Q4_0.gguf) echo "$colbert_sha256  $1" ;;
+    *) exit 1 ;;
+esac
+EOF
+chmod +x "$work/fake/sha256sum"
 cat > "$work/adb" <<'EOF'
 #!/bin/sh
 echo "$*" >> "$TMPDIR/commands"
@@ -44,23 +69,30 @@ if [ "$1" = get-state ]; then echo device; fi
 if [ "$1" = shell ]; then
     case "$2" in
         getprop) cat >/dev/null ;;
+        sha256sum*) if [ -n "$BAD_TRANSFER" ]; then echo "bad  transfer"
+                    else sha256sum "$(echo "$2" | cut -d "'" -f2)"; fi ;;
+        *'sh -s') cat > "$TMPDIR/smoke" ;;
         *moltar-agent*) cat > "$TMPDIR/chat-input" ;;
     esac
 fi
 EOF
 touch "$work/data/chat.bin" "$work/data/unrelated.gguf"
-deploy() {
-    LLAMA_BUILD_DIR="$work/fake" MOLTAR_DATA_DIR="$work/data" ADB="$work/adb" \
-        bash deploy_to_device.sh "$@" >"$work/deploy"
-}
-deploy
+if PATH="$work/fake:$PATH" BAD_TRANSFER=1 deploy; then exit 1; fi
+grep -q 'Device SHA-256 mismatch' "$work/deploy"
+test ! -e "$work/smoke"
+rm "$work/commands"
+PATH="$work/fake:$PATH" deploy
+sh -n "$work/smoke"
+grep -q 'moltar_rag_native ingest' "$work/smoke"
+grep -q 'moltar_rag_native query' "$work/smoke"
 for name in moltar-agent moltar-server moltar_rag_native moltar_boot.sh moltar_rag.sh \
             LFM2-350M-Q4_0.gguf LFM2-ColBERT-350M-Q4_0.gguf; do
     grep -q "^push .*/$name " "$work/commands"
 done
 if grep -Eq 'chat.bin|unrelated.gguf' "$work/commands"; then exit 1; fi
-rm "$work/data/LFM2-ColBERT-350M-Q4_0.gguf" "$work/commands"
-deploy --generation-only
+rm "$work/data/LFM2-ColBERT-350M-Q4_0.gguf" "$work/commands" "$work/smoke"
+PATH="$work/fake:$PATH" deploy --generation-only
+test ! -e "$work/smoke"
 if grep -q 'ColBERT' "$work/commands"; then exit 1; fi
 for mode in default chat server cli; do
     args=()
@@ -82,24 +114,35 @@ echo 'PASS: default deployment, generation-only mode and Android frontend select
 # The standalone shell demo also has to reject incomplete search output.
 base="$work/demo"
 mkdir -p "$base/rag_index"
-printf '2\n' > "$base/rag_index/manifest.txt"
-printf 'first\n' > "$base/rag_index/chunk_0.txt"
-printf 'second\n' > "$base/rag_index/chunk_1.txt"
+# Simulate an index switch: the live directory no longer describes the hits.
+printf '1\n' > "$base/rag_index/manifest.txt"
+printf 'stale\n' > "$base/rag_index/chunk_0.txt"
 printf '#!/bin/sh\ncat "$MOLTAR_RAG_BASE/hits"\n' > "$base/moltar_rag_native"
-printf '#!/bin/sh\ntouch "$TMPDIR/called"\necho "> query"\necho "answer"\n' > "$base/llama-cli"
+cat > "$base/llama-cli" <<'EOF'
+#!/bin/sh
+printf '%s\n' "$@" > "$TMPDIR/called"
+echo "> query"
+echo "answer"
+EOF
 chmod +x "$base/moltar_rag_native" "$base/llama-cli"
-for rows in '1|1|0\n' '1|2|0\n2|1|0\n' '1|1|0\n2|2|1\n' '1|2|0\n2|1|1\n3|0|2\n' \
-            '1|2|0\n2|1|1' '1|4294967297|0\n2|1|1\n'; do
-    printf '%b' "$rows" > "$base/hits"
+for rows in '1|1|0|1\nx\n' '1|2|0|1\nx\n2|1|0|1\ny\n' '1|1|0|1\nx\n2|2|1|1\ny\n' \
+            '1|2|0|1\nx\n2|1|1|1\ny\n3|0|2|1\nz\n' '1|2|0|1\nx\n2|1|1|1\ny' \
+            '1|4294967297|0|1\nx\n2|1|1|1\ny\n' '1|2|0|1\nx\n2|1|1|2\ny\n' \
+            '1|2|0|1\nx\n2|1|1|1\n \n' '1|2|0|1\nx\n2|1|2|1\ny\n'; do
+    printf 'MOLTAR1|2\n%b' "$rows" > "$base/hits"
     if MOLTAR_RAG_BASE="$base" sh research/colbert/moltar_rag.sh query question >"$work/demo.log" 2>&1; then
         exit 1
     fi
     grep -Fq 'Invalid or incomplete search results' "$work/demo.log"
     test ! -e "$work/called"
 done
-printf '1|2|0\n2|1|1\n' > "$base/hits"
+printf 'MOLTAR1|2\n1|2|0|11\nfirst\n|木|\n2|1|1|7\nsecond\n\n' > "$base/hits"
 MOLTAR_RAG_BASE="$base" sh research/colbert/moltar_rag.sh query question >"$work/demo.log"
 grep -qx 'answer' "$work/demo.log"
+grep -Fq 'first' "$work/called"
+grep -Fxq '|木|' "$work/called"
+grep -Fxq 'second' "$work/called"
+if grep -q 'stale' "$work/called"; then exit 1; fi
 printf '#!/bin/sh\nprintf "%%s\\n" "$@"\n' > "$base/moltar-agent"
 chmod +x "$base/moltar-agent"
 MOLTAR_RAG_BASE="$base" sh research/colbert/moltar_rag.sh query '/learn literal' >"$work/demo.log"

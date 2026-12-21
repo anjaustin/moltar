@@ -1,11 +1,82 @@
 # Native measurements
 
-These results compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6). Both used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). The measurements preceded the launcher changes and automatic index discovery. The tables identify the hardware, workload and timing boundary. Counts refer to the named fixtures.
+The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. The earlier measurements below compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. Both studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
 
 | System | Configuration |
 |---|---|
 | Host | Apple M4, Darwin arm64, Apple Clang 21, CMake 3.31.6. Generation on CPU. ColBERT on CPU or Metal; backend logs confirmed 0/17 or 17/17 layers offloaded. |
 | Phone | [Moto G Power 5G (2023)](HARDWARE_COMPATIBILITY.md), Android 14, NDK r27c targeting API 33. ADB shell UID 2000, `taskset c0` (CPUs 6–7), Android running, governors unchanged. |
+
+## December 2026 audit and retest
+
+On December 21 we rebuilt [`5867a15`](https://github.com/anjaustin/moltar/tree/5867a15affd6bf5049675412ce19b51108a7880c) and tested the updated code on the systems above. The following results are separate from the original [inference](#inference), [recall](#conversation-recall-and-answers) and [retrieval](#document-retrieval) comparisons.
+
+### Continuing conversations
+
+The [chat test](research/memory/test_chat.py) keeps the entire session across restarts. It saves eight facts, asks about them twice, saves eight `Update:` statements and asks again. One session requests one-word replies; the other uses the plain questions. Each round below combines the two sets of eight. The audit replay used greedy decoding, two threads, a 2,048-token context, eight tokens per statement and 24 per question, with document retrieval off.
+
+| Round | Original host: source included | Updated host and phone, each: source included | Original host: target mentioned | Updated host and phone, each: target mentioned |
+|---|---:|---:|---:|---:|
+| First | 15/16 | 16/16 | 13/16 | 16/16 |
+| Repeat | 2/16 | 16/16 | 5/16 | 16/16 |
+| After update | 2/16 | 16/16 | 2/16 | 16/16 |
+
+The updated builds selected only the requested source on all 48 questions. No updated reply repeated the old value. Both builds gave the bare target on 22 of 24 one-word requests. The other two replies said “In the pantry”. With five unrelated passages present, the separate 16-cabin control still recalled 16/16 sources and generated 15/16 names: the model replied “Vela” for Ben instead of “Ash”.
+
+A separate host test filled 16 sessions with 64 statements, 64 questions, 64 revisions and 64 repeated questions, shuffling each round independently. It reopened each session after every round and queried all 64 subjects. The original selector returned the designated source alone on 1,024 of 4,096 lookups; the updated selector did so on 4,096 of 4,096. All 16 final V3 files matched across builds byte for byte. This test stored a fixed acknowledgment and measured selection alone.
+
+### Recall time and memory
+
+We timed `recall_turns()` on two 256-turn sessions. One contained 256 project milestones. The other contained 128 milestones followed by the 128 questions used for lookup. Each block cycled through the questions 32 times. We alternated the two builds in four pairs, reversing order after each pair. Each run used one warmup block and ten measured blocks. The table shows median time per lookup across 40 blocks of 4,096 lookups, excluding prompt construction and generation.
+
+| Platform | Statements: original | Statements: updated | Mixed: original | Mixed: updated |
+|---|---:|---:|---:|---:|
+| Host | 452.15 ns | 420.29 ns | 578.25 ns | 481.57 ns |
+| Phone | 869.70 ns | 738.35 ns | 1,096.42 ns | 865.39 ns |
+
+On both platforms, both selectors returned the intended statement alone on 4,096/4,096 lookups per statement-only block. With prior questions present, the original returned it alone on 0/4,096 and the updated selector on 4,096/4,096. The fixed session allocation was 39,168 bytes in both builds. The term table occupied 40,960 bytes for statements alone and 20,480 bytes for the mixed session, excluding strings.
+
+We also repeated the [peak memory test](#peak-process-memory) using three runs per cell. The table gives median peak process RSS in MiB. Standard output matched the audit for all 18 runs.
+
+| Platform | Memory | Audit, 10 words | Updated, 10 words | Audit, 491 words | Updated, 491 words |
+|---|---|---:|---:|---:|---:|
+| Host | Off | 537.75 | 536.61 | 567.83 | 567.09 |
+| Host | On | 537.34 | 536.66 | 568.41 | 567.05 |
+| Phone | Off | 500.69 | 500.50 | 531.31 | 531.32 |
+
+### Guarded prices
+
+The original guard selected a USD passage for **56/60** requests specifying `€` or `£`. The updated guard selected it for **0/60**. Spelled-out requests for euros or pounds stayed at **0/60**. The 120 aligned margins matched exactly. These fixtures combine six subjects, five question forms and four units or spellings. Each source reports `$12`. The [guard](research/evidence/README.md#guarded-decisions) can reject a unit mismatch; it cannot convert the price.
+
+For the historical challenge and transfer sets, all 300 HTTP response bodies matched the audit across ordinary chat, shadow and filter modes. Exact answers remained 32/60 ordinary and 50/60 filtered on the challenge, 13/24 ordinary and 15/24 filtered on transfer. Of the 12 transfer questions with supporting text, filtering answered only three exactly.
+
+### Handset throughput
+
+All runs used the [command below](#inference). Values are means ± sample standard deviations in tokens/s. The first two series used three runs of five samples each. For the paired comparison we alternated the two builds in four pairs of five-sample runs, reversing the order after each pair.
+
+| Series | Samples per workload | `pp128` | `tg32` |
+|---|---:|---:|---:|
+| Original audit | 15 | 231.361 ± 1.832 | 64.028 ± 0.323 |
+| Updated build, first series | 15 | 210.827 ± 0.611 | 46.415 ± 0.339 |
+| Paired, rebuilt original | 20 | 213.851 ± 0.823 | 46.590 ± 0.224 |
+| Paired, updated build | 20 | 214.565 ± 0.549 | 46.601 ± 0.102 |
+
+Both paired builds ran below the earlier audit result. At the paired run boundaries, Android reported thermal status 0, `Dozing`, battery saver off and the `sugov_ext` governor. The original was rebuilt from source archives without Git metadata. Its three Moltar executables matched the audit binaries byte for byte; `llama-bench` and `libllama.so` differed in file digest. The cause of the change between series remains unresolved. `llama-bench` exercises the upstream runtime; it does not run Moltar's session selection or retrieval.
+
+In four additional runs, CPU 6's `time_in_state` counter recorded 3,182 of 3,205 ticks at 2,200 MHz. This covers the entire benchmark process, including startup and both workloads. The earlier audit did not capture these counters.
+
+### Retrieval and chat
+
+The rebuilt host and handset agreed with the audit on all 60 ordered top-five lists: 32 prespecified, 20 exploratory and eight separate-corpus questions. The target ranked first on 30/32, 17/20 and 8/8 respectively. All targets appeared in the first five. Of 300 reported scores, 27 differed between host and phone, by at most 5,229 millionths. The 50 frozen-corpus embedding files occupied 638,128 bytes. The phone's median over the 52 frozen queries was 1.172 s, including ADB invocation, model loading, encoding and ranking, excluding writing the question and generating a reply.
+
+The loaded HTTP server handled every third prespecified question starting at zero, with `--no-memory --rag -c 3072 -n 32 --temp 0 -t 2`. Median round-trip time for the 11 requests was 4.180 s. In a separate comparison we repeated those 11 requests in each of four blocks, starting a fresh server per block:
+
+| Build | Block medians, in order for that build | Pooled median, 22 requests |
+|---|---:|---:|
+| Original (blocks 1, 4) | 4.828 s, 4.827 s | 4.828 s |
+| Updated (blocks 2, 3) | 4.832 s, 4.828 s | 4.830 s |
+
+All 44 responses matched the corresponding audit response, including passage IDs and generated text. Six of 11 replies in each block reached the 32-token limit. The phone changed from `Dozing` to `Awake` during the retrieval and 11-request phase, then back to `Dozing` during block 1. The remaining blocks began and ended in `Dozing`. These are observations at phase boundaries; they do not establish what caused the timing differences.
 
 ## Inference
 

@@ -1,0 +1,24 @@
+name: Native checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: make check
+      - name: AddressSanitizer and UndefinedBehaviorSanitizer
+        env:
+          CC: clang
+          CFLAGS: -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all
+        run: make check

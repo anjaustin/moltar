@@ -1,0 +1,7 @@
+On the Moto G Power 5G (2023), Moltar generated 64.641 tokens per second on the published tg32 benchmark. That was the mean of 15 short samples using LFM2-350M Q4_0 and two threads on CPU cores 6 and 7. Android services were running.
+
+Android reported 3.51 GiB of visible RAM on the tested Moto G Power 5G (2023). The kernel reported MemTotal of 3683980 kB. This is the memory visible to Android on that handset.
+
+Moltar uses LFM2-ColBERT-350M Q4_0 to find relevant passages in a local index. ColBERT represents each token with a 128-dimensional vector. Moltar scores passages using cosine MaxSim and gives the generator up to five matching passages.
+
+ADB stands for Android Debug Bridge. Moltar runs under the ordinary ADB shell account. The supported launcher leaves Android services and CPU governors unchanged.

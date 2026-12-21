@@ -117,10 +117,9 @@ static void emit(token_buf *out, const token_buf *work, int offset, int length) 
     out->length += length;
 }
 
-/* Repeated text can fill the retrieval window and hide a competing claim.
- * Only the caller knows whether the index contained more candidates. */
-static int truncated_duplicates(const rag_hits_t *hits, int total) {
-    if (total <= hits->count) return 0;
+/* Repeated text can fill the retrieval window and hide a competing claim. */
+static int truncated_duplicates(const rag_hits_t *hits) {
+    if (hits->total <= hits->count) return 0;
     for (int i = 1; i < hits->count; ++i)
         for (int j = 0; j < i; ++j)
             if (!strcmp(hits->text[i], hits->text[j])) return 1;
@@ -176,7 +175,7 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
                 mev_decide_guarded(MEV_ALIGNED_V1, input, docs, hits.margins, hits.count, &best) :
                 mev_decide(MEV_ALIGNED_V1, hits.margins, hits.count, &best);
             if (decision == MEV_ERROR || decision == MEV_BYPASS) return 503;
-            if (guarded && decision == MEV_SELECT && truncated_duplicates(&hits, c->rag->n_chunks))
+            if (guarded && decision == MEV_SELECT && truncated_duplicates(&hits))
                 decision = MEV_ABSTAIN;
             out->deferred = decision == MEV_DEFER;
             if (decision == MEV_ABSTAIN || (guarded && out->deferred)) {

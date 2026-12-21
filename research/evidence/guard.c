@@ -10,6 +10,7 @@ static word canonical_unit(word w) {
     w = stem(w);
     if (among(w, "dollar usd")) return (word){"usd", 3};
     if (among(w, "euro eur")) return (word){"eur", 3};
+    if (among(w, "pound gbp")) return (word){"gbp", 3};
     if (among(w, "kilogram kg")) return (word){"kg", 2};
     if (among(w, "hour hr")) return (word){"hr", 2};
     if (among(w, "minute min")) return (word){"min", 3};
@@ -17,6 +18,15 @@ static word canonical_unit(word w) {
     if (among(w, "kilometer kilometre km")) return (word){"km", 2};
     if (among(w, "foot feet")) return (word){"foot", 4};
     return w;
+}
+
+/* The fitted word tokenizer skips punctuation. Interpret currency symbols
+ * identically on both sides of the guard, without changing those features. */
+static int currency_symbol(const char *p, word *unit) {
+    if (*p == '$') { *unit = (word){"usd", 3}; return 1; }
+    if (!strncmp(p, "£", 2)) { *unit = (word){"gbp", 3}; return 2; }
+    if (!strncmp(p, "€", 3)) { *unit = (word){"eur", 3}; return 3; }
+    return 0;
 }
 
 static int optional_term(enum quantity type, word term) {
@@ -48,10 +58,9 @@ static int simple_claim(const request *q, int vertical, word requested, const ch
             continue;
         }
         if (measured.n || q->type != PRICE) return 0;
-        if (*p == '$') { measured = (word){"usd", 3}; continue; }
-        if (!strncmp(p, "£", 2)) { measured = (word){"gbp", 3}; ++p; continue; }
-        if (!strncmp(p, "€", 3)) { measured = (word){"eur", 3}; p += 2; continue; }
-        return 0;
+        int bytes = currency_symbol(p, &measured);
+        if (!bytes) return 0;
+        p += bytes - 1;
     }
     int numbers = 0, past = 0, current = 0, height = 0;
     int matched[MEV_MAX_MATCHES] = {0};
@@ -128,10 +137,29 @@ int mev_decide_guarded(int profile, const char *question, const char *const *pas
     int vertical = 0;
     const char *cursor = question, *stop = mark ? mark : question + strlen(question);
     word token, requested = {0};
+    if (q.type == PRICE) {
+        /* A formatting instruction can also request a conversion. Reject
+         * unknown non-ASCII symbols in this small English price grammar. */
+        for (const char *p = question; *p; ++p) {
+            if (*p != '$' && (unsigned char)*p < 128) continue;
+            if (requested.n) return MEV_ABSTAIN;
+            int bytes = currency_symbol(p, &requested);
+            if (!bytes) return MEV_ABSTAIN;
+            p += bytes - 1;
+        }
+        if (mark) {
+            const char *suffix = mark + 1, *end = suffix + strlen(suffix);
+            while (next_word(&suffix, end, &token)) {
+                if (unit(token) != PRICE) continue;
+                if (requested.n) return MEV_ABSTAIN;
+                requested = canonical_unit(token);
+            }
+        }
+    }
     while (next_word(&cursor, stop, &token)) {
         if (among(token, "and or")) return MEV_ABSTAIN;
         if (q.type == DISTANCE) vertical |= among(token, "tall high height");
-        if (among(token, "was were")) q.past = 1;
+        if (among(token, "was were did")) q.past = 1;
         enum quantity type = unit(token);
         if (type && type != q.type) {
             /* A unit can qualify the subject, as in "day pass". Require it

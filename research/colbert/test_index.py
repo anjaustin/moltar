@@ -64,6 +64,10 @@ for i in range(n - int(os.environ.get('SHORT',0))):
     assert manifest.read_text() == "2\n"
     assert (index/"chunk_0.emb").stat().st_size == 24 + 3*128
     assert call("query").splitlines() == [b"1|32000000|0", b"2|32000000|1"]
+    text = source.read_bytes()
+    result = sp.check_output([rag, "query", source, index, embed, model, "1", "--snapshot"],
+                             env=dict(os.environ, TMPDIR=str(base)), timeout=20)
+    assert result == f"MOLTAR1|2\n1|32000000|0|{len(text)}\n".encode() + text + b"\n"
     initial = snapshot()
     for count in (b"broken\n", b"1\n", b"3", b"0", b"2\0", b""):
         manifest.write_bytes(count)
@@ -119,6 +123,29 @@ for i in range(n - int(os.environ.get('SHORT',0))):
     source.write_text("木" * 511)
     assert len(call().splitlines()) == 2
     assert b"".join((index/f"chunk_{i}.txt").read_bytes() for i in range(2)) == source.read_bytes()
+    # The mock tokenizer forces a split over 796 bytes. Whitespace on either
+    # side of a recursive cut must never become a retrievable passage.
+    index = base/"padded"
+    for text in ("x1"*310 + " "*640, "y2"*410 + "\t "*340, "木"*320 + " "*600):
+        source.write_text(text)
+        ids = [int(row.split(b"|")[0]) for row in call().splitlines()]
+        chunks = [(index/f"chunk_{i}.txt").read_bytes() for i in ids]
+        assert chunks and all(chunk.strip() for chunk in chunks), ids
+        assert b"".join(chunks).rstrip() == text.encode().rstrip()
+    source.write_text(" \t\r\n"*200)
+    reject()
+    # Nonbreaking spaces occur in copied HTML and tabular data. Whitespace
+    # alone must not become a passage, including across a UTF-8 byte cut.
+    source.write_text("\u00a0\u2009\u3000"*300)
+    reject()
+    for padding in ("\t "*440, "\u00a0"*440):
+        source.write_text("x1"*245 + padding)
+        rows = call().splitlines()
+        assert len(rows) == 1, rows  # payload fits after removing padding
+        idx = int(rows[0].split(b"|")[0])
+        assert (index/f"chunk_{idx}.txt").read_text().rstrip() == "x1"*245
+    source.write_text("What was indexed?")
+    assert len(call("query").splitlines()) == min(5, int((index/"manifest.txt").read_text()))
     print("PASS: parallel writers, invalid manifests, orphans, mismatched model, corruption, rollback")
 
 

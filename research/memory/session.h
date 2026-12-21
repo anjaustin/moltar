@@ -12,6 +12,8 @@
 typedef struct {
     char *user, *answer;
     int valid;
+    /* Derived once by recall_index. Never serialized. */
+    enum { STATEMENT, QUESTION, REVISION, DIRECT_CORRECTION } kind;
 } turn_t;
 
 /* Owns all strings and the pinned snapshot descriptor. Do not shallow copy. */

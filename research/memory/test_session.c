@@ -136,6 +136,65 @@ static void selection(void) {
     assert(!session_finish(&a));
 }
 
+static void followups(void) {
+    int ids[MAX_HISTORY], matched;
+    const char *q = "What is our parrot called?";
+    session_init(&a, "followups");
+    assert(!session_add_turn(&a, "Our parrot is named Juniper.", "ok"));
+    assert(!session_add_turn(&a, q, "Juniper"));
+    /* The subject occurs in every turn. The verb only occurs in the question. */
+    assert(recall_rank(&a, q, ids, &matched) == 1 && matched == 1 && ids[0] == 0);
+    assert(!session_add_turn(&a, "Update: Our parrot is named Rowan.", "ok"));
+    assert(!session_save(&a) && !session_load(&a));
+    assert(recall_rank(&a, q, ids, &matched) == 1 && matched == 1 && ids[0] == 2);
+    assert(!session_add_turn(&a, "What is our parrot called? Answer in one word.", "Juniper"));
+    assert(!session_add_turn(&a, "The lighthouse is white.", "ok"));
+    assert(!session_add_turn(&a, "Correction: The lighthouse is green.", "ok"));
+    assert(!session_add_turn(&a, "What color is the lighthouse? Answer in one word.", "white"));
+    assert(recall_turns(&a, "What color is the lighthouse? Answer in one word.", ids) == 1 && ids[0] == 5);
+    assert(recall_turns(&a, "What is our parrot called? Answer in one word.", ids) == 1 && ids[0] == 2);
+    /* Keep both subjects and retain question-only follow-up context. */
+    assert(recall_turns(&a, "Tell me about the lighthouse and the parrot.", ids) == 2);
+    assert((ids[0] == 2 && ids[1] == 5) || (ids[0] == 5 && ids[1] == 2));
+    assert(!session_add_turn(&a, "When does the ferry sail?", "at noon"));
+    assert(recall_turns(&a, "Which ferry?", ids) == 1 && ids[0] == 7);
+    assert(recall_rank(&a, "and then?", ids, &matched) == 1 && !matched && ids[0] == 7);
+    /* A shared query term alone does not identify which fact was updated. */
+    assert(!session_add_turn(&a, "The blue bike is in the shed.", "ok"));
+    assert(!session_add_turn(&a, "The red bike is by the pond.", "ok"));
+    assert(!session_add_turn(&a, "Update: The blue bike is in the garage.", "ok"));
+    assert(recall_turns(&a, "Where are the bikes?", ids) == 2 && ids[0] == 10 && ids[1] == 9);
+    assert(!session_add_turn(&a, "Morgan lives in Cork.", "ok"));
+    assert(!session_add_turn(&a, "Morgan flies home Friday.", "ok"));
+    assert(!session_add_turn(&a, "Update: Morgan flies home Monday.", "ok"));
+    assert(recall_turns(&a, "Tell me about Morgan.", ids) == 2 && ids[0] == 13 && ids[1] == 11);
+    assert(!session_add_turn(&a, "My favorite word is honey.", "ok"));
+    assert(recall_turns(&a, "What is our parrot called? Answer in one word.", ids) == 1 && ids[0] == 2);
+    assert(!session_add_turn(&a, q, "Juniper"));
+    assert(!session_add_turn(&a, "Correction: Its name is Willow.", "ok"));
+    assert(!session_save(&a) && !session_load(&a));
+    assert(recall_rank(&a, q, ids, &matched) == 1 && matched == 1 && ids[0] == 16);
+    assert(recall_turns(&a, "What color is the lighthouse?", ids) == 1 && ids[0] == 5);
+    a.topo[15].flags |= LCVDB_FLAG_DELETED;
+    assert(recall_turns(&a, q, ids) == 1 && ids[0] == 2);
+    a.topo[15].flags &= ~LCVDB_FLAG_DELETED;
+    a.turns[16].valid = 0;
+    assert(recall_turns(&a, q, ids) == 1 && ids[0] == 2);
+    a.turns[16].valid = 1;
+    assert(!session_add_turn(&a, "Correction: Our parrot is named Maple.", "ok"));
+    assert(recall_turns(&a, q, ids) == 1 && ids[0] == 17);
+    assert(!session_finish(&a));
+    unlink("followups");
+    unlink("followups.lock");
+
+    session_init(&a, NULL);
+    assert(!session_add_turn(&a, "When do they arrive?", "unknown"));
+    assert(!session_add_turn(&a, "Correction: They arrive Tuesday.", "ok"));
+    assert(!session_add_turn(&a, "Update: They arrive Thursday.", "ok"));
+    assert(recall_rank(&a, "When do they arrive?", ids, &matched) == 1 && ids[0] == 2);
+    assert(!session_finish(&a));
+}
+
 int main(void) {
     const char *base = getenv("TMPDIR");
     char path[PATH_MAX];
@@ -148,6 +207,7 @@ int main(void) {
     conflicts();
     boundaries();
     selection();
+    followups();
     assert(!fchdir(original) && !close(original) && !rmdir(path));
     printf("Session: PASS; %zu fixed bytes plus strings and term table; 256/256 question matches\n", sizeof(a));
     return 0;

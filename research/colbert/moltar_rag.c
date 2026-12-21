@@ -13,14 +13,14 @@
 #include <sys/stat.h>
 #include <time.h>
 
-#define MAX_CHUNK_BYTES 1600
 #define MIN_PARAGRAPH_CHUNK 80
 
 static void chunk_path(char path[PATH_MAX], const char *dir, int id, const char *extension) {
     snprintf(path, PATH_MAX, "%s/chunk_%d.%s", dir, id, extension);
 }
 
-static int read_doc(const char *index, int id, int8_t *out, uint64_t model, char *verified_text) {
+static int read_doc(const char *index, int id, int8_t *out, uint64_t model,
+                    char *verified_text, uint64_t *content) {
     char path[PATH_MAX];
     chunk_path(path, index, id, "emb");
     FILE *f = fopen(path, "rb");
@@ -41,24 +41,24 @@ static int read_doc(const char *index, int id, int8_t *out, uint64_t model, char
     chunk_path(path, index, id, "txt");
     f = fopen(path, "rb");
     if (!f) return -1;
-    char text[MAX_CHUNK_BYTES + 1];
+    char text[RAG_MAX_CHUNK_BYTES + 1];
     size_t n = fread(text, 1, sizeof(text), f);
-    valid = n && n <= MAX_CHUNK_BYTES && !ferror(f);
+    valid = n && n <= RAG_MAX_CHUNK_BYTES && !ferror(f);
     fclose(f);
     uint64_t hash = fingerprint(HASH_SEED, text, n);
-    if (!valid || fingerprint(hash, out, header.rows * EMBED_DIM) != header.content) return -1;
-    if (verified_text) {
-        if (memchr(text, 0, n)) return -1;
-        memcpy(verified_text, text, n);
-        verified_text[n] = '\0';
-        if (!utf8_valid(verified_text)) return -1;
-    }
+    if (!valid || !rag_content_length(text, n) ||
+        fingerprint(hash, out, header.rows * EMBED_DIM) != header.content) return -1;
+    text[n] = '\0';
+    if (memchr(text, 0, n) || !utf8_valid(text)) return -1;
+    if (verified_text) memcpy(verified_text, text, n + 1);
+    if (content) *content = header.content;
     return (int)header.rows;
 }
 
 typedef struct {
     int id;
     int32_t score;
+    uint64_t content;
 } scored_chunk;
 
 typedef struct {
@@ -70,13 +70,10 @@ typedef struct {
 #ifdef MOLTAR_LINK_LLAMA
 /* Run only on the already-ranked candidates. Never change the retrieval
  * scores or candidate set. INT_MIN marks an out-of-scope question. */
-static int candidate_margin(const char *index, int id, const int8_t *query,
-                            const evidence_query *q, int8_t *tokens, int *margin) {
+static int candidate_margin(const char *doc, const int8_t *query,
+                            const evidence_query *q, const int8_t *tokens, int n, int *margin) {
     *margin = INT_MIN;
     if (!q->count) return 0;
-    char doc[MAX_CHUNK_BYTES+1];
-    int n = read_doc(index, id, tokens, q->encoder, doc);
-    if (n <= 0) return -1;
     colbert_match matches[COLBERT_MAX_QTOKENS];
     colbert_align(query + q->start * EMBED_DIM, tokens, q->count, n, matches);
     colbert_evidence source = {q->encoder, matches, q->count};
@@ -92,7 +89,7 @@ static int compare_scores(const void *first, const void *second) {
 }
 
 static int search(const int8_t *query, int n_query, const char *index, int n_chunks,
-                  int top_k, uint64_t model, const evidence_query *evidence) {
+                  int top_k, uint64_t model, const evidence_query *evidence, int snapshot) {
     struct timespec start, end;
     clock_gettime(CLOCK_MONOTONIC, &start);
     if (n_query <= 0 || n_chunks <= 0 || top_k <= 0) return 1;
@@ -100,43 +97,54 @@ static int search(const int8_t *query, int n_query, const char *index, int n_chu
     if (!chunks) return 1;
     int8_t tokens[COLBERT_MAX_DTOKENS * COLBERT_EMB_DIM];
     for (int id = 0; id < n_chunks; id++) {
-        int count = read_doc(index, id, tokens, model, NULL);
+        int count = read_doc(index, id, tokens, model, NULL, &chunks[id].content);
         if (count <= 0) {
             fprintf(stderr, "moltar_rag: corrupt or incompatible chunk %d; rebuild into a new index\n", id);
             free(chunks);
             return 1;
         }
-        chunks[id] = (scored_chunk){id, colbert_cosine_maxsim(query, tokens, n_query, count)};
+        chunks[id].id = id;
+        chunks[id].score = colbert_cosine_maxsim(query, tokens, n_query, count);
     }
     qsort(chunks, (size_t)n_chunks, sizeof(*chunks), compare_scores);
+    if (snapshot) printf(RAG_SNAPSHOT "%d\n", n_chunks);
     for (int rank = 0; rank < top_k && rank < n_chunks; rank++) {
+        const scored_chunk *hit = &chunks[rank];
+        char doc[RAG_MAX_CHUNK_BYTES + 1];
+        if (snapshot || evidence) {
+            /* Published pairs are immutable. Bind the text and any margin
+             * to the same verified bytes used for ranking. */
+            uint64_t content;
+            int n = read_doc(index, hit->id, tokens, model, doc, &content);
+            if (n <= 0 || content != hit->content) { free(chunks); return 1; }
+            printf("%d|%d|%d", rank+1, hit->score, hit->id);
 #ifdef MOLTAR_LINK_LLAMA
-        if (evidence) {
-            int margin;
-            if (candidate_margin(index, chunks[rank].id, query, evidence, tokens, &margin)) {
-                free(chunks);
-                return 1;
+            if (evidence) {
+                int margin;
+                if (candidate_margin(doc, query, evidence, tokens, n, &margin)) {
+                    free(chunks);
+                    return 1;
+                }
+                printf("|%d", margin);
             }
-            printf("%d|%d|%d|%d\n", rank+1, chunks[rank].score, chunks[rank].id, margin);
-            continue;
-        }
-#else
-        (void)evidence;
 #endif
-        printf("%d|%d|%d\n", rank + 1, chunks[rank].score, chunks[rank].id);
+            if (snapshot) printf("|%zu\n%s", strlen(doc), doc);
+            putchar('\n');
+        } else {
+            printf("%d|%d|%d\n", rank+1, hit->score, hit->id);
+        }
     }
     free(chunks);
     clock_gettime(CLOCK_MONOTONIC, &end);
     int64_t ns = (end.tv_sec - start.tv_sec) * INT64_C(1000000000) + end.tv_nsec - start.tv_nsec;
     fprintf(stderr, "moltar_rag: searched %d chunks in %lld us (%d query tokens, cosine MaxSim)\n",
             n_chunks, (long long)(ns / 1000), n_query);
-    return 0;
+    return fflush(stdout) != 0 || ferror(stdout);
 }
 
 static int cmd_query(const char *path, const char *index, const char *bin, const char *model,
-                     int k, int score_evidence) {
-    int count = rag_manifest_count(index);
-    if (count <= 0 || k <= 0) return 1;
+                     int k, int score_evidence, int snapshot) {
+    if (k <= 0) return 1;
     FILE *f = fopen(path, "rb");
     if (!f) return 1;
     char text[MAX_INPUT_BYTES+1];
@@ -171,7 +179,12 @@ static int cmd_query(const char *path, const char *index, const char *bin, const
     encoder_clean(&e);
     if (*temp) rmdir(temp);
     if (rows < 1) { fprintf(stderr, "moltar_rag: query embedding failed\n"); return 1; }
-    return search(query, rows, index, count, k, e.identity, score_evidence ? &q : NULL);
+    /* This single-query subprocess has finished using all caller-relative
+     * paths. Pin the directory even if a deployment changes its symlink.
+     * Later appends cannot change the locked manifest's published prefix. */
+    if (chdir(index)) return 1;
+    int count = rag_manifest_count(".");
+    return search(query, rows, ".", count, k, e.identity, score_evidence ? &q : NULL, snapshot);
 }
 
 typedef struct {
@@ -186,10 +199,8 @@ static int split_chunks(char *text, size_t length, text_chunk *chunks, int capac
     for (const char *p = text; p < finish; ) {
         while (p < finish && isspace((unsigned char)*p)) p++;
         if (p == finish) break;
-        if (count == capacity) return -1;
-
         size_t remaining = (size_t)(finish - p);
-        const char *end = p + (remaining > MAX_CHUNK_BYTES ? MAX_CHUNK_BYTES : remaining);
+        const char *end = p + (remaining > RAG_MAX_CHUNK_BYTES ? RAG_MAX_CHUNK_BYTES : remaining);
         const char *paragraph = p + (remaining < MIN_PARAGRAPH_CHUNK ? remaining : MIN_PARAGRAPH_CHUNK);
         while (end - paragraph > 1 && !(paragraph[0] == '\n' && paragraph[1] == '\n'))
             paragraph++;
@@ -208,7 +219,10 @@ static int split_chunks(char *text, size_t length, text_chunk *chunks, int capac
                 end = boundary;
             }
         }
-        chunks[count++] = (text_chunk){.text = p, .len = (size_t)(end - p)};
+        if (rag_content_length(p, (size_t)(end - p))) {
+            if (count == capacity) return -1;
+            chunks[count++] = (text_chunk){.text = p, .len = (size_t)(end - p)};
+        }
         p = end;
     }
     return count;
@@ -294,7 +308,9 @@ static int ingest_locked(const char *index, char *text, size_t len,
         return 1;
     }
 
-    char stage[PATH_MAX];
+    /* main reserves 64 bytes below PATH_MAX for the staging directory
+     * and its longest child name. Keep that bound visible to the compiler. */
+    char stage[PATH_MAX - 32];
     snprintf(stage, sizeof(stage), "%s/.ingest-XXXXXX", index);
     if (!mkdtemp(stage)) {
         perror("moltar_rag: create ingest workspace");
@@ -310,7 +326,7 @@ static int ingest_locked(const char *index, char *text, size_t len,
     }
     for (int id = 0; id < first; ++id) {
         int8_t tokens[MAX_ROWS * EMBED_DIM];
-        if (read_doc(index, id, tokens, e.identity, NULL) <= 0) {
+        if (read_doc(index, id, tokens, e.identity, NULL, NULL) <= 0) {
             fprintf(stderr, "moltar_rag: corrupt or incompatible index; rebuild into a new directory\n");
             goto cleanup;
         }
@@ -318,7 +334,14 @@ static int ingest_locked(const char *index, char *text, size_t len,
     while (prepared < count) {
         text_chunk *cur = chunks + prepared;
         int rc = stage_chunk(stage, first + prepared, cur, &e);
-        if (rc == ENCODE_TOO_LONG && count < capacity) {
+        if (rc == ENCODE_TOO_LONG) {
+            /* Retry without trailing padding before allocating a second
+             * slot. Leave the bytes of already fitting passages intact. */
+            size_t content = rag_content_length(cur->text, cur->len);
+            if (content < cur->len) {
+                cur->len = content;
+                continue;
+            }
             /* Byte limits alone cannot bound token count. Bisect a dense
              * chunk at a word or UTF-8 boundary and retry without dropping text. */
             size_t mid = cur->len / 2, cut = mid;
@@ -326,6 +349,16 @@ static int ingest_locked(const char *index, char *text, size_t len,
             if (cut == mid / 2) cut = mid;
             while (cut && ((unsigned char)cur->text[cut] & 0xc0) == 0x80) --cut;
             if (!cut) break;
+            /* The right half ends in content. The left can be all padding. */
+            if (!rag_content_length(cur->text, cut)) {
+                cur->text += cut;
+                cur->len -= cut;
+                continue;
+            }
+            if (count == capacity) {
+                fprintf(stderr, "moltar_rag: index capacity exceeded\n");
+                break;
+            }
             memmove(cur + 2, cur + 1, (count - prepared - 1) * sizeof(*cur));
             cur[1] = (text_chunk){.text = cur->text + cut, .len = cur->len - cut};
             cur->len = cut;
@@ -410,7 +443,8 @@ int main(int argc, char **argv) {
 #ifdef MOLTAR_LINK_LLAMA
     evidence = argc > 1 && !strcmp(argv[1], "evidence");
 #endif
-    if ((argc != 6 && !(argc == 7 && (evidence || !strcmp(argv[1], "query")))) ||
+    int snapshot = argc == 8 && !strcmp(argv[7], "--snapshot");
+    if ((argc != 6 && !((argc == 7 || snapshot) && (evidence || !strcmp(argv[1], "query")))) ||
         !*argv[3] || strlen(argv[3]) >= PATH_MAX - 64) {
         fprintf(stderr,
             "Usage:\n"
@@ -426,7 +460,7 @@ int main(int argc, char **argv) {
         return cmd_ingest(argv[2], argv[3], argv[4], argv[5]);
     if (evidence || strcmp(argv[1], "query") == 0)
         return cmd_query(argv[2], argv[3], argv[4], argv[5],
-                         argc == 7 ? rag_parse_count(argv[6], COLBERT_MAX_DOCS) : 5, evidence);
+                         argc >= 7 ? rag_parse_count(argv[6], COLBERT_MAX_DOCS) : 5, evidence, snapshot);
     if (strcmp(argv[1], "search") == 0) {
         int n_chunks = rag_parse_count(argv[4], COLBERT_MAX_DOCS);
         int top_k = rag_parse_count(argv[5], COLBERT_MAX_DOCS);
@@ -437,7 +471,7 @@ int main(int argc, char **argv) {
             int n = read_rows(f, q, 1024, NULL, NULL);
             fclose(f);
             if (n > COLBERT_MAX_QTOKENS) n = COLBERT_MAX_QTOKENS;
-            return search(q, n, argv[3], n_chunks, top_k, 0, NULL);
+            return search(q, n, argv[3], n_chunks, top_k, 0, NULL, 0);
         }
         fprintf(stderr, "moltar_rag: n_chunks and top_k must be between 1 and %d\n", COLBERT_MAX_DOCS);
         return 1;

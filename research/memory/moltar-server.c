@@ -14,7 +14,7 @@
  *   GET  /api/status    → {"turns":N,"rag_chunks":N,"rag":bool}
  *   POST /api/rag       → {"enabled":bool}
  *   POST /api/save      → save session
- *   POST /api/load      → load session
+ *   POST /api/load      → load session; {"confirm":true} to discard edits
  *
  * Build: make server (NDK dynamic, links libllama.so)
  * Run:   moltar-server <model.gguf> [options] [-p PORT]
@@ -345,10 +345,10 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* POST /api/rag */
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/rag") == 0) {
-        api_json_field field = {.name = "enabled", .boolean = !rag_cfg.enabled};
-        int error = *body ? api_json_read(body, &field, 1) : 0;
-        if (error) {
-            http_body_error(client_fd, error);
+        api_json_field field = {.name = "enabled"};
+        int error = api_json_read(body, &field, 1);
+        if (error || !field.present) {
+            http_body_error(client_fd, error ? error : 400);
             return;
         }
         rag_cfg.enabled = field.boolean;
@@ -416,11 +416,22 @@ static void handle_request(int client_fd, const char *method, const char *path,
 
     /* POST /api/save or /api/load */
     if (!strcmp(method, "POST") && (!strcmp(path, "/api/save") || !strcmp(path, "/api/load"))) {
+        int load = !strcmp(path, "/api/load");
+        api_json_field confirm = {.name = "confirm"};
+        int error = api_json_read(body, &confirm, load ? 1 : 0);
+        if (error || (confirm.present && !confirm.boolean)) {
+            http_body_error(client_fd, error ? error : 400);
+            return;
+        }
         if (!memory.path) {
             http_json(client_fd, 400, "{\"error\":\"working memory and a session file are required\"}");
             return;
         }
-        int result = !strcmp(path, "/api/save") ? session_save(&memory) : session_load(&memory);
+        if (load && memory.dirty && !confirm.boolean) {
+            http_json(client_fd, 409, "{\"success\":false,\"error\":\"unsaved changes; save first or set confirm to true\"}");
+            return;
+        }
+        int result = load ? session_load(&memory) : session_save(&memory);
         int code = !result ? 200 : result == SESSION_CONFLICT ? 409 : result == SESSION_MISSING ? 404 : 500;
         if (result)
             snprintf(json_buf, sizeof(json_buf), "{\"success\":false,\"turns\":%u,\"error\":\"%s\"}",

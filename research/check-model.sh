@@ -8,6 +8,9 @@ encoder="$data/LFM2-ColBERT-350M-Q4_0.gguf"
 for model in "$generation" "$encoder"; do
     if [[ ! -s $model ]]; then echo "Missing or empty $model" >&2; exit 1; fi
 done
+source research/checkpoints.sh
+verify_checkpoint "$generation" "$generation_sha256"
+verify_checkpoint "$encoder" "$colbert_sha256"
 tools=$(mktemp -d "${TMPDIR:-/tmp}/moltar-model.XXXXXXXX")
 trap 'rm -rf "$tools"' EXIT
 ln -s "$PWD/research/colbert/moltar_rag_native" "$tools/"
