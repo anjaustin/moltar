@@ -13,7 +13,15 @@ Defaults: two threads, a 3,072-token context, a 512-token response budget and gr
 5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. A decode, conversion or storage error fails the turn. The terminal may already have displayed streamed text; the error is reported on stderr. HTTP returns an error instead of a partial response.
 6. Commit the complete UTF-8 pair to working memory unless `--no-memory` was set. `stored` means the turn is in memory. A successful save confirms persistence. Normal exit saves changes if a path was configured.
 
-The generation context requests CPU inference with embeddings disabled. The separate retrieval process uses token embeddings and exits after each query or input file. It can use Metal on the host. The two checkpoints may be mapped at the same time. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval.
+The generation context requests CPU inference with embeddings disabled. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval. Prompt construction, sampler reset and model memory clearing run on each generating turn.
+
+### Retrieval process lifetime
+
+Each frontend lazily starts one [native ranker child](research/memory/rag_worker.c) on its first retrieval. The HTTP inference mutex serializes access. An anonymous Unix socket pair carries a sequence number and a bounded byte count in each direction, followed by the question or a `MOLTAR1` snapshot. There is no listening port for retrieval. The child does not inherit `MOLTAR_TOKEN`. It retains the encoder, clears model memory for each question, and reopens the index for every search. The two checkpoints may remain resident together between turns.
+
+The frontend compares device, inode, size, modification time and change time for both the executable and encoder before reuse and after receiving a reply. A change before a question or EOF from an idle child starts a fresh worker. A failed exchange, invalid reply or change during a query fails that turn and discards the child. There is no automatic replay. The socket exchange has a 60-second deadline; a child that fails to exit on close is killed after a two-second grace period. These checks assume a trusted local installation. Stop the frontends before upgrading executables, shared libraries or models.
+
+Disabling retrieval, starting ingestion and closing the frontend release the worker. Ingestion uses a separate document context for each input file. `--rag-per-query` runs the original one-shot snapshot protocol and releases the encoder after each question. External `llama-embedding` installations always use that path. The standalone tools remain usable independently.
 
 The [standalone evidence library](research/evidence/README.md) accepts precomputed features or a synchronous provider. For opt-in evidence scoring, the [ColBERT adapter](research/colbert/evidence.h) hands the pinned encoder identity and real question-token matches to the aligned provider. The retriever returns signed margins in rank order. Both chat frontends use the shared decision policy in filter mode. The text-only classifier is available through the library and standalone CLI; chat never falls back to it when retrieval fails.
 

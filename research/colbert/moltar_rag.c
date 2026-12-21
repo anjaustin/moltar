@@ -29,7 +29,7 @@ static int read_doc(const char *index, int id, int8_t *out, uint64_t model,
     int valid = fread(&header, sizeof(header), 1, f) == 1 && header.magic == EMBED_MAGIC;
     if (!valid && !model) {
         /* Explicit low-level search can still read legacy float indices. */
-        rewind(f);
+        if (ferror(f) || fseek(f, 0, SEEK_SET)) { fclose(f); return -1; }
         int n = read_rows(f, out, MAX_ROWS, NULL, NULL);
         fclose(f);
         return n;
@@ -89,7 +89,7 @@ static int compare_scores(const void *first, const void *second) {
 }
 
 static int search(const int8_t *query, int n_query, const char *index, int n_chunks,
-                  int top_k, uint64_t model, const evidence_query *evidence, int snapshot) {
+                  int top_k, uint64_t model, const evidence_query *evidence, int snapshot, FILE *out) {
     struct timespec start, end;
     clock_gettime(CLOCK_MONOTONIC, &start);
     if (n_query <= 0 || n_chunks <= 0 || top_k <= 0) return 1;
@@ -107,7 +107,7 @@ static int search(const int8_t *query, int n_query, const char *index, int n_chu
         chunks[id].score = colbert_cosine_maxsim(query, tokens, n_query, count);
     }
     qsort(chunks, (size_t)n_chunks, sizeof(*chunks), compare_scores);
-    if (snapshot) printf(RAG_SNAPSHOT "%d\n", n_chunks);
+    if (snapshot) fprintf(out, RAG_SNAPSHOT "%d\n", n_chunks);
     for (int rank = 0; rank < top_k && rank < n_chunks; rank++) {
         const scored_chunk *hit = &chunks[rank];
         char doc[RAG_MAX_CHUNK_BYTES + 1];
@@ -117,7 +117,7 @@ static int search(const int8_t *query, int n_query, const char *index, int n_chu
             uint64_t content;
             int n = read_doc(index, hit->id, tokens, model, doc, &content);
             if (n <= 0 || content != hit->content) { free(chunks); return 1; }
-            printf("%d|%d|%d", rank+1, hit->score, hit->id);
+            fprintf(out, "%d|%d|%d", rank+1, hit->score, hit->id);
 #ifdef MOLTAR_LINK_LLAMA
             if (evidence) {
                 int margin;
@@ -125,13 +125,13 @@ static int search(const int8_t *query, int n_query, const char *index, int n_chu
                     free(chunks);
                     return 1;
                 }
-                printf("|%d", margin);
+                fprintf(out, "|%d", margin);
             }
 #endif
-            if (snapshot) printf("|%zu\n%s", strlen(doc), doc);
-            putchar('\n');
+            if (snapshot) fprintf(out, "|%zu\n%s", strlen(doc), doc);
+            fputc('\n', out);
         } else {
-            printf("%d|%d|%d\n", rank+1, hit->score, hit->id);
+            fprintf(out, "%d|%d|%d\n", rank+1, hit->score, hit->id);
         }
     }
     free(chunks);
@@ -139,8 +139,73 @@ static int search(const int8_t *query, int n_query, const char *index, int n_chu
     int64_t ns = (end.tv_sec - start.tv_sec) * INT64_C(1000000000) + end.tv_nsec - start.tv_nsec;
     fprintf(stderr, "moltar_rag: searched %d chunks in %lld us (%d query tokens, cosine MaxSim)\n",
             n_chunks, (long long)(ns / 1000), n_query);
-    return fflush(stdout) != 0 || ferror(stdout);
+    return fflush(out) != 0 || ferror(out);
 }
+
+static int rank_text(encoder *e, const char *text, size_t n, const char *index,
+                     int k, int score_evidence, int snapshot, FILE *out) {
+    int8_t query[COLBERT_MAX_QTOKENS * EMBED_DIM];
+    int rows = encode(e, text, n, 1, query);
+    if (rows < 1) { fprintf(stderr, "moltar_rag: query embedding failed\n"); return 1; }
+    evidence_query q = {.text = text};
+#ifdef MOLTAR_LINK_LLAMA
+    if (score_evidence) {
+        if (e->identity != mev_encoder_id()) {
+            fprintf(stderr, "moltar_rag: evidence scoring requires the pinned ColBERT model\n");
+            return 1;
+        }
+        q.count = question_rows(e, text);
+        q.start = e->query_start;
+        q.encoder = e->identity;
+    }
+#endif
+    /* Pin a fresh directory for each search, even when the caller changes a
+     * symlink. Later appends cannot change the committed prefix we ranked. */
+    int cwd = open(".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (cwd < 0) return 1;
+    int result = 1;
+    if (!chdir(index)) {
+        result = search(query, rows, ".", rag_manifest_count("."), k,
+                        e->identity, score_evidence ? &q : NULL, snapshot, out);
+        if (fchdir(cwd)) result = 1;
+    }
+    close(cwd);
+    return result;
+}
+
+#ifdef MOLTAR_LINK_LLAMA
+/* Private chat worker. A failure closes the stream without publishing a
+ * partial frame. Never retain an index, ranking or evidence decision. */
+static int cmd_worker(const char *mode, const char *index, const char *model, int k) {
+    int evidence = !strcmp(mode, "evidence");
+    if ((!evidence && strcmp(mode, "query")) || k < 1 || k > RAG_TOP_K) return 1;
+    encoder e = {0};
+    int result = 1;
+    if (encoder_init(&e, "", "native", model, 0)) goto done;
+    for (uint32_t seq = 1; ; ++seq) {
+        rag_frame frame;
+        size_t len = fread(&frame, 1, sizeof(frame), stdin);
+        if (!len && feof(stdin) && !ferror(stdin)) { result = 0; break; }
+        if (len != sizeof(frame) || frame.seq != seq ||
+            !frame.bytes || frame.bytes > MAX_INPUT_BYTES) break;
+        char text[MAX_INPUT_BYTES + 1];
+        if (fread(text, 1, frame.bytes, stdin) != frame.bytes || memchr(text, 0, frame.bytes)) break;
+        text[frame.bytes] = 0;
+        char data[RAG_SNAPSHOT_MAX + 1];
+        FILE *out = fmemopen(data, sizeof(data), "w");
+        if (!out) break;
+        int rc = rank_text(&e, text, frame.bytes, index, k, evidence, 1, out);
+        long size = ftell(out);
+        if (fclose(out) || rc || size <= 0 || size > RAG_SNAPSHOT_MAX) break;
+        frame.bytes = (uint32_t)size;
+        if (fwrite(&frame, sizeof(frame), 1, stdout) != 1 ||
+            fwrite(data, 1, frame.bytes, stdout) != frame.bytes || fflush(stdout)) break;
+    }
+done:
+    encoder_clean(&e);
+    return result;
+}
+#endif
 
 static int cmd_query(const char *path, const char *index, const char *bin, const char *model,
                      int k, int score_evidence, int snapshot) {
@@ -161,30 +226,11 @@ static int cmd_query(const char *path, const char *index, const char *bin, const
         !mkdtemp(temp)) return 1;
 #endif
     encoder e = {0};
-    int8_t query[COLBERT_MAX_QTOKENS * EMBED_DIM];
-    int rows = encoder_init(&e, temp, bin, model, 0) ? -1 : encode(&e, text, n, 1, query);
-    evidence_query q = {.text = text};
-#ifdef MOLTAR_LINK_LLAMA
-    if (score_evidence && rows > 0) {
-        if (e.identity != mev_encoder_id()) {
-            fprintf(stderr, "moltar_rag: evidence scoring requires the pinned ColBERT model\n");
-            encoder_clean(&e);
-            return 1;
-        }
-        q.count = question_rows(&e, text);
-        q.start = e.query_start;
-        q.encoder = e.identity;
-    }
-#endif
+    int result = encoder_init(&e, temp, bin, model, 0) ? 1 :
+                 rank_text(&e, text, n, index, k, score_evidence, snapshot, stdout);
     encoder_clean(&e);
     if (*temp) rmdir(temp);
-    if (rows < 1) { fprintf(stderr, "moltar_rag: query embedding failed\n"); return 1; }
-    /* This single-query subprocess has finished using all caller-relative
-     * paths. Pin the directory even if a deployment changes its symlink.
-     * Later appends cannot change the locked manifest's published prefix. */
-    if (chdir(index)) return 1;
-    int count = rag_manifest_count(".");
-    return search(query, rows, ".", count, k, e.identity, score_evidence ? &q : NULL, snapshot);
+    return result;
 }
 
 typedef struct {
@@ -441,6 +487,8 @@ static int cmd_ingest(const char *file, const char *index,
 int main(int argc, char **argv) {
     int evidence = 0;
 #ifdef MOLTAR_LINK_LLAMA
+    if (argc == 6 && !strcmp(argv[1], "worker") && *argv[3] && strlen(argv[3]) < PATH_MAX - 64)
+        return cmd_worker(argv[2], argv[3], argv[4], rag_parse_count(argv[5], RAG_TOP_K));
     evidence = argc > 1 && !strcmp(argv[1], "evidence");
 #endif
     int snapshot = argc == 8 && !strcmp(argv[7], "--snapshot");
@@ -471,7 +519,7 @@ int main(int argc, char **argv) {
             int n = read_rows(f, q, 1024, NULL, NULL);
             fclose(f);
             if (n > COLBERT_MAX_QTOKENS) n = COLBERT_MAX_QTOKENS;
-            return search(q, n, argv[3], n_chunks, top_k, 0, NULL, 0);
+            return search(q, n, argv[3], n_chunks, top_k, 0, NULL, 0, stdout);
         }
         fprintf(stderr, "moltar_rag: n_chunks and top_k must be between 1 and %d\n", COLBERT_MAX_DOCS);
         return 1;

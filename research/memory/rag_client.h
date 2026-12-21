@@ -9,8 +9,6 @@
 #include "utf8.h"
 #include "../colbert/rag_index.h"
 
-#define RAG_TOP_K     5
-
 typedef enum { EVIDENCE_OFF, EVIDENCE_SHADOW, EVIDENCE_FILTER, EVIDENCE_GUARDED } evidence_mode;
 
 static inline int parse_evidence(const char *arg, evidence_mode *mode) {
@@ -30,6 +28,8 @@ typedef struct {
     char index_dir[PATH_MAX];
     int  top_k;
     int  n_chunks;
+    int  per_query;
+    struct rag_worker *worker;
 } rag_config_t;
 
 typedef struct {
@@ -38,6 +38,10 @@ typedef struct {
     int margins[RAG_TOP_K];
     char text[RAG_TOP_K][RAG_MAX_CHUNK_BYTES + 1];
 } rag_hits_t;
+
+/* Both frontends serialize access to their single private ranker. */
+void rag_stop(rag_config_t *cfg);
+int rag_worker_query(rag_config_t *cfg, const char *query, rag_hits_t *out);
 
 static inline int rag_config_init(rag_config_t *cfg) {
     const char *base = rag_base();
@@ -103,7 +107,9 @@ static inline int rag_temp_directory(char dir[PATH_MAX]) {
     return len > 0 && len < PATH_MAX && mkdtemp(dir) != NULL ? 0 : -1;
 }
 
-static inline int rag_ingest(const rag_config_t *cfg, const char *path) {
+static inline int rag_ingest(rag_config_t *cfg, const char *path) {
+    /* The document encoder has a larger context. Avoid holding both. */
+    rag_stop(cfg);
     char *argv[] = {
         MOLTAR_RAG_AFFINITY (char *)cfg->search_bin, "ingest", (char *)path,
         (char *)cfg->index_dir, (char *)cfg->embedding_bin, (char *)cfg->colbert_model, NULL
@@ -174,12 +180,8 @@ static inline int rag_read_hits(FILE *hits, const rag_config_t *cfg, rag_hits_t 
     return fgetc(hits) == EOF && !ferror(hits) ? 0 : -1;
 }
 
-/* Embed the query and retrieve matching chunks using request-local files. */
-static inline int rag_retrieve(rag_config_t *cfg, const char *query,
-                               rag_hits_t *out, const char *model_path) {
-    out->count = out->total = 0;
-    if (!cfg->enabled) return 0;
-    cfg->failed = 1;
+/* Compatibility path for standalone tools and one-shot ranker wrappers. */
+static inline int rag_once(rag_config_t *cfg, const char *query, rag_hits_t *out) {
     char dir[PATH_MAX];
     if (rag_temp_directory(dir) != 0) {
         fprintf(stderr, "[rag] cannot create temporary directory\n");
@@ -200,7 +202,6 @@ static inline int rag_retrieve(rag_config_t *cfg, const char *query,
         fprintf(stderr, "[rag] search failed\n");
         goto cleanup;
     }
-    rag_prefetch_model(model_path);
     FILE *hits = fopen(hits_path, "rb");
     if (!hits) goto cleanup;
     result = rag_read_hits(hits, cfg, out);
@@ -210,7 +211,20 @@ cleanup:
     unlink(query_path);
     unlink(hits_path);
     rmdir(dir);
-    cfg->n_chunks = result ? rag_load_manifest(cfg) : out->total;
+    return result;
+}
+
+static inline int rag_retrieve(rag_config_t *cfg, const char *query,
+                               rag_hits_t *out, const char *model_path) {
+    out->count = out->total = 0;
+    if (!cfg->enabled) return 0;
+    int result = cfg->per_query || strcmp(cfg->embedding_bin, "native") ?
+                 rag_once(cfg, query, out) : rag_worker_query(cfg, query, out);
+    if (!result) rag_prefetch_model(model_path);
+    else out->count = out->total = 0;
+    /* A timed-out child may have been waiting for a writer. Don't block
+     * again on that lock while reporting the original retrieval error. */
+    cfg->n_chunks = result ? rag_count_locked(cfg->index_dir, LOCK_NB) : out->total;
     cfg->failed = result && cfg->n_chunks != 0;
     return result;
 }

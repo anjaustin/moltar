@@ -10,7 +10,7 @@ SESSION_SRC = session.c recall.c $(LCVDB_SRC)
 RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h \
               ../evidence/text.h ../evidence/words.h \
               ../evidence/moltar_evidence.h ../evidence/evidence_weights.h ../evidence/lexical_weights.h
-CHAT_SRC = $(SESSION_SRC) ../evidence/policy.c ../evidence/guard.c
+CHAT_SRC = $(SESSION_SRC) rag_worker.c ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
 TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client
@@ -28,8 +28,8 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
-$(OUT)/test_rag_client: test_rag_client.c rag_client.h subproc.h utf8.h ../colbert/rag_index.h ../colbert/colbert.h | $(OUT)
-	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
+$(OUT)/test_rag_client: test_rag_client.c rag_worker.c rag_client.h subproc.h utf8.h ../colbert/rag_index.h ../colbert/colbert.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG -DRAG_TIMEOUT_MS=1500 $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c,$^) $(LDLIBS)
 
 $(OUT)/test_session: test_session.c $(SESSION_SRC) $(MEM_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) \

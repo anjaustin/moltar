@@ -16,9 +16,18 @@
 
 #define RAG_MAX_FILE (256 * 1024)
 #define RAG_MAX_CHUNK_BYTES 1600
+#define RAG_MAX_QUERY_BYTES 4096
 /* Private chat protocol: header + total, followed by ranked records with
  * a decimal byte length and that many bytes of verified, multiline text. */
 #define RAG_SNAPSHOT "MOLTAR1|"
+
+/* Private, local native-worker protocol. One request in flight. Each frame
+ * contains a sequence number, a byte count, then the query or snapshot. */
+#define RAG_TOP_K 5
+#define RAG_SNAPSHOT_MAX (256 + RAG_TOP_K * (256 + RAG_MAX_CHUNK_BYTES + 1))
+typedef struct {
+    uint32_t seq, bytes;
+} rag_frame;
 
 /* Length up to the last nonblank byte. Use the same definition in the
  * index and the frontend, independent of locale. In addition to ASCII
@@ -107,14 +116,18 @@ static inline int rag_check_index(const char *directory) {
     return result;
 }
 
-static inline int rag_manifest_count(const char *directory) {
+static inline int rag_count_locked(const char *directory, int flags) {
     char path[PATH_MAX];
     if (snprintf(path, sizeof(path), "%s/.ingest.lock", directory) >= (int)sizeof(path)) return -1;
     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
     if (fd < 0) return errno == ENOENT ? rag_check_index(directory) : -1;
-    int count = flock(fd, LOCK_SH) == 0 ? rag_check_index(directory) : -1;
+    int count = flock(fd, LOCK_SH | flags) == 0 ? rag_check_index(directory) : -1;
     close(fd);
     return count;
+}
+
+static inline int rag_manifest_count(const char *directory) {
+    return rag_count_locked(directory, 0);
 }
 
 #endif

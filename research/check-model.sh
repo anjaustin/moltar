@@ -16,6 +16,8 @@ trap 'rm -rf "$tools"' EXIT
 ln -s "$PWD/research/colbert/moltar_rag_native" "$tools/"
 ln -s "$(cd "$data" && pwd)/${encoder##*/}" "$tools/"
 export MOLTAR_RAG_BASE="$tools"
+make -C research/colbert OUT="$tools" "$tools/test_encoder"
+"$tools/test_encoder" "$encoder"
 make -C research/memory check-model MODEL="$(cd "$data" && pwd)/${generation##*/}"
 python3 research/colbert/test_retrieval.py \
     --rag "$tools/moltar_rag_native" --embed native --model "$encoder"

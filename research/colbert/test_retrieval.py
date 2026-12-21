@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import statistics
+import struct
 import subprocess as sp
 import tempfile
 import time
@@ -99,9 +100,11 @@ def evaluate(args, root):
     text = root/"input.txt"
     index = root/"index"
 
+    env = dict(os.environ, TMPDIR=str(root))
+
     def run(op, path):
         result = sp.run([args.rag, op, path, index, args.embed, args.model],
-                        text=True, capture_output=True, timeout=180, env=dict(os.environ, TMPDIR=str(root)))
+                        text=True, capture_output=True, timeout=180, env=env)
         assert not result.returncode, (op, path, result.stderr[-900:])
         return result
 
@@ -129,16 +132,37 @@ def evaluate(args, root):
                     top5=sum(bool(set(r["top"]) & set(r["target"])) for r in rows),
                     median_us=statistics.median(r["search_us"] for r in rows), results=rows)
 
+    def verify_worker(rows, count):
+        # Compare every ranked ID, score and passage byte with independent
+        # single-query invocations, then repeat a query after unrelated ones.
+        requests = bytearray()
+        expected = bytearray()
+        for seq, row in enumerate(rows + rows[:1], 1):
+            text = row["question"].encode()
+            requests.extend(struct.pack("=II", seq, len(text)) + text)
+            snapshot = bytearray(f"MOLTAR1|{count}\n".encode())
+            for rank, (score, doc) in enumerate(zip(row["scores"], row["top"]), 1):
+                data = (index/f"chunk_{doc}.txt").read_bytes()
+                snapshot.extend(f"{rank}|{score}|{doc}|{len(data)}\n".encode() + data + b"\n")
+            expected.extend(struct.pack("=II", seq, len(snapshot)) + snapshot)
+        result = sp.run([args.rag, "worker", "query", index, args.model, "5"],
+                        input=requests, capture_output=True, timeout=180, env=env)
+        assert result.returncode == 0 and result.stdout == expected, result.stderr[-900:]
+
     for source in sorted(Path(__file__).with_name("knowledge").glob("*.txt")):
         run("ingest", source)
     assert (index/"manifest.txt").read_text() == "50\n"
     report = dict(gguf_sha256=digest.hexdigest(), bytes=sum(p.stat().st_size for p in index.glob("*.emb")),
                   initial=group(INITIAL, 50), followup=group(FOLLOWUP, 50))
+    if str(args.embed) == "native":
+        verify_worker(report["initial"]["results"] + report["followup"]["results"], 50)
     index = root/"fresh"
     for doc, _ in FRESH:
         text.write_text(doc)
         run("ingest", text)
     report["fresh"] = group([(i, q) for i, (_, q) in enumerate(FRESH)], len(FRESH))
+    if str(args.embed) == "native":
+        verify_worker(report["fresh"]["results"], len(FRESH))
     index = root/"multiline"
     for a, b in [("Maple", "Cedar"), ("Cedar", "Maple")]:
         text.write_text(f"Red team room:\n{a}\nBlue team room:\n{b}")
@@ -147,8 +171,11 @@ def evaluate(args, root):
         "Which room is assigned to the red team, Maple or Cedar?", "Which team has room Maple?",
         "The red team meets in Cedar.", "The blue team meets in Cedar.")]
     if str(args.embed) == "native":
-        # The pinned encoder produces margin 4271 for this pair in the
-        # independent TSV extractor. Exercise file input with and without '?'.
+        verify_worker(report["multiline"], 2)
+        # The independent TSV extractor's 4271 reference is CPU-specific.
+        # Pin both sides of this fixture; the rankings above still exercise
+        # the requested backend, including Metal on supported hosts.
+        env["LLAMA_ARG_N_GPU_LAYERS"] = "0"
         index = root/"evidence"
         text.write_text("The Junco battery weighs 67 kg.")
         run("ingest", text)
@@ -161,6 +188,22 @@ def evaluate(args, root):
             checks.append(dict(ending=ending, score=score, margin=margin))
         assert len({r["score"] for r in checks[:3]}) == 1
         report["evidence_query_endings"] = checks
+        cmd = [args.rag, "worker", "evidence", index, args.model, "5"]
+        requests, replies = bytearray(), bytearray()
+        doc = (index/"chunk_0.txt").read_bytes()
+        for seq, row in enumerate(checks, 1):
+            question = ("How heavy is the Junco battery" + row["ending"]).encode()
+            requests.extend(struct.pack("=II", seq, len(question)) + question)
+            answer = f'MOLTAR1|1\n1|{row["score"]}|0|4271|{len(doc)}\n'.encode() + doc + b"\n"
+            replies.extend(struct.pack("=II", seq, len(answer)) + answer)
+        result = sp.run(cmd, input=requests, capture_output=True, timeout=60, env=env)
+        assert result.returncode == 0 and result.stdout == replies
+        # An incomplete or invalid request must not publish a response.
+        for bad in (b"x", struct.pack("=II", 1, 0), struct.pack("=II", 1, 4097),
+                    struct.pack("=II", 2, 1) + b"x", struct.pack("=II", 1, 2) + b"x",
+                    struct.pack("=II", 1, 1) + b"\0"):
+            result = sp.run(cmd, input=bad, capture_output=True, timeout=60, env=env)
+            assert result.returncode == 1 and not result.stdout
     print(json.dumps(report, indent=2))
     assert report["initial"]["first"] >= 17 and report["initial"]["top5"] == 20
     assert report["followup"]["first"] >= 30 and report["followup"]["top5"] == 32

@@ -115,7 +115,7 @@ echo "--- Verification ---"
 "$ADB" shell "cd '$DEVICE_DIR' && LD_LIBRARY_PATH=. MOLTAR_RAG_BASE='$DEVICE_DIR' taskset c0 ./moltar-agent '$MODEL' --no-memory --no-rag -n 1 --prompt Hello"
 if (( ${#models[@]} == 2 )); then
     # Exercise both encoder paths in a private directory. Never open the user's index.
-    "$ADB" shell "cd '$DEVICE_DIR' && export LD_LIBRARY_PATH=. && sh -s" <<'SMOKE'
+    "$ADB" shell "cd '$DEVICE_DIR' && export LD_LIBRARY_PATH=. MOLTAR_SMOKE_MODEL='$MODEL' && sh -s" <<'SMOKE'
 set -eu
 work=$(mktemp -d ./moltar-smoke.XXXXXXXX)
 trap 'rm -rf "$work"' EXIT
@@ -125,6 +125,11 @@ printf '%s\n' 'What color is the lighthouse?' > "$work/question"
 taskset c0 ./moltar_rag_native ingest "$work/doc" "$work/index" native "$encoder"
 taskset c0 ./moltar_rag_native query "$work/question" "$work/index" native "$encoder" 1 > "$work/hits"
 grep -Eq '^1\|-?[0-9]+\|0$' "$work/hits"
+# A one-shot search alone cannot verify the frontend/worker protocol.
+printf '%s\n' 'What color is the lighthouse?' 'Where is the lighthouse?' quit |
+    MOLTAR_RAG_BASE="$PWD" taskset c0 ./moltar-agent "$MOLTAR_SMOKE_MODEL" \
+        --no-memory --rag --rag-index "$work/index" -n 1 > "$work/replies" 2> "$work/log"
+test "$(grep -c 'passages=1; history=; chunks=0$' "$work/log")" -eq 2
 SMOKE
 fi
 

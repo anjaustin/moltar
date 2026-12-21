@@ -1,11 +1,122 @@
 # Native measurements
 
-The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. The earlier measurements below compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. Both studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
+The [encoder comparison](#reusing-the-colbert-encoder) uses `5613562` as its baseline. The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. Earlier measurements compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. All three studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
 
 | System | Configuration |
 |---|---|
 | Host | Apple M4, Darwin arm64, Apple Clang 21, CMake 3.31.6. Generation on CPU. ColBERT on CPU or Metal; backend logs confirmed 0/17 or 17/17 layers offloaded. |
 | Phone | [Moto G Power 5G (2023)](HARDWARE_COMPATIBILITY.md), Android 14, NDK r27c targeting API 33. ADB shell UID 2000, `taskset c0` (CPUs 6–7), Android running, governors unchanged. |
+
+## Reusing the ColBERT encoder
+
+We rebuilt [`5613562`](https://github.com/anjaustin/moltar/tree/5613562698a7171ab50c7bcbdf697ccc9ff3402c) and the new code for the phone above. The baseline Moltar executables matched the earlier Android release byte for byte. Both builds used the same freshly built shared libraries. The new chat path keeps the query encoder in a private process. The pinned CPU encoder also skips its unused vocabulary projection for queries and documents. The generator still processes the full prompt.
+
+**Mean warm HTTP latency fell by 927.94 ms (19.66%).** The new build finished sooner in all 22 matched pairs. All 22 complete JSON replies matched, with five passages and 551–678 prompt tokens. These are measurements on one phone and 11 distinct questions, each asked in two orders.
+
+| Requests | Pairs | Reference mean | New mean | Time saved |
+|---|---:|---:|---:|---:|
+| First after server startup | 2 | 5,010.40 ms | 4,808.06 ms | 4.04% |
+| Warm | 20 | 4,720.31 ms | 3,792.37 ms | 19.66% |
+| All | 22 | 4,746.68 ms | 3,884.70 ms | 18.16% |
+
+Warm means were 4,732.80 → 3,808.67 ms in forward order and 4,707.82 → 3,776.06 ms in reverse order. Individual warm pairs saved 880.91–1,042.99 ms. With two first-request pairs, the startup measurement has much less coverage.
+
+**Memory cost.** After each response the new server averaged 515.21 MiB resident and its worker 402.97 MiB, including 194.15 MiB anonymous and 208.45 MiB file-backed. The sum was 918.17 MiB; the reference server averaged 512.84 MiB after its one-shot child exited. These Linux `/proc` readings can count shared pages twice and exclude transient peaks. Use `--rag-per-query` to release ColBERT between questions. Turning retrieval off, ingesting a file or exiting the frontend also releases the worker.
+
+In a separate run, one Android worker processed 52 questions three times in different orders. All 156 snapshots matched the expected scores, margins, IDs and passage bytes. Worker RSS was 412,460 KiB after the first query and 412,648 KiB at each of the five observations from query 52 through 156.
+
+### Workload
+
+Ingest the five files in `research/colbert/knowledge/` in filename order into a fresh index. Start each server with `-t 2 -c 3072 -n 32 --temp 0 --rag --no-memory` and that index. After `GET /api/status` reports 50 chunks, send the messages in `FOLLOWUP[::3]` from [test_retrieval.py](research/colbert/test_retrieval.py), one at a time. Time each `POST /api/chat` from request submission through the complete response over an ADB forward to loopback. Each request uses a fresh HTTP connection. Check complete JSON responses, including passage IDs and prompt lengths, against the same questions on the reference build.
+
+The first two blocks use the reference and then the new build. Reverse both the build order and question order for the next two blocks. Each block starts a new server. “First” includes loading the query encoder with the generator already loaded. The system page cache remains intact. “Warm” covers the other ten requests per block; the reference still starts a new encoder for each.
+
+The phone was locked, unplugged and dozing with the display off, battery saver off and thermal status 0. Battery temperature was 25–26 °C. We paused between blocks when the phone was in use and excluded interrupted runs. Each included block had unchanged last-wake and last-sleep timestamps throughout.
+
+<details>
+<summary>Repeat one HTTP block from the repository root</summary>
+
+Run `make check` and `LLAMA_ARG_N_GPU_LAYERS=0 make check-model` for local CPU acceptance. For the phone, use `make android` and the [Android installation instructions](README.md#android) for each revision in a separate test directory. Use the same index and shared libraries for both. Forward a local port to the isolated server's loopback port and export `PORT` and its `MOLTAR_TOKEN`. Use `ORDER=reverse` for the last two blocks. This client logs each complete response and elapsed time in nanoseconds. Verify phone state separately before and after each request.
+
+```sh
+ORDER=forward python3 -B - <<'PY'
+import http.client, json, os, time
+from research.colbert.test_retrieval import FOLLOWUP
+
+def request(path, body=None):
+    c = http.client.HTTPConnection("127.0.0.1", int(os.environ["PORT"]), timeout=75)
+    headers = {"Authorization": "Bearer " + os.environ["MOLTAR_TOKEN"],
+               "Content-Type": "application/json", "Connection": "close"}
+    start = time.perf_counter_ns()
+    c.request("GET" if body is None else "POST", "/api/" + path, body, headers)
+    response = c.getresponse()
+    data = response.read()
+    elapsed = time.perf_counter_ns() - start
+    c.close()
+    assert response.status == 200, (response.status, data)
+    return json.loads(data), elapsed
+
+status, _ = request("status")
+assert status["rag"] and status["rag_chunks"] == 50 and not status["memory"]
+questions = FOLLOWUP[::3]
+if os.environ["ORDER"] == "reverse":
+    questions.reverse()
+for _, message in questions:
+    reply, ns = request("chat", json.dumps({"message": message}).encode())
+    assert reply["passages"] == 5
+    print(json.dumps(dict(message=message, reply=reply, http_ns=ns)))
+PY
+```
+
+</details>
+
+### Where the time went
+
+In the earlier 11-question profile of `5613562`, each retrieval spent an average of 475.27 ms loading ColBERT, 143.82 ms fingerprinting it and 77.77 ms closing it. Searching all 50 chunks took 3.70 ms. Keeping the encoder loaded avoids repeating the first three operations while retaining the complete search. In a separate trial with just that change, warm HTTP time fell from 4,664.89 to 3,939.72 ms across ten questions.
+
+A trace of the original CPU graph showed that it also computed vocabulary logits for all 32 query tokens. That multiplication averaged 173.34 ms per query. The dense projection supplying the token embeddings averaged 0.14 ms. The [optimized encoder](research/colbert/native_encoder.h) skips the vocabulary multiplication only when the checkpoint and CPU graph match its guards. Generation still computes logits normally.
+
+We timed the phases separately in two instrumented builds, one forward block each. Both processed 6,712 prompt tokens and generated 293 tokens over 11 requests. The first retrieval took 1,046.82 ms on the reference and 811.79 ms on the new build. The remaining ten requests gave these means:
+
+| Warm phase | Reference | New |
+|---|---:|---:|
+| Retrieval, including transport and snapshot parsing | 1,053.46 ms | 151.61 ms |
+| Other prompt construction | 2.34 ms | 2.72 ms |
+| Sampler reset, model memory clearing and prompt inference | 3,068.07 ms | 3,040.33 ms |
+| Sampling and reply generation | 622.82 ms | 622.24 ms |
+| Full HTTP round trip | 4,756.15 ms | 3,825.93 ms |
+
+Warm retrieval took **85.61% less time**. Reset and prompt inference now account for 79.47% of measured warm HTTP time. The HTTP total includes work outside the phase timers. The four-block comparison above used uninstrumented release binaries.
+
+We also repeated questions 1, 3, 6, 8 and 10 with `--rag-per-query`, with `--no-rag` and with `-n 512` in separate runs. All 15 replies matched the reference at the corresponding settings. The one-shot and retrieval-disabled runs left no worker after any reply.
+
+### Retrieval and answer checks
+
+The five separate ingestion calls took **60.85 s → 33.33 s** (45.23% less elapsed time) in one run per build, including ADB overhead. All 50 text files, 50 embedding files (638,128 bytes) and the manifest matched by SHA-256. The linked CPU test compared floating-point token embeddings and quantized bytes against the complete graph on both host and phone.
+
+The phone reproduced every ordered ID and score on the 60 retrieval questions, including a second pass in reverse order with evidence enabled. All 300 returned passage hashes matched the source files on each pass. Four questions qualified for evidence scoring; the 20 margins matched independent runs of the original ranker. The target ranked first on 17/20 exploratory, 30/32 prespecified and 8/8 separate-corpus questions. All targets appeared in the top five.
+
+The host reproduced all 64 rankings and scores on each backend, including four multiline cases. During concurrent publication and directory changes, 25 worker snapshots matched independent baseline snapshots, including text and evidence margins. All 300 historical challenge and transfer HTTP bodies matched across ordinary, shadow and filter modes. The reference, worker and `--rag-per-query` paths wrote byte-identical V3 files for 16 three-turn conversations across four evidence settings. These checks preserve the [existing answer-quality limitations](#retrieval-and-chat).
+
+The CPU and Metal encoder backends produced different numerical margins even on the baseline. The unpunctuated Junco battery fixture gave 4,271 on CPU and 4,328 on Metal, with each unchanged by the new code. The regression test pins the reference margin to CPU while also exercising rankings on the selected backend.
+
+### Failure and recovery
+
+The release server on Android handled 27 requests in a separate session. A stopped ranker, a missing checkpoint and a corrupted passage each returned HTTP 503 with `stored:false`. The stopped ranker took 62.34 s to fail, including the 60 s exchange deadline and shutdown grace period. The test also replaced the executable, killed an idle child, toggled retrieval, ingested another passage and submitted two simultaneous questions. The saved V3 session contained the ten successful exchanges in turn order. The child inherited neither the bearer token nor the server's listening socket.
+
+On macOS we killed the agent after two turns with only the first saved. The idle ranker exited when the socket closed. Restarting the agent loaded the one saved turn and left the session bytes intact.
+
+Sending a kill signal does not establish that a worker has exited. A separate diagnostic build recorded 18 exchanges where the socket already showed EOF before the next question. All 18 started a new child and succeeded. In eight more trials the socket accepted the question before the connection broke. All eight returned 503 without retrying. This avoids replay against a potentially different index.
+
+### Generation experiments
+
+The release keeps five passages when they fit, clears the generation state each turn and uses the original sampler, thread and batch settings. Three experiments illustrate why we checked the model's next-token scores as well as answer text:
+
+- One-passage prompts reduced mean prompt processing time from 2,975 ms to 887 ms on the original 11-question profile, but changed ten answer texts.
+- Restoring a 44-token system prefix on the phone preserved all five trial replies. A direct comparison found different final logits at 13 of 26 tested prompt lengths, including 513 tokens.
+- Increasing the physical batch size from 512 to 768 or 1,024 preserved all 65,536 final logits for three full prompts (581, 551 and 671 tokens). For the first 513 tokens of those same prompts, 65,536, 65,535 and 65,536 logits differed, respectively, on both host CPU and phone. Repeating the test with the original batch size of 512 reproduced all logits in all six cases on both platforms.
+
+A separate thread-pool trial on the earlier build averaged 3,742.92 ms warm versus 3,743.59 ms with the original scheduling, four requests per configuration. That single comparison did not establish a repeatable gain.
 
 ## December 2026 audit and retest
 

@@ -3,6 +3,7 @@
 
 #include "llama.h"
 #include "ggml-backend.h"
+#include "../evidence/moltar_evidence.h"
 
 typedef struct {
     struct llama_model *model;
@@ -24,7 +25,36 @@ static void encoder_log(enum ggml_log_level level, const char *text, void *unuse
     if (level == GGML_LOG_LEVEL_ERROR) fputs(text, stderr);
 }
 
-/* One model and context per operation, reused across all chunks of a file. */
+/* Pinned CPU LFM2: the logits and dense_2 projections are siblings. The
+ * encoder reads only dense_2. GGML visits the graph before dispatching it
+ * and skips nodes without COMPUTE. Restrict that optimization to the exact
+ * unused output, never the shared embedding weights or hidden states.
+ * libllama still copies the logits buffer, so initialize it after the batch
+ * (when earlier scratch users are finished), then restore the graph flag. */
+static bool embedding_only(struct ggml_tensor *t, bool ask, void *unused) {
+    (void)unused;
+    if (!ask) {
+        ggml_set_zero(t);
+        t->flags |= GGML_TENSOR_FLAG_COMPUTE;
+        return true;
+    }
+    if (t->op != GGML_OP_MUL_MAT || t->type != GGML_TYPE_F32 ||
+        !(t->flags & GGML_TENSOR_FLAG_OUTPUT) || !(t->flags & GGML_TENSOR_FLAG_COMPUTE) ||
+        strcmp(t->name, "result_output") || t->ne[0] != 64402 || t->ne[1] < 1 ||
+        t->ne[1] > MAX_ROWS || !ggml_is_matrix(t) || !ggml_is_contiguous(t) || t->view_src ||
+        !t->src[0] || t->src[0]->type != GGML_TYPE_Q6_K || t->src[0]->ne[0] != 1024 ||
+        t->src[0]->ne[1] != t->ne[0] || !ggml_is_matrix(t->src[0]) ||
+        strcmp(t->src[0]->name, "token_embd.weight") || !t->src[1] ||
+        t->src[1]->ne[0] != 1024 || t->src[1]->ne[1] != t->ne[1] ||
+        t->src[1]->type != GGML_TYPE_F32 || !ggml_is_matrix(t->src[1]) ||
+        strcmp(t->src[1]->name, "result_embd_pooled") ||
+        !t->buffer || ggml_backend_buffer_get_type(t->buffer) != ggml_backend_cpu_buffer_type())
+        return false;
+    t->flags &= ~GGML_TENSOR_FLAG_COMPUTE;
+    return true;
+}
+
+/* One model and context per worker or input file. */
 static int encoder_init(encoder *e, const char *dir, const char *bin, const char *model, int docs) {
     (void)dir;
     if (strcmp(bin, "native")) return -1;
@@ -52,6 +82,8 @@ static int encoder_init(encoder *e, const char *dir, const char *bin, const char
     cp.embeddings = true;
     cp.pooling_type = LLAMA_POOLING_TYPE_NONE;
     cp.n_threads = cp.n_threads_batch = 2;
+    if (e->identity == mev_encoder_id() && (mp.n_gpu_layers == 0 || !llama_supports_gpu_offload()))
+        cp.cb_eval = embedding_only;
     e->ctx = llama_init_from_model(e->model, cp);
     return e->ctx ? 0 : -1;
 }

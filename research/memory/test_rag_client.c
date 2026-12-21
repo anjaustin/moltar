@@ -1,6 +1,7 @@
 /* The chat-side snapshot reader must work without a model or a live index. */
 #include "rag_client.h"
 #include <assert.h>
+#include <signal.h>
 
 static rag_config_t cfg = {.top_k = 5, .n_chunks = 1};
 static rag_hits_t hits;
@@ -13,7 +14,107 @@ static int parse(char *data, size_t size) {
     return result;
 }
 
-int main(void) {
+/* A child with no model: exercise the production spawn, framing, parser,
+ * error paths and lifetime, including the CLI's default SIGPIPE handling. */
+static int worker(const char *model) {
+    assert(!getenv("MOLTAR_TOKEN"));
+    for (uint32_t seq = 1; ; ++seq) {
+        rag_frame frame;
+        if (fread(&frame, sizeof(frame), 1, stdin) != 1) return !feof(stdin);
+        assert(frame.seq == seq && frame.bytes && frame.bytes <= 4095);
+        char text[4096];
+        assert(fread(text, 1, frame.bytes, stdin) == frame.bytes);
+        text[frame.bytes] = 0;
+        if (!strcmp(text, "second")) assert(seq == 2);
+        if (!strcmp(text, "first")) assert(seq == 1);
+        if (!strcmp(text, "replace")) assert(!rag_write_text(model, "changed in flight"));
+        if (!strcmp(text, "crash")) return 1;
+        if (!strcmp(text, "stall")) raise(SIGSTOP);
+        char data[4352];
+        int len = snprintf(data, sizeof(data), "MOLTAR1|1\n1|1|0|%u\n%s\n", frame.bytes, text);
+        assert(len > 0 && len < (int)sizeof(data));
+        frame.bytes = (uint32_t)len;
+        if (!strcmp(text, "wrong")) ++frame.seq;
+        if (!strcmp(text, "huge")) frame.bytes = UINT32_MAX;
+        if (!strcmp(text, "empty")) frame.bytes = 0;
+        if (!strcmp(text, "garbage")) data[0] = '!';
+        if (!strcmp(text, "short header")) return fwrite(&frame, 1, 3, stdout) != 3;
+        if (!strcmp(text, "short body")) --len;
+        assert(fwrite(&frame, sizeof(frame), 1, stdout) == 1);
+        assert(fwrite(data, 1, len, stdout) == (size_t)len && !fflush(stdout));
+        if (!strcmp(text, "duplicate")) {
+            assert(fwrite(&frame, sizeof(frame), 1, stdout) == 1);
+            return 0;
+        }
+        if (!strcmp(text, "short body") || !strcmp(text, "exit")) return 0;
+    }
+}
+
+static void lifecycle(const char *self) {
+    char dir[PATH_MAX];
+    assert(!rag_temp_directory(dir));
+    rag_config_t c = {.top_k = RAG_TOP_K, .enabled = 1};
+    assert(strlen(self) < sizeof(c.search_bin));
+    strcpy(c.search_bin, self);
+    strcpy(c.embedding_bin, "native");
+    strcpy(c.index_dir, dir);
+    assert(snprintf(c.colbert_model, PATH_MAX, "%s/model", dir) < PATH_MAX);
+    assert(!rag_write_text(c.colbert_model, "test"));
+    assert(!setenv("MOLTAR_TOKEN", "must-not-reach-the-ranker", 1));
+    const char *bad[] = {"crash", "wrong", "huge", "empty", "short header", "short body", "garbage"};
+    for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i) {
+        assert(!rag_worker_query(&c, "hello\n木", &hits));
+        assert(hits.count == 1 && !strcmp(hits.text[0], "hello\n木"));
+        /* The child insists on consecutive request IDs. */
+        assert(!rag_worker_query(&c, "second", &hits) && !strcmp(hits.text[0], "second"));
+        assert(rag_worker_query(&c, bad[i], &hits) && !c.worker && !hits.count && !hits.total);
+        assert(waitpid(-1, NULL, WNOHANG) == -1 && errno == ECHILD);
+    }
+    assert(!rag_worker_query(&c, "exit", &hits));
+    /* Observe termination without reaping. A new request may safely start
+     * a fresh child if the previous one died while idle. */
+    siginfo_t info;
+    assert(!waitid(P_ALL, 0, &info, WEXITED | WNOWAIT));
+    assert(!rag_worker_query(&c, "first", &hits) && !strcmp(hits.text[0], "first"));
+    assert(!rag_worker_query(&c, "duplicate", &hits));
+    assert(!waitid(P_ALL, 0, &info, WEXITED | WNOWAIT));
+    assert(rag_worker_query(&c, "stale", &hits) && !c.worker && !hits.count);
+    assert(!rag_worker_query(&c, "restored", &hits));
+    assert(!unlink(c.colbert_model));
+    assert(rag_worker_query(&c, "missing", &hits) && !c.worker);
+    assert(!rag_write_text(c.colbert_model, "again"));
+    assert(!rag_worker_query(&c, "ok", &hits));
+    char next[PATH_MAX];
+    assert(snprintf(next, sizeof(next), "%s/next", dir) < PATH_MAX);
+    assert(!rag_write_text(next, "other") && !rename(next, c.colbert_model));
+    assert(!rag_worker_query(&c, "first", &hits));  /* new inode, identical size */
+    assert(rag_worker_query(&c, "replace", &hits) && !c.worker);
+    assert(!rag_worker_query(&c, "first", &hits));
+    /* No second wait on a concurrent writer after the exchange times out. */
+    assert(snprintf(next, sizeof(next), "%s/.ingest.lock", dir) < PATH_MAX);
+    int lock = open(next, O_CREAT | O_RDWR | O_CLOEXEC, 0600);
+    assert(lock >= 0 && !flock(lock, LOCK_EX));
+    assert(rag_retrieve(&c, "stall", &hits, self) && !c.worker && c.failed && !hits.count);
+    assert(!close(lock) && !unlink(next));
+    int saved[3];
+    for (int i = 0; i < 3; ++i) {
+        saved[i] = fcntl(i, F_DUPFD_CLOEXEC, 3);
+        if (saved[i] >= 0) assert(!close(i));
+    }
+    int rc = rag_worker_query(&c, "first", &hits);
+    for (int i = 0; i < 3; ++i)
+        if (saved[i] >= 0) assert(dup2(saved[i], i) == i && !close(saved[i]));
+    assert(!rc && !strcmp(hits.text[0], "first"));
+    rag_stop(&c);
+    rag_stop(&c);
+    assert(waitpid(-1, NULL, WNOHANG) == -1 && errno == ECHILD);
+    assert(!unlink(c.colbert_model) && !rmdir(dir));
+    puts("PASS: isolated worker, broken streams, stale sequence, restart, missing model and cleanup");
+}
+
+int main(int argc, char **argv) {
+    if (argc == 6 && !strcmp(argv[1], "worker")) return worker(argv[4]);
+    lifecycle(argv[0]);
     /* The parent last saw one chunk. Trust the searched count, including
      * for a tied score and a multiline passage resembling a record. */
     char pair[] = "MOLTAR1|2\n1|42|0|9\n木\n2|1|0\n2|42|1|4\nlast\n";

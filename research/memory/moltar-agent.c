@@ -17,6 +17,7 @@ static int usage(const char *program) {
         "  --no-think     suppress the thinking block\n"
         "  --rag          require retrieval even for an empty index\n"
         "  --no-rag       skip automatic retrieval at startup\n"
+        "  --rag-per-query  release the native encoder after each query\n"
         "  --rag-index D  index directory\n"
         "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
         "  --prompt TEXT  answer one literal message and exit\n"
@@ -76,6 +77,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(opt, "--no-think")) chat.no_think = 1;
         else if (!strcmp(opt, "--rag")) rag.enabled = 1;
         else if (!strcmp(opt, "--no-rag")) rag.enabled = 0;
+        else if (!strcmp(opt, "--rag-per-query")) rag.per_query = 1;
         else if (++i == argc) return usage(argv[0]);
         else if (!strcmp(opt, "-t")) threads = chat_integer(argv[i]);
         else if (!strcmp(opt, "-c")) context = chat_integer(argv[i]);
@@ -135,6 +137,7 @@ int main(int argc, char **argv) {
                    chat.memory ? "enabled" : "disabled");
         } else if (!strcmp(input, "/rag") || !strcmp(input, "/rag status")) {
             if (!strcmp(input, "/rag")) rag.enabled = !rag.enabled;
+            if (!rag.enabled) rag_stop(&rag);
             rag.n_chunks = rag_load_manifest(&rag);
             printf("RAG: %s\n  Index: %s (%d chunks)\n  ColBERT: %s\n  Top-K: %d\n",
                    !rag.enabled ? "OFF" : rag.n_chunks < 0 || rag.failed ? "FAILED" :
@@ -152,7 +155,8 @@ int main(int argc, char **argv) {
             }
         } else if (!strncmp(input, "/ingest ", 8) || !strncmp(input, "/learn ", 7)) {
             int file = input[1] == 'i';
-            if (learn(&rag, input + (file ? 8 : 7), file) ||
+            const char *arg = strchr(input, ' ');
+            if (!arg || learn(&rag, arg + 1, file) ||
                 (rag.n_chunks = rag_load_manifest(&rag)) <= 0) {
                 fprintf(stderr, "ERROR: ingestion failed\n");
                 failed = 1;
