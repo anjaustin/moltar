@@ -15,6 +15,7 @@ research/lcvdb/test_bench
 research/lcvdb/test_bench_ref
 research/lcvdb/test_lcvdb_ref
 research/colbert/test_colbert
+research/colbert/test_encoder
 research/colbert/moltar_rag
 research/colbert/moltar_rag_native
 research/memory/test_project

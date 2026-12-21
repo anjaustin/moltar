@@ -444,7 +444,7 @@ if (root/"switch").exists():
 """)
         tool.chmod(0o700)
         (tmp/"index").symlink_to(tmp/"price-index")
-        with server(path, "--no-memory", n=24) as api:
+        with server(path, "--no-memory", "--rag-per-query", n=24) as api:
             (tmp/"append").write_text("The tulips in the test garden are blue.")
             appended = api("chat", q)
             assert sorted(appended["passage_ids"]) == [0, 1]
@@ -452,7 +452,7 @@ if (root/"switch").exists():
             assert api("chat", q) == appended
             assert api("chat", q) == padded
         (tmp/"index").unlink()
-        with server(tmp/"duplicates", "--rag", "--evidence", "guarded") as api:
+        with server(tmp/"duplicates", "--rag", "--evidence", "guarded", "--rag-per-query") as api:
             query = {"message": "What is the temperature inside the Vela kiln? "
                      "Return only the confirmed number or UNKNOWN if missing or conflicting."}
             for n in range(1, 6):
@@ -468,10 +468,66 @@ if (root/"switch").exists():
             assert not crowded["prompt_tokens"] and not crowded["passage_ids"] and not crowded["history_ids"]
             assert crowded["stored"] and api("status")["turns"] == 2
         report["truncated_duplicates"] = {"complete": complete, "crowded": crowded}
-        env["MOLTAR_RAG_BASE"] = str(original)
-        # A populated default index would enable RAG for the history-only trials below.
+        # Exercise the persistent process independently of the one-shot
+        # scheduling wrapper. Publish and replace the index between turns.
         (tmp/"index").rename(tmp/"duplicate-index")
+        tool.unlink()
+        tool.symlink_to(env["TEST_RANKER"])
+        (tmp/"index").symlink_to(tmp/"completed-index")
+        with server(path, "--no-memory", "--rag", n=24) as api:
+            assert api("chat", q) == padded
+            (tmp/"switch").symlink_to(tmp/"price-index")
+            (tmp/"switch").replace(tmp/"index")
+            assert api("chat", q) == appended
+            doc = tmp/"new-doc"
+            doc.write_text("The garden has yellow marigolds.")
+            sp.run([tool, "ingest", doc, tmp/"index", "native", wrapper/encoder],
+                   check=True, capture_output=True, timeout=90, env=env)
+            newer = api("chat", q)
+            assert sorted(newer["passage_ids"]) == [0, 1, 2]
+            # A healthy cached encoder must not hide an absent or replaced
+            # checkpoint. Restore the original and retry without restarting.
+            (wrapper/encoder).unlink()
+            assert not api("chat", q, 503)["stored"]
+            assert api("status")["rag_status"] == "failed"
+            (wrapper/encoder).symlink_to(original/encoder)
+            assert api("chat", q) == newer
+            (tmp/"other-model").symlink_to(model.resolve())
+            (tmp/"other-model").replace(wrapper/encoder)
+            assert not api("chat", q, 503)["stored"]
+            (wrapper/encoder).unlink()
+            (wrapper/encoder).symlink_to(original/encoder)
+            assert api("chat", q) == newer
+            assert not api("rag", {"enabled": False})["rag"]
+            assert api("rag", {"enabled": True})["rag"]
+            assert api("chat", q) == newer
+            assert api("ingest", {"text": "A fourth garden document."})["chunks"] == 4
+            assert sorted(api("chat", q)["passage_ids"]) == [0, 1, 2, 3]
+        session = tmp/"worker-session"
+        with server(session, "--rag") as api:
+            first = api("chat", q)
+            assert first["stored"] and first["turn"] == 1
+            api("save", {})
+            saved = session.read_bytes()
+            # A live worker must not mask replacement of the executable.
+            replacement = wrapper/"broken"
+            replacement.write_text("#!/bin/sh\nexit 1\n")
+            replacement.chmod(0o700)
+            replacement.replace(tool)
+            assert not api("chat", price, 503)["stored"]
+            status = api("status")
+            assert status["turns"] == 1 and not status["dirty"] and status["rag_status"] == "failed"
+            assert session.read_bytes() == saved
+            tool.unlink()
+            tool.symlink_to(env["TEST_RANKER"])
+            second = api("chat", q)
+            assert second["stored"] and second["turn"] == 2
+        assert records(session) == [(q["message"], r["response"]) for r in (first, second)]
+        (tmp/"index").unlink()
+        report["native_worker"] = "index switch, append, model and executable changes, toggle, ingest and recovery"
+        env["MOLTAR_RAG_BASE"] = str(original)
 
+    # A populated default index would enable RAG for the history-only trials below.
     assert not (tmp/"index").exists()
     path = tmp/"cabin"
     names = "Aida Ben Clara Dara Edgar Fatima Gilbert Hazel Imani John Kate Liam Mira Ned Olivia Pam".split()

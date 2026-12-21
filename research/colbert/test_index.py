@@ -146,6 +146,21 @@ for i in range(n - int(os.environ.get('SHORT',0))):
         assert (index/f"chunk_{idx}.txt").read_text().rstrip() == "x1"*245
     source.write_text("What was indexed?")
     assert len(call("query").splitlines()) == min(5, int((index/"manifest.txt").read_text()))
+    # Low-level search may retry a legacy text embedding only from byte zero.
+    # A pipe with a bad 24-byte header and a valid suffix cannot be rewound.
+    legacy = base/"legacy"
+    legacy.mkdir()
+    row = b"1" + b" 0"*127 + b"\n"
+    query = base/"query.emb"
+    query.write_bytes(row)
+    chunk = legacy/"chunk_0.emb"
+    chunk.write_bytes(row)
+    cmd = [rag, "search", query, legacy, "1", "1"]
+    assert sp.check_output(cmd, timeout=10) == b"1|1000000|0\n"
+    chunk.unlink()
+    chunk.symlink_to("/dev/stdin")
+    result = sp.run(cmd, input=b"X"*24 + row, capture_output=True, timeout=10)
+    assert result.returncode == 1 and not result.stdout
     print("PASS: parallel writers, invalid manifests, orphans, mismatched model, corruption, rollback")
 
 

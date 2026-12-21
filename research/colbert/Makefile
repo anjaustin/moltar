@@ -31,6 +31,11 @@ $(OUT)/moltar_rag_native: $(RAG_SRC) native_encoder.h $(EVIDENCE) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DMOLTAR_LINK_LLAMA $(LLAMA_INC) $(LDFLAGS) \
 		-o "$@" $(filter %.c %.S,$^) $(LLAMA_LIBS) $(LDLIBS) -lm
 
+$(OUT)/test_encoder: test_encoder.c $(COMMON) $(EVIDENCE) native_encoder.h embedding.h \
+                     colbert.h rag_index.h ../memory/subproc.h ../memory/utf8.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG -DMOLTAR_LINK_LLAMA $(LLAMA_INC) $(LDFLAGS) \
+		-o "$@" $(filter %.c %.S,$^) $(LLAMA_LIBS) $(LDLIBS) -lm
+
 test: $(PROGRAMS)
 	$(RUN) "$(OUT)/test_colbert"
 ifeq ($(TARGET),host)
@@ -38,4 +43,4 @@ ifeq ($(TARGET),host)
 endif
 
 clean:
-	rm -f $(PROGRAMS) "$(OUT)/moltar_rag_native" "$(OUT)/build/evidence_pairs"
+	rm -f $(PROGRAMS) "$(OUT)/moltar_rag_native" "$(OUT)/test_encoder" "$(OUT)/build/evidence_pairs"

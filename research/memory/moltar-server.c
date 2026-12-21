@@ -132,6 +132,7 @@ static int snapshot_ingest_file(const char *file, const char *snapshot) {
         total += n;
         if (total > RAG_MAX_FILE || memchr(buf, '\0', n)) { status = 400; break; }
         if (fwrite(buf, 1, n, output) != n) { status = 500; break; }
+        if (n < sizeof(buf)) break;
     }
     if (ferror(input)) status = 500;
     if (fclose(output) != 0) status = 500;
@@ -352,6 +353,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
             return;
         }
         rag_cfg.enabled = field.boolean;
+        if (!rag_cfg.enabled) rag_stop(&rag_cfg);
         rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
         if (rag_cfg.enabled && rag_cfg.n_chunks <= 0) {
             http_json(client_fd, 503, "{\"error\":\"index empty or invalid\",\"rag\":true}");
@@ -646,6 +648,7 @@ int main(int argc, char **argv) {
             "  --top-p F    top-p sampling (default: 0.9)\n"
             "  --rag        require retrieval even for an empty index\n"
             "  --no-rag     skip automatic retrieval at startup\n"
+            "  --rag-per-query  release the native encoder after each query\n"
             "  --session F  session file for persistence\n"
             "  --no-memory  disable working memory\n",
             MAX_RESPONSE, DEFAULT_PORT, rag_base());
@@ -682,6 +685,7 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--top-p") == 0 && i + 1 < argc) top_p = chat_real(argv[++i]);
         else if (strcmp(argv[i], "--rag") == 0) rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--no-rag") == 0) rag_cfg.enabled = 0;
+        else if (strcmp(argv[i], "--rag-per-query") == 0) rag_cfg.per_query = 1;
         else if (!strcmp(argv[i], "--evidence") && i + 1 < argc) {
             if (parse_evidence(argv[++i], &rag_cfg.evidence)) {
                 fprintf(stderr, "Expected --evidence shadow, filter or guarded\n");

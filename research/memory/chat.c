@@ -66,6 +66,7 @@ fail:
 }
 
 void chat_close(chat_t *c) {
+    if (c->rag) rag_stop(c->rag);
     free(c->tokens);
     if (c->sampler) llama_sampler_free(c->sampler);
     if (c->ctx) llama_free(c->ctx);

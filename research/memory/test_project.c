@@ -6,7 +6,6 @@
  * ========================================================================== */
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include <math.h>
 #include <stdint.h>
@@ -206,11 +205,10 @@ int main(void) {
     /* ---- Test 5: LCVDB roundtrip with projected vectors ---- */
     printf("\n--- Test 5: LCVDB Insert + Search Roundtrip ---\n");
     {
-        int max_nodes = 128;
-        lcvdb_t db __attribute__((aligned(64)));
-        void *topo_buf = NULL, *vec_buf = NULL;
-        posix_memalign(&topo_buf, 64, max_nodes * sizeof(lcvdb_topo_t));
-        posix_memalign(&vec_buf, 64, max_nodes * sizeof(lcvdb_vec_t));
+        enum { max_nodes = 128 };
+        lcvdb_t db;
+        lcvdb_topo_t topo_buf[max_nodes];
+        lcvdb_vec_t vec_buf[max_nodes];
         lcvdb_init(&db, topo_buf, vec_buf, max_nodes);
 
         /* Generate 8 "topics" of 4 turns each (32 total).
@@ -307,9 +305,6 @@ int main(void) {
         } else {
             printf("  OK: topic recall %.1f%% (random baseline ~10%%)\n", topic_recall);
         }
-
-        free(topo_buf);
-        free(vec_buf);
     }
 
     /* ---- Test 6: Projection latency ---- */

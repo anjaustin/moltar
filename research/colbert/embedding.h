@@ -13,7 +13,7 @@
 #define EMBED_MAGIC UINT32_C(0x3142434d) /* MCB1: [D], mask, int8, cosine MaxSim */
 #define PAD_TOKEN "<|im_end|>"
 #define ENCODE_TOO_LONG (-2)
-#define MAX_INPUT_BYTES 4096
+#define MAX_INPUT_BYTES RAG_MAX_QUERY_BYTES
 
 typedef struct {
     uint32_t magic, rows;
@@ -41,6 +41,7 @@ static uint64_t model_fingerprint(const char *path) {
     while ((n = fread(buf, 1, sizeof(buf), f)) != 0) {
         for (size_t i = 0; i < n / 8; ++i) hash = (hash ^ buf[i]) * UINT64_C(1099511628211);
         hash = fingerprint(hash, buf + n / 8, n % 8);
+        if (n < sizeof(buf)) break;  /* EOF or error; never resume a partial read. */
     }
     if (ferror(f) || hash == HASH_SEED) hash = 0;
     fclose(f);

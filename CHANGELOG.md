@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reuse a private ColBERT worker across chat turns. Each question searches the live index. `--rag-per-query` releases the encoder between questions. Rebuild and deploy both frontends and the ranker together.
+- Skip the unused vocabulary projection for the pinned CPU encoder during retrieval and ingestion. Added full-graph equivalence tests and a two-turn deployment check.
+- Reject a legacy embedding if the low-level search tool cannot rewind it to byte zero.
 - Prefer matching statements over earlier questions and recognize explicit corrections. Added continuous-session answer and source checks.
 - Keep the retriever and chat binaries together when upgrading. Chat now consumes the searched count, verified passage text and scores in one result. Dense imports skip blank split fragments. Rebuild indices containing blank chunks from the original documents.
 - Tightened HTTP writes: POST `{}` to save, provide `enabled` for `/api/rag`, and send `{"confirm":true}` to load over unsaved edits. The interactive CLI commands are unchanged.

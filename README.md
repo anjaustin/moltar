@@ -68,7 +68,9 @@ research/memory/moltar-server "$G" --session data/other.bin --no-rag --temp 0.4
 
 **Experimental evidence scoring:** With a populated index and the pinned ColBERT checkpoint, add `--evidence shadow` to either frontend to inspect support scores for English questions about quantities. The original `--evidence filter` can select one passage, defer to ordinary chat or answer `UNKNOWN`. It picked one side of all 12 initial conflicts in the [red-team study](research/colbert/experiment/REDTEAM.md). The optional `--evidence guarded` checks the text and returns `UNKNOWN` on deferral. It misses many valid answers and still picked a side in 4/12 differently worded conflicts. See the [experiment and reproduction commands](research/colbert/experiment/README.md).
 
-**Upgrading:** rebuild and deploy both frontends and the retriever together. The chat programs now require the retriever's snapshot output. Back up sessions before the first edit. V1 and V2 load in memory; subsequent changes save as V3. If another writer changes the file, read [session recovery](ARCHITECTURE.md#session-format-and-recovery) before reloading. Rebuild older float indices or indices with whitespace-only chunks in a **new directory** before using `--rag` or appending. See [index migration and recovery](research/colbert/README.md#migration-and-recovery).
+The first retrieval starts a private ranker that keeps ColBERT loaded for later questions. Each question still searches the current index. In the [Motorola test](PERFORMANCE.md#reusing-the-colbert-encoder), mean warm latency fell from 4.72 to 3.79 seconds, and the worker kept 403 MiB resident on average. Use `--rag-per-query` on either frontend to release that memory between turns or to use a one-shot snapshot wrapper. Turning retrieval off also [releases the ranker](ARCHITECTURE.md#retrieval-process-lifetime).
+
+**Upgrading:** stop both frontends and deploy them together with the matching retriever. The default native path requires the worker protocol. Existing valid int8 indices need no migration for encoder reuse. Back up sessions before the first edit. V1 and V2 load in memory; subsequent changes save as V3. If another writer changes the file, read [session recovery](ARCHITECTURE.md#session-format-and-recovery) before reloading. Rebuild older float indices or indices with whitespace-only chunks in a **new directory** before using `--rag` or appending. See [index migration and recovery](research/colbert/README.md#migration-and-recovery).
 
 ### Android
 
@@ -84,7 +86,7 @@ make android
 ./run_lfm_mt6855v.sh
 ```
 
-Deployment checks all binaries, libraries, scripts and both checkpoint SHA-256 digests before contacting ADB. It checks the digests again on the phone, runs tokenization and generation, and ingests and queries a document in a temporary index. It leaves existing sessions and indices in place. `./deploy_to_device.sh --generation-only` skips the ColBERT checkpoint and retrieval smoke test. To ignore an existing index use `./run_lfm_mt6855v.sh chat --no-rag`. Without `MOLTAR_DEVICE_DIR` the scripts use `/data/local/tmp`.
+Deployment checks all binaries, libraries, scripts and both checkpoint SHA-256 digests before contacting ADB. It checks the digests again on the phone, runs tokenization and generation, and tests standalone retrieval plus two agent turns against a temporary index. It leaves existing sessions and indices in place. `./deploy_to_device.sh --generation-only` skips the ColBERT checkpoint and retrieval smoke test. To ignore an existing index use `./run_lfm_mt6855v.sh chat --no-rag`. Without `MOLTAR_DEVICE_DIR` the scripts use `/data/local/tmp`.
 
 For an alternate `LFM2-350M-*.gguf`, export `MOLTAR_MODEL` for deployment and launch. Deployment also requires `MOLTAR_MODEL_SHA256` with the alternate file's trusted lowercase digest. The two default checkpoint names always use the pinned digests above.
 

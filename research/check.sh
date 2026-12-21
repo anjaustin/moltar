@@ -85,6 +85,8 @@ PATH="$work/fake:$PATH" deploy
 sh -n "$work/smoke"
 grep -q 'moltar_rag_native ingest' "$work/smoke"
 grep -q 'moltar_rag_native query' "$work/smoke"
+grep -q 'moltar-agent .*MOLTAR_SMOKE_MODEL' "$work/smoke"
+grep -q 'MOLTAR_SMOKE_MODEL=.*LFM2-350M-Q4_0.gguf' "$work/commands"
 for name in moltar-agent moltar-server moltar_rag_native moltar_boot.sh moltar_rag.sh \
             LFM2-350M-Q4_0.gguf LFM2-ColBERT-350M-Q4_0.gguf; do
     grep -q "^push .*/$name " "$work/commands"
