@@ -1,6 +1,7 @@
 """Local, opt-in tests with the pinned LFM2-350M Q4_0 checkpoint."""
 import argparse
-from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, contextmanager
 import http.client
 import json
 import os
@@ -73,8 +74,11 @@ def records(path):
     return turns
 
 
-def stream(conn, message, keep=True, error=None):
-    conn.request("POST", "/api/chat/stream", json.dumps({"message": message}),
+def stream(conn, message, keep=True, error=None, ticket=None):
+    body = {"message": message}
+    if ticket is not None:
+        body["ticket"] = ticket
+    conn.request("POST", "/api/chat/stream", json.dumps(body),
                  {"Content-Type": "application/json", "Connection": "keep-alive" if keep else "close"})
     r = conn.getresponse()
     assert r.status == 200 and r.headers.get_content_type() == "application/x-ndjson"
@@ -97,7 +101,168 @@ def stream(conn, message, keep=True, error=None):
     return record["result"]
 
 
-def exercise(tools, model, tmp, full=None):
+def check_browser(server, tmp):
+    """Opt-in: exercise the embedded page against the same disposable servers."""
+    from playwright.sync_api import sync_playwright
+
+    question = "What is the capital of France?"
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        for fallback in (None, "ReadableStream", "TextDecoder"):
+            path = tmp/("web-" + (fallback or "stream"))
+            with server(path, "--no-rag", n=24) as api:
+                page = browser.new_page()
+                if fallback:
+                    page.add_init_script(f"window.{fallback}=undefined")
+                page.goto(api.url)
+                page.wait_for_function("document.querySelector('#status').textContent.startsWith('Turns: 0 ')")
+                # Deterministically withhold a committed response and replay
+                # the POST before returning any headers to the application.
+                page.evaluate("""() => {
+                    const request=window.fetch;
+                    window.attempts=[];
+                    window.fetch=async (path, options)=>{
+                        if (!path.startsWith('/api/chat')) return request(path,options);
+                        if (!attempts.length) {
+                            const first=await request(path,options);
+                            await first.arrayBuffer();
+                            attempts.push([path,first.status]);
+                        }
+                        const r=await request(path,options);
+                        attempts.push([path,r.status]);
+                        return r;
+                    };
+                }""")
+                page.fill("#msg-input", question)
+                page.press("#msg-input", "Enter")
+                page.wait_for_function("document.querySelector('#status').textContent.startsWith('Turns: 1 ')")
+                assert not page.locator(".bot").count()
+                assert "Check the turn count" in page.locator("#chat > div").last.text_content()
+                # Hold a status response from turn one until turn two is visible.
+                page.evaluate("""() => {
+                    const request=window.fetch;
+                    window.fetch=async (...args)=>{
+                        window.fetch=request;
+                        const r=await request(...args);
+                        await new Promise(resolve=>window.releaseStatus=resolve);
+                        return r;
+                    };
+                    window.oldStatus=refreshStatus();
+                }""")
+                page.wait_for_function("typeof window.releaseStatus==='function'")
+                page.fill("#msg-input", question)
+                page.press("#msg-input", "Enter")
+                page.wait_for_function("document.querySelector('#status').textContent.startsWith('Turns: 2 ')")
+                page.evaluate("() => { releaseStatus(); return oldStatus; }")
+                assert page.locator("#status").text_content().startswith("Turns: 2 ")
+                route = "/api/chat" if fallback else "/api/chat/stream"
+                assert page.evaluate("attempts") == [[route, code] for code in (200, 409, 200)]
+                answer = page.locator(".bot").text_content()
+                # Corrupt the next reply, keeping the final and provisional
+                # text identical. Never publish the partial bubble as final.
+                failures = page.evaluate("""async () => {
+                    const fetchStatus=window.fetch;
+                    const valid={response:'partial',turn:3,stored:true,finish_reason:'stop',
+                        prompt_tokens:64,passages:0,passage_ids:[],history_turns:0,history_ids:[]};
+                    const errors=[];
+                    for(const fields of [{stored:null},{prompt_tokens:0},{finish_reason:'abstain'},
+                            {turn:257},{history_turns:1,history_ids:[2]},
+                            {passages:2,passage_ids:[1,1]},{prompt_tokens:131072},
+                            {response:'🌲'.repeat(16384)},{response:'\\ud800'},'utf8',
+                            {evidence:{mode:'shadow',decision:'select',candidates:[[0,1]]}},
+                            {evidence:{mode:'guarded',decision:'select',candidates:[[0,1],[0,2]]}}]){
+                        window.fetch=(path,options)=>{
+                            if (!path.startsWith('/api/chat')) return fetchStatus(path,options);
+                            const result=fields==='utf8'?valid:{...valid,...fields};
+                            const rows=[{type:'delta',text:result.response},{type:'done',result}];
+                            const body=path.endsWith('/stream') ?
+                                rows.map(row=>JSON.stringify(row)+'\\n').join('') : JSON.stringify(result);
+                            const bytes=new TextEncoder().encode(body);
+                            if(fields==='utf8')bytes[body.indexOf('partial')]=255;
+                            return Promise.resolve(new Response(bytes));
+                        };
+                        input.value='Malformed reply fixture';
+                        await send();
+                        errors.push(chat.lastElementChild.textContent);
+                    }
+                    return errors;
+                }""")
+                assert all("Check the turn count" in text for text in failures), failures
+                assert page.locator(".bot").all_text_contents() == [answer]
+                if not fallback:
+                    # Enforce the byte limit before showing provisional text.
+                    pending = page.evaluate("""async () => {
+                        const bubble=document.createElement('div');
+                        const rows=['a','🌲'.repeat(16384)].map(text=>JSON.stringify({type:'delta',text}));
+                        try { await showReply(new Response(rows.join('\\n')+'\\n'),bubble); }
+                        catch(e) { return [e.message,bubble.textContent]; }
+                    }""")
+                    assert pending == ["Oversized reply", "a"]
+                page.close()
+            saved = records(path)
+            assert [q for q, _ in saved] == [question, question] and saved[-1][1] == answer
+        browser.close()
+    return "stream and JSON replay rejected; repeated message saved; stale status ignored"
+
+
+def check_counts(server, tmp, env):
+    """Check the total separately from the ranking and the individual groups."""
+    colbert = Path(__file__).resolve().parents[1]/"colbert"
+    base = Path(env["MOLTAR_RAG_BASE"])
+    question = "How many cores does the Dimensity 930 have?"
+    report = {}
+    for corpus in ("knowledge", "demo"):
+        index = tmp/corpus
+        for source in sorted((colbert/corpus).glob("*.txt")):
+            sp.run([base/"moltar_rag_native", "ingest", source, index, "native",
+                    base/"LFM2-ColBERT-350M-Q4_0.gguf"], env=env, check=True,
+                   capture_output=True, timeout=120)
+        options = ["--no-memory", "--rag", "--rag-index", index]
+        with server(tmp/"counts", *options, context=3072, n=128) as api:
+            total = api("chat", {"message": question})
+            assert len(total["passage_ids"]) == 5
+            assert total["passage_ids"][0] == (17 if corpus == "knowledge" else 4)
+            assert re.search(r"\b(8|eight) (CPU )?cores\b", total["response"]), total
+            assert not re.search(r"\b(6|six) (CPU )?cores\b", total["response"]), total
+            ticket = api("status?ticket=1")["ticket"]
+            assert stream(api.connect(), question, keep=False, ticket=ticket) == total
+            answers = [total["response"]]
+            for alternative in (question.replace("have?", "have in total?"),
+                                question.replace("cores", "CPU cores")):
+                reply = api("chat", {"message": alternative})["response"]
+                assert re.search(r"\b(8|eight) (CPU )?cores\b", reply), reply
+                answers.append(reply)
+            for kind, value in (("Cortex-A55", "6|six"), ("Cortex-A78", "2|two")):
+                q = f"How many {kind} cores does the Dimensity 930 have?"
+                reply = api("chat", {"message": q})["response"]
+                assert re.search(rf"\b({value}) {kind} cores\b", reply), reply
+                answers.append(reply)
+            report[corpus] = answers
+        with server(tmp/"counts", *options, "--evidence", "guarded", n=32) as api:
+            reply = api("chat", {"message": question})
+            assert reply["response"] == "UNKNOWN" and reply["finish_reason"] == "abstain"
+    # A different total, no processor name and no units shared with the phone.
+    opts = ["--rag", "--rag-index", tmp/"switches"]
+    message = "How many switches does the Atlas board have?"
+    with server(tmp/"board", *opts, n=32) as api:
+        api("ingest", {"text": "The Atlas board combines 6x blue switches with 4x green switches."})
+        reply = api("chat", {"message": message})
+        assert re.search(r"\b(10|ten) switches\b", reply["response"]), reply
+        report["switches"] = reply["response"]
+        assert api("save", {})["turns"] == 1
+    with server(tmp/"board", *opts, n=32) as api:
+        again = api("chat", {"message": message})
+        assert again["response"] == reply["response"] and not again["history_ids"]
+    assert records(tmp/"board") == [(message, reply["response"])] * 2
+    # If the optional total doesn't fit, keep the passage and full output budget.
+    limit = reply["prompt_tokens"] - 1
+    with server(tmp/"budget", *opts, "--no-memory", context=512, n=512-limit) as api:
+        limited = api("chat", {"message": message})
+        assert limited["prompt_tokens"] <= limit and limited["passage_ids"] == [0]
+    return report
+
+
+def exercise(tools, model, tmp, full=None, browser=False):
     env = dict(os.environ, TMPDIR=str(tmp))
     env.pop("MOLTAR_TOKEN", None)
     env.pop("TEST_LATE_FAILURE", None)
@@ -157,6 +322,7 @@ def exercise(tools, model, tmp, full=None):
                 else:
                     raise AssertionError(log[-10:])
                 request.connect = lambda: http.client.HTTPConnection("127.0.0.1", port, timeout=90)
+                request.url = f"http://127.0.0.1:{port}/"
                 yield request
             finally:
                 p.terminate()
@@ -281,8 +447,10 @@ def exercise(tools, model, tmp, full=None):
     env["TEST_LATE_FAILURE"] = "1"
     with server(path, binary="test_interrupted", n=24) as api:
         conn = api.connect()
-        stream(conn, msg, error=500)
+        ticket = api("status?ticket=1")["ticket"]
+        stream(conn, msg, error=500, ticket=ticket)
         sock = conn.sock
+        api("chat/stream", {"message": msg, "ticket": ticket}, 409)
         assert sock and not api("status")["turns"] and not api("status")["dirty"]
         reply = stream(conn, msg)
         assert conn.sock is sock and reply["turn"] == 1
@@ -306,6 +474,59 @@ def exercise(tools, model, tmp, full=None):
         assert api("save", {})["turns"] == 2
     assert (tmp/"json").read_bytes() == (tmp/"stream").read_bytes()
     report["stream"] = "equal JSON and V3; failures before/after first delta; recovery"
+
+    # A browser may resend a POST on a new socket when the first response
+    # never reaches it. One deliberate submission gets one ticket on either route.
+    path = tmp/"tickets"
+    with server(path, n=24) as api:
+        status = api("status")
+        tickets = []
+        for _ in range(2):
+            issued = api("status?ticket=1")
+            tickets.append(issued.pop("ticket"))
+            assert issued == status and re.fullmatch("[0-9a-f]{32}", tickets[-1])
+        assert tickets[0] != tickets[1]
+        for bad in ("", None, 0, False, "x"*32, "a"*31, "a"*33, "a"*512):
+            api("chat", {"message": msg, "ticket": bad}, 400)
+        api("chat", {"ticket": tickets[0]}, 400)
+        api("chat", {"message": "a"*4096, "ticket": tickets[0]}, 413)
+        duplicate = '{"message":"hi","ticket":"%s","ticket":"%s"}' % tuple(tickets)
+        api("chat", duplicate.encode(), 400)
+        answers = []
+        for i, ticket in enumerate(tickets):
+            body = {"message": msg, "ticket": ticket}
+            reply = (stream(api.connect(), msg, keep=False, ticket=ticket)
+                     if i == 0 else api("chat", body))
+            answers.append((msg, reply["response"]))
+            for route in ("chat", "chat/stream"):
+                assert "error" in api(route, body, 409)
+            assert api("status")["turns"] == i + 1
+        assert api("save", {})["turns"] == 2
+        original = path.read_bytes()
+        pending = {"message": msg, "ticket": api("status?ticket=1")["ticket"]}
+        assert api("load", {})["turns"] == 2
+        api("chat", pending, 409)
+        pending["ticket"] = api("status?ticket=1")["ticket"]
+    with server(path) as api:
+        api("chat/stream", pending, 409)
+        assert not api("status")["dirty"]
+    assert path.read_bytes() == original and records(path) == answers
+    with server(tmp/"race", n=8) as api:
+        def submit(route):
+            with closing(api.connect()) as conn:
+                conn.request("POST", "/api/" + route, json.dumps(body))
+                res = conn.getresponse()
+                res.read()
+                return res.status
+
+        body = {"message": msg, "ticket": api("status?ticket=1")["ticket"]}
+        with ThreadPoolExecutor(4) as pool:
+            assert sorted(pool.map(submit, ["chat", "chat/stream"] * 2)) == [200, 409, 409, 409]
+        assert api("status")["turns"] == 1
+    assert len(records(tmp/"race")) == 1
+    report["tickets"] = "one attempt per ticket across routes; intentional repeats, reload and restart"
+    if browser:
+        report["browser"] = check_browser(server, tmp)
 
     with server(tmp/"auth", "--token", "session-test") as api:
         for other, code in [({}, 401), ({"Origin": "http://example.org"}, 403),
@@ -630,6 +851,7 @@ if (root/"switch").exists():
         (tmp/"index").unlink()
         report["native_worker"] = "index switch, append, model and executable changes, toggle, ingest and recovery"
         env["MOLTAR_RAG_BASE"] = str(original)
+        report["counts"] = check_counts(server, tmp, env)
 
     # A populated default index would enable RAG for the history-only trials below.
     assert not (tmp/"index").exists()
@@ -677,6 +899,7 @@ if __name__ == "__main__":
     parser.add_argument("--bin", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--full", type=Path, help="optional 256-turn snapshot to copy")
+    parser.add_argument("--browser", action="store_true", help="also test the page with Playwright Chromium")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
-        print(json.dumps(exercise(args.bin, args.model, Path(folder), args.full), indent=2))
+        print(json.dumps(exercise(args.bin, args.model, Path(folder), args.full, args.browser), indent=2))

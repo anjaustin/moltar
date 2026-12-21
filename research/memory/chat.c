@@ -1,6 +1,7 @@
 #include "chat.h"
 #include "ggml-backend.h"
 #include "prompt_builder.h"
+#include "group_count.h"
 #include "utf8.h"
 #include "../evidence/moltar_evidence.h"
 #include <errno.h>
@@ -23,7 +24,7 @@ float chat_real(const char *arg) {
 }
 
 int chat_init(chat_t *c, int context, int threads, float temp, int top_k, float top_p) {
-    if (context < 512 || context > 131072 || threads < 1 || threads > 64 ||
+    if (context < 512 || context > MAX_CONTEXT || threads < 1 || threads > 64 ||
         c->predict < 1 || c->predict >= context || !isfinite(temp) || temp < 0 ||
         !isfinite(top_p) || top_p <= 0 || top_p > 1 || top_k < 0) {
         fprintf(stderr, "Invalid inference settings: check numeric options; require 1 <= -n < -c\n");
@@ -161,6 +162,8 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
 
     rag_hits_t hits;
     if (rag_retrieve(c->rag, input, &hits, c->model_path)) return 503;
+    const char *docs[RAG_TOP_K];
+    for (int i = 0; i < hits.count; ++i) docs[i] = hits.text[i];
     if (c->rag->evidence && hits.count && hits.margins[0] != INT_MIN) {
         out->candidates = hits.count;
         for (int i = 0; i < hits.count; ++i) {
@@ -170,8 +173,6 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         int guarded = c->rag->evidence == EVIDENCE_GUARDED;
         if (guarded || c->rag->evidence == EVIDENCE_FILTER) {
             size_t best;
-            const char *docs[RAG_TOP_K];
-            for (int i = 0; i < hits.count; ++i) docs[i] = hits.text[i];
             int decision = guarded ?
                 mev_decide_guarded(MEV_ALIGNED_V1, input, docs, hits.margins, hits.count, &best) :
                 mev_decide(MEV_ALIGNED_V1, hits.margins, hits.count, &best);
@@ -221,8 +222,26 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         offsets[j] = start;
         lengths[j] = tail.length - start;
     }
-    for (int i = 0; i < out->history_count; ++i)
+    /* Derive a total only from whole passages in the actual prompt.
+     * The note gets leftover space, never the question or response budget. */
+    char note[64];
+    int start_note = tail.length;
+    if (out->passages && out->passages == hits.count &&
+        group_count(input, docs, out->passages, note)) {
+        rc = append(&tail, note, 0, 0);
+        if (rc == 500) return rc;
+    }
+    int note_len = tail.length - start_note;
+    int kept = 0;
+    for (int i = 0; i < out->history_count; ++i) {
+        /* An answer to this exact question can repeat an old arithmetic
+         * error. Preserve the saved turn but don't use it as evidence. */
+        int id = out->history[i];
+        if (note_len && !strcmp(c->memory->turns[id].user, input)) continue;
+        out->history[kept++] = id;
         emit(&head, &tail, offsets[i], lengths[i]);
+    }
+    out->history_count = kept;
     /* When one user statement matches a question, quote that statement
      * beside the question. The earlier generated answer may be wrong.
      * Never displace history or the question for this optional quotation. */
@@ -238,6 +257,7 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     }
     emit(&head, &tail, 0, prefix);
     emit(&head, &tail, required, end_passages - required);
+    emit(&head, &tail, start_note, note_len);
     emit(&head, &tail, prefix, required - prefix);
     out->prompt_tokens = head.length;
     return 0;

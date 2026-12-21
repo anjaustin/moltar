@@ -5,3 +5,5 @@ Android reported 3.51 GiB of visible RAM on the tested Moto G Power 5G (2023). T
 Moltar uses LFM2-ColBERT-350M Q4_0 to find relevant passages in a local index. ColBERT represents each token with a 128-dimensional vector. Moltar scores passages using cosine MaxSim and gives the generator up to five matching passages.
 
 ADB stands for Android Debug Bridge. Moltar runs under the ordinary ADB shell account. The supported launcher leaves Android services and CPU governors unchanged.
+
+The MediaTek Dimensity 930 in the Moto G Power 5G (2023) has 8 CPU cores in total. It has 2 big Cortex-A78 cores and 6 little Cortex-A55 cores.

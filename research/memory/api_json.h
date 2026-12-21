@@ -10,6 +10,7 @@ typedef struct {
     const char *name;
     char *text;            /* NULL for a boolean field */
     size_t capacity;
+    int fixed;             /* exactly capacity - 1 decoded bytes */
     int boolean;
     int present;
 } api_json_field;
@@ -117,6 +118,8 @@ static int api_json_read(const char *p, api_json_field *fields, size_t count) {
             field->present = 1;
             if (field->text) {
                 error = json_read_string(&p, field->text, field->capacity);
+                if (field->fixed && (error || strlen(field->text) != field->capacity - 1))
+                    return 400;
                 if (error) return error;
             } else if (strncmp(p, "true", 4) == 0) {
                 field->boolean = 1;

@@ -1,4 +1,5 @@
 #include "http_stream.h"
+#include "http_ticket.h"
 #include <assert.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -60,7 +61,35 @@ static void roundtrip(int keep) {
     fclose(in);
 }
 
+static void tickets(void) {
+    chat_tickets pool = {0};
+    char ids[CHAT_TICKETS + 1][CHAT_TICKET_LEN + 1];
+    char value[CHAT_TICKET_LEN + 1];
+    const char *bodies[] = {
+        "{\"ticket\":\"0123456789abcdef0123456789abcde\"}",
+        "{\"ticket\":\"0123456789abcdef0123456789abcdef0\"}",
+        "{\"ticket\":\"0123456789abcdef0123456789abcde\\u0066\"}"
+    };
+    for (int i = 0; i < 3; ++i) {
+        api_json_field field = {.name="ticket", .text=value, .capacity=sizeof(value), .fixed=1};
+        assert(api_json_read(bodies[i], &field, 1) == (i == 2 ? 0 : 400));
+    }
+    assert(take_ticket(&pool, value) == 409);
+    assert(take_ticket(&pool, "") == 400);
+    for (int i = 0; i <= CHAT_TICKETS; ++i) {
+        const char *id = issue_ticket(&pool);
+        assert(id && strlen(id) == CHAT_TICKET_LEN);
+        strcpy(ids[i], id);
+    }
+    assert(take_ticket(&pool, ids[0]) == 409);
+    for (int i = CHAT_TICKETS; i > 0; --i) {
+        assert(!take_ticket(&pool, ids[i]));
+        assert(take_ticket(&pool, ids[i]) == 409);
+    }
+}
+
 int main(void) {
+    tickets();
     roundtrip(0);
     roundtrip(1);
     int fd[2], size = 4096;
@@ -78,6 +107,6 @@ int main(void) {
     s.broken = 0;
     assert(stream_delta(&s, "hello", 5) && s.broken);
     close(fd[0]);
-    puts("PASS: incremental UTF-8, escaped NDJSON, HTTP chunks, stalled and closed sockets");
+    puts("PASS: single-use tickets, incremental UTF-8, escaped NDJSON, HTTP chunks, stalled and closed sockets");
     return 0;
 }

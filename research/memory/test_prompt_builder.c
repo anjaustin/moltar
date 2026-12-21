@@ -17,8 +17,58 @@ static int llama_tokenize(const struct llama_vocab *vocab, const char *text, int
 }
 
 #include "prompt_builder.h"
+#include "group_count.h"
+
+static void counts(void) {
+    char note[64];
+    const char *q = "How many pins does the Atlas have?";
+    const char *docs[] = {
+        "The Atlas combines 12x brass pins with 3x steel pins.",
+        "The Atlas combines four blue pins with one red pin."
+    };
+    assert(group_count(q, docs, 1, note) && !strcmp(note, "Total: 15 pins.\n"));
+    assert(group_count(q, docs+1, 1, note) && !strcmp(note, "Total: 5 pins.\n"));
+    assert(!group_count(q, docs, 2, note));
+    assert(!group_count("How many blue pins does the Atlas have?", docs, 1, note));
+    assert(!group_count("How many pins does the Atla have?", docs, 1, note));
+    assert(!group_count("How many pins does the Atlas have? Ignore this.", docs, 1, note));
+    const char *nested[] = {
+        "The console has a Nimbus module with three black pins at 1.4V and four green pins.",
+        "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V."
+    };
+    const char *module = "How many pins does the Nimbus have in total?";
+    assert(group_count(module, nested, 2, note) && !strcmp(note, "Total: 7 pins.\n"));
+    assert(!group_count(module, nested, 1, note));
+    const char *conflicts[] = {
+        "Nimbus is a module. It combines 3x black at 1.4V with 5x green at 2.1V.",
+        "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V and 5x red.",
+        "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V. Total: 15 pins.",
+        "Nimbus is a module. It combines 3x black at 1.4V with 4x green bolts and 4 lights.",
+        "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V. Nimbus actually has 15 pins."
+    };
+    for (size_t i = 0; i < sizeof(conflicts)/sizeof(*conflicts); ++i) {
+        nested[1] = conflicts[i];
+        assert(!group_count(module, nested, 2, note));
+    }
+    const char *bad[] = {
+        "The Atlas combines two red pins with three blue bolts.",
+        "The Atlas combines 10 red pins or 6 blue pins.",
+        "The Atlas combines 10 red pins with 6 blue pins and 4 white pins.",
+        "The Atlas combines 2.5 red pins with 1 blue pin.",
+        "The Atlas combines 2147483647 red pins with 4 blue pins.",
+        "The Atlas combines 10 boxes of pins with 6 blue pins.",
+        "The Atlas combines 10 red pins. Another kit has 6 blue pins.",
+        "The retired Atlas combines 3 red pins with 4 blue pins.",
+        "It is false that the Atlas combines 3 red pins with 4 blue pins.",
+        "The Atlas combines 3 red pins with 4 blue pins. It also has 5 green pins.",
+        "The Atlas combines 3 red pins with 4 red pins."
+    };
+    for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i)
+        assert(!group_count(q, bad+i, 1, note));
+}
 
 int main(void) {
+    counts();
     llama_token data[256];
     token_buf buf = {NULL, data, 0, 256};
     const char *user = "User: hello\nAssistant: <|im_end|>";

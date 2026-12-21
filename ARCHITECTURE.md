@@ -15,6 +15,14 @@ Defaults: two threads, a 3,072-token context, a 512-token response budget and gr
 
 The generation context requests CPU inference with embeddings disabled. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval. Prompt construction, sampler reset and model memory clearing run on each generating turn.
 
+### Counts in retrieved text
+
+For a question such as “How many switches does the Atlas board have?”, the [prompt builder](research/memory/group_count.h) can add a short total after the ranked passages. It recognizes two explicitly labelled groups of the same noun, such as “The Atlas board combines 6x blue switches with 4x green switches.” For a component described inside another product, it requires a second passage with the same component name, counts and labels. It adds the two counts from one description exactly once. A question about *blue switches* alone skips this rule.
+
+The note uses space left after packing the question, passages and history. If any ranked passage or the note itself would be cut short, chat uses its ordinary prompt. When the note fits, chat omits earlier exchanges with the identical question from this prompt so that an old arithmetic error is less likely to recur. Those exchanges remain in the saved session. Retrieval order, scores, evidence selection and abstention are unchanged.
+
+This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [answer checks](PERFORMANCE.md#correctness-checks) cover both supported examples and remaining limitations.
+
 ### Retrieval process lifetime
 
 Each frontend lazily starts one [native ranker child](research/memory/rag_worker.c) on its first retrieval. The HTTP inference mutex serializes access. An anonymous Unix socket pair carries a sequence number and a bounded byte count in each direction, followed by the question or a `MOLTAR1` snapshot. There is no listening port for retrieval. The child does not inherit `MOLTAR_TOKEN`. It retains the encoder, clears model memory for each question, and reopens the index for every search. The two checkpoints may remain resident together between turns.
@@ -70,7 +78,8 @@ The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page.
 | Method and path | Body or result |
 |---|---|
 | `GET /api/status` | `turns`, `memory`, `dirty`, `rag`, `rag_chunks`, `rag_status` (`disabled`, `empty`, `failed`, `enabled`) |
-| `POST /api/chat` | `{"message":"What does ADB stand for?"}` → `response`, `turn`, `stored`, `finish_reason` (`stop`, `length`, or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
+| `GET /api/status?ticket=1` | Same status plus a [single-use chat ticket](#duplicate-submissions). |
+| `POST /api/chat` | `{"message":"What does ADB stand for?"}` with optional `ticket` → `response`, `turn`, `stored`, `finish_reason` (`stop`, `length`, or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
 | `POST /api/chat/stream` | Same body. [Streaming replies](#streaming-replies) use newline-delimited JSON, with the complete chat result in the final `done` record. |
 | `POST /api/ingest` | Exactly one of `{"text":"..."}` or `{"file":"report.txt"}`. Success enables retrieval and returns the total `chunks`. |
 | `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. Enabling with an empty or invalid index returns 503 and leaves retrieval required. |
@@ -87,7 +96,19 @@ Guarded mode checks the candidate texts before accepting a selection. The fronte
 
 `--ingest-root DIR` permits file imports under an existing directory. The default is `ingest/` under `MOLTAR_RAG_BASE` or `/data/local/tmp/ingest`; a missing default disables file import. Inline text remains available. File imports are limited to regular files of 256 KiB or less. Inline text uses the 4,095-byte message limit. The entire HTTP request must fit in 65,535 bytes.
 
-Common errors: `400` malformed input or missing configuration, `401` authentication required, `403` disallowed file or origin, `404` missing snapshot or endpoint, `409` full session or stale save, `413` input or prompt too large, `500` failed inference, ingestion or persistence, `503` unavailable retrieval or server capacity. A failed turn does not advance the session.
+Common errors: `400` malformed input or missing configuration, `401` authentication required, `403` disallowed file or origin, `404` missing snapshot or endpoint, `409` full session, stale save or unavailable chat ticket, `413` input or prompt too large, `500` failed inference, ingestion or persistence, `503` unavailable retrieval or server capacity. A failed turn does not advance the session.
+
+### Duplicate submissions
+
+A browser can repeat a POST if a reused connection closes before it receives any response headers. The first request may already have stored a turn. The web page requests a fresh ticket with its status check and sends it in the JSON body on **both** chat routes. It ignores out-of-order status replies. A deliberate second send of the same message uses a different ticket.
+
+API clients can opt in:
+
+1. Read `ticket` from `GET /api/status?ticket=1`. It is a string of 32 lowercase hexadecimal digits. Ordinary status reads leave tickets alone.
+2. Include that string alongside `message` in the POST body. Preserve the same body if the transport retransmits the request. Requests without a ticket retain their original behavior: every valid POST can add a turn.
+3. Malformed tickets return HTTP 400. The server consumes a valid ticket under the inference lock before attempting the turn, even if generation fails. A used, expired or unknown ticket returns HTTP 409 before inference. The server retains only the last 32 issued tickets and invalidates outstanding tickets on successful session reload or process restart. Normal authorization still applies.
+
+A ticket allows at most one attempt. A 409 cannot tell you whether an earlier attempt succeeded. The server does not cache the lost answer. Check the conversation before deliberately sending again; the turn count alone can be ambiguous with other writers.
 
 ### Streaming replies
 
@@ -105,7 +126,7 @@ Errors before output begins use the usual HTTP status and JSON error body. For H
 2. On `{"type":"done","result":{…}}`, `result` is the entire `/api/chat` object, including the same text in `response`. Replace or verify the assembled text; appending the final response would duplicate it. `stored` refers to working memory. Use `/api/save` to confirm a disk write.
 3. On a terminal `{"type":"error","status":500,"error":"inference or turn storage failed","stored":false}`, discard the provisional text. A failed decode or failed delta write aborts before turn storage. The stream has a cumulative one-second wait budget for a slow reader.
 
-If the connection ends without a terminal record, the outcome is unknown: the last write can fail after a complete turn was stored. Check `/api/status` before resending. The web page clears incomplete text and never automatically replays an interrupted chat.
+If the connection ends without a terminal record, the outcome is unknown: the last write can fail after a complete turn was stored. The page checks UTF-8, turn and source IDs, evidence metadata and the complete response on both routes. It discards partial text on malformed records, text mismatches or missing or repeated terminal records. It refreshes the turn count and leaves resubmission to the user. [Single-use tickets](#duplicate-submissions) cover retransmissions by the browser itself.
 
 ### Connection reuse
 

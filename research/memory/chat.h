@@ -6,6 +6,7 @@
 #include "rag_client.h"
 
 #define MAX_RESPONSE 512
+#define MAX_CONTEXT 131072
 #define DEFAULT_TEMPERATURE 0.0f
 
 typedef struct {
