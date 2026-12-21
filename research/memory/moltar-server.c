@@ -313,7 +313,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
         }
 
         chat_reply reply;
-        char *json = malloc(6 * MAX_ANSWER_BYTES + 512);
+        char *json = malloc(6 * MAX_ANSWER_BYTES + 1024);
         if (!json) {
             http_json(client_fd, 503, "{\"error\":\"out of memory\"}");
             return;
@@ -325,13 +325,16 @@ static void handle_request(int client_fd, const char *method, const char *path,
             char chunks[13 * RAG_TOP_K], history[13 * MAX_HISTORY];
             json_ids(chunks, reply.passage_ids, reply.passages);
             json_ids(history, reply.history, reply.history_count);
-            int start = snprintf(json, 512,
+            char evidence[256] = "";
+            if (rag_cfg.evidence) chat_evidence(&chat, &reply, evidence);
+            int start = snprintf(json, 1024,
                 "{\"turn\":%u,\"stored\":%s,\"finish_reason\":\"%s\","
                 "\"passages\":%d,\"history_turns\":%d,\"prompt_tokens\":%d,"
-                "\"passage_ids\":[%s],\"history_ids\":[%s],\"response\":\"",
+                "\"passage_ids\":[%s],\"history_ids\":[%s]%s%s,\"response\":\"",
                 memory.db.node_count, chat.memory ? "true" : "false",
-                reply.stopped ? "stop" : "length", reply.passages, reply.history_count,
-                reply.prompt_tokens, chunks, history);
+                reply.abstained ? "abstain" : reply.stopped ? "stop" : "length",
+                reply.passages, reply.history_count, reply.prompt_tokens, chunks, history,
+                rag_cfg.evidence ? ",\"evidence\":" : "", evidence);
             api_json_escape(reply.text, json + start);
             strcat(json + start, "\"}");
         }
@@ -626,6 +629,7 @@ int main(int argc, char **argv) {
             "  --token T    API bearer token (or set MOLTAR_TOKEN)\n"
             "  --ingest-root DIR  only ingest regular files under DIR (default: %s/ingest)\n"
             "  --rag-index DIR  knowledge index directory\n"
+            "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
             "  --temp F     temperature (default: 0, greedy)\n"
             "  --top-k N    top-k sampling (default: 40)\n"
             "  --top-p F    top-p sampling (default: 0.9)\n"
@@ -667,7 +671,12 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--top-p") == 0 && i + 1 < argc) top_p = chat_real(argv[++i]);
         else if (strcmp(argv[i], "--rag") == 0) rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--no-rag") == 0) rag_cfg.enabled = 0;
-        else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc && *argv[i+1]) session_path = argv[++i];
+        else if (!strcmp(argv[i], "--evidence") && i + 1 < argc) {
+            if (parse_evidence(argv[++i], &rag_cfg.evidence)) {
+                fprintf(stderr, "Expected --evidence shadow, filter or guarded\n");
+                return 1;
+            }
+        } else if (strcmp(argv[i], "--session") == 0 && i + 1 < argc && *argv[i+1]) session_path = argv[++i];
         else if (strcmp(argv[i], "--no-memory") == 0) chat.memory = NULL;
         else if (strcmp(argv[i], "--rag-index") == 0 && i + 1 < argc && *argv[i+1]) {
             if (snprintf(rag_cfg.index_dir, sizeof(rag_cfg.index_dir), "%s", argv[++i]) >=

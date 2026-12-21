@@ -158,6 +158,15 @@ void colbert_quantize_f32_to_i8(const float *in, int8_t *out, int dim);
  * the per-token absmax multiplier without storing the original scales. */
 int32_t colbert_cosine_maxsim(const int8_t *query, const int8_t *doc, int n_q, int n_d);
 
+/* Optional per-query-row alignment. Equal maxima select the earlier row. */
+typedef struct {
+    float cosine;
+    int row;
+} colbert_match;
+
+int32_t colbert_align(const int8_t *query, const int8_t *doc, int n_q, int n_d,
+                      colbert_match *matches);
+
 /* ── NEON-optimized primitives (defined in maxsim_neon.S) ── */
 
 /*

@@ -7,7 +7,10 @@ LCVDB_HEADERS = $(addprefix $(LCVDB_DIR)/,lcvdb.h lcvdb_internal.h)
 COMMON = project.c $(LCVDB_SRC)
 MEM_HEADERS = project.h prompt_builder.h session.h recall.h utf8.h $(LCVDB_HEADERS)
 SESSION_SRC = session.c recall.c $(LCVDB_SRC)
-RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
+RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h \
+              ../evidence/text.h ../evidence/words.h \
+              ../evidence/moltar_evidence.h ../evidence/evidence_weights.h ../evidence/lexical_weights.h
+CHAT_SRC = $(SESSION_SRC) ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
 TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session
@@ -29,17 +32,17 @@ $(OUT)/test_session: test_session.c $(SESSION_SRC) $(MEM_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) \
 		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
 
-$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(SESSION_SRC) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h | $(OUT)
+$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" $(filter %.c %.S,$^) $(LLAMA_LIBS) $(LDLIBS) -lm
 
-$(OUT)/test_chat: test_chat.c chat.c chat.h $(SESSION_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+$(OUT)/test_chat: test_chat.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LLAMA_INC) $(LDFLAGS) -pthread \
-		-o "$@" test_chat.c $(SESSION_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
+		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 
-$(OUT)/test_interrupted: test_chat.c moltar-server.c api_json.h chat.c chat.h $(SESSION_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+$(OUT)/test_interrupted: test_chat.c moltar-server.c api_json.h chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DTEST_INTERRUPTED_SERVER $(LLAMA_INC) $(LDFLAGS) -pthread \
-		-o "$@" test_chat.c $(SESSION_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
+		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 
 check-model: agent server $(OUT)/test_chat $(OUT)/test_interrupted
 	python3 test_chat.py --bin "$(abspath $(OUT))" --model "$(MODEL)"

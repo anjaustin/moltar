@@ -18,6 +18,7 @@ static int usage(const char *program) {
         "  --rag          require retrieval even for an empty index\n"
         "  --no-rag       skip automatic retrieval at startup\n"
         "  --rag-index D  index directory\n"
+        "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
         "  --prompt TEXT  answer one literal message and exit\n"
         "  --session F    load F and save changes on normal exit\n"
         "Commands: /memory, /rag, /rag status, /save, /load, /ingest FILE, /learn TEXT, quit\n",
@@ -53,6 +54,14 @@ static int learn(rag_config_t *rag, const char *arg, int file) {
     return status;
 }
 
+static void log_evidence(const chat_t *chat, const chat_reply *reply) {
+    if (chat->rag->evidence) {
+        char json[256];
+        chat_evidence(chat, reply, json);
+        fprintf(stderr, "[moltar] evidence=%s\n", json);
+    }
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) return usage(argv[0]);
     rag_config_t rag;
@@ -74,7 +83,9 @@ int main(int argc, char **argv) {
         else if (!strcmp(opt, "--temp")) temp = chat_real(argv[i]);
         else if (!strcmp(opt, "--top-k")) top_k = chat_integer(argv[i]);
         else if (!strcmp(opt, "--top-p")) top_p = chat_real(argv[i]);
-        else if (!strcmp(opt, "--session") && *argv[i]) path = argv[i];
+        else if (!strcmp(opt, "--evidence")) {
+            if (parse_evidence(argv[i], &rag.evidence)) return usage(argv[0]);
+        } else if (!strcmp(opt, "--session") && *argv[i]) path = argv[i];
         else if (!strcmp(opt, "--prompt") && *argv[i]) prompt = argv[i];
         else if (!strcmp(opt, "--rag-index") && *argv[i] && strlen(argv[i]) < sizeof(rag.index_dir))
             strcpy(rag.index_dir, argv[i]);
@@ -101,7 +112,10 @@ int main(int argc, char **argv) {
         if (error) {
             fprintf(stderr, "[moltar] ERROR: %s; turn not stored\n", chat_error(error));
             failed = 1;
-        } else if (puts(reply.text) == EOF || fflush(stdout)) failed = 1;
+        } else {
+            if (puts(reply.text) == EOF || fflush(stdout)) failed = 1;
+            log_evidence(&chat, &reply);
+        }
     }
     char input[MAX_USER_BYTES + 1];
     while (!prompt) {
@@ -158,7 +172,8 @@ int main(int argc, char **argv) {
             }
             fprintf(stderr, "[moltar] Turn %u %s (%d tokens, %d generated, %s); passages=%d; history=",
                     memory.db.node_count, chat.memory ? "stored" : "memory disabled", reply.prompt_tokens,
-                    reply.generated, reply.stopped ? "stop" : "length", reply.passages);
+                    reply.generated, reply.abstained ? "abstain" : reply.stopped ? "stop" : "length",
+                    reply.passages);
             for (int i = 0; i < reply.history_count; ++i)
                 fprintf(stderr, "%s%d", i ? "," : "", reply.history[i]);
             if (reply.passages) {
@@ -167,6 +182,7 @@ int main(int argc, char **argv) {
                     fprintf(stderr, "%s%d", i ? "," : "", reply.passage_ids[i]);
             }
             fputc('\n', stderr);
+            log_evidence(&chat, &reply);
         }
     }
     fprintf(stderr, "\n[moltar] Session: %u turns\n", memory.db.node_count);

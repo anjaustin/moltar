@@ -127,6 +127,11 @@ static float inverse_norm(const int8_t *v) {
 }
 
 int32_t colbert_cosine_maxsim(const int8_t *query, const int8_t *doc, int n_q, int n_d) {
+    return colbert_align(query, doc, n_q, n_d, NULL);
+}
+
+int32_t colbert_align(const int8_t *query, const int8_t *doc, int n_q, int n_d,
+                      colbert_match *matches) {
     if (!query || !doc || n_q < 1 || n_d < 1 ||
         n_q > COLBERT_MAX_QTOKENS || n_d > COLBERT_MAX_DTOKENS) return 0;
     float dscale[COLBERT_MAX_DTOKENS];
@@ -135,11 +140,14 @@ int32_t colbert_cosine_maxsim(const int8_t *query, const int8_t *doc, int n_q, i
     double sum = 0;
     for (int q = 0; q < n_q; q++, query += COLBERT_EMB_DIM) {
         float best = -INFINITY;
+        int row = 0;
         for (int d = 0; d < n_d; d++) {
             float dot = colbert_dot_i8(query, doc + d * COLBERT_EMB_DIM) * dscale[d];
-            if (dot > best) best = dot;
+            if (dot > best) { best = dot; row = d; }
         }
-        sum += best * inverse_norm(query);
+        float cosine = best * inverse_norm(query);
+        if (matches) matches[q] = (colbert_match){cosine, row};
+        sum += cosine;
     }
     return (int32_t)lround(sum * 1000000.0);
 }

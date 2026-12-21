@@ -107,6 +107,8 @@ grep -qx -- '--prompt' "$work/demo.log"
 grep -qx '/learn literal' "$work/demo.log"
 echo 'PASS: shell demo requires complete ranked results before generation'
 
+make -C research/evidence TARGET=host OUT="$work/evidence" test
+python3 -B research/colbert/experiment/test_standalone.py "$work/evidence"
 for mode in native scalar; do
     flags=(TARGET=host)
     if [[ $mode == scalar ]]; then flags+=(ARM64= HAS_SDOT= ELF_ARM64=); fi

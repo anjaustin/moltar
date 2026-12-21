@@ -15,6 +15,8 @@ Defaults: two threads, a 3,072-token context, a 512-token response budget and gr
 
 The generation context requests CPU inference with embeddings disabled. The separate retrieval process uses token embeddings and exits after each query or input file. It can use Metal on the host. The two checkpoints may be mapped at the same time. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval.
 
+The [standalone evidence library](research/evidence/README.md) accepts precomputed features or a synchronous provider. For opt-in evidence scoring, the [ColBERT adapter](research/colbert/evidence.h) hands the pinned encoder identity and real question-token matches to the aligned provider. The retriever returns signed margins in rank order. Both chat frontends use the shared decision policy in filter mode. The text-only classifier is available through the library and standalone CLI; chat never falls back to it when retrieval fails.
+
 ## Conversation recall
 
 [recall.c](research/memory/recall.c) indexes user messages. A hash table maps terms to sets of turn IDs, using four 64-bit words per set. Loading a session rebuilds this table. Ranking sums `log(turns / document frequency)` for distinct matching question terms. A single-turn session uses unit weight. A small English function-word list, ASCII case folding and simple plural/verb folding reduce incidental matches. The selector suppresses matches that cover only a strict subset of a better match's terms.
@@ -56,13 +58,17 @@ The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page.
 | Method and path | Body or result |
 |---|---|
 | `GET /api/status` | `turns`, `memory`, `dirty`, `rag`, `rag_chunks`, `rag_status` (`disabled`, `empty`, `failed`, `enabled`) |
-| `POST /api/chat` | `{"message":"What does ADB stand for?"}` → `response`, `turn`, `stored`, `finish_reason` (`stop` or `length`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
+| `POST /api/chat` | `{"message":"What does ADB stand for?"}` → `response`, `turn`, `stored`, `finish_reason` (`stop`, `length`, or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
 | `POST /api/ingest` | Exactly one of `{"text":"..."}` or `{"file":"report.txt"}`. Success enables retrieval and returns the total `chunks`. |
 | `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. An empty body toggles. Enabling with an empty or invalid index returns 503 and leaves retrieval required. |
 | `POST /api/save` | `{}` → `success`, `turns`; requires a session path |
 | `POST /api/load` | `{}` → `success`, `turns`; replaces the current conversation on success |
 
 Passage and history IDs are zero-based and list the material actually included. `turn` is the count after a successful request. Status checks the manifest and pairs and records the last retrieval failure. Only a query runs the encoder and checks all embedding contents. A successful query or ingestion clears the failure state.
+
+`--evidence shadow|filter|guarded` adds an `evidence` object to successful chat responses. Its `candidates` are `[chunk_id, margin_in_thousandths]` in retrieval order; `passage_ids` lists the passages actually sent to the generator. `decision` is `bypass` (unscored), `observe` (score only), `defer` (uncertain), `select` (one document, no history) or `abstain` (`UNKNOWN` without decoding). Filtering uses the ordinary prompt on deferral.
+
+Guarded mode checks the candidate texts before accepting a selection. The frontend also abstains when repeated text fills slots in a truncated result. On deferral it returns `UNKNOWN` without decoding, preserving `decision: "defer"` with `finish_reason: "abstain"`. Bypass still uses ordinary chat in every mode. A generator can independently say `UNKNOWN` with `finish_reason: "stop"`. See [evidence scoring](research/colbert/experiment/README.md) for scope and examples.
 
 `--ingest-root DIR` permits file imports under an existing directory. The default is `ingest/` under `MOLTAR_RAG_BASE` or `/data/local/tmp/ingest`; a missing default disables file import. Inline text remains available. File imports are limited to regular files of 256 KiB or less. Inline text uses the 4,095-byte message limit. The entire HTTP request must fit in 65,535 bytes.
 

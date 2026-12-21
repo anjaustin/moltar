@@ -2,6 +2,7 @@
 #include "ggml-backend.h"
 #include "prompt_builder.h"
 #include "utf8.h"
+#include "../evidence/moltar_evidence.h"
 #include <errno.h>
 #include <limits.h>
 #include <math.h>
@@ -97,9 +98,49 @@ static int passage(token_buf *b, const char *text) {
     return rc;
 }
 
+/* Keep the literal question and complete selected passage together. Never
+ * expose an old model answer as evidence for a new numerical claim. */
+static int selected_prompt(token_buf *b, const char *input, const char *reference, int no_think) {
+    int rc = append(b, "<|im_start|>user\n", 1, 0);
+    if (!rc) rc = append(b, input, 0, 0);
+    if (!rc) rc = append(b, "\nReference:\n", 0, 0);
+    if (!rc) rc = passage(b, reference);
+    if (!rc) rc = append(b, "\nReturn just the requested value from the text, "
+                         "preserving its sign and any requested units.", 0, 0);
+    if (!rc) rc = append(b, "<|im_end|>\n<|im_start|>assistant\n", 1, 0);
+    if (!rc && no_think) rc = append(b, "<think>\n</think>\n", 1, 0);
+    return rc;
+}
+
 static void emit(token_buf *out, const token_buf *work, int offset, int length) {
     memcpy(out->data + out->length, work->data + offset, length * sizeof(llama_token));
     out->length += length;
+}
+
+/* Repeated text can fill the retrieval window and hide a competing claim.
+ * Only the caller knows whether the index contained more candidates. */
+static int truncated_duplicates(const rag_hits_t *hits, int total) {
+    if (total <= hits->count) return 0;
+    for (int i = 1; i < hits->count; ++i)
+        for (int j = 0; j < i; ++j)
+            if (!strcmp(hits->text[i], hits->text[j])) return 1;
+    return 0;
+}
+
+void chat_evidence(const chat_t *c, const chat_reply *reply, char json[256]) {
+    _Static_assert(64 + RAG_TOP_K * 26 <= 256, "evidence JSON capacity");
+    const char *mode = c->rag->evidence == EVIDENCE_GUARDED ? "guarded" :
+                       c->rag->evidence == EVIDENCE_FILTER ? "filter" : "shadow";
+    int scored = reply->candidates && reply->margins[0] != INT_MIN;
+    int used = snprintf(json, 256, "{\"mode\":\"%s\",\"decision\":\"%s\",\"candidates\":[",
+                        mode, !scored ? "bypass" : reply->deferred ? "defer" :
+                        reply->abstained ? "abstain" :
+                        c->rag->evidence == EVIDENCE_SHADOW ? "observe" : "select");
+    /* At most five [chunk id, signed margin in thousandths] pairs. */
+    for (int i = 0; scored && i < reply->candidates; ++i)
+        used += snprintf(json+used, 256-used, "%s[%d,%d]", i ? "," : "",
+                         reply->candidate_ids[i], reply->margins[i]);
+    strcpy(json+used, "]}");
 }
 
 static int prompt(chat_t *c, const char *input, chat_reply *out) {
@@ -120,6 +161,37 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
 
     rag_hits_t hits;
     if (rag_retrieve(c->rag, input, &hits, c->model_path)) return 503;
+    if (c->rag->evidence && hits.count && hits.margins[0] != INT_MIN) {
+        out->candidates = hits.count;
+        for (int i = 0; i < hits.count; ++i) {
+            out->candidate_ids[i] = hits.ids[i];
+            out->margins[i] = hits.margins[i];
+        }
+        int guarded = c->rag->evidence == EVIDENCE_GUARDED;
+        if (guarded || c->rag->evidence == EVIDENCE_FILTER) {
+            size_t best;
+            const char *docs[RAG_TOP_K];
+            for (int i = 0; i < hits.count; ++i) docs[i] = hits.text[i];
+            int decision = guarded ?
+                mev_decide_guarded(MEV_ALIGNED_V1, input, docs, hits.margins, hits.count, &best) :
+                mev_decide(MEV_ALIGNED_V1, hits.margins, hits.count, &best);
+            if (decision == MEV_ERROR || decision == MEV_BYPASS) return 503;
+            if (guarded && decision == MEV_SELECT && truncated_duplicates(&hits, c->rag->n_chunks))
+                decision = MEV_ABSTAIN;
+            out->deferred = decision == MEV_DEFER;
+            if (decision == MEV_ABSTAIN || (guarded && out->deferred)) {
+                out->abstained = 1;
+                return 0;
+            }
+            if (decision == MEV_SELECT) {
+                rc = selected_prompt(&head, input, hits.text[best], c->no_think);
+                if (rc) return rc;
+                out->passage_ids[out->passages++] = hits.ids[best];
+                out->prompt_tokens = head.length;
+                return 0;
+            }
+        }
+    }
     for (int i = 0; i < hits.count; ++i) {
         rc = passage(&tail, hits.text[i]);
         if (rc == 500) return rc;
@@ -178,6 +250,12 @@ int chat_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream) {
     if (!utf8_valid(input)) return 400;
     int rc = prompt(c, input, out);
     if (rc) return rc;
+    if (out->abstained) {
+        strcpy(out->text, "UNKNOWN");
+        if (c->memory && session_add_turn(c->memory, input, out->text)) return 500;
+        if (stream) fputs("Moltar: UNKNOWN\n", stream);
+        return 0;
+    }
 
     llama_sampler_reset(c->sampler);
     llama_memory_clear(llama_get_memory(c->ctx), true);

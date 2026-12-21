@@ -22,6 +22,15 @@ This builds in a disposable directory, tests the host and scalar kernels, simula
 CFLAGS='-O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all' make check
 ```
 
+### Standalone evidence scoring
+
+Run `make evidence` to build the [C library and CLI](research/evidence/README.md) independently of llama.cpp and the checkpoints. The lexical provider accepts a question and up to five passages on the command line. The original 18-feature scorer accepts compatible alignments or precomputed vectors. Both are experimental.
+
+```sh
+research/evidence/build/host/moltar-evidence --lexical 'How much is the pass?' \
+    'The pass is valid on Friday.' 'The pass costs 12 dollars.'
+```
+
 ### Checkpoints
 
 Put both files in `data/` for the full installation. Generation alone needs only the first checkpoint. These are the tested revisions and SHA-256 digests:
@@ -56,6 +65,8 @@ research/memory/moltar-server "$G" --session data/other.bin --no-rag --temp 0.4
 ```
 
 `--prompt` sends one literal message and exits. Without `--session FILE`, the executables keep conversation history only for the running process. The default host paths assume the repository root as the current directory. Both frontends share `data/rag_index`. For a separate installation set `MOLTAR_RAG_BASE` to the directory containing `moltar_rag_native` and the ColBERT GGUF. `--rag-index DIR` overrides just the index location.
+
+**Experimental evidence scoring:** With a populated index and the pinned ColBERT checkpoint, add `--evidence shadow` to either frontend to inspect support scores for English questions about quantities. The original `--evidence filter` can select one passage, defer to ordinary chat or answer `UNKNOWN`. It picked one side of all 12 initial conflicts in the [red-team study](research/colbert/experiment/REDTEAM.md). The optional `--evidence guarded` checks the text and returns `UNKNOWN` on deferral. It misses many valid answers and still picked a side in 4/12 differently worded conflicts. See the [experiment and reproduction commands](research/colbert/experiment/README.md).
 
 **Upgrading:** back up sessions before the first edit. V1 and V2 load in memory; subsequent changes save as V3. If another writer changes the file, read [session recovery](ARCHITECTURE.md#session-format-and-recovery) before reloading. Rebuild older float indices in a **new directory** before using `--rag` or appending. See [index migration and recovery](research/colbert/README.md#migration-and-recovery).
 

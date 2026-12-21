@@ -22,6 +22,10 @@ The five knowledge files are a frozen test corpus. Several passages describe ear
 
 `ingest` prints `id|stored_token_count|text_bytes`. `query` prints `rank|score|id` in descending order, with lower IDs first on ties. IDs start at zero. Scores are summed cosine MaxSim in millionths. The search time on stderr excludes query encoding and process startup. Set `MOLTAR_VERBOSE=1` for backend logs and `LLAMA_ARG_N_GPU_LAYERS=0` to request CPU encoding on the linked build.
 
+The linked binary also accepts `evidence` with the same arguments as `query`. It appends a fourth field: the signed support margin in thousandths, or `-2147483648` for an unsupported question type. This requires the pinned ColBERT model and keeps the original ranking. [Training and evaluation](experiment/README.md) are separate from index creation.
+
+The [evidence library](../evidence/README.md) can also score prepared features or evaluate raw text with a separate lexical classifier. The native retriever and its training tool share the [ColBERT feature provider](evidence.h).
+
 ## Android
 
 After the [Android quick start](../../README.md#android), use the same `MOLTAR_DEVICE_DIR`. This example assumes a new index:
