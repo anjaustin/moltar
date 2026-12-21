@@ -1,11 +1,66 @@
 # Native measurements
 
-The [encoder comparison](#reusing-the-colbert-encoder) uses `5613562` as its baseline. The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. Earlier measurements compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. All three studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
+The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline. The [encoder comparison](#reusing-the-colbert-encoder) uses `5613562`. The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. Earlier measurements compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. These studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
 
 | System | Configuration |
 |---|---|
 | Host | Apple M4, Darwin arm64, Apple Clang 21, CMake 3.31.6. Generation on CPU. ColBERT on CPU or Metal; backend logs confirmed 0/17 or 17/17 layers offloaded. |
 | Phone | [Moto G Power 5G (2023)](HARDWARE_COMPATIBILITY.md), Android 14, NDK r27c targeting API 33. ADB shell UID 2000, `taskset c0` (CPUs 6–7), Android running, governors unchanged. |
+
+## Streaming HTTP
+
+**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the default output budget.** Complete answers took essentially the same time. We compared [`4cf4fbd`](https://github.com/anjaustin/moltar/tree/4cf4fbdbc6e4deb3acfa93b974191ab5a10e2489) on a fresh HTTP connection per request with [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
+
+| Output budget | Warm pairs | Previous JSON | First streamed text | Stream complete | Text arrived earlier by |
+|---|---:|---:|---:|---:|---:|
+| 512 tokens (default) | 10 | 4,122.24 ms | 3,151.81 ms | 4,122.25 ms | 970.43 ms (23.54%) |
+| 32 tokens | 20 | 3,746.49 ms | 3,137.62 ms | 3,741.58 ms | 608.86 ms (16.25%) |
+
+Times are arithmetic means from just before request submission over ADB forwarding. For JSON the client waits for the whole body. For streaming it records arrival of the first complete, nonempty UTF-8 text record, then drains the entire response including `done`. This measures when a client can display text. It excludes browser rendering. A text record can span multiple model tokens. The last text arrived at 4,122.06 ms and 3,741.52 ms respectively.
+
+All 33 paired replies matched, including passage IDs and prompt lengths. Text arrived earlier in every pair. The 512-token comparison covers one order of 11 questions; all answers stopped naturally. We excluded two reverse-order attempts when the display came on. At 32 tokens we ran both orders. Warm completion time fell 4.91 ms on average at 32 tokens, with 14 of 20 pairs finishing faster. That small difference does not establish a consistent gain in generation speed.
+
+The first chat after startup includes loading the retrieval worker and opening a connection. At 512 tokens this single pair took 5,600.32 ms for JSON, 3,647.40 ms to first text and 5,613.67 ms to finish streaming. The two first-request pairs at 32 tokens averaged 4,565.20, 3,832.00 and 4,576.98 ms respectively. The generator was already loaded.
+
+### Connection reuse
+
+We measured authenticated `GET /api/status` separately using diagnostic builds that skip model initialization and accept only status requests. The first two rows use the chunk count checked at startup to isolate HTTP from repeated index scans. The last row includes the normal manifest check. The phone was awake, unplugged and at thermal status 0. Each cell is the median of 180 requests, excluding the first request of each of six 31-request blocks. We alternated test order between blocks.
+
+| Diagnostic | Native loopback, fresh | Native loopback, reused | ADB forward, fresh | ADB forward, reused |
+|---|---:|---:|---:|---:|
+| Previous HTTP, cached count | 2.682 ms | — | 5.350 ms | — |
+| New HTTP, cached count | 2.636 ms | 0.251 ms | 5.713 ms | 2.402 ms |
+| New HTTP, manifest check | 3.471 ms | 0.853 ms | 6.256 ms | 3.363 ms |
+
+Reusing the connection and worker cut median time with the cached count by 90.48% on loopback and 57.97% over ADB. These measurements include scheduling, client and server work. The native C client ran on CPUs 0–5; the forwarded client ran in Python on the host. The few milliseconds saved per request are small compared with prompt processing. The production status endpoint still checks the index on each request.
+
+### Correctness checks
+
+On the Motorola, the native framing test passed. The status diagnostic checked authorization on reused sockets, the eight persistent slots, closure after 32 requests and idle eviction after 5.023 seconds.
+
+On the host, 300 streamed replies reproduced the earlier challenge and transfer JSON results, including all 36 explicit abstentions. All 64 retrieval rankings and scores matched. Two 512-token replies and a separate three-turn conversation with retrieval and evidence scoring reproduced their saved V3 sessions byte for byte. Chromium displayed seven provisional updates on a real response and cleared partial text after a forced decode failure. A separate sanitizer test passed 65,535-byte replies through both connection modes, including UTF-8 characters split across writes and a payload requiring six bytes of JSON escaping per input byte.
+
+Chromium's network events confirmed that two consecutive chats and three authenticated status calls shared one connection. We also interrupted two browser responses through a loopback proxy. Disconnecting after two deltas left zero turns. Withholding `done` after storage left one complete turn. Both times the browser cleared the provisional reply, refreshed the correct turn count and sent only one chat request.
+
+**Answer accuracy:** a host check comparing exact JSON bytes also reproduced an existing error. Asked how many cores the Dimensity 930 has, both versions answered six with ordinary retrieval even though [the first passage](research/colbert/knowledge/arm_architecture.txt#L15) specifies two A78s and six A55s. Guarded mode answered `UNKNOWN`. Streaming preserves the model's decisions, including its mistakes.
+
+### Prompt processing trials
+
+The server still processes the full prompt before sending text. We tested real five-passage prompts of 581, 551 and 671 tokens in a separate Android harness. With the two big cores, prompt inference averaged 2,913.83 ms across the opening and closing controls. Allowing three, four, five, six or eight threads on the corresponding number of highest-numbered CPUs gave 4,613.84, 3,372.02, 3,131.95, 3,133.07 and 2,930.71 ms respectively, one pass per configuration. Clearing only the memory metadata also showed no overall advantage. We retained two threads and the full reset.
+
+A separate trial compared physical batch sizes of 512, 256 and 128, with mean prompt times of 2,917.34, 2,935.51 and 2,974.55 ms respectively for the three full prompts. We also checked their 511-, 512- and 513-token prefixes. At size 128 the 671-token prompt changed all 65,536 logits at the end of the prompt and after each of two greedy continuation steps, on both host CPU and phone. Those three greedy token choices still matched. The 256-token trial matched the 512-token logits throughout this sample. The release keeps 512. The [earlier tests](#reusing-the-colbert-encoder) also found differences with larger batches and prefix caching.
+
+### Reproduce an HTTP block
+
+Use the [same 50-chunk index and questions](#workload) and a fresh server for each block, with `-t 2 -c 3072 --temp 0 --rag --no-memory` and `-n 32` or `-n 512`. Set `PORT` to the local forwarded port and export `MOLTAR_TOKEN` if configured. From the repository root, run one of these commands per server:
+
+```sh
+python3 -B -m research.memory.bench_http --port "$PORT"
+python3 -B -m research.memory.bench_http --port "$PORT" --stream --keep-alive
+python3 -B -m research.memory.bench_http --port "$PORT" --status-only 31 --keep-alive
+```
+
+The [client](research/memory/bench_http.py) logs elapsed nanoseconds, all text arrival times, socket reuse and the full result. For the 32-token comparison run JSON first, then streaming. Repeat in the opposite server order with `--reverse` on both clients. For the default budget we ran streaming first, then JSON. The first chat in each block starts the ranker. The remaining ten reuse it. Compare the complete results and keep the first and warm times separate. The phone was locked, unplugged and dozing, with the display off, battery saver off and thermal status 0. We checked those conditions before and after each question and excluded interrupted blocks in full. The status command measures the production endpoint over the forwarded connection. Omit `--keep-alive` for fresh connections.
 
 ## Reusing the ColBERT encoder
 

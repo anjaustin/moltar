@@ -35,6 +35,11 @@ int chat_init(chat_t *chat, int context, int threads, float temp, int top_k, flo
 void chat_close(chat_t *chat);
 /* Return zero only for a complete turn, otherwise an HTTP error code. */
 int chat_turn(chat_t *chat, const char *input, chat_reply *out, FILE *stream);
+/* Called after each successful token decode with the accumulated bytes.
+ * The last UTF-8 character can be incomplete. Nonzero aborts before storage. */
+typedef int (*chat_progress_fn)(void *context, const char *text, size_t length);
+int chat_stream(chat_t *chat, const char *input, chat_reply *out,
+                chat_progress_fn progress, void *context);
 /* Optional diagnostics shared by CLI stderr and HTTP. */
 void chat_evidence(const chat_t *c, const chat_reply *reply, char json[256]);
 const char *chat_error(int status);

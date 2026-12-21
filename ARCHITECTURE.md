@@ -10,7 +10,7 @@ Defaults: two threads, a 3,072-token context, a 512-token response budget and gr
 2. Tokenize the system message, current user request and assistant prefix. Reserve `-n` response tokens from `-c` and respect the runtime batch limit. Both frontends require `1 ≤ -n < -c`, a context of 512 to 131,072 tokens and 1 to 64 threads. The checkpoint and available memory can impose tighter limits. Role markers are tokenized separately. Text from messages, replies and documents stays literal, including lines beginning `Assistant:` and spellings such as `<|im_end|>`.
 3. When retrieval is enabled, run a local [ColBERT query](research/colbert/README.md). The ranker returns the searched count, scores, IDs and verified text together. Require all `min(5, chunk count)` ranked results to be well-formed, unique and readable. Fit a whole prefix of those passages in rank order. Fail if the highest-ranked passage cannot fit.
 4. Rank past exchanges by the new question. Pack whole exchanges in priority order using the remaining budget. Insert the chosen exchanges chronologically before the current user request. For a question with one matching statement and no passages, also quote the user's statement beside the question if space permits. This gives the model a direct source for a fact even when its earlier response was wrong.
-5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. A decode, conversion or storage error fails the turn. The terminal may already have displayed streamed text; the error is reported on stderr. HTTP returns an error instead of a partial response.
+5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. A decode, conversion or storage error fails the turn. The terminal and streaming HTTP clients can display provisional text during generation. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
 6. Commit the complete UTF-8 pair to working memory unless `--no-memory` was set. `stored` means the turn is in memory. A successful save confirms persistence. Normal exit saves changes if a path was configured.
 
 The generation context requests CPU inference with embeddings disabled. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval. Prompt construction, sampler reset and model memory clearing run on each generating turn.
@@ -65,12 +65,13 @@ For missing manifests, orphaned files or earlier float embeddings, see [index re
 
 ## HTTP API
 
-The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page. Use `--host` for an IPv4 address and `-p` for the port. Non-loopback binding requires `MOLTAR_TOKEN` or `--token`. Set `Authorization: Bearer …` for API calls when configured. Transport is plain HTTP. Prefer loopback with ADB forwarding. The server accepts same-origin browser requests and one request per connection.
+The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page. Use `--host` for an IPv4 address and `-p` for the port. Non-loopback binding requires `MOLTAR_TOKEN` or `--token`. Set `Authorization: Bearer …` for API calls when configured. Transport is plain HTTP. Prefer loopback with ADB forwarding. The server accepts same-origin browser requests.
 
 | Method and path | Body or result |
 |---|---|
 | `GET /api/status` | `turns`, `memory`, `dirty`, `rag`, `rag_chunks`, `rag_status` (`disabled`, `empty`, `failed`, `enabled`) |
 | `POST /api/chat` | `{"message":"What does ADB stand for?"}` → `response`, `turn`, `stored`, `finish_reason` (`stop`, `length`, or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
+| `POST /api/chat/stream` | Same body. [Streaming replies](#streaming-replies) use newline-delimited JSON, with the complete chat result in the final `done` record. |
 | `POST /api/ingest` | Exactly one of `{"text":"..."}` or `{"file":"report.txt"}`. Success enables retrieval and returns the total `chunks`. |
 | `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. Enabling with an empty or invalid index returns 503 and leaves retrieval required. |
 | `POST /api/save` | `{}` → `success`, `turns`; requires a session path |
@@ -87,3 +88,27 @@ Guarded mode checks the candidate texts before accepting a selection. The fronte
 `--ingest-root DIR` permits file imports under an existing directory. The default is `ingest/` under `MOLTAR_RAG_BASE` or `/data/local/tmp/ingest`; a missing default disables file import. Inline text remains available. File imports are limited to regular files of 256 KiB or less. Inline text uses the 4,095-byte message limit. The entire HTTP request must fit in 65,535 bytes.
 
 Common errors: `400` malformed input or missing configuration, `401` authentication required, `403` disallowed file or origin, `404` missing snapshot or endpoint, `409` full session or stale save, `413` input or prompt too large, `500` failed inference, ingestion or persistence, `503` unavailable retrieval or server capacity. A failed turn does not advance the session.
+
+### Streaming replies
+
+The web page uses `fetch` with a streaming response body where supported. It falls back to `/api/chat` on older browsers. For a command-line client, `-N` disables curl's output buffering:
+
+```sh
+curl -N -H 'Content-Type: application/json' \
+  -d '{"message":"What does ADB stand for?"}' \
+  http://127.0.0.1:8080/api/chat/stream
+```
+
+Errors before output begins use the usual HTTP status and JSON error body. For HTTP 200, parse `application/x-ndjson` as UTF-8, one JSON object per LF. A read can include several records or part of one. The server waits for complete UTF-8 characters, so a delta can span model tokens.
+
+1. Append `text` from each `{"type":"delta","text":"Android"}` to the provisional reply. There can be zero or more deltas.
+2. On `{"type":"done","result":{…}}`, `result` is the entire `/api/chat` object, including the same text in `response`. Replace or verify the assembled text; appending the final response would duplicate it. `stored` refers to working memory. Use `/api/save` to confirm a disk write.
+3. On a terminal `{"type":"error","status":500,"error":"inference or turn storage failed","stored":false}`, discard the provisional text. A failed decode or failed delta write aborts before turn storage. The stream has a cumulative one-second wait budget for a slow reader.
+
+If the connection ends without a terminal record, the outcome is unknown: the last write can fail after a complete turn was stored. Check `/api/status` before resending. The web page clears incomplete text and never automatically replays an interrupted chat.
+
+### Connection reuse
+
+For sequential HTTP/1.1 calls, send `Connection: keep-alive` explicitly and `Content-Length` for POST. `GET /api/status` and both chat routes can reuse the connection and its worker thread. Check the response `Connection` header on every call. A persistent stream uses HTTP chunked transfer encoding; a closing stream ends at EOF. Other responses use `Content-Length`. HTTP/1.0, requests without explicit keep-alive and other routes close after one response. Request transfer encoding and pipelining are unsupported.
+
+Each new request is parsed and authorized independently. Up to eight of the 16 connections can be persistent, for at most 32 requests each and five seconds idle between requests. Idle sockets release the inference mutex. Access to the shared conversation stays serialized.

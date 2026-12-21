@@ -73,9 +73,34 @@ def records(path):
     return turns
 
 
+def stream(conn, message, keep=True, error=None):
+    conn.request("POST", "/api/chat/stream", json.dumps({"message": message}),
+                 {"Content-Type": "application/json", "Connection": "keep-alive" if keep else "close"})
+    r = conn.getresponse()
+    assert r.status == 200 and r.headers.get_content_type() == "application/x-ndjson"
+    assert r.chunked == keep and r.will_close != keep
+    answer = []
+    while True:
+        line = r.readline()
+        assert line.endswith(b"\n"), "missing terminal record"
+        record = json.loads(line.decode("utf-8"))
+        if record["type"] != "delta":
+            break
+        assert record["text"]
+        answer.append(record["text"])
+    assert not r.read()
+    if error:
+        assert answer and record["type"] == "error" and record["status"] == error
+        assert record["error"] and record["stored"] is False
+        return
+    assert record["type"] == "done" and "".join(answer) == record["result"]["response"]
+    return record["result"]
+
+
 def exercise(tools, model, tmp, full=None):
     env = dict(os.environ, TMPDIR=str(tmp))
     env.pop("MOLTAR_TOKEN", None)
+    env.pop("TEST_LATE_FAILURE", None)
     opts = [model, "-t", "3", "--rag-index", tmp/"index"]
     report = {}
 
@@ -131,6 +156,7 @@ def exercise(tools, model, tmp, full=None):
                         break
                 else:
                     raise AssertionError(log[-10:])
+                request.connect = lambda: http.client.HTTPConnection("127.0.0.1", port, timeout=90)
                 yield request
             finally:
                 p.terminate()
@@ -147,6 +173,7 @@ def exercise(tools, model, tmp, full=None):
     with server(fixture) as api:
         for msg in ["My new bicycle color is chartreuse.", "What color is my new bicycle?"]:
             assert not api("chat", {"message": msg}, 409)["stored"]
+        assert not api("chat/stream", {"message": "extra"}, 409)["stored"]
         assert api("save", {})["turns"] == 256
     assert "Moltar: " not in cli(fixture, ["extra"], success=False).stdout
     assert fixture.read_bytes() == original
@@ -247,11 +274,82 @@ def exercise(tools, model, tmp, full=None):
     assert not path.exists()
     report["interrupted"] = "HTTP 500; zero committed turns"
 
+    msg = "What is the capital of France?"
+    with server(path, binary="test_interrupted") as api:
+        assert not api("chat/stream", {"message": msg}, 500)["stored"]
+        assert not api("status")["turns"]
+    env["TEST_LATE_FAILURE"] = "1"
+    with server(path, binary="test_interrupted", n=24) as api:
+        conn = api.connect()
+        stream(conn, msg, error=500)
+        sock = conn.sock
+        assert sock and not api("status")["turns"] and not api("status")["dirty"]
+        reply = stream(conn, msg)
+        assert conn.sock is sock and reply["turn"] == 1
+        conn.close()
+    env.pop("TEST_LATE_FAILURE")
+    assert records(path) == [(msg, reply["response"])]
+
+    messages = ['Tell me about "🌲".\nUse two lines.', "What was my previous question?"]
+    with server(tmp/"json", n=24) as api:
+        expected = [api("chat", {"message": m}) for m in messages]
+    with server(tmp/"stream", n=24) as api:
+        api("chat/stream", b'{"message":"a","message":"b"}', 400)
+        api("chat/stream", {"message": "🌲"*1024}, 413)
+        assert not api("status")["turns"]
+        conn = api.connect()
+        assert stream(conn, messages[0]) == expected[0]
+        sock = conn.sock
+        conn.request("GET", "/api/status", headers={"Connection": "keep-alive"})
+        assert sock and conn.sock is sock and json.loads(conn.getresponse().read())["turns"] == 1
+        assert stream(conn, messages[1], keep=False) == expected[1] and conn.sock is None
+        assert api("save", {})["turns"] == 2
+    assert (tmp/"json").read_bytes() == (tmp/"stream").read_bytes()
+    report["stream"] = "equal JSON and V3; failures before/after first delta; recovery"
+
+    with server(tmp/"auth", "--token", "session-test") as api:
+        for other, code in [({}, 401), ({"Origin": "http://example.org"}, 403),
+                            ({"Transfer-Encoding": "chunked"}, 400)]:
+            conn = api.connect()
+            conn.request("GET", "/api/status", headers={"Authorization": "Bearer session-test",
+                                                        "Connection": "keep-alive"})
+            assert not json.loads(conn.getresponse().read())["turns"]
+            sock = conn.sock
+            conn.request("POST", "/api/chat/stream", '{"message":"hi"}', other)
+            assert sock and conn.sock is sock
+            denied = conn.getresponse()
+            assert denied.status == code and denied.will_close and json.loads(denied.read())["error"]
+            conn.close()
+    assert not (tmp/"auth").exists()
+
+    with server(tmp/"limits") as api:
+        def status(conn, closing):
+            sock = conn.sock
+            conn.request("GET", "/api/status", headers={"Connection": "keep-alive"})
+            assert sock is None or conn.sock is sock
+            r = conn.getresponse()
+            assert r.status == 200 and r.will_close == closing
+            assert not json.loads(r.read())["turns"]
+
+        conn = api.connect()
+        for i in range(32):
+            status(conn, i == 31)
+        assert conn.sock is None
+        idle = [api.connect() for _ in range(9)]
+        try:
+            for i, conn in enumerate(idle):
+                status(conn, i == 8)
+            assert not api("status")["turns"]
+        finally:
+            for conn in idle:
+                conn.close()
+
     if env.get("MOLTAR_RAG_BASE"):
         path = tmp/"rag"
         price = {"message": "What is the price of the tulips in the test garden?"}
         with server(path, "--rag", "--evidence", "filter") as api:
             assert not api("chat", price, 503)["stored"]
+            assert not api("chat/stream", price, 503)["stored"]
             assert not api("status")["turns"]
         with server(path, "--no-memory", "--rag", n=24) as api:
             q = {"message": "What color are the tulips in the test garden?"}
@@ -259,6 +357,8 @@ def exercise(tools, model, tmp, full=None):
             assert api("status")["rag_status"] == "empty"
             assert api("ingest", {"text": "The tulips in the test garden are blue."})["chunks"] == 1
             healthy = api("chat", q)
+            conn = api.connect()
+            assert stream(conn, q["message"], keep=False) == healthy
             assert "blue" in healthy["response"].lower() and not healthy["stored"]
             assert healthy["passage_ids"] == [0] and not healthy["history_ids"]
         with server(tmp/"guarded", "--evidence", "guarded", "--rag") as api:
@@ -268,6 +368,10 @@ def exercise(tools, model, tmp, full=None):
             assert refusal["finish_reason"] == "abstain" and refusal["response"] == "UNKNOWN"
             assert refusal["stored"] and not refusal["history_ids"] and not refusal["prompt_tokens"]
         assert records(tmp/"guarded")[-1] == (price["message"], "UNKNOWN")
+        with server(tmp/"stream-guarded", "--evidence", "guarded", "--rag") as api:
+            api("chat", q)
+            assert stream(api.connect(), price["message"], keep=False) == refusal
+        assert (tmp/"guarded").read_bytes() == (tmp/"stream-guarded").read_bytes()
         with server(path, "--no-memory", "--rag", n=24) as api:
             (tmp/"index/chunk_0.emb").rename(tmp/"missing.emb")
             api("chat", q, 503)

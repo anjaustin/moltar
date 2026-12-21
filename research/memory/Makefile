@@ -13,7 +13,7 @@ RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
 CHAT_SRC = $(SESSION_SRC) rag_worker.c ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
-TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client
+TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream
 all: agent server $(TESTS)
 agent: $(OUT)/moltar-agent
 server: $(OUT)/moltar-server
@@ -28,6 +28,9 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
+$(OUT)/test_http_stream: test_http_stream.c http_stream.h api_json.h utf8.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
+
 $(OUT)/test_rag_client: test_rag_client.c rag_worker.c rag_client.h subproc.h utf8.h ../colbert/rag_index.h ../colbert/colbert.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG -DRAG_TIMEOUT_MS=1500 $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c,$^) $(LDLIBS)
 
@@ -35,7 +38,7 @@ $(OUT)/test_session: test_session.c $(SESSION_SRC) $(MEM_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) \
 		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
 
-$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h | $(OUT)
+$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h http_stream.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" $(filter %.c %.S,$^) $(LLAMA_LIBS) $(LDLIBS) -lm
 
@@ -43,7 +46,7 @@ $(OUT)/test_chat: test_chat.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEA
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 
-$(OUT)/test_interrupted: test_chat.c moltar-server.c api_json.h chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+$(OUT)/test_interrupted: test_chat.c moltar-server.c api_json.h http_stream.h chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DTEST_INTERRUPTED_SERVER $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 
@@ -55,6 +58,7 @@ test: $(TESTS)
 	$(RUN) "$(OUT)/test_prompt_builder"
 	$(RUN) "$(OUT)/test_session"
 	$(RUN) "$(OUT)/test_rag_client"
+	$(RUN) "$(OUT)/test_http_stream"
 
 clean:
 	rm -f $(foreach program,$(TESTS),"$(program)") "$(OUT)/test_chat" \

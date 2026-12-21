@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stream provisional text in the web chat and `POST /api/chat/stream`. The final `done` record contains the usual `/api/chat` result. Added bounded HTTP/1.1 connection reuse for chat and status, plus a [timing client](research/memory/bench_http.py).
 - Reuse a private ColBERT worker across chat turns. Each question searches the live index. `--rag-per-query` releases the encoder between questions. Rebuild and deploy both frontends and the ranker together.
 - Skip the unused vocabulary projection for the pinned CPU encoder during retrieval and ingestion. Added full-graph equivalence tests and a two-turn deployment check.
 - Reject a legacy embedding if the low-level search tool cannot rewind it to byte zero.
