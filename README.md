@@ -68,6 +68,8 @@ research/memory/moltar-server "$G" --session data/other.bin --no-rag --temp 0.4
 
 The web chat shows the reply as it arrives. In the [Motorola streaming test](PERFORMANCE.md#streaming-http), the first text arrived 970 ms earlier on average with the default response budget. API clients can keep using `POST /api/chat` for one JSON response or send the same body to [`POST /api/chat/stream`](ARCHITECTURE.md#streaming-replies) for incremental text. Wait for `done` before treating the answer as complete. Both chat endpoints and status support [HTTP connection reuse](ARCHITECTURE.md#connection-reuse).
 
+The web page uses [single-use tickets](ARCHITECTURE.md#duplicate-submissions) so a browser retry cannot store the same submission twice. API clients can opt in on either chat route. If a reply is interrupted, check the turn count before sending again.
+
 **Experimental evidence scoring:** With a populated index and the pinned ColBERT checkpoint, add `--evidence shadow` to either frontend to inspect support scores for English questions about quantities. The original `--evidence filter` can select one passage, defer to ordinary chat or answer `UNKNOWN`. It picked one side of all 12 initial conflicts in the [red-team study](research/colbert/experiment/REDTEAM.md). The optional `--evidence guarded` checks the text and returns `UNKNOWN` on deferral. It misses many valid answers and still picked a side in 4/12 differently worded conflicts. See the [experiment and reproduction commands](research/colbert/experiment/README.md).
 
 The first retrieval starts a private ranker that keeps ColBERT loaded for later questions. Each question still searches the current index. In the [Motorola test](PERFORMANCE.md#reusing-the-colbert-encoder), mean warm latency fell from 4.72 to 3.79 seconds, and the worker kept 403 MiB resident on average. Use `--rag-per-query` on either frontend to release that memory between turns or to use a one-shot snapshot wrapper. Turning retrieval off also [releases the ranker](ARCHITECTURE.md#retrieval-process-lifetime).
@@ -111,4 +113,11 @@ With both checkpoints in `data/` (or `MOLTAR_DATA_DIR`), run the full host chat,
 make check-model
 ```
 
-The tests verify both checkpoint digests and create their own sessions and indices. The chat suite checks source IDs and answer terms separately on restored snapshots and across 48 questions in two continuing sessions. It also tests guarded currency requests and index updates during retrieval. The retrieval suite prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.
+The tests verify both checkpoint digests and create their own sessions and indices. The chat suite checks source IDs and answer terms separately on restored snapshots and across 48 questions in two continuing sessions. It also tests [group totals](ARCHITECTURE.md#counts-in-retrieved-text), guarded currency requests and index updates during retrieval. The retrieval suite prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.
+
+For the optional browser regression, install Playwright for Python and its Chromium browser. After `make check-model`, run:
+
+```bash
+python3 research/memory/test_chat.py --bin research/memory \
+  --model "${MOLTAR_DATA_DIR:-data}/LFM2-350M-Q4_0.gguf" --browser
+```

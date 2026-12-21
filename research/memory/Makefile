@@ -5,7 +5,7 @@ LCVDB_SRC = $(addprefix $(LCVDB_DIR)/,init_ref.c build_ref.c search_ref.c \
              $(if $(ARM64),distance.S,distance_ref.c))
 LCVDB_HEADERS = $(addprefix $(LCVDB_DIR)/,lcvdb.h lcvdb_internal.h)
 COMMON = project.c $(LCVDB_SRC)
-MEM_HEADERS = project.h prompt_builder.h session.h recall.h utf8.h $(LCVDB_HEADERS)
+MEM_HEADERS = project.h prompt_builder.h group_count.h session.h recall.h utf8.h $(LCVDB_HEADERS)
 SESSION_SRC = session.c recall.c $(LCVDB_SRC)
 RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h \
               ../evidence/text.h ../evidence/words.h \
@@ -25,10 +25,11 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -I"$(LCVDB_DIR)" $(LDFLAGS) $(STATIC_LINK) \
 		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
 
-$(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h | $(OUT)
+$(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h group_count.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
-$(OUT)/test_http_stream: test_http_stream.c http_stream.h api_json.h utf8.h | $(OUT)
+HTTP_HEADERS = http_stream.h http_ticket.h api_json.h
+$(OUT)/test_http_stream: test_http_stream.c $(HTTP_HEADERS) utf8.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
 $(OUT)/test_rag_client: test_rag_client.c rag_worker.c rag_client.h subproc.h utf8.h ../colbert/rag_index.h ../colbert/colbert.h | $(OUT)
@@ -38,7 +39,7 @@ $(OUT)/test_session: test_session.c $(SESSION_SRC) $(MEM_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) \
 		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
 
-$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) api_json.h http_stream.h | $(OUT)
+$(OUT)/moltar-agent $(OUT)/moltar-server: $(OUT)/moltar-%: moltar-%.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) $(HTTP_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" $(filter %.c %.S,$^) $(LLAMA_LIBS) $(LDLIBS) -lm
 
@@ -46,7 +47,7 @@ $(OUT)/test_chat: test_chat.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEA
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 
-$(OUT)/test_interrupted: test_chat.c moltar-server.c api_json.h http_stream.h chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+$(OUT)/test_interrupted: test_chat.c moltar-server.c $(HTTP_HEADERS) chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DTEST_INTERRUPTED_SERVER $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prevent duplicate web turns when the browser repeats a POST before receiving headers. Both chat routes accept [single-use tickets](ARCHITECTURE.md#duplicate-submissions). The page ignores stale status responses and discards malformed replies.
+- Add [two-group totals](ARCHITECTURE.md#counts-in-retrieved-text) to qualifying retrieval prompts and document the phone's CPU layout in the demo corpus. The benchmark corpus is unchanged.
+- Measure parsed first text, complete replies and ticket requests separately in `bench_http.py`.
 - Stream provisional text in the web chat and `POST /api/chat/stream`. The final `done` record contains the usual `/api/chat` result. Added bounded HTTP/1.1 connection reuse for chat and status, plus a [timing client](research/memory/bench_http.py).
 - Reuse a private ColBERT worker across chat turns. Each question searches the live index. `--rag-per-query` releases the encoder between questions. Rebuild and deploy both frontends and the ranker together.
 - Skip the unused vocabulary projection for the pinned CPU encoder during retrieval and ingestion. Added full-graph equivalence tests and a two-turn deployment check.

@@ -9,7 +9,7 @@ The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline.
 
 ## Streaming HTTP
 
-**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the default output budget.** Complete answers took essentially the same time. We compared [`4cf4fbd`](https://github.com/anjaustin/moltar/tree/4cf4fbdbc6e4deb3acfa93b974191ab5a10e2489) on a fresh HTTP connection per request with [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
+**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the default output budget.** Complete answers took essentially the same time. We compared [`4cf4fbd`](https://github.com/anjaustin/moltar/tree/4cf4fbdbc6e4deb3acfa93b974191ab5a10e2489) on a fresh HTTP connection per request with [`de9669b`](https://github.com/anjaustin/moltar/tree/de9669b3789053ee4640c2fa237db119d990da7c) using [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
 
 | Output budget | Warm pairs | Previous JSON | First streamed text | Stream complete | Text arrived earlier by |
 |---|---:|---:|---:|---:|---:|
@@ -17,6 +17,8 @@ The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline.
 | 32 tokens | 20 | 3,746.49 ms | 3,137.62 ms | 3,741.58 ms | 608.86 ms (16.25%) |
 
 Times are arithmetic means from just before request submission over ADB forwarding. For JSON the client waits for the whole body. For streaming it records arrival of the first complete, nonempty UTF-8 text record, then drains the entire response including `done`. This measures when a client can display text. It excludes browser rendering. A text record can span multiple model tokens. The last text arrived at 4,122.06 ms and 3,741.52 ms respectively.
+
+The default-budget lead varied from 182.39 to 1,941.48 ms across the ten warm pairs (median 760.91 ms). Within those same streams, the interval from first text to completion averaged 970.44 ms. The paired comparison changes both the endpoint and connection reuse. The timing client stops its JSON clock before parsing the reply, while the streaming clock includes record parsing and verification. These runs predate [single-use tickets](ARCHITECTURE.md#duplicate-submissions).
 
 All 33 paired replies matched, including passage IDs and prompt lengths. Text arrived earlier in every pair. The 512-token comparison covers one order of 11 questions; all answers stopped naturally. We excluded two reverse-order attempts when the display came on. At 32 tokens we ran both orders. Warm completion time fell 4.91 ms on average at 32 tokens, with 14 of 20 pairs finishing faster. That small difference does not establish a consistent gain in generation speed.
 
@@ -42,7 +44,36 @@ On the host, 300 streamed replies reproduced the earlier challenge and transfer 
 
 Chromium's network events confirmed that two consecutive chats and three authenticated status calls shared one connection. We also interrupted two browser responses through a loopback proxy. Disconnecting after two deltas left zero turns. Withholding `done` after storage left one complete turn. Both times the browser cleared the provisional reply, refreshed the correct turn count and sent only one chat request.
 
-**Answer accuracy:** a host check comparing exact JSON bytes also reproduced an existing error. Asked how many cores the Dimensity 930 has, both versions answered six with ordinary retrieval even though [the first passage](research/colbert/knowledge/arm_architecture.txt#L15) specifies two A78s and six A55s. Guarded mode answered `UNKNOWN`. Streaming preserves the model's decisions, including its mistakes.
+A follow-up host test withheld **all response headers** after the server completed a turn. Chromium 133 repeated the POST on a fresh connection. On `de9669b` one submission saved two turns on both the streaming and JSON paths. With single-use tickets, each retransmission returned 409 and each session contained one turn. Two deliberate submissions of identical text still saved two turns. In three eight-request concurrency tests, one, two and eight distinct tickets yielded one, two and eight stored turns respectively.
+
+The updated host reproduced all 300 historical results and their delta counts using tickets, including 36 abstentions. Repeating each ticket on the other endpoint returned 409 in all 300 cases. Chromium accepted those same replies via streaming, ordinary JSON and JSON without `TextDecoder`. Tests also covered stale status, broken UTF-8, invalid source IDs, oversized answers and missing or repeated terminal records. The 64 retrieval rankings and scores were unchanged, and all 48 continuing-session questions retained the expected source and answer term. The Android framing, ticket and prompt tests passed as shell UID 2000.
+
+**Answer accuracy.** Both `4cf4fbd` and `de9669b` answered “How many cores does the Dimensity 930 have?” with six under ordinary retrieval. The [first passage](research/colbert/knowledge/arm_architecture.txt#L15) and [another retrieved passage](research/colbert/knowledge/moltar.txt#L1) describe two A78s and six A55s. On the Motorola, `/sys/devices/system/cpu/present` reported `0-7`; `/proc/cpuinfo` listed six `0xd05` and two `0xd41` CPUs.
+
+On the same frozen index, [adding the two explicit counts](ARCHITECTURE.md#counts-in-retrieved-text) increased the host prompt from 638 to 644 tokens and changed the answer to “The Dimensity 930 has 8 cores.” Passage IDs stayed `[17, 15, 4, 30, 33]`. Ordinary and shadow modes agreed. Within each setting, JSON and both stream framings produced identical final results. The CLI agreed. Reopening a V3 session with the old answer and asking again produced eight while preserving the original record. Guarded mode still abstained. With retrieval disabled, the model still incorrectly answered 18.
+
+At 128 output tokens, the host gave eight for five phrasings and the correct group sizes for four component questions on each of the frozen and [demo](research/colbert/demo/moltar.txt) indices. At 32 tokens on the frozen index, three of the five total questions finished with eight. Two longer replies listed both groups but reached the output limit before stating the total. These questions informed development.
+
+In a separate shadow-mode test with a 1,024-token context, the original question produced eight with exactly 644 tokens available for the prompt. With 643 or 638 available, all five passages fit but the extra total did not. With 637, only four passages fit. Those three shorter prompts and replies matched the reference, including its incorrect answer of six.
+
+In 12 other development examples the requested numeral appeared in 8 original and 12 updated replies. Three additional examples gave the expected totals of 11 pins, 5 lamps and 7 pins. In 16 controls, including conflicting passages, mismatched units and qualified questions, the prompt lengths, IDs and answers matched the reference. The generator still made errors on those controls: for example, it counted bolts as pins. The rule covers a narrow form of English and does not validate the model's output.
+
+### Ticketed chat on the host
+
+We rebuilt `de9669b` on the M4 to establish a local reference for the [11 questions](#workload) at 512 tokens. The original host and Motorola builds agreed on all passage IDs, prompt lengths and finish reasons. Eight answers matched exactly. The answers about Magisk, activation quantization and retrieval-augmented generation diverged after 227, 242 and 360 shared characters respectively. We used the original M4 answers for the host comparisons.
+
+We compared the two ticketed routes on the updated server using authenticated loopback requests and the same socket for both members of each pair. Each run asked all 11 questions in both orders after a separate warmup per order. We alternated which route went first and reversed that choice for each question in the second order. All 66 pairs matched the original host answers, including source IDs and prompt lengths. Three attempts to start a fresh handset inference run found the phone awake and unlocked, so these measurements apply only to the M4.
+
+| Run | Warm pairs | JSON complete | First streamed text | Stream complete | Completion change |
+|---|---:|---:|---:|---:|---:|
+| 1 | 22 | 980.36 ms | 803.38 ms | 997.22 ms | +16.86 ms |
+| 2 | 22 | 935.61 ms | 747.34 ms | 928.62 ms | −6.99 ms |
+| 3 | 22 | 992.62 ms | 793.14 ms | 981.46 ms | −11.16 ms |
+| All | 66 | 969.53 ms | 781.28 ms | 969.10 ms | −0.43 ms |
+
+Values are means from POST submission through client parsing. We added runs 2 and 3 after seeing slower completion in run 1. **First text arrived 188.25 ms earlier on average** (median 163.11 ms) and arrived earlier in 65/66 pairs. The range ran from 6.84 ms later to 437.43 ms earlier. Streams completed sooner in 35/66 pairs. The change in completion time varied in sign across runs. These results support earlier feedback; they do not establish faster inference.
+
+The separate ticket request immediately before each chat took a median 0.566 ms across 132 calls. Including that request on both sides gave a mean first-text lead of 188.24 ms. In a status-only test with the normal index check, median time for a fresh connection was 0.356 ms without a ticket and 0.359 ms with one. On reused connections both rounded to 0.283 ms. Each condition included 540 observations after dropping the first request from each of 18 blocks of 31. The [reproduction commands](#reproduce-an-http-block) cover both timings.
 
 ### Prompt processing trials
 
@@ -58,9 +89,51 @@ Use the [same 50-chunk index and questions](#workload) and a fresh server for ea
 python3 -B -m research.memory.bench_http --port "$PORT"
 python3 -B -m research.memory.bench_http --port "$PORT" --stream --keep-alive
 python3 -B -m research.memory.bench_http --port "$PORT" --status-only 31 --keep-alive
+python3 -B -m research.memory.bench_http --port "$PORT" --stream --keep-alive --ticket
 ```
 
 The [client](research/memory/bench_http.py) logs elapsed nanoseconds, all text arrival times, socket reuse and the full result. For the 32-token comparison run JSON first, then streaming. Repeat in the opposite server order with `--reverse` on both clients. For the default budget we ran streaming first, then JSON. The first chat in each block starts the ranker. The remaining ten reuse it. Compare the complete results and keep the first and warm times separate. The phone was locked, unplugged and dozing, with the display off, battery saver off and thermal status 0. We checked those conditions before and after each question and excluded interrupted blocks in full. The status command measures the production endpoint over the forwarded connection. Omit `--keep-alive` for fresh connections.
+
+For builds with tickets, `--ticket` obtains a fresh ticket before every chat and records the status round trip as `ticket_ns`, outside the chat clocks. With `--status-only`, it requests a ticket without printing the value. `first_text_ns` measures the first parsed nonempty text, or `null` for an empty reply. `complete_ns` includes parsing on both routes and final stream verification. `http_ns` and `delta_ns` retain the earlier timing boundaries.
+
+<details>
+<summary>Pair the two ticketed routes on one server</summary>
+
+Use the same 50-chunk index and the default 512-token budget. Export `PORT` and the server's `MOLTAR_TOKEN`. Run once with `ORDER=forward`, then restart the server and run with `ORDER=reverse`. Each order warms the ranker once. Give each question both routes on the same socket, alternating which goes first. Split the requests across two connections to stay within 32 requests per connection, including ticket requests. Repeat the two orders three times in total for 66 pairs.
+
+```sh
+ORDER=forward python3 -B - <<'PY'
+from contextlib import closing
+from http.client import HTTPConnection
+import json, os
+from research.colbert.test_retrieval import FOLLOWUP
+from research.memory.bench_http import measure
+
+def client():
+    return closing(HTTPConnection("127.0.0.1", int(os.environ["PORT"]), timeout=90))
+
+token = os.environ["MOLTAR_TOKEN"]
+reverse = os.environ["ORDER"] == "reverse"
+questions = [q for _, q in FOLLOWUP[::3]]
+with client() as c:
+    status = measure(c, token)["reply"]
+    assert status["rag_chunks"] == 50 and status["rag"] and not status["memory"]
+    measure(c, token, questions[0], stream=reverse, keep=True, ticket=True)
+order = list(range(len(questions)))
+if reverse:
+    order.reverse()
+for start in (0, 6):
+    with client() as c:
+        for i in order[start:start+6]:
+            first = bool(i % 2) ^ reverse
+            pair = [measure(c, token, questions[i], stream=s, keep=True, ticket=True)
+                    for s in (first, not first)]
+            assert all(t["reused"] for t in pair) and pair[0]["reply"] == pair[1]["reply"]
+            print(json.dumps(dict(i=i, stream_first=first, pair=pair)))
+PY
+```
+
+</details>
 
 ## Reusing the ColBERT encoder
 

@@ -13,6 +13,7 @@
  *   POST /api/chat/stream → same message, NDJSON deltas and terminal record
  *   POST /api/ingest    → {"file":"..."} or {"text":"..."} → {"chunks":N}
  *   GET  /api/status    → {"turns":N,"rag_chunks":N,"rag":bool}
+ *   GET  /api/status?ticket=1 → status and a single-use chat ticket
  *   POST /api/rag       → {"enabled":bool}
  *   POST /api/save      → save session
  *   POST /api/load      → load session; {"confirm":true} to discard edits
@@ -48,6 +49,7 @@
 
 #include "chat.h"
 #include "http_stream.h"
+#include "http_ticket.h"
 
 /* ---------- HTTP Configuration ---------- */
 
@@ -59,6 +61,7 @@
 
 static session_t memory;
 static chat_t chat;
+static chat_tickets tickets;
 
 /* ---------- RAG Configuration ---------- */
 
@@ -156,6 +159,8 @@ static int request_is_authorized(const char *authorization) {
 
 /* ---------- Embedded Web UI ---------- */
 
+#define WEB_NUMBER_(n) #n
+#define WEB_NUMBER(n) WEB_NUMBER_(n)
 static const char *WEB_UI =
 "<!DOCTYPE html>\n"
 "<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
@@ -187,44 +192,100 @@ static const char *WEB_UI =
 "</div>\n"
 "<script>\n"
 "const chat=document.getElementById('chat'),input=document.getElementById('msg-input'),btn=document.getElementById('send-btn'),status=document.getElementById('status');\n"
-"let token='';\n"
+"let token='',ticket='',statusRequest=0;\n"
+"class ApiError extends Error {}\n"
 "async function api(path,options={}){\n"
 "  const headers=new Headers(options.headers);\n"
 "  if(token)headers.set('Authorization','Bearer '+token);\n"
-"  let r=await fetch(path,{...options,headers});\n"
-"  if(r.status===401){\n"
+"  let r=await fetch(path,{...options,headers,redirect:'error'});\n"
+"  if(r.status===401&&!options.method){\n"
 "    token=window.prompt('Moltar access token')||'';\n"
-"    if(token){headers.set('Authorization','Bearer '+token);r=await fetch(path,{...options,headers});}\n"
+"    if(token){headers.set('Authorization','Bearer '+token);r=await fetch(path,{...options,headers,redirect:'error'});}\n"
 "  }\n"
-"  if(!r.ok)throw new Error((await r.json()).error||r.statusText);\n"
+"  if(!r.ok)throw new ApiError((await r.json()).error||r.statusText);\n"
 "  return r;\n"
 "}\n"
 "function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}\n"
-"async function refreshStatus(){try{const s=await (await api('/api/status')).json();status.textContent='Turns: '+s.turns+' | RAG: '+s.rag_status;}catch(e){status.textContent=e.message;}}\n"
+"const count=n=>Number.isSafeInteger(n)&&n>=0;\n"
+"const validTurn=n=>count(n)&&n<=" WEB_NUMBER(MAX_TURNS) ";\n"
+"const validText=s=>typeof s==='string'&&!/[\\u0000\\ud800-\\udfff]/u.test(s);\n"
+"const maxBytes=" WEB_NUMBER(MAX_ANSWER_BYTES) ",maxLine=6*maxBytes+1024;\n"
+"const encoder=typeof TextEncoder==='undefined'?null:new TextEncoder();\n"
+"const utf8Size=s=>encoder?encoder.encode(s).length:new Blob([s]).size;\n"
+"const validIds=(a,n,max,limit)=>Array.isArray(a)&&a.length===n&&n<=max&&new Set(a).size===n&&a.every(i=>count(i)&&i<limit);\n"
+"const passages=(a,n)=>validIds(a,n," WEB_NUMBER(RAG_TOP_K) "," WEB_NUMBER(COLBERT_MAX_DOCS) ");\n"
+"async function refreshStatus(){\n"
+"  const request=++statusRequest;\n"
+"  try{\n"
+"    const s=await (await api('/api/status?ticket=1')).json();\n"
+"    if(request!==statusRequest)return;\n"
+"    if(!validTurn(s.turns)||!['disabled','empty','failed','enabled'].includes(s.rag_status)||\n"
+"       typeof s.ticket!=='string'||!/^[0-9a-f]{" WEB_NUMBER(CHAT_TICKET_LEN) "}$/.test(s.ticket))throw new Error('Invalid status');\n"
+"    ticket=s.ticket;status.textContent='Turns: '+s.turns+' | RAG: '+s.rag_status;\n"
+"  }catch(e){if(request===statusRequest){ticket='';status.textContent=e.message;}}\n"
+"}\n"
+"async function readReply(r){\n"
+"  // Response.json() silently replaces invalid UTF-8 with replacement characters.\n"
+"  const bytes=new Uint8Array(await r.arrayBuffer());\n"
+"  if(bytes.length>maxLine)throw new Error('Oversized reply');\n"
+"  const json=typeof TextDecoder!=='undefined'?new TextDecoder('utf-8',{fatal:true}).decode(bytes):\n"
+"    decodeURIComponent(Array.from(bytes,b=>'%'+b.toString(16).padStart(2,'0')).join(''));\n"
+"  return replyText(JSON.parse(json));\n"
+"}\n"
+"function validEvidence(r){\n"
+"  if(r.evidence===undefined)return true;\n"
+"  const {mode,decision,candidates}=r.evidence||{};\n"
+"  if(!['shadow','filter','guarded'].includes(mode)||!Array.isArray(candidates)||\n"
+"     !candidates.every(c=>Array.isArray(c)&&c.length===2&&Number.isInteger(c[1])&&Math.abs(c[1])<=1000000000))return false;\n"
+"  const ids=candidates.map(c=>c[0]),abstain=r.finish_reason==='abstain';\n"
+"  if(!ids.length)return decision==='bypass'&&!abstain;\n"
+"  if(!passages(ids,ids.length))return false;\n"
+"  if(abstain)return mode!=='shadow'&&(decision==='abstain'||(mode==='guarded'&&decision==='defer'));\n"
+"  if(decision==='select')return mode!=='shadow'&&r.passages===1&&!r.history_turns&&ids.includes(r.passage_ids[0]);\n"
+"  return ((mode==='shadow'&&decision==='observe')||(mode==='filter'&&decision==='defer'))&&\n"
+"    r.passages>0&&r.passage_ids.every((id,i)=>id===ids[i]);\n"
+"}\n"
+"function replyText(r){\n"
+"  if(!r||!validText(r.response)||utf8Size(r.response)>maxBytes||!validTurn(r.turn)||r.stored!==(r.turn>0)||\n"
+"     !count(r.prompt_tokens)||r.prompt_tokens>=" WEB_NUMBER(MAX_CONTEXT) "||!passages(r.passage_ids,r.passages)||\n"
+"     !validIds(r.history_ids,r.history_turns," WEB_NUMBER(MAX_HISTORY) ",r.turn-1)||!validEvidence(r)||\n"
+"     !r.history_ids.every((id,i,a)=>i===0||a[i-1]<id))throw new Error('Invalid chat result');\n"
+"  if(r.finish_reason==='abstain'){\n"
+"    if(r.response!=='UNKNOWN'||r.prompt_tokens||r.passages||r.history_turns)throw new Error('Invalid abstention');\n"
+"  }else if(!r.prompt_tokens||!['stop','length'].includes(r.finish_reason))throw new Error('Invalid generation');\n"
+"  return r.response;\n"
+"}\n"
 "async function showReply(response,bubble){\n"
 "  const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});\n"
-"  let buffer='',answer='',complete=false;\n"
+"  let buffer='',answer='',bytes=0,complete=false,failure='';\n"
 "  try{\n"
 "    for(;;){\n"
 "      const {value,done}=await reader.read();\n"
 "      buffer+=decoder.decode(value,{stream:!done});\n"
 "      let end;\n"
 "      while((end=buffer.indexOf('\\n'))!==-1){\n"
+"        if(end>maxLine)throw new Error('Oversized record');\n"
 "        const item=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);\n"
 "        if(complete)throw new Error('Unexpected data after reply');\n"
-"        if(item.type==='error')throw new Error(item.error);\n"
-"        if(item.type==='done'&&item.result.response===answer){complete=true;continue;}\n"
-"        if(item.type!=='delta'||typeof item.text!=='string')throw new Error('Invalid reply');\n"
+"        if(item.type==='error'&&item.stored===false&&count(item.status)&&item.status>=400&&item.status<600&&validText(item.error)&&item.error){\n"
+"          failure=item.error;complete=true;continue;\n"
+"        }\n"
+"        if(item.type==='done'&&replyText(item.result)===answer){complete=true;continue;}\n"
+"        if(item.type!=='delta'||!validText(item.text)||!item.text)throw new Error('Invalid reply');\n"
+"        bytes+=utf8Size(item.text);\n"
+"        if(bytes>maxBytes)throw new Error('Oversized reply');\n"
 "        const follow=chat.scrollHeight-chat.scrollTop-chat.clientHeight<40;\n"
 "        if(!answer){bubble.className='msg bot pending';bubble.textContent='';}\n"
 "        answer+=item.text;bubble.append(item.text);\n"
 "        if(follow)chat.scrollTop=chat.scrollHeight;\n"
 "      }\n"
+"      if(buffer.length>maxLine)throw new Error('Oversized record');\n"
 "      if(done)break;\n"
 "    }\n"
-"    if(!complete||buffer)throw new Error('Reply interrupted. Check the turn count before resending.');\n"
+"    if(!complete||buffer)throw new Error('Missing terminal record');\n"
+"    if(failure)throw new ApiError(failure);\n"
 "    bubble.className='msg bot';bubble.textContent=answer;\n"
-"  }finally{reader.releaseLock();}\n"
+"  }catch(e){reader.cancel().catch(()=>{});throw e;}finally{reader.releaseLock();}\n"
 "}\n"
 "async function send(){\n"
 "  const text=input.value.trim();if(!text||btn.disabled)return;\n"
@@ -232,11 +293,17 @@ static const char *WEB_UI =
 "  addMsg(text,'user');\n"
 "  const thinking=addMsg('Thinking...','thinking');\n"
 "  try{\n"
+"    if(!ticket)await refreshStatus();\n"
+"    if(!ticket)throw new ApiError('Message not sent. Could not get a chat ticket.');\n"
+"    const body=JSON.stringify({message:text,ticket});ticket='';\n"
 "    const stream=typeof ReadableStream!=='undefined'&&typeof TextDecoder!=='undefined'&&'body' in Response.prototype;\n"
-"    const r=await api(stream?'/api/chat/stream':'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});\n"
+"    const r=await api(stream?'/api/chat/stream':'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body});\n"
 "    if(stream)await showReply(r,thinking);\n"
-"    else{thinking.textContent=(await r.json()).response;thinking.className='msg bot';}\n"
-"  }catch(e){thinking.className='msg thinking';thinking.textContent='Error: '+e.message;}\n"
+"    else{thinking.textContent=await readReply(r);thinking.className='msg bot';}\n"
+"  }catch(e){\n"
+"    thinking.className='msg thinking';\n"
+"    thinking.textContent='Error: '+(e instanceof ApiError?e.message:'Reply interrupted. Check the turn count before resending.');\n"
+"  }\n"
 "  btn.disabled=false;input.focus();refreshStatus();\n"
 "}\n"
 "btn.onclick=send;\n"
@@ -318,29 +385,50 @@ static void handle_request(int client_fd, const char *method, const char *path,
     int keep = *reuse;
     *reuse = 0;  /* Only reuse a fully written, explicitly framed response. */
 
-    /* GET /api/status */
-    if (strcmp(method, "GET") == 0 && strcmp(path, "/api/status") == 0) {
+    /* Ordinary status reads neither issue nor expire tickets. */
+    int want_ticket = !strcmp(path, "/api/status?ticket=1");
+    if (!strcmp(method, "GET") && (want_ticket || !strcmp(path, "/api/status"))) {
+        char extra[64] = "";
+        if (want_ticket) {
+            const char *ticket = issue_ticket(&tickets);
+            if (!ticket) {
+                http_json(client_fd, 503, "{\"error\":\"chat ticket unavailable\"}");
+                return;
+            }
+            snprintf(extra, sizeof(extra), ",\"ticket\":\"%s\"", ticket);
+        }
         rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
         snprintf(json_buf, sizeof(json_buf),
             "{\"turns\":%u,\"rag_chunks\":%d,\"rag\":%s,\"memory\":%s,"
-            "\"dirty\":%s,\"rag_status\":\"%s\"}",
+            "\"dirty\":%s,\"rag_status\":\"%s\"%s}",
             memory.db.node_count, rag_cfg.n_chunks < 0 ? 0 : rag_cfg.n_chunks,
             rag_cfg.enabled ? "true" : "false",
             chat.memory ? "true" : "false", memory.dirty ? "true" : "false",
             !rag_cfg.enabled ? "disabled" : rag_cfg.n_chunks < 0 || rag_cfg.failed ? "failed" :
-            !rag_cfg.n_chunks ? "empty" : "enabled");
+            !rag_cfg.n_chunks ? "empty" : "enabled", extra);
         *reuse = http_respond(client_fd, 200, "application/json", json_buf, (int)strlen(json_buf), keep);
         return;
     }
 
-    /* Both paths send the same final answer and commit exactly once. */
+    /* Both paths share the same ticket pool and final answer format. */
     int streaming = !strcmp(path, "/api/chat/stream");
     if (!strcmp(method, "POST") && (streaming || !strcmp(path, "/api/chat"))) {
-        char message[MAX_USER_BYTES + 1];
-        api_json_field field = {.name = "message", .text = message, .capacity = sizeof(message)};
-        int error = api_json_read(body, &field, 1);
-        if (error || !field.present || !*message) {
+        char message[MAX_USER_BYTES + 1], ticket[CHAT_TICKET_LEN + 1];
+        api_json_field fields[] = {
+            {.name = "message", .text = message, .capacity = sizeof(message)},
+            {.name = "ticket", .text = ticket, .capacity = sizeof(ticket), .fixed = 1}
+        };
+        int error = api_json_read(body, fields, 2);
+        if (error || !fields[0].present || !*message) {
             http_body_error(client_fd, error ? error : 400);
+            return;
+        }
+        /* Consume before inference, even if the first write or decode fails.
+         * A repeated request cannot tell whether the first turn was stored. */
+        if (fields[1].present && (error = take_ticket(&tickets, ticket))) {
+            http_json(client_fd, error, error == 409 ?
+                "{\"error\":\"Chat ticket used or expired. Check the turn count before resending.\"}" :
+                "{\"error\":\"invalid chat ticket\"}");
             return;
         }
 
@@ -481,6 +569,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
             return;
         }
         int result = load ? session_load(&memory) : session_save(&memory);
+        if (load && !result) tickets = (chat_tickets){0};
         int code = !result ? 200 : result == SESSION_CONFLICT ? 409 : result == SESSION_MISSING ? 404 : 500;
         if (result)
             snprintf(json_buf, sizeof(json_buf), "{\"success\":false,\"turns\":%u,\"error\":\"%s\"}",
