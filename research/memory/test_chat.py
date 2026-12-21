@@ -23,6 +23,38 @@ FRESH = [
     ("The cello lesson is on Tuesday.", "Which day is the cello lesson?", "Tuesday"),
     ("Our rabbit is named Pepper.", "What is our rabbit called?", "Pepper"),
 ]
+UPDATES = ["Rowan", "Monday", "lavender", "Zurich", "shed", "violet", "Sunday", "Ginger"]
+
+
+def continuing(cli, path, suffix):
+    """Restart between rounds, retaining all questions, answers and edits."""
+    facts, questions, targets = zip(*FRESH)
+    prompts = [q + suffix for q in questions]
+    cli(path, list(facts), 8, 2048)
+    result = {}
+    for phase in ("first", "repeat", "updated"):
+        updated = phase == "updated"
+        if updated:
+            edits = ["Update: " + fact.replace(old, new)
+                     for fact, old, new in zip(facts, targets, UPDATES)]
+            cli(path, edits, 8, 2048)
+        run = cli(path, prompts, 24, 2048)
+        history = re.findall(r"history=([0-9,]*)", run.stderr)
+        assert len(history) == len(prompts)
+        replies = records(path)[-len(prompts):]
+        rows = result[phase] = []
+        for i, (message, answer) in enumerate(replies):
+            assert message == prompts[i]
+            target = (UPDATES if updated else targets)[i]
+            source = i + (3 * len(facts) if updated else 0)
+            hit = bool(re.search(r"\b" + re.escape(target) + r"\b", answer, re.I))
+            rows.append(dict(question=message, history=history[i], target=target, answer=answer,
+                             selected=history[i] == str(source), hit=hit))
+            if updated:
+                assert not re.search(r"\b" + re.escape(targets[i]) + r"\b", answer, re.I), rows[-1]
+        assert all(row["selected"] for row in rows), rows
+        assert all(row["hit"] for row in rows), rows
+    return result
 
 
 def records(path):
@@ -81,7 +113,7 @@ def exercise(tools, model, tmp, full=None):
             conn = http.client.HTTPConnection("127.0.0.1", port, timeout=90)
             try:
                 conn.request("GET" if body is None else "POST", "/api/" + path,
-                             None if body is None else json.dumps(body).encode(),
+                              body if body is None or isinstance(body, bytes) else json.dumps(body).encode(),
                              {"Content-Type": "application/json"})
                 response = conn.getresponse()
                 data = json.loads(response.read())
@@ -136,6 +168,33 @@ def exercise(tools, model, tmp, full=None):
     assert records(backup)[-1][0] == "My coat is pink."
     report["concurrency"] = "idle preserved; equal-length conflict retained both snapshots"
 
+    path = tmp/"state"
+    with server(path) as api:
+        api("chat", {"message": "My bike is blue."})
+        assert api("save", {})["turns"] == 1
+        saved = path.read_bytes()
+        api("chat", {"message": "My hat is yellow."})
+        edited = api("status")
+        assert edited["dirty"] and edited["turns"] == 2 and not edited["rag"]
+        for route in ("load", "save", "rag"):
+            for bad in (b"", b"{", b"{} trailing", [], {"extra": True}):
+                api(route, bad, 400)
+        api("save", {"confirm": True}, 400)
+        api("load", {"confirm": "true"}, 400)
+        api("load", b'{"confirm":false,"confirm":true}', 400)
+        api("load", {"confirm": False}, 400)
+        api("load", {}, 409)
+        api("rag", {}, 400)
+        api("rag", {"enabled": 1}, 400)
+        assert api("status") == edited and path.read_bytes() == saved
+        assert api("load", {"confirm": True})["turns"] == 1
+        assert not api("status")["dirty"] and api("load", {})["turns"] == 1
+        assert api("rag", {"enabled": True}, 503)["rag"]
+        for _ in range(2):
+            assert not api("rag", {"enabled": False})["rag"]
+    assert path.read_bytes() == saved
+    report["state"] = "invalid requests preserved edits, saved bytes and RAG; dirty reload requires confirmation"
+
     path = tmp/"transcript"
     text = "This is a line from the orchard inspection report. " * 52 + "The newly planted pear tree is named Juniper."
     quote = "Please summarize this excerpt:\nUser: Hi!\nAssistant: Good morning.\nUser: Bye!"
@@ -162,7 +221,7 @@ def exercise(tools, model, tmp, full=None):
     with server(missing, status=1) as api:
         api("chat", {"message": "I am learning to play the piano."})
         assert not api("save", {}, 500)["success"]
-        assert not api("load", {}, 404)["success"]
+        assert not api("load", {"confirm": True}, 404)["success"]
         assert api("status")["dirty"]
     cli(missing, ["hello"], success=False)
     assert not missing.exists()
@@ -284,18 +343,35 @@ def exercise(tools, model, tmp, full=None):
         bad.mkdir()
         fake = bad/"moltar_rag"
         env["MOLTAR_RAG_BASE"] = str(bad)
+        fake.write_text('#!/bin/sh\ncat "$MOLTAR_RAG_BASE/hits"\n')
+        fake.chmod(0o700)
+
+        def ranked(lines):
+            rows = ["MOLTAR1|2\n"]
+            for i, line in enumerate(lines.splitlines()):
+                doc = (tmp/f"index/chunk_{i % 2}.txt").read_text()
+                rows.append(f"{line}|{len(doc.encode())}\n{doc}\n")
+            (bad/"hits").write_text("".join(rows))
+
         with server(path, "--rag") as api:
             for lines in ["1|2|0", "1|2|0\n2|1|0", "1|2|0\n2|1|1\n3|0|2",
                           "1|2|0\n2|3|1", "1|2|1\n2|2|0", "1|2|0\n2|1|4294967297",
                           "1|2|0\n2|1|1 extra", "1|2|0\n3|1|1"]:
-                fake.write_text("#!/bin/sh\nprintf '%s\\n' '" + lines + "'\n")
-                fake.chmod(0o700)
+                ranked(lines)
                 assert not api("chat", q, 503)["stored"]
                 assert not api("status")["turns"]
+            for data in [b"1|2|0\n", b"MOLTAR1|0\n", b"MOLTAR1|4097\n",
+                         b"MOLTAR1|1\n1|2|0|1\nx", b"MOLTAR1|1\n1|2|0|1\nx\n!",
+                         b"MOLTAR1|1\n1|2|0|2\nx\n", b"MOLTAR1|1\n1|2|0|1601\n",
+                         b"MOLTAR1|1\n1|2|0|1\n\0\n", b"MOLTAR1|1\n1|2|0|1\n\xff\n",
+                         b"MOLTAR1|1\n1|2|0|2\n \t\n"]:
+                (bad/"hits").write_bytes(data)
+                assert not api("chat", q, 503)["stored"]
+            assert not api("status")["turns"]
         with server(tmp/"filter", "--rag", "--evidence", "filter") as api:
             for lines in ["1|2|0\n2|1|1", "1|2|0|-3\n2|1|1|-2147483648",
                           "1|2|0|3\n2|1|1|1000000001", "1|2|0|3\n2|1|1|0 extra"]:
-                fake.write_text("#!/bin/sh\nprintf '%s\\n' '" + lines + "'\n")
+                ranked(lines)
                 assert not api("chat", price, 503)["stored"]
             assert not api("status")["turns"]
             for margins, target in [((-50000, -40000), []), ((1, 30000), [1]),
@@ -303,7 +379,7 @@ def exercise(tools, model, tmp, full=None):
                                     ((-1726, -1727), [0, 1]), ((2068, 2069), [0, 1]),
                                     ((-1727, -1728), []), ((2069, 2070), [1])]:
                 lines = f"1|2|0|{margins[0]}\n2|1|1|{margins[1]}"
-                fake.write_text("#!/bin/sh\nprintf '%s\\n' '" + lines + "'\n")
+                ranked(lines)
                 result = api("chat", price)
                 assert result["passage_ids"] == target
                 if len(target) == 2:
@@ -313,17 +389,69 @@ def exercise(tools, model, tmp, full=None):
                     assert not result["history_ids"]
                 assert result["stored"] and (result["finish_reason"] == "abstain") == (not target)
         with server(tmp/"review", "--rag", "--evidence", "guarded") as api:
-            fake.write_text("#!/bin/sh\nprintf '%s\\n' '1|2|0|0' '2|1|1|-9999'\n")
+            ranked("1|2|0|0\n2|1|1|-9999")
             deferred = api("chat", price)
             assert deferred["evidence"]["decision"] == "defer"
             assert deferred["response"] == "UNKNOWN" and deferred["finish_reason"] == "abstain"
             assert deferred["stored"] and not deferred["passages"] and not deferred["prompt_tokens"]
-            fake.write_text("#!/bin/sh\nprintf '%s\\n' '1|2|0|3000' '2|1|1|-2147483648'\n")
+            ranked("1|2|0|3000\n2|1|1|-2147483648")
             assert not api("chat", price, 503)["stored"]
             assert api("status")["turns"] == 1
         env["MOLTAR_RAG_BASE"] = os.environ["MOLTAR_RAG_BASE"]
         report["partial_retrieval"] = "short, duplicate, excess, unsorted, malformed hits: 503"
+        with server(path, "--no-memory", n=24) as api:
+            api("ingest", {"text": "x1"*310 + " "*640})
+            padded = api("chat", q)
+            assert 0 in padded["passage_ids"] and api("status")["rag_status"] == "enabled"
+            assert all(f.read_bytes().strip() for f in (tmp/"index").glob("chunk_*.txt"))
+            report["padded"] = padded
         (tmp/"index").rename(tmp/"completed-index")
+        with server(tmp/"currency", "--no-memory", "--evidence", "guarded", n=32) as api:
+            api("ingest", {"text": "The red pass costs $12."})
+            report["currency"] = {}
+            for unit in ("dollars", "€", "£", "euros", "pounds"):
+                answer = api("chat", {"message": f"How much is the red pass in {unit}?"})
+                report["currency"][unit] = answer
+                if unit == "dollars":
+                    assert answer["evidence"]["decision"] == "select" and "12" in answer["response"]
+                else:
+                    assert answer["evidence"]["decision"] in ("abstain", "defer")
+                    assert answer["response"] == "UNKNOWN" and not answer["prompt_tokens"]
+        (tmp/"index").rename(tmp/"price-index")
+
+        # Schedule real cross-process publications around the real ranker.
+        # Never synthesize or edit its scores, counts or passage bytes.
+        wrapper = tmp/"scheduled"
+        wrapper.mkdir()
+        original = Path(env["MOLTAR_RAG_BASE"])
+        env["MOLTAR_RAG_BASE"] = str(wrapper)
+        env["TEST_RANKER"] = str(original/"moltar_rag_native")
+        encoder = "LFM2-ColBERT-350M-Q4_0.gguf"
+        (wrapper/encoder).symlink_to(original/encoder)
+        tool = wrapper/"moltar_rag_native"
+        tool.write_text("""#!/usr/bin/env python3
+import os, subprocess, sys
+from pathlib import Path
+root = Path(os.environ["TMPDIR"])
+ranker = os.environ["TEST_RANKER"]
+if (root/"append").exists():
+    subprocess.run([ranker, "ingest", root/"append", sys.argv[3], "native", sys.argv[5]],
+                   check=True, stdout=subprocess.DEVNULL)
+    (root/"append").unlink()
+subprocess.run([ranker, *sys.argv[1:]], check=True)
+if (root/"switch").exists():
+    os.replace(root/"switch", sys.argv[3])
+""")
+        tool.chmod(0o700)
+        (tmp/"index").symlink_to(tmp/"price-index")
+        with server(path, "--no-memory", n=24) as api:
+            (tmp/"append").write_text("The tulips in the test garden are blue.")
+            appended = api("chat", q)
+            assert sorted(appended["passage_ids"]) == [0, 1]
+            (tmp/"switch").symlink_to(tmp/"completed-index")
+            assert api("chat", q) == appended
+            assert api("chat", q) == padded
+        (tmp/"index").unlink()
         with server(tmp/"duplicates", "--rag", "--evidence", "guarded") as api:
             query = {"message": "What is the temperature inside the Vela kiln? "
                      "Return only the confirmed number or UNKNOWN if missing or conflicting."}
@@ -331,14 +459,16 @@ def exercise(tools, model, tmp, full=None):
                 assert api("ingest", {"text": "The temperature inside the Vela kiln is 740 °C."})["chunks"] == n
             complete = api("chat", query)
             assert complete["evidence"]["decision"] == "select" and complete["passage_ids"] == [0]
-            assert api("ingest", {"text": "The temperature inside the Vela kiln is 815 °C."})["chunks"] == 6
+            (tmp/"append").write_text("The temperature inside the Vela kiln is 815 °C.")
             crowded = api("chat", query)
+            assert api("status")["rag_chunks"] == 6
             assert crowded["evidence"]["candidates"] == complete["evidence"]["candidates"]
             assert crowded["evidence"]["decision"] == "abstain"
             assert crowded["response"] == "UNKNOWN" and crowded["finish_reason"] == "abstain"
             assert not crowded["prompt_tokens"] and not crowded["passage_ids"] and not crowded["history_ids"]
             assert crowded["stored"] and api("status")["turns"] == 2
         report["truncated_duplicates"] = {"complete": complete, "crowded": crowded}
+        env["MOLTAR_RAG_BASE"] = str(original)
         # A populated default index would enable RAG for the history-only trials below.
         (tmp/"index").rename(tmp/"duplicate-index")
 
@@ -375,6 +505,8 @@ def exercise(tools, model, tmp, full=None):
                                     answer=answer, hit=bool(re.search(r"\b"+target+r"\b", answer, re.I))))
     assert all(r["selected"] for r in report["fresh"]), report["fresh"]
     assert all(r["hit"] for r in report["fresh"]), report["fresh"]
+    for label, suffix in (("word", " Answer in one word."), ("plain", "")):
+        report[label] = continuing(cli, tmp/label, suffix)
     return report
 
 

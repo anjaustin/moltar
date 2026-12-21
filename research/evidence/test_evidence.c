@@ -269,6 +269,14 @@ static void guarded(int profile) {
         {"How much was the pass?", "The pass was $18.", "The pass is $18."},
         {"How much is the day pass?", "The day pass costs €5.", "The pass costs €5."},
         {"How much is the pass in euros?", "The pass costs €5.", "The pass costs $5."},
+        {"How much is the pass in €?", "The pass costs 5 euros.", "The pass costs $5."},
+        {"How much is the pass in £?", "The pass costs £5.", "The pass costs $5."},
+        {"How much is the pass in $?", "The pass costs 5 USD.", "The pass costs €5."},
+        {"How much is the pass in GBP?", "The pass costs £5.", "The pass costs €5."},
+        {"How much is the pass in pounds?", "The pass costs £5.", "The pass costs $5."},
+        {"How much is the pass? Answer in €.", "The pass costs €5.", "The pass costs $5."},
+        {"How much is the pass? Answer in pounds.", "The pass costs £5.", "The pass costs $5."},
+        {"How much did the pass cost?", "The pass was $5.", "The pass costs $5."},
         {"How much is the pass?", "The pass costs $5.", "The pass costs $5 euros."}
     };
     for (size_t i = 0; i < sizeof(checks)/sizeof(*checks); ++i) {
@@ -278,6 +286,11 @@ static void guarded(int profile) {
         assert(mev_decide_guarded(profile, checks[i][0], checks[i]+1, scores, 1, &index) == MEV_SELECT);
         assert(index == 0);
     }
+    docs[0] = "The pass costs $12.";
+    const char *ambiguous[] = {"How much is the pass in $€?", "How much is the pass in $ or £?",
+                               "How much is the pass in € USD?", "How much is the pass in ¥?"};
+    for (size_t i = 0; i < sizeof(ambiguous)/sizeof(*ambiguous); ++i)
+        assert(mev_decide_guarded(profile, ambiguous[i], docs, scores, 1, &index) == MEV_ABSTAIN);
     docs[0] = "The jar costs $5.";
     assert(mev_decide_guarded(profile, "What is the price and weight of the jar?", docs,
                               scores, 1, &index) == MEV_ABSTAIN);

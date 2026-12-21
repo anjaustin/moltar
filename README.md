@@ -4,7 +4,7 @@ Moltar runs a local chat agent and HTTP server on the Motorola Moto G Power 5G (
 
 [Measurements](PERFORMANCE.md) · [Architecture and HTTP API](ARCHITECTURE.md) · [Retrieval and recovery](research/colbert/README.md) · [Acceptance criteria](PRD.md) · [Hardware](HARDWARE_COMPATIBILITY.md)
 
-The tested Moto (`devonn`, Android 14, UID 2000) generated **64.64 tokens/s** on `llama-bench tg32` with two threads and Android running. On 32 prespecified retrieval questions, the designated passage ranked first **30/32** times and appeared in the first five **32/32** times. These are separate generation throughput and passage selection measurements. [Performance](PERFORMANCE.md) also reports generated-answer checks and misses.
+On the tested Moto (`devonn`, Android 14, UID 2000), the designated passage ranked first **30/32** times and appeared in the first five **32/32** times. With two threads and Android running, the original published `llama-bench tg32` result was **64.64 tokens/s**. A [later paired test](PERFORMANCE.md#december-2026-audit-and-retest) measured **46.59** on the reference build and **46.60** on the updated build. See [Performance](PERFORMANCE.md) for the test conditions, generated answers and misses.
 
 Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto). [Historical experiments](archive/README.md) are outside the build and test paths.
 
@@ -68,7 +68,7 @@ research/memory/moltar-server "$G" --session data/other.bin --no-rag --temp 0.4
 
 **Experimental evidence scoring:** With a populated index and the pinned ColBERT checkpoint, add `--evidence shadow` to either frontend to inspect support scores for English questions about quantities. The original `--evidence filter` can select one passage, defer to ordinary chat or answer `UNKNOWN`. It picked one side of all 12 initial conflicts in the [red-team study](research/colbert/experiment/REDTEAM.md). The optional `--evidence guarded` checks the text and returns `UNKNOWN` on deferral. It misses many valid answers and still picked a side in 4/12 differently worded conflicts. See the [experiment and reproduction commands](research/colbert/experiment/README.md).
 
-**Upgrading:** back up sessions before the first edit. V1 and V2 load in memory; subsequent changes save as V3. If another writer changes the file, read [session recovery](ARCHITECTURE.md#session-format-and-recovery) before reloading. Rebuild older float indices in a **new directory** before using `--rag` or appending. See [index migration and recovery](research/colbert/README.md#migration-and-recovery).
+**Upgrading:** rebuild and deploy both frontends and the retriever together. The chat programs now require the retriever's snapshot output. Back up sessions before the first edit. V1 and V2 load in memory; subsequent changes save as V3. If another writer changes the file, read [session recovery](ARCHITECTURE.md#session-format-and-recovery) before reloading. Rebuild older float indices or indices with whitespace-only chunks in a **new directory** before using `--rag` or appending. See [index migration and recovery](research/colbert/README.md#migration-and-recovery).
 
 ### Android
 
@@ -84,7 +84,9 @@ make android
 ./run_lfm_mt6855v.sh
 ```
 
-Deployment checks all binaries, libraries, scripts and both selected checkpoints before contacting ADB. It sends both frontends, the linked retriever, launchers, upstream tools, libraries and models. It leaves sessions and indices in place. It runs tokenization, a generation benchmark and a one-token Moltar smoke test. `./deploy_to_device.sh --generation-only` skips copying the ColBERT checkpoint. To ignore an existing index use `./run_lfm_mt6855v.sh chat --no-rag`. Export `MOLTAR_MODEL` to select a different `LFM2-350M-*.gguf` for deployment and launch. Without `MOLTAR_DEVICE_DIR` the scripts use `/data/local/tmp`.
+Deployment checks all binaries, libraries, scripts and both checkpoint SHA-256 digests before contacting ADB. It checks the digests again on the phone, runs tokenization and generation, and ingests and queries a document in a temporary index. It leaves existing sessions and indices in place. `./deploy_to_device.sh --generation-only` skips the ColBERT checkpoint and retrieval smoke test. To ignore an existing index use `./run_lfm_mt6855v.sh chat --no-rag`. Without `MOLTAR_DEVICE_DIR` the scripts use `/data/local/tmp`.
+
+For an alternate `LFM2-350M-*.gguf`, export `MOLTAR_MODEL` for deployment and launch. Deployment also requires `MOLTAR_MODEL_SHA256` with the alternate file's trusted lowercase digest. The two default checkpoint names always use the pinned digests above.
 
 The runner starts Moltar chat by default, saves to `chat.bin` and uses the device's `rag_index/`. `./run_lfm_mt6855v.sh chat --prompt "Hello"` sends one message. For upstream benchmarking or direct inference use `./run_lfm_mt6855v.sh bench q4` or `./run_lfm_mt6855v.sh cli q4 -p Hello --single-turn`.
 
@@ -95,7 +97,7 @@ For Android retrieval, follow the [RAG guide](research/colbert/README.md#android
 ./run_lfm_mt6855v.sh server
 ```
 
-Connect through `http://127.0.0.1:8080/`. The server uses `session.bin` and shares the knowledge index with chat. The launcher leaves Android services running. SIGTERM and SIGINT on the device allow the server to finish pending work and save changes. Use `/api/save` before disconnecting ADB. Remove the forward with `./tools/android/adb forward --remove tcp:8080` when finished.
+Connect through `http://127.0.0.1:8080/`. The server uses `session.bin` and shares the knowledge index with chat. The launcher leaves Android services running. SIGTERM and SIGINT on the device allow the server to finish pending work and save changes. POST `{}` to `/api/save` before disconnecting ADB. Reloading over unsaved edits requires explicit [HTTP confirmation](ARCHITECTURE.md#http-api). Remove the forward with `./tools/android/adb forward --remove tcp:8080` when finished.
 
 ### Real-model tests
 
@@ -105,4 +107,4 @@ With both checkpoints in `data/` (or `MOLTAR_DATA_DIR`), run the full host chat,
 make check-model
 ```
 
-The tests create their own sessions and indices. The retrieval test prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.
+The tests verify both checkpoint digests and create their own sessions and indices. The chat suite checks source IDs and answer terms separately on restored snapshots and across 48 questions in two continuing sessions. It also tests guarded currency requests and index updates during retrieval. The retrieval suite prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.

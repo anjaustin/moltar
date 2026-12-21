@@ -73,50 +73,44 @@ cmd_query() (
         exit $?
     fi
     # Standalone installations with only upstream generation tools.
-    [ -f "$INDEX_DIR/manifest.txt" ] || die "No index found. Run: moltar_rag.sh ingest <dir>"
-
-    local n_chunks
-    n_chunks=$(cat "$INDEX_DIR/manifest.txt") || die "Cannot read manifest"
-    case "$n_chunks" in ''|*[!0-9]*) die "Invalid manifest";; esac
-    [ "$n_chunks" -gt 0 ] && [ "$n_chunks" -le 4096 ] || die "Empty or invalid index"
     log "Query: $query"
-    log "Searching $n_chunks chunks..."
 
     work=$(mktemp -d "$TMPDIR/rag-cli.XXXXXX") || die "Cannot create query workspace"
-    trap 'rm -f "$work/query.txt" "$work/results.txt" "$work/llm.txt"; rmdir "$work"' 0
+    trap 'rm -f "$work/query.txt" "$work/results.txt" "$work/context" "$work/llm.txt"; rmdir "$work"' 0
     printf '%s' "$query" > "$work/query.txt" || die "Cannot write query"
     run_tool "$RAG_BIN" query "$work/query.txt" "$INDEX_DIR" \
-        "$EMBEDDING_BIN" "$COLBERT_MODEL" 5 > "$work/results.txt" || die "Search failed"
+        "$EMBEDDING_BIN" "$COLBERT_MODEL" 5 --snapshot > "$work/results.txt" || die "Search failed"
 
-    # Require a complete ordered list before starting the generator.
-    awk -F'|' -v n="$n_chunks" '
-        NF != 3 || $1 !~ /^[0-9]+$/ || $2 !~ /^-?[0-9]+$/ || $3 !~ /^[0-9]+$/ ||
-        $1 + 0 != NR || $2 + 0 < -2147483648 || $2 + 0 > 2147483647 ||
-        $3 + 0 >= n || seen[$3 + 0]++ ||
-        (NR > 1 && ($2 + 0 > score || ($2 + 0 == score && $3 + 0 < id))) { exit 1 }
-        { score = $2 + 0; id = $3 + 0 }
-        END { if (NR != (n < 5 ? n : 5)) exit 1 }
-    ' "$work/results.txt" || die "Invalid or incomplete search results"
-    log "Search results:"
-    cat "$work/results.txt"
-
-    # Collect context from the top results.
-    local context="" loaded=0 expected=5
-    if [ "$n_chunks" -lt 5 ]; then expected=$n_chunks; fi
-    while IFS='|' read -r rank score cid; do
-        case "$cid" in ''|*[!0-9]*) die "Invalid search result";; esac
-        local chunk_text
-        chunk_text=$(cat "$INDEX_DIR/chunk_${cid}.txt") || die "Cannot read chunk $cid"
-        [ -n "$chunk_text" ] || die "Empty chunk $cid"
-        context="${context}${chunk_text}
-
-"
-        log "  Rank $rank (score=$score): chunk $cid"
-        loaded=$((loaded + 1))
-    done < "$work/results.txt"
-
-    # awk counts an unterminated last record; shell read requires its newline.
-    [ "$loaded" -eq "$expected" ] || die "Invalid or incomplete search results"
+    # Use only the searched snapshot. LC_ALL=C makes length() count bytes,
+    # including internal newlines. Check the final record terminator as well.
+    local bytes context
+    bytes=$(wc -c < "$work/results.txt") || die "Cannot read search results"
+    LC_ALL=C awk -F'|' -v bytes="$bytes" '
+        { consumed += length($0) + 1 }
+        NR == 1 {
+            if (NF != 2 || $1 != "MOLTAR1" || $2 !~ /^[0-9]+$/ || $2+0 < 1 || $2+0 > 4096) exit 1
+            n = $2+0
+            next
+        }
+        passage {
+            if (length($0) > left) exit 1
+            if ($0 ~ /[^[:space:][:cntrl:]]/) content = 1
+            print
+            if (length($0) == left) {
+                if (!content) exit 1
+                passage = 0
+                print ""
+            } else left -= length($0) + 1
+            next
+        }
+        NF != 4 || $1 !~ /^[0-9]+$/ || $2 !~ /^-?[0-9]+$/ || $3 !~ /^[0-9]+$/ ||
+        $4 !~ /^[0-9]+$/ || $4+0 < 1 || $4+0 > 1600 || $1+0 != rank+1 ||
+        $2+0 < -2147483648 || $2+0 > 2147483647 || $3+0 >= n || seen[$3+0]++ ||
+        (rank && ($2+0 > score || ($2+0 == score && $3+0 < id))) { exit 1 }
+        { rank++; score = $2+0; id = $3+0; left = $4+0; passage = 1; content = 0 }
+        END { if (!n || passage || rank != (n < 5 ? n : 5) || consumed != bytes+0) exit 1 }
+    ' "$work/results.txt" > "$work/context" || die "Invalid or incomplete search results"
+    context=$(cat "$work/context") || die "Cannot read context"
     # Build prompt and generate
     # Use -sys for system prompt and -p for user query
     # llama-cli applies chat template automatically (ChatML for LFM2)
@@ -193,7 +187,7 @@ cmd_demo() {
 
     log ""
     log "=== Query 3 ==="
-    cmd_query "Why did stopping Android framework improve performance?"
+    cmd_query "How much RAM is visible to Android on the tested Moto G Power?"
 }
 
 # ── Main ──

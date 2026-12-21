@@ -8,7 +8,7 @@ Defaults: two threads, a 3,072-token context, a 512-token response budget and gr
 
 1. Validate the message and check session capacity. With memory enabled, reject turn 257 before encoding, retrieval or generation.
 2. Tokenize the system message, current user request and assistant prefix. Reserve `-n` response tokens from `-c` and respect the runtime batch limit. Both frontends require `1 ≤ -n < -c`, a context of 512 to 131,072 tokens and 1 to 64 threads. The checkpoint and available memory can impose tighter limits. Role markers are tokenized separately. Text from messages, replies and documents stays literal, including lines beginning `Assistant:` and spellings such as `<|im_end|>`.
-3. When retrieval is enabled, run a local [ColBERT query](research/colbert/README.md). Require all `min(5, chunk count)` ranked results to be well-formed, unique and readable. Fit a whole prefix of those passages in rank order. Fail if the highest-ranked passage cannot fit.
+3. When retrieval is enabled, run a local [ColBERT query](research/colbert/README.md). The ranker returns the searched count, scores, IDs and verified text together. Require all `min(5, chunk count)` ranked results to be well-formed, unique and readable. Fit a whole prefix of those passages in rank order. Fail if the highest-ranked passage cannot fit.
 4. Rank past exchanges by the new question. Pack whole exchanges in priority order using the remaining budget. Insert the chosen exchanges chronologically before the current user request. For a question with one matching statement and no passages, also quote the user's statement beside the question if space permits. This gives the model a direct source for a fact even when its earlier response was wrong.
 5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. A decode, conversion or storage error fails the turn. The terminal may already have displayed streamed text; the error is reported on stderr. HTTP returns an error instead of a partial response.
 6. Commit the complete UTF-8 pair to working memory unless `--no-memory` was set. `stored` means the turn is in memory. A successful save confirms persistence. Normal exit saves changes if a path was configured.
@@ -21,7 +21,11 @@ The [standalone evidence library](research/evidence/README.md) accepts precomput
 
 [recall.c](research/memory/recall.c) indexes user messages. A hash table maps terms to sets of turn IDs, using four 64-bit words per set. Loading a session rebuilds this table. Ranking sums `log(turns / document frequency)` for distinct matching question terms. A single-turn session uses unit weight. A small English function-word list, ASCII case folding and simple plural/verb folding reduce incidental matches. The selector suppresses matches that cover only a strict subset of a better match's terms.
 
-Equal lexical scores are ordered by the dot product of normalized 48-dimensional signed term vectors, then by recency. At most four exchanges are selected. If there is no distinguishing match, the most recent valid exchange supplies follow-up context. This is lexical recall: synonyms, ambiguous names, paraphrases, updates and languages without word separators can be difficult. Assistant text is retained for replay and excluded from the term index.
+Matching user statements take priority over prior questions (identified by `?`). For a single question, scoring terms stop at `?`, so formatting instructions do not retrieve unrelated facts. If the topic occurs in every turn and no statement has a distinguishing term, recall uses the latest statement. Without a matching statement, questions remain available for follow-ups.
+
+Explicit `Update:` and `Correction:` prefixes give revisions priority on ties. Among statements covering the same query terms, the newer revision can replace a statement repeated with one word changed after a shared subject. A pronoun-led correction immediately following a question can also be recalled when that question is repeated verbatim and no newer matching statement intervenes. These rules affect prompt selection only. For reliable updates, repeat the subject and wording: `Update: Our parrot is named Rowan.` All original exchanges remain in the session.
+
+Ordinary ties use the dot product of normalized 48-dimensional signed term vectors, then recency. At most four exchanges are selected. With no match the most recent valid exchange supplies follow-up context. This is lexical recall: ambiguous names, paraphrases, implicit corrections and languages without word separators can be difficult. Assistant text is retained for replay and excluded from the term index.
 
 The session's [LCVDB](research/lcvdb/lcvdb.h) stores these vectors and their graph. Conversational selection uses the posting sets and vector scores directly. The random projection code remains a separate tested library. No generation hidden state or projection matrix is needed by chat.
 
@@ -60,9 +64,11 @@ The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page.
 | `GET /api/status` | `turns`, `memory`, `dirty`, `rag`, `rag_chunks`, `rag_status` (`disabled`, `empty`, `failed`, `enabled`) |
 | `POST /api/chat` | `{"message":"What does ADB stand for?"}` → `response`, `turn`, `stored`, `finish_reason` (`stop`, `length`, or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
 | `POST /api/ingest` | Exactly one of `{"text":"..."}` or `{"file":"report.txt"}`. Success enables retrieval and returns the total `chunks`. |
-| `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. An empty body toggles. Enabling with an empty or invalid index returns 503 and leaves retrieval required. |
+| `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. Enabling with an empty or invalid index returns 503 and leaves retrieval required. |
 | `POST /api/save` | `{}` → `success`, `turns`; requires a session path |
-| `POST /api/load` | `{}` → `success`, `turns`; replaces the current conversation on success |
+| `POST /api/load` | `{}` reloads a clean session. With unsaved edits it returns 409. Only `{"confirm":true}` allows reload to discard those edits. |
+
+POST bodies must be JSON objects matching the endpoint. Missing bodies, duplicate or unknown keys, `{"confirm":false}` and `{}` for `/api/rag` are rejected without changing state. The interactive CLI retains its explicit `/rag` toggle and `/load` command.
 
 Passage and history IDs are zero-based and list the material actually included. `turn` is the count after a successful request. Status checks the manifest and pairs and records the last retrieval failure. Only a query runs the encoder and checks all embedding contents. A successful query or ingestion clears the failure state.
 

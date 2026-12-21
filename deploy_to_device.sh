@@ -39,6 +39,18 @@ require_file() {
 }
 for script in "${scripts[@]}"; do require_file "$SCRIPT_DIR/$script"; done
 for name in "${models[@]}"; do require_file "$DATA_DIR/$name"; done
+source "$SCRIPT_DIR/research/checkpoints.sh"
+if [[ $MODEL != LFM2-350M-Q4_0.gguf ]]; then
+    if ! [[ ${MOLTAR_MODEL_SHA256:-} =~ ^[0-9a-f]{64}$ ]]; then
+        echo "Set MOLTAR_MODEL_SHA256 to the trusted lowercase SHA-256 for $MODEL" >&2
+        exit 1
+    fi
+    generation_sha256=$MOLTAR_MODEL_SHA256
+fi
+digests=("$generation_sha256" "$colbert_sha256")
+for i in "${!models[@]}"; do
+    verify_checkpoint "$DATA_DIR/${models[i]}" "${digests[i]}"
+done
 if ! [[ "$DEVICE_DIR" =~ ^/[a-zA-Z0-9._/-]+$ ]]; then
     echo "Invalid Android directory: $DEVICE_DIR" >&2
     exit 1
@@ -83,9 +95,15 @@ for name in "${libs[@]}"; do
 done
 
 # Never copy the rest of data/ (which may include conversations and indices).
-for name in "${models[@]}"; do
+for i in "${!models[@]}"; do
+    name=${models[i]}
     echo "--- $name ---"
     "$ADB" push "$DATA_DIR/$name" "$DEVICE_DIR/$name"
+    remote=$("$ADB" shell "sha256sum '$DEVICE_DIR/$name'")
+    if [[ ${remote%% *} != "${digests[i]}" ]]; then
+        echo "Device SHA-256 mismatch for $name" >&2
+        exit 1
+    fi
 done
 
 # Verify on device
@@ -95,6 +113,20 @@ echo "--- Verification ---"
 "$ADB" shell "env LD_LIBRARY_PATH='$DEVICE_DIR' '$DEVICE_DIR/llama-tokenize' -m '$DEVICE_DIR/$MODEL' --log-disable --ids -p test"
 "$ADB" shell "env LD_LIBRARY_PATH='$DEVICE_DIR' taskset c0 '$DEVICE_DIR/llama-bench' -m '$DEVICE_DIR/$MODEL' -t 2 -p 0 -n 1 -r 1"
 "$ADB" shell "cd '$DEVICE_DIR' && LD_LIBRARY_PATH=. MOLTAR_RAG_BASE='$DEVICE_DIR' taskset c0 ./moltar-agent '$MODEL' --no-memory --no-rag -n 1 --prompt Hello"
+if (( ${#models[@]} == 2 )); then
+    # Exercise both encoder paths in a private directory. Never open the user's index.
+    "$ADB" shell "cd '$DEVICE_DIR' && export LD_LIBRARY_PATH=. && sh -s" <<'SMOKE'
+set -eu
+work=$(mktemp -d ./moltar-smoke.XXXXXXXX)
+trap 'rm -rf "$work"' EXIT
+encoder=./LFM2-ColBERT-350M-Q4_0.gguf
+printf '%s\n' 'The lighthouse is green.' > "$work/doc"
+printf '%s\n' 'What color is the lighthouse?' > "$work/question"
+taskset c0 ./moltar_rag_native ingest "$work/doc" "$work/index" native "$encoder"
+taskset c0 ./moltar_rag_native query "$work/question" "$work/index" native "$encoder" 1 > "$work/hits"
+grep -Eq '^1\|-?[0-9]+\|0$' "$work/hits"
+SMOKE
+fi
 
 echo ""
 echo "=== Deployment complete ==="

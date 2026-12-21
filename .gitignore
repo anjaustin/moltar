@@ -19,6 +19,7 @@ research/colbert/moltar_rag
 research/colbert/moltar_rag_native
 research/memory/test_project
 /research/memory/test_prompt_builder
+/research/memory/test_rag_client
 /research/memory/test_session
 /research/memory/test_chat
 /research/memory/test_interrupted

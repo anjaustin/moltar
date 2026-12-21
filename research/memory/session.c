@@ -323,7 +323,7 @@ int session_add_turn(session_t *s, const char *input, const char *response) {
     uint32_t id = s->db.node_count;
     if (id >= MAX_TURNS || strlen(input) > MAX_USER_BYTES || strlen(response) > MAX_ANSWER_BYTES ||
         !utf8_valid(input) || !utf8_valid(response)) return -1;
-    turn_t turn = {strdup(input), strdup(response), 1};
+    turn_t turn = {.user = strdup(input), .answer = strdup(response), .valid = 1};
     int8_t vec[LCVDB_VEC_DIM];
     recall_vector(input, vec);
     if (!turn.user || !turn.answer || recall_reserve(s, input) ||

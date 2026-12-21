@@ -93,9 +93,31 @@ int recall_reserve(session_t *s, const char *text) {
     return 0;
 }
 
+static const char *revision(const char *text) {
+    text += strspn(text, " \t\r\n");
+    if (!strncasecmp(text, "update:", 7)) return text + 7;
+    if (!strncasecmp(text, "correction:", 11)) return text + 11;
+    return NULL;
+}
+
+/* An explicit reply such as "Correction: Its name is ..." may omit the
+ * subject entirely. Use adjacency only for the same literal question. */
+static int direct_correction(const char *p) {
+    p += strspn(p, " \t\r\n");
+    static const char *const pronouns[] = {"it", "its", "he", "his", "she", "her", "they", "their"};
+    for (size_t i = 0; i < sizeof(pronouns)/sizeof(*pronouns); ++i) {
+        size_t n = strlen(pronouns[i]);
+        if (!strncasecmp(p, pronouns[i], n) && isspace((unsigned char)p[n])) return 1;
+    }
+    return 0;
+}
+
 void recall_index(session_t *s, unsigned id) {
-    if (!s->turns[id].valid || (s->topo[id].flags & LCVDB_FLAG_DELETED)) return;
-    const char *p = s->turns[id].user;
+    turn_t *turn = &s->turns[id];
+    if (!turn->valid || (s->topo[id].flags & LCVDB_FLAG_DELETED)) return;
+    const char *p = turn->user, *edit = revision(p);
+    turn->kind = strchr(p, '?') ? QUESTION : !edit ? STATEMENT :
+                 direct_correction(edit) ? DIRECT_CORRECTION : REVISION;
     uint64_t key;
     while ((p = next_term(p, &key))) {
         term_t *t = find(s->terms, s->capacity, key);
@@ -104,33 +126,66 @@ void recall_index(session_t *s, unsigned id) {
     }
 }
 
+/* Be conservative about removing equally specific matches. Require a
+ * repeated statement with at most one changed word after a shared topic.
+ * E.g. a change to the blue bike needn't affect the red bike. */
+static int replaces(const char *update, const char *older) {
+    const char *previous = revision(older);
+    if (previous) older = previous;
+    int subject = 0, changes = 0;
+    for (;;) {
+        while (*update && !word((unsigned char)*update)) ++update;
+        const char *start = update;
+        uint64_t a, b;
+        update = next_term(update, &a);
+        older = next_term(older, &b);
+        if (!update || !older) return !update && !older && subject;
+        if (a != b) {
+            if (!subject || ++changes > 1) return 0;
+        } else if (!function_word(start, update)) subject = 1;
+    }
+}
+
+#define MAX_TERMS ((MAX_USER_BYTES+1)/2)
+
+static int query_terms(const char *input, const char *mark, uint64_t terms[MAX_TERMS]) {
+    int used = 0;
+    uint64_t key;
+    const char *p = input;
+    /* Do not retrieve an unrelated fact about a "word" because the user
+     * requested a one-word reply. Keep multi-question messages intact. */
+    for (;;) {
+        while (*p && !word((unsigned char)*p)) ++p;
+        if (mark && p > mark) break;
+        const char *start = p;
+        if (!(p = next_term(p, &key))) break;
+        if (function_word(start, p)) continue;
+        if (used == MAX_TERMS) return -1;
+        terms[used++] = key;
+    }
+    qsort(terms, used, sizeof(*terms), compare_key);
+    return used;
+}
+
 int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int *matched) {
     *matched = 0;
     int n = (int)s->db.node_count;
     if (!n) return 0;
-    uint64_t terms[(MAX_USER_BYTES+1)/2];
-    int used = 0;
-    uint64_t key;
-    const char *p = input;
-    for (;;) {
-        while (*p && !word((unsigned char)*p)) ++p;
-        const char *start = p;
-        if (!(p = next_term(p, &key))) break;
-        if (function_word(start, p)) continue;
-        if (used == (int)(sizeof(terms)/sizeof(*terms))) return -1;
-        terms[used++] = key;
-    }
-    qsort(terms, used, sizeof(*terms), compare_key);
+    uint64_t terms[MAX_TERMS];
+    const char *mark = strchr(input, '?');
+    if (mark && strchr(mark+1, '?')) mark = NULL;
+    int used = query_terms(input, mark, terms);
+    if (used < 0) return -1;
     double scores[MAX_TURNS] = {0};
-    const term_t *matches[(MAX_USER_BYTES+1)/2];
-    int match_count = 0;
+    const term_t *matches[MAX_TERMS];
+    int match_count = 0, common = 0;
     for (int i = 0; i < used; ++i) {
         if (i && terms[i] == terms[i-1]) continue;
         const term_t *t = find(s->terms, s->capacity, terms[i]);
         if (!t->key) continue;
         int df = 0;
         for (int j = 0; j < MAX_TURNS/64; ++j) df += __builtin_popcountll(t->matches[j]);
-        if (df == n && n > 1) continue;
+        if (df == n && n > 1) { common = 1; continue; }
         matches[match_count++] = t;
         double weight = n == 1 ? 1 : log((double)n / df);
         for (int j = 0; j < MAX_TURNS/64; ++j) {
@@ -138,17 +193,57 @@ int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int
                 scores[j*64 + __builtin_ctzll(bits)] += weight;
         }
     }
+    /* A shared topic has zero IDF. Remember the latest statement in case
+     * only the questions have distinguishing terms. */
+    int latest = -1;
+    if (common) {
+        for (int id = n-1; id >= 0; --id) {
+            if (!s->turns[id].valid || s->turns[id].kind == QUESTION ||
+                (s->topo[id].flags & LCVDB_FLAG_DELETED)) continue;
+            latest = id;
+            break;
+        }
+    }
+    /* An earlier question often matches every word, including instructions
+     * about answer format. Prefer user statements before subset pruning.
+     * Keep questions available when they are the only matching context. */
+    int candidates[MAX_TURNS], available = 0, statements = 0;
+    for (int id = n-1; id >= 0; --id) {
+        const turn_t *t = &s->turns[id];
+        if (!scores[id] && t->kind != DIRECT_CORRECTION) continue;
+        if (!t->valid || (s->topo[id].flags & LCVDB_FLAG_DELETED)) continue;
+        if (t->kind == DIRECT_CORRECTION && mark && !statements && id && id >= latest &&
+            s->turns[id-1].kind == QUESTION && s->turns[id-1].valid &&
+            !(s->topo[id-1].flags & LCVDB_FLAG_DELETED) &&
+            !strncasecmp(s->turns[id-1].user, input, (size_t)(mark-input+1))) {
+            ids[0] = id;
+            *matched = 1;
+            return 1;
+        }
+        if (!scores[id]) continue;
+        if (t->kind != QUESTION) {
+            if (!statements) available = 0;  /* Drop the newer questions. */
+            statements = 1;
+        } else if (statements) continue;
+        candidates[available++] = id;
+    }
+    if (!statements && latest >= 0) {
+        ids[0] = latest;
+        *matched = 1;
+        return 1;
+    }
     int8_t query[LCVDB_VEC_DIM];
     recall_vector(input, query);
     int count = 0;
     while (count < MAX_HISTORY) {
         int best = -1, similarity = INT32_MIN;
-        for (int id = n-1; id >= 0; --id) {
-            if (scores[id] <= 0 || !s->turns[id].valid ||
-                (s->topo[id].flags & LCVDB_FLAG_DELETED)) continue;
+        for (int i = 0; i < available; ++i) {
+            int id = candidates[i];
+            if (scores[id] <= 0) continue;
             int dot = lcvdb_dot_i8(query, s->vecs[id].vector);
             if (best < 0 || scores[id] > scores[best] ||
-                (scores[id] == scores[best] && dot > similarity)) {
+                (scores[id] == scores[best] &&
+                 s->turns[best].kind < REVISION && (s->turns[id].kind >= REVISION || dot > similarity))) {
                 best = id;
                 similarity = dot;
             }
@@ -157,18 +252,22 @@ int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int
         ids[count++] = best;
         double best_score = scores[best];
         scores[best] = 0;
-        /* Keep equally specific matches and independent subjects, but skip
-         * turns matching a strict subset of the best turn's query terms. */
-        if (match_count > 1) {
+        /* Skip strict subsets and explicit revisions of the same fact. */
+        const char *edit = s->turns[best].kind >= REVISION ? revision(s->turns[best].user) : NULL;
+        if (match_count > 1 || edit) {
             uint64_t other[MAX_TURNS/64] = {0};
             for (int i = 0; i < match_count; ++i) {
                 const uint64_t *bits = matches[i]->matches;
                 if ((bits[best/64] >> (best%64)) & 1) continue;
                 for (int j = 0; j < MAX_TURNS/64; ++j) other[j] |= bits[j];
             }
-            for (int id = 0; id < n; ++id)
-                if (scores[id] < best_score && !((other[id/64] >> (id%64)) & 1))
+            for (int i = 0; i < available; ++i) {
+                int id = candidates[i];
+                if (!scores[id] || ((other[id/64] >> (id%64)) & 1)) continue;
+                if (scores[id] < best_score ||
+                    (edit && id < best && replaces(edit, s->turns[id].user)))
                     scores[id] = 0;
+            }
         }
     }
     /* A follow-up with no distinguishing terms still has conversational context. */

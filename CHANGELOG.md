@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prefer matching statements over earlier questions and recognize explicit corrections. Added continuous-session answer and source checks.
+- Keep the retriever and chat binaries together when upgrading. Chat now consumes the searched count, verified passage text and scores in one result. Dense imports skip blank split fragments. Rebuild indices containing blank chunks from the original documents.
+- Tightened HTTP writes: POST `{}` to save, provide `enabled` for `/api/rag`, and send `{"confirm":true}` to load over unsaved edits. The interactive CLI commands are unchanged.
+- Check currency symbols in guarded price questions, verify model digests during deployment, and smoke-test retrieval in a disposable index. Alternate generation checkpoints require `MOLTAR_MODEL_SHA256`. Added a separate [demo corpus](research/colbert/demo/moltar.txt) and automated model-free checks.
 - Made `make`, `make chat`, `make server` and the Android deployment use the native frontends and linked retriever. The Android runner defaults to Moltar; `cli` selects upstream llama.cpp. Both frontends use greedy decoding and automatically reopen populated knowledge indices. Use `--temp 0.4` for the former sampling setting and `--no-rag` to skip startup discovery.
 - Added conflict-aware V3 session storage, question-dependent conversation recall, shared CLI/HTTP inference and explicit capacity, retrieval and generation errors. Back up V1/V2 sessions before editing; older binaries cannot read V3.
 - Added the linked ColBERT encoder and versioned int8 index. Rebuild older knowledge indices in a fresh directory using the [migration guide](research/colbert/README.md#migration-and-recovery).

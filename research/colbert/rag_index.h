@@ -15,6 +15,37 @@
 #include "colbert.h"
 
 #define RAG_MAX_FILE (256 * 1024)
+#define RAG_MAX_CHUNK_BYTES 1600
+/* Private chat protocol: header + total, followed by ranked records with
+ * a decimal byte length and that many bytes of verified, multiline text. */
+#define RAG_SNAPSHOT "MOLTAR1|"
+
+/* Length up to the last nonblank byte. Use the same definition in the
+ * index and the frontend, independent of locale. In addition to ASCII
+ * controls and space, recognize the UTF-8 forms of Unicode White_Space.
+ * The input can be a bounded slice without a terminating NUL. */
+static inline size_t rag_content_length(const char *text, size_t n) {
+    const unsigned char *s = (const unsigned char *)text;
+    while (n) {
+        if (s[n-1] <= ' ') { --n; continue; }
+        if (s[n-1] < 128) break;
+        if (n >= 2 && s[n-2] == 0xc2 && (s[n-1] == 0x85 || s[n-1] == 0xa0)) {
+            n -= 2;
+            continue;
+        }
+        if (n < 3) break;
+        if (!memcmp(s+n-3, "\u1680", 3) || !memcmp(s+n-3, "\u205f", 3) ||
+            !memcmp(s+n-3, "\u3000", 3) ||
+            (s[n-3] == 0xe2 && s[n-2] == 0x80 &&
+             ((s[n-1] >= 0x80 && s[n-1] <= 0x8a) ||
+              s[n-1] == 0xa8 || s[n-1] == 0xa9 || s[n-1] == 0xaf))) {
+            n -= 3;
+            continue;
+        }
+        break;
+    }
+    return n;
+}
 
 static inline int rag_parse_count(const char *text, int limit) {
     char *end;

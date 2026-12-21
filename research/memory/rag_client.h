@@ -33,10 +33,10 @@ typedef struct {
 } rag_config_t;
 
 typedef struct {
-    int count;
+    int count, total;
     int ids[RAG_TOP_K];
     int margins[RAG_TOP_K];
-    char text[RAG_TOP_K][1601];
+    char text[RAG_TOP_K][RAG_MAX_CHUNK_BYTES + 1];
 } rag_hits_t;
 
 static inline int rag_config_init(rag_config_t *cfg) {
@@ -133,15 +133,53 @@ static inline int rag_number(const char **at, char separator, int *value) {
     return 0;
 }
 
+/* A snapshot describes exactly the prefix the ranker searched. Never
+ * reopen the current index to interpret scores from an earlier query. */
+static inline int rag_read_hits(FILE *hits, const rag_config_t *cfg, rag_hits_t *out) {
+    char line[256];
+    if (!fgets(line, sizeof(line), hits) ||
+        strncmp(line, RAG_SNAPSHOT, sizeof(RAG_SNAPSHOT)-1)) return -1;
+    const char *header = line + sizeof(RAG_SNAPSHOT)-1;
+    if (rag_number(&header, '\n', &out->total) || *header ||
+        out->total < 1 || out->total > COLBERT_MAX_DOCS ||
+        cfg->top_k < 1 || cfg->top_k > RAG_TOP_K) return -1;
+    int expected = out->total < cfg->top_k ? out->total : cfg->top_k;
+    int last_score = INT_MAX;
+    out->count = 0;
+    while (out->count < expected) {
+        if (!fgets(line, sizeof(line), hits)) return -1;
+        int rank, score, id, length, margin = INT_MIN;
+        const char *p = line;
+        if (rag_number(&p, '|', &rank) || rag_number(&p, '|', &score) ||
+            rag_number(&p, '|', &id) || (cfg->evidence && rag_number(&p, '|', &margin)) ||
+            rag_number(&p, '\n', &length) || *p || length < 1 || length > RAG_MAX_CHUNK_BYTES ||
+            rank != out->count + 1 || id < 0 || id >= out->total || score > last_score ||
+            (score == last_score && out->count && id < out->ids[out->count-1])) return -1;
+        if (margin != INT_MIN && (margin < -1000000000 || margin > 1000000000)) return -1;
+        if (out->count && (margin == INT_MIN) != (out->margins[0] == INT_MIN)) return -1;
+        for (int i = 0; i < out->count; ++i)
+            if (out->ids[i] == id) return -1;
+        out->ids[out->count] = id;
+        out->margins[out->count] = margin;
+        last_score = score;
+
+        char *text = out->text[out->count];
+        size_t len = (size_t)length;
+        if (fread(text, 1, len, hits) != len || fgetc(hits) != '\n' || memchr(text, 0, len)) return -1;
+        len = rag_content_length(text, len);
+        text[len] = '\0';
+        if (!len || !utf8_valid(text)) return -1;
+        out->count++;
+    }
+    return fgetc(hits) == EOF && !ferror(hits) ? 0 : -1;
+}
+
 /* Embed the query and retrieve matching chunks using request-local files. */
 static inline int rag_retrieve(rag_config_t *cfg, const char *query,
                                rag_hits_t *out, const char *model_path) {
-    out->count = 0;
+    out->count = out->total = 0;
     if (!cfg->enabled) return 0;
-    cfg->n_chunks = rag_load_manifest(cfg);
-    cfg->failed = cfg->n_chunks != 0;
-    if (cfg->n_chunks <= 0) return -1;
-
+    cfg->failed = 1;
     char dir[PATH_MAX];
     if (rag_temp_directory(dir) != 0) {
         fprintf(stderr, "[rag] cannot create temporary directory\n");
@@ -156,58 +194,24 @@ static inline int rag_retrieve(rag_config_t *cfg, const char *query,
     snprintf(top_k, sizeof(top_k), "%d", cfg->top_k);
     char *search_argv[] = {
         MOLTAR_RAG_AFFINITY cfg->search_bin, cfg->evidence ? "evidence" : "query", query_path,
-        cfg->index_dir, cfg->embedding_bin, cfg->colbert_model, top_k, NULL
+        cfg->index_dir, cfg->embedding_bin, cfg->colbert_model, top_k, "--snapshot", NULL
     };
     if (rag_write_text(query_path, query) || moltar_spawn(search_argv, hits_path, 0)) {
         fprintf(stderr, "[rag] search failed\n");
         goto cleanup;
     }
     rag_prefetch_model(model_path);
-
-    FILE *hits = fopen(hits_path, "r");
+    FILE *hits = fopen(hits_path, "rb");
     if (!hits) goto cleanup;
-    char line[256];
-    int expected = cfg->n_chunks < cfg->top_k ? cfg->n_chunks : cfg->top_k;
-    int last_score = INT_MAX;
-    while (out->count < expected && fgets(line, sizeof(line), hits)) {
-        int rank, score, id, margin = INT_MIN;
-        const char *p = line;
-        if (rag_number(&p, '|', &rank) || rag_number(&p, '|', &score) ||
-            rag_number(&p, cfg->evidence ? '|' : '\n', &id) ||
-            (cfg->evidence && rag_number(&p, '\n', &margin)) ||
-            *p || rank != out->count + 1 ||
-            id < 0 || id >= cfg->n_chunks || score > last_score ||
-            (score == last_score && out->count && id < out->ids[out->count-1])) break;
-        if (margin != INT_MIN && (margin < -1000000000 || margin > 1000000000)) break;
-        if (out->count && (margin == INT_MIN) != (out->margins[0] == INT_MIN)) break;
-        int duplicate = 0;
-        for (int i = 0; i < out->count; ++i) duplicate |= out->ids[i] == id;
-        if (duplicate) break;
-        out->ids[out->count] = id;
-        out->margins[out->count] = margin;
-        last_score = score;
-
-        char path[PATH_MAX + 32], *text = out->text[out->count];
-        snprintf(path, sizeof(path), "%s/chunk_%d.txt", cfg->index_dir, id);
-        FILE *chunk = fopen(path, "r");
-        if (!chunk) break;
-        size_t len = fread(text, 1, sizeof(out->text[0]), chunk);
-        int ok = !ferror(chunk) && len < sizeof(out->text[0]);
-        fclose(chunk);
-        if (!ok || !len || memchr(text, 0, len)) break;
-        while (len && (text[len - 1] == '\n' || text[len - 1] == ' ')) len--;
-        text[len] = '\0';
-        if (!len || !utf8_valid(text)) break;
-        out->count++;
-    }
-    if (out->count == expected && fgetc(hits) == EOF && !ferror(hits)) result = 0;
+    result = rag_read_hits(hits, cfg, out);
     fclose(hits);
 
 cleanup:
     unlink(query_path);
     unlink(hits_path);
     rmdir(dir);
-    cfg->failed = result != 0;
+    cfg->n_chunks = result ? rag_load_manifest(cfg) : out->total;
+    cfg->failed = result && cfg->n_chunks != 0;
     return result;
 }
 
