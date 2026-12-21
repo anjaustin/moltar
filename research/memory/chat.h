@@ -24,6 +24,8 @@ typedef struct {
     char text[MAX_ANSWER_BYTES + 1];
     int history[MAX_HISTORY], history_count, passages, prompt_tokens, generated, stopped;
     int passage_ids[RAG_TOP_K];
+    int candidates, candidate_ids[RAG_TOP_K], margins[RAG_TOP_K];
+    int abstained, deferred;
 } chat_reply;
 
 /* Malformed command-line numbers return -1, outside all supported ranges. */
@@ -33,6 +35,8 @@ int chat_init(chat_t *chat, int context, int threads, float temp, int top_k, flo
 void chat_close(chat_t *chat);
 /* Return zero only for a complete turn, otherwise an HTTP error code. */
 int chat_turn(chat_t *chat, const char *input, chat_reply *out, FILE *stream);
+/* Optional diagnostics shared by CLI stderr and HTTP. */
+void chat_evidence(const chat_t *c, const chat_reply *reply, char json[256]);
 const char *chat_error(int status);
 
 #endif

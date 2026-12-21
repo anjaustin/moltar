@@ -47,7 +47,7 @@ static uint64_t model_fingerprint(const char *path) {
     return hash;
 }
 
-static int read_rows(FILE *f, int8_t *out, int limit, const int *ids, const int *mask) {
+static inline int read_rows(FILE *f, int8_t *out, int limit, const int *ids, const int *mask) {
     char line[8192];
     int rows = 0, kept = 0;
     while (fgets(line, sizeof(line), f)) {

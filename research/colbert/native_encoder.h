@@ -10,6 +10,7 @@ typedef struct {
     const struct llama_vocab *vocab;
     llama_token mask[32], pad;
     uint64_t identity;
+    int query_start, query_end;
 } encoder;
 
 static void encoder_clean(const encoder *e) {
@@ -61,6 +62,7 @@ static int encode_input(encoder *e, const char *input, int query, int8_t *out) {
     if (count < 1) return -1;
     if (!query && count > MAX_ROWS) return ENCODE_TOO_LONG;
     if (query) {
+        e->query_end = count;
         while (count < COLBERT_MAX_QTOKENS) ids[count++] = e->pad;
         count = COLBERT_MAX_QTOKENS;
     }
@@ -80,5 +82,24 @@ static int encode_input(encoder *e, const char *input, int query, int8_t *out) {
         ++kept;
     }
     return kept;
+}
+
+/* Only use the question, excluding the tag, padding and instructions after
+ * '?'. Keep the original 32 rows intact for retrieval. A truncated question
+ * or an ambiguous multi-question input is outside the experiment. */
+static inline int question_rows(encoder *e, const char *text) {
+    llama_token ids[MAX_INPUT_BYTES + 8];
+    e->query_start = llama_tokenize(e->vocab, "[Q]", 3, ids, MAX_INPUT_BYTES+8, true, true);
+    if (e->query_start < 1) return 0;
+    const char *end = strchr(text, '?');
+    int n = e->query_end;
+    if (end) {
+        if (strchr(end+1, '?') || end-text > MAX_INPUT_BYTES) return 0;
+        char input[MAX_INPUT_BYTES+5] = "[Q] ";
+        memcpy(input+4, text, end-text);
+        n = llama_tokenize(e->vocab, input, (int)(end-text)+4, ids, MAX_INPUT_BYTES+8, true, true);
+    }
+    return n > e->query_start && n <= e->query_end && n <= COLBERT_MAX_QTOKENS ?
+           n - e->query_start : 0;
 }
 #endif

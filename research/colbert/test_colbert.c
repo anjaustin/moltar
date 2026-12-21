@@ -6,6 +6,7 @@
  */
 
 #include "colbert.h"
+#include "evidence.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -334,6 +335,56 @@ static void test_ties(void)
     PASS();
 }
 
+static void test_alignment(void) {
+    TEST("per-token alignment, ties and zero rows");
+    int8_t query[3][COLBERT_EMB_DIM] = {{127}, {0, 1}, {0}};
+    int8_t doc[3][COLBERT_EMB_DIM] = {{0, 10}, {1}, {0, 10}};
+    colbert_match trace[3];
+    int score = colbert_align(*query, *doc, 3, 3, trace);
+    if (score != 2000000 || score != colbert_cosine_maxsim(*query, *doc, 3, 3) ||
+        trace[0].row != 1 || trace[1].row || trace[2].row ||
+        trace[0].cosine != 1 || trace[1].cosine != 1 || trace[2].cosine != 0) {
+        FAIL("token matches changed the ranking score");
+        return;
+    }
+    PASS();
+}
+
+static int evidence_features(const char *q, const char *p, const colbert_match *trace,
+                             int count, double *x) {
+    colbert_evidence source = {mev_encoder_id(), trace, count};
+    return colbert_provider(q, p, &source, x) == MEV_ALIGNED_DIM;
+}
+
+static void test_evidence(void) {
+    TEST("quantity support, scope and order");
+    colbert_match trace[] = {{.75f, 3}, {.5f, 3}, {.25f, 4}, {-1, 40}};
+    double x[MEV_ALIGNED_DIM];
+    const char *q = "What is the price of an Alpine ticket? Reply in one word.";
+    const char *p = "An Alpine ticket includes a pass. The pass costs $12.50.";
+    if (!evidence_features(q, p, trace, 3, x) || !x[0] || x[1] != 1 || x[4] != 0 ||
+        x[MEV_LEXICAL_DIM] != .5 || x[MEV_LEXICAL_DIM+4] != 2./3) {
+        FAIL("used padding or combined separate sentences");
+        return;
+    }
+    if (!evidence_features(q, "The Alpine ticket costs €22.", trace, 3, x) || x[4] != 1 ||
+        !evidence_features(q, "The Alpine ticket is not €22.", trace, 3, x) || !x[7] ||
+        !evidence_features(q, "Previously, the Alpine ticket cost €22.", trace, 3, x) || !x[8] ||
+        !evidence_features("Previously, how much was the ticket?", "Previously, the ticket cost €22.",
+                           trace, 3, x) || !x[9] || x[8]) {
+        FAIL("claim features");
+        return;
+    }
+    if (evidence_features("What color is the pass?", p, trace, 3, x) ||
+        evidence_features("What time is the train?", p, trace, 3, x) ||
+        evidence_features("Which day does the train stop?", p, trace, 3, x) ||
+        evidence_features(q, p, trace, 0, x) || evidence_features(q, p, trace, 33, x)) {
+        FAIL("scored outside scope");
+        return;
+    }
+    PASS();
+}
+
 static void test_bench_maxsim(void)
 {
     /* Benchmark MaxSim for realistic sizes */
@@ -407,6 +458,8 @@ int main(void)
     test_add_and_search();
     test_capacity();
     test_ties();
+    test_alignment();
+    test_evidence();
 
     test_bench_maxsim();
 

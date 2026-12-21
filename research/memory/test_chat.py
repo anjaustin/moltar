@@ -58,13 +58,16 @@ def exercise(tools, model, tmp, full=None):
                ["-t", "4294967298"], ["--temp", "nan"], ["--temp", "0.4abc"],
                ["--top-p", "0.92%"], ["--top-k", ""], ["-c", "4096.5"])
     for tool in ("moltar-agent", "moltar-server"):
+        for flags in (["--evidence"], ["--evidence", "yes"]):
+            r = sp.run([tools/tool, tmp/"missing.gguf", *flags], capture_output=True, timeout=10, env=env)
+            assert r.returncode == 1 and b"--evidence" in r.stderr, (tool, flags)
         for opt in invalid:
             r = sp.run([tools/tool, tmp/"missing.gguf", *opt], capture_output=True, timeout=10, env=env)
             assert r.returncode == 1 and b"Invalid inference settings" in r.stderr, (tool, opt)
     r = sp.run([tools/"moltar-server", tmp/"missing.gguf", "-p", "8080abc"],
                capture_output=True, timeout=10, env=env)
     assert r.returncode == 1 and b"invalid port" in r.stderr
-    report["invalid_settings"] = 2 * len(invalid) + 1
+    report["invalid_settings"] = 2 * (len(invalid) + 2) + 1
 
     @contextmanager
     def server(file, *extra, n=8, context=4096, binary="moltar-server", status=0):
@@ -187,6 +190,10 @@ def exercise(tools, model, tmp, full=None):
 
     if env.get("MOLTAR_RAG_BASE"):
         path = tmp/"rag"
+        price = {"message": "What is the price of the tulips in the test garden?"}
+        with server(path, "--rag", "--evidence", "filter") as api:
+            assert not api("chat", price, 503)["stored"]
+            assert not api("status")["turns"]
         with server(path, "--no-memory", "--rag", n=24) as api:
             q = {"message": "What color are the tulips in the test garden?"}
             api("chat", q, 503)
@@ -195,6 +202,14 @@ def exercise(tools, model, tmp, full=None):
             healthy = api("chat", q)
             assert "blue" in healthy["response"].lower() and not healthy["stored"]
             assert healthy["passage_ids"] == [0] and not healthy["history_ids"]
+        with server(tmp/"guarded", "--evidence", "guarded", "--rag") as api:
+            assert api("chat", q)["evidence"]["decision"] == "bypass"
+            refusal = api("chat", price)
+            assert refusal["evidence"]["mode"] == "guarded"
+            assert refusal["finish_reason"] == "abstain" and refusal["response"] == "UNKNOWN"
+            assert refusal["stored"] and not refusal["history_ids"] and not refusal["prompt_tokens"]
+        assert records(tmp/"guarded")[-1] == (price["message"], "UNKNOWN")
+        with server(path, "--no-memory", "--rag", n=24) as api:
             (tmp/"index/chunk_0.emb").rename(tmp/"missing.emb")
             api("chat", q, 503)
             assert not api("ingest", {"text": "A second document."}, 500)["success"]
@@ -212,8 +227,36 @@ def exercise(tools, model, tmp, full=None):
         with server(path, "--no-memory", n=24) as api:
             assert api("status")["rag_status"] == "enabled"
             assert api("chat", q)["passage_ids"] == [0]
-        with server(path, "--no-rag") as api:
+        with server(path, "--no-memory", "--evidence", "shadow", n=24) as api:
+            shadow = api("chat", price)
+            assert shadow["passage_ids"] == [0] and shadow["prompt_tokens"] > 0
+            assert shadow["evidence"]["decision"] == "observe"
+            assert shadow["evidence"]["candidates"][0][1] < 0
+        with server(path, "--no-memory", "--evidence", "filter", n=24) as api:
+            skipped = api("chat", q)
+            assert skipped.pop("evidence")["decision"] == "bypass" and skipped == healthy
+            for message in ["word "*40 + price["message"], "What is the price? How heavy is it?"]:
+                assert api("chat", {"message": message})["evidence"]["decision"] == "bypass"
+            absent = api("chat", price)
+            assert absent["response"] == "UNKNOWN" and absent["finish_reason"] == "abstain"
+            assert absent["evidence"]["candidates"] == shadow["evidence"]["candidates"]
+            assert not absent["passages"] and not absent["prompt_tokens"] and not absent["stored"]
+            chunk = tmp/"index/chunk_0.txt"
+            saved = chunk.read_bytes()
+            chunk.write_bytes(saved.replace(b"blue", b"pink"))
+            assert not api("chat", price, 503)["stored"]
+            chunk.write_bytes(saved)
+        r = sp.run([tools/"moltar-agent", *opts, "--evidence", "filter", "--prompt",
+                    price["message"], "--session", tmp/"abstention"], env=env,
+                   capture_output=True, timeout=60, check=True)
+        assert r.stdout == b"UNKNOWN\n" and b'"decision":"abstain"' in r.stderr
+        assert records(tmp/"abstention") == [(price["message"], "UNKNOWN")]
+        report["evidence"] = {"shadow": shadow, "filter": absent}
+        with server(path, "--no-rag", "--no-memory", "--evidence", "filter") as api:
             assert api("status")["rag_status"] == "disabled"
+            plain = api("chat", price)
+            assert plain["evidence"] == dict(mode="filter", decision="bypass", candidates=[])
+            assert plain["prompt_tokens"] and not plain["passage_ids"]
         for flags, enabled in [([], True), (["--no-rag"], False)]:
             r = sp.run([tools/"moltar-agent", *opts, *flags, "--prompt", "/learn literal",
                         "--session", tmp/"literal", "-n", "4"], env=env,
@@ -249,10 +292,57 @@ def exercise(tools, model, tmp, full=None):
                 fake.chmod(0o700)
                 assert not api("chat", q, 503)["stored"]
                 assert not api("status")["turns"]
+        with server(tmp/"filter", "--rag", "--evidence", "filter") as api:
+            for lines in ["1|2|0\n2|1|1", "1|2|0|-3\n2|1|1|-2147483648",
+                          "1|2|0|3\n2|1|1|1000000001", "1|2|0|3\n2|1|1|0 extra"]:
+                fake.write_text("#!/bin/sh\nprintf '%s\\n' '" + lines + "'\n")
+                assert not api("chat", price, 503)["stored"]
+            assert not api("status")["turns"]
+            for margins, target in [((-50000, -40000), []), ((1, 30000), [1]),
+                                    ((9000, 9000), [0]), ((0, 0), [0, 1]),
+                                    ((-1726, -1727), [0, 1]), ((2068, 2069), [0, 1]),
+                                    ((-1727, -1728), []), ((2069, 2070), [1])]:
+                lines = f"1|2|0|{margins[0]}\n2|1|1|{margins[1]}"
+                fake.write_text("#!/bin/sh\nprintf '%s\\n' '" + lines + "'\n")
+                result = api("chat", price)
+                assert result["passage_ids"] == target
+                if len(target) == 2:
+                    assert result["evidence"]["decision"] == "defer"
+                    assert result["history_ids"]
+                else:
+                    assert not result["history_ids"]
+                assert result["stored"] and (result["finish_reason"] == "abstain") == (not target)
+        with server(tmp/"review", "--rag", "--evidence", "guarded") as api:
+            fake.write_text("#!/bin/sh\nprintf '%s\\n' '1|2|0|0' '2|1|1|-9999'\n")
+            deferred = api("chat", price)
+            assert deferred["evidence"]["decision"] == "defer"
+            assert deferred["response"] == "UNKNOWN" and deferred["finish_reason"] == "abstain"
+            assert deferred["stored"] and not deferred["passages"] and not deferred["prompt_tokens"]
+            fake.write_text("#!/bin/sh\nprintf '%s\\n' '1|2|0|3000' '2|1|1|-2147483648'\n")
+            assert not api("chat", price, 503)["stored"]
+            assert api("status")["turns"] == 1
         env["MOLTAR_RAG_BASE"] = os.environ["MOLTAR_RAG_BASE"]
         report["partial_retrieval"] = "short, duplicate, excess, unsorted, malformed hits: 503"
         (tmp/"index").rename(tmp/"completed-index")
+        with server(tmp/"duplicates", "--rag", "--evidence", "guarded") as api:
+            query = {"message": "What is the temperature inside the Vela kiln? "
+                     "Return only the confirmed number or UNKNOWN if missing or conflicting."}
+            for n in range(1, 6):
+                assert api("ingest", {"text": "The temperature inside the Vela kiln is 740 °C."})["chunks"] == n
+            complete = api("chat", query)
+            assert complete["evidence"]["decision"] == "select" and complete["passage_ids"] == [0]
+            assert api("ingest", {"text": "The temperature inside the Vela kiln is 815 °C."})["chunks"] == 6
+            crowded = api("chat", query)
+            assert crowded["evidence"]["candidates"] == complete["evidence"]["candidates"]
+            assert crowded["evidence"]["decision"] == "abstain"
+            assert crowded["response"] == "UNKNOWN" and crowded["finish_reason"] == "abstain"
+            assert not crowded["prompt_tokens"] and not crowded["passage_ids"] and not crowded["history_ids"]
+            assert crowded["stored"] and api("status")["turns"] == 2
+        report["truncated_duplicates"] = {"complete": complete, "crowded": crowded}
+        # A populated default index would enable RAG for the history-only trials below.
+        (tmp/"index").rename(tmp/"duplicate-index")
 
+    assert not (tmp/"index").exists()
     path = tmp/"cabin"
     names = "Aida Ben Clara Dara Edgar Fatima Gilbert Hazel Imani John Kate Liam Mira Ned Olivia Pam".split()
     cabins = "Spruce Ash Maple Pine Elm Cedar Birch Alder Walnut Beech Willow Oak Poplar Juniper Cherry Fir".split()

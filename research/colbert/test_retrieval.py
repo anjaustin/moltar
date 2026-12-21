@@ -146,6 +146,21 @@ def evaluate(args, root):
     report["multiline"] = [rank(q, 2) for q in (
         "Which room is assigned to the red team, Maple or Cedar?", "Which team has room Maple?",
         "The red team meets in Cedar.", "The blue team meets in Cedar.")]
+    if str(args.embed) == "native":
+        # The pinned encoder produces margin 4271 for this pair in the
+        # independent TSV extractor. Exercise file input with and without '?'.
+        index = root/"evidence"
+        text.write_text("The Junco battery weighs 67 kg.")
+        run("ingest", text)
+        checks = []
+        for ending in ("", "\n", "\r\n", "?", "?\n"):
+            text.write_bytes(("How heavy is the Junco battery"+ending).encode())
+            result = run("evidence", text)
+            rank_id, score, doc, margin = map(int, result.stdout.strip().split("|"))
+            assert (rank_id, doc, margin) == (1, 0, 4271), (ending, result.stdout)
+            checks.append(dict(ending=ending, score=score, margin=margin))
+        assert len({r["score"] for r in checks[:3]}) == 1
+        report["evidence_query_endings"] = checks
     print(json.dumps(report, indent=2))
     assert report["initial"]["first"] >= 17 and report["initial"]["top5"] == 20
     assert report["followup"]["first"] >= 30 and report["followup"]["top5"] == 32

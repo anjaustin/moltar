@@ -11,8 +11,19 @@
 
 #define RAG_TOP_K     5
 
+typedef enum { EVIDENCE_OFF, EVIDENCE_SHADOW, EVIDENCE_FILTER, EVIDENCE_GUARDED } evidence_mode;
+
+static inline int parse_evidence(const char *arg, evidence_mode *mode) {
+    if (!strcmp(arg, "shadow")) *mode = EVIDENCE_SHADOW;
+    else if (!strcmp(arg, "filter")) *mode = EVIDENCE_FILTER;
+    else if (!strcmp(arg, "guarded")) *mode = EVIDENCE_GUARDED;
+    else return -1;
+    return 0;
+}
+
 typedef struct {
     int  enabled, failed;
+    evidence_mode evidence;
     char colbert_model[PATH_MAX];
     char embedding_bin[PATH_MAX];
     char search_bin[PATH_MAX];
@@ -24,6 +35,7 @@ typedef struct {
 typedef struct {
     int count;
     int ids[RAG_TOP_K];
+    int margins[RAG_TOP_K];
     char text[RAG_TOP_K][1601];
 } rag_hits_t;
 
@@ -143,7 +155,7 @@ static inline int rag_retrieve(rag_config_t *cfg, const char *query,
     char top_k[16];
     snprintf(top_k, sizeof(top_k), "%d", cfg->top_k);
     char *search_argv[] = {
-        MOLTAR_RAG_AFFINITY cfg->search_bin, "query", query_path,
+        MOLTAR_RAG_AFFINITY cfg->search_bin, cfg->evidence ? "evidence" : "query", query_path,
         cfg->index_dir, cfg->embedding_bin, cfg->colbert_model, top_k, NULL
     };
     if (rag_write_text(query_path, query) || moltar_spawn(search_argv, hits_path, 0)) {
@@ -158,16 +170,21 @@ static inline int rag_retrieve(rag_config_t *cfg, const char *query,
     int expected = cfg->n_chunks < cfg->top_k ? cfg->n_chunks : cfg->top_k;
     int last_score = INT_MAX;
     while (out->count < expected && fgets(line, sizeof(line), hits)) {
-        int rank, score, id;
+        int rank, score, id, margin = INT_MIN;
         const char *p = line;
         if (rag_number(&p, '|', &rank) || rag_number(&p, '|', &score) ||
-            rag_number(&p, '\n', &id) || *p || rank != out->count + 1 ||
+            rag_number(&p, cfg->evidence ? '|' : '\n', &id) ||
+            (cfg->evidence && rag_number(&p, '\n', &margin)) ||
+            *p || rank != out->count + 1 ||
             id < 0 || id >= cfg->n_chunks || score > last_score ||
             (score == last_score && out->count && id < out->ids[out->count-1])) break;
+        if (margin != INT_MIN && (margin < -1000000000 || margin > 1000000000)) break;
+        if (out->count && (margin == INT_MIN) != (out->margins[0] == INT_MIN)) break;
         int duplicate = 0;
         for (int i = 0; i < out->count; ++i) duplicate |= out->ids[i] == id;
         if (duplicate) break;
         out->ids[out->count] = id;
+        out->margins[out->count] = margin;
         last_score = score;
 
         char path[PATH_MAX + 32], *text = out->text[out->count];
