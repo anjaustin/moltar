@@ -10,6 +10,7 @@
  * API:
  *   GET  /              → embedded web chat UI
  *   POST /api/chat      → {"message":"..."} → {"response":"...","turn":N}
+ *   POST /api/chat/stream → same message, NDJSON deltas and terminal record
  *   POST /api/ingest    → {"file":"..."} or {"text":"..."} → {"chunks":N}
  *   GET  /api/status    → {"turns":N,"rag_chunks":N,"rag":bool}
  *   POST /api/rag       → {"enabled":bool}
@@ -42,10 +43,11 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <arpa/inet.h>
 
 #include "chat.h"
-#include "api_json.h"
+#include "http_stream.h"
 
 /* ---------- HTTP Configuration ---------- */
 
@@ -169,6 +171,7 @@ static const char *WEB_UI =
 ".user{align-self:flex-end;background:#0f3460;color:#e0e0e0;border-bottom-right-radius:4px}\n"
 ".bot{align-self:flex-start;background:#16213e;color:#e0e0e0;border-bottom-left-radius:4px;border:1px solid #0f3460}\n"
 ".thinking{align-self:flex-start;color:#888;font-style:italic;font-size:13px}\n"
+".pending::after{content:' ▍';color:#e94560}\n"
 "#input-bar{padding:12px 16px;background:#16213e;border-top:1px solid #0f3460;display:flex;gap:8px}\n"
 "#msg-input{flex:1;padding:10px 14px;border:1px solid #0f3460;border-radius:8px;background:#1a1a2e;color:#e0e0e0;font-size:14px;outline:none}\n"
 "#msg-input:focus{border-color:#e94560}\n"
@@ -193,22 +196,48 @@ static const char *WEB_UI =
 "    token=window.prompt('Moltar access token')||'';\n"
 "    if(token){headers.set('Authorization','Bearer '+token);r=await fetch(path,{...options,headers});}\n"
 "  }\n"
-"  const data=await r.json();if(!r.ok)throw new Error(data.error||r.statusText);return data;\n"
+"  if(!r.ok)throw new Error((await r.json()).error||r.statusText);\n"
+"  return r;\n"
 "}\n"
 "function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}\n"
-"async function refreshStatus(){try{const s=await api('/api/status');status.textContent='Turns: '+s.turns+' | RAG: '+s.rag_status;}catch(e){status.textContent=e.message;}}\n"
+"async function refreshStatus(){try{const s=await (await api('/api/status')).json();status.textContent='Turns: '+s.turns+' | RAG: '+s.rag_status;}catch(e){status.textContent=e.message;}}\n"
+"async function showReply(response,bubble){\n"
+"  const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});\n"
+"  let buffer='',answer='',complete=false;\n"
+"  try{\n"
+"    for(;;){\n"
+"      const {value,done}=await reader.read();\n"
+"      buffer+=decoder.decode(value,{stream:!done});\n"
+"      let end;\n"
+"      while((end=buffer.indexOf('\\n'))!==-1){\n"
+"        const item=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);\n"
+"        if(complete)throw new Error('Unexpected data after reply');\n"
+"        if(item.type==='error')throw new Error(item.error);\n"
+"        if(item.type==='done'&&item.result.response===answer){complete=true;continue;}\n"
+"        if(item.type!=='delta'||typeof item.text!=='string')throw new Error('Invalid reply');\n"
+"        const follow=chat.scrollHeight-chat.scrollTop-chat.clientHeight<40;\n"
+"        if(!answer){bubble.className='msg bot pending';bubble.textContent='';}\n"
+"        answer+=item.text;bubble.append(item.text);\n"
+"        if(follow)chat.scrollTop=chat.scrollHeight;\n"
+"      }\n"
+"      if(done)break;\n"
+"    }\n"
+"    if(!complete||buffer)throw new Error('Reply interrupted. Check the turn count before resending.');\n"
+"    bubble.className='msg bot';bubble.textContent=answer;\n"
+"  }finally{reader.releaseLock();}\n"
+"}\n"
 "async function send(){\n"
-"  const text=input.value.trim();if(!text)return;\n"
+"  const text=input.value.trim();if(!text||btn.disabled)return;\n"
 "  input.value='';btn.disabled=true;\n"
 "  addMsg(text,'user');\n"
 "  const thinking=addMsg('Thinking...','thinking');\n"
 "  try{\n"
-"    const j=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});\n"
-"    thinking.remove();\n"
-"    addMsg(j.response,'bot');\n"
-"    refreshStatus();\n"
-"  }catch(e){thinking.textContent='Error: '+e.message;refreshStatus();}\n"
-"  btn.disabled=false;input.focus();\n"
+"    const stream=typeof ReadableStream!=='undefined'&&typeof TextDecoder!=='undefined'&&'body' in Response.prototype;\n"
+"    const r=await api(stream?'/api/chat/stream':'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});\n"
+"    if(stream)await showReply(r,thinking);\n"
+"    else{thinking.textContent=(await r.json()).response;thinking.className='msg bot';}\n"
+"  }catch(e){thinking.className='msg thinking';thinking.textContent='Error: '+e.message;}\n"
+"  btn.disabled=false;input.focus();refreshStatus();\n"
 "}\n"
 "btn.onclick=send;\n"
 "input.onkeydown=e=>{if(e.key==='Enter'&&!btn.disabled)send();};\n"
@@ -228,8 +257,8 @@ static int write_all(int fd, const char *buf, size_t len) {
     return 0;
 }
 
-static void http_respond(int fd, int code, const char *content_type,
-                         const char *body, int body_len) {
+static int http_respond(int fd, int code, const char *content_type,
+                        const char *body, int body_len, int keep) {
     const char *status_text =
         (code == 200) ? "OK" :
         (code == 400) ? "Bad Request" :
@@ -248,18 +277,17 @@ static void http_respond(int fd, int code, const char *content_type,
         "Content-Length: %d\r\n"
         "Cache-Control: no-store\r\n"
         "X-Content-Type-Options: nosniff\r\n"
-        "Connection: close\r\n"
+        "Connection: %s\r\n"
         "%s"
         "\r\n",
-        code, status_text, content_type, body_len,
+        code, status_text, content_type, body_len, keep ? "keep-alive" : "close",
         code == 401 ? "WWW-Authenticate: Bearer\r\n" : "");
-    if (hlen > 0 && (size_t)hlen < sizeof(header) &&
-        write_all(fd, header, (size_t)hlen) == 0)
-        (void)write_all(fd, body, (size_t)body_len);
+    return hlen > 0 && (size_t)hlen < sizeof(header) &&
+           !write_all(fd, header, (size_t)hlen) && !write_all(fd, body, (size_t)body_len) && keep;
 }
 
 static void http_json(int fd, int code, const char *json) {
-    http_respond(fd, code, "application/json", json, (int)strlen(json));
+    http_respond(fd, code, "application/json", json, (int)strlen(json), 0);
 }
 
 static volatile sig_atomic_t g_running = 1;
@@ -285,8 +313,10 @@ static void json_ids(char *dst, const int *ids, int count) {
 }
 
 static void handle_request(int client_fd, const char *method, const char *path,
-                           const char *body) {
+                           const char *body, int *reuse) {
     char json_buf[512];
+    int keep = *reuse;
+    *reuse = 0;  /* Only reuse a fully written, explicitly framed response. */
 
     /* GET /api/status */
     if (strcmp(method, "GET") == 0 && strcmp(path, "/api/status") == 0) {
@@ -299,12 +329,13 @@ static void handle_request(int client_fd, const char *method, const char *path,
             chat.memory ? "true" : "false", memory.dirty ? "true" : "false",
             !rag_cfg.enabled ? "disabled" : rag_cfg.n_chunks < 0 || rag_cfg.failed ? "failed" :
             !rag_cfg.n_chunks ? "empty" : "enabled");
-        http_json(client_fd, 200, json_buf);
+        *reuse = http_respond(client_fd, 200, "application/json", json_buf, (int)strlen(json_buf), keep);
         return;
     }
 
-    /* POST /api/chat */
-    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/chat") == 0) {
+    /* Both paths send the same final answer and commit exactly once. */
+    int streaming = !strcmp(path, "/api/chat/stream");
+    if (!strcmp(method, "POST") && (streaming || !strcmp(path, "/api/chat"))) {
         char message[MAX_USER_BYTES + 1];
         api_json_field field = {.name = "message", .text = message, .capacity = sizeof(message)};
         int error = api_json_read(body, &field, 1);
@@ -314,15 +345,30 @@ static void handle_request(int client_fd, const char *method, const char *path,
         }
 
         chat_reply reply;
-        char *json = malloc(6 * MAX_ANSWER_BYTES + 1024);
-        if (!json) {
+        char *buf = malloc(6 * MAX_ANSWER_BYTES + 1024 + STREAM_OVERHEAD);
+        if (!buf) {
             http_json(client_fd, 503, "{\"error\":\"out of memory\"}");
             return;
         }
-        int rc = chat_turn(&chat, message, &reply, NULL);
+        http_stream s = {.fd = client_fd, .keep = keep, .line = buf + STREAM_HEADROOM};
+        int rc = streaming ? chat_stream(&chat, message, &reply, stream_delta, &s) :
+                             chat_turn(&chat, message, &reply, NULL);
+        char *json = s.line;
         if (rc) {
-            snprintf(json, 512, "{\"error\":\"%s\",\"stored\":false}", chat_error(rc));
+            if (s.started) {
+                snprintf(json, 512, "{\"type\":\"error\",\"status\":%d,\"error\":\"%s\",\"stored\":false}",
+                         rc, chat_error(rc));
+                *reuse = !stream_line(&s, 1) && keep;
+            } else {
+                snprintf(json, 512, "{\"error\":\"%s\",\"stored\":false}", chat_error(rc));
+                http_json(client_fd, rc, json);
+            }
         } else {
+            if (streaming) {
+                static const char prefix[] = "{\"type\":\"done\",\"result\":";
+                memcpy(json, prefix, sizeof(prefix) - 1);
+                json += sizeof(prefix) - 1;
+            }
             char chunks[13 * RAG_TOP_K], history[13 * MAX_HISTORY];
             json_ids(chunks, reply.passage_ids, reply.passages);
             json_ids(history, reply.history, reply.history_count);
@@ -337,10 +383,11 @@ static void handle_request(int client_fd, const char *method, const char *path,
                 reply.passages, reply.history_count, reply.prompt_tokens, chunks, history,
                 rag_cfg.evidence ? ",\"evidence\":" : "", evidence);
             api_json_escape(reply.text, json + start);
-            strcat(json + start, "\"}");
+            strcat(json + start, streaming ? "\"}}" : "\"}");
+            if (streaming) *reuse = !stream_line(&s, 1) && keep;
+            else *reuse = http_respond(client_fd, 200, "application/json", json, (int)strlen(json), keep);
         }
-        http_json(client_fd, rc ? rc : 200, json);
-        free(json);
+        free(buf);
         return;
     }
 
@@ -458,14 +505,17 @@ typedef struct {
 static pthread_mutex_t g_infer_mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t g_conn_mutex  = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t g_conn_idle = PTHREAD_COND_INITIALIZER;
-static int g_active_conns = 0;
+static int g_active_conns = 0, g_persistent = 0;
 #define MAX_CONNS 16
 #define REQUEST_TIMEOUT_MS 10000
+#define MAX_REQUESTS 32
+#define IDLE_TIMEOUT_MS 5000
 
 typedef struct {
     char *method, *path, *body;
-    const char *host, *origin, *authorization;
+    const char *host, *origin, *authorization, *connection;
     size_t body_len;
+    int keep;
 } http_request;
 
 static int http_parse_headers(char *buf, char *end, http_request *req) {
@@ -511,6 +561,7 @@ static int http_parse_headers(char *buf, char *end, http_request *req) {
         if (strcasecmp(line, "Host") == 0) slot = &req->host;
         else if (strcasecmp(line, "Origin") == 0) slot = &req->origin;
         else if (strcasecmp(line, "Authorization") == 0) slot = &req->authorization;
+        else if (strcasecmp(line, "Connection") == 0) slot = &req->connection;
         else if (strcasecmp(line, "Transfer-Encoding") == 0) return 400;
         else if (strcasecmp(line, "Content-Length") == 0) {
             if (have_length++ || !*value) return 400;
@@ -526,13 +577,10 @@ static int http_parse_headers(char *buf, char *end, http_request *req) {
         }
         line = next_line;
     }
+    req->keep = !strcmp(version, "HTTP/1.1") && req->connection &&
+                !strcasecmp(req->connection, "keep-alive") &&
+                (have_length || !strcmp(req->method, "GET"));
     return req->host ? 0 : 400;
-}
-
-static int64_t monotonic_ms(void) {
-    struct timespec time;
-    if (clock_gettime(CLOCK_MONOTONIC, &time) != 0) return -1;
-    return (int64_t)time.tv_sec * 1000 + time.tv_nsec / 1000000;
 }
 
 static int http_read_request(int fd, char *buf, http_request *req) {
@@ -565,6 +613,7 @@ static int http_read_request(int fd, char *buf, http_request *req) {
         }
         if (have >= expected) {
             if (memchr(req->body, '\0', req->body_len)) return 400;
+            if (have != expected) req->keep = 0;  /* No pipelining. */
             buf[expected] = '\0';
             return 0;
         }
@@ -593,12 +642,7 @@ static int same_origin(const http_request *req) {
     return strcasecmp(origin, req->host) == 0;
 }
 
-static void *conn_worker(void *arg) {
-    conn_t *conn = arg;
-    int fd = conn->fd;
-    free(conn);
-
-    char *buf = malloc(HTTP_BUF_SIZE);
+static int serve_request(int fd, char *buf, int *reserved, int more) {
     http_request req = {0};
     int error = buf ? http_read_request(fd, buf, &req) : 503;
     if (error) {
@@ -609,18 +653,56 @@ static void *conn_worker(void *arg) {
     } else if ((!*g_token && !local_host(req.host)) || !same_origin(&req)) {
         http_json(fd, 403, "{\"error\":\"invalid Host or Origin\"}");
     } else if (strcmp(req.method, "GET") == 0 && strcmp(req.path, "/") == 0) {
-        http_respond(fd, 200, "text/html; charset=utf-8", WEB_UI, (int)strlen(WEB_UI));
+        http_respond(fd, 200, "text/html; charset=utf-8", WEB_UI, (int)strlen(WEB_UI), 0);
     } else if (!request_is_authorized(req.authorization)) {
         http_json(fd, 401, "{\"error\":\"unauthorized\"}");
     } else {
+        /* Leave at least half the connection slots for new clients. */
+        if (req.keep && more && !*reserved) {
+            pthread_mutex_lock(&g_conn_mutex);
+            if (g_persistent < MAX_CONNS / 2) {
+                ++g_persistent;
+                *reserved = 1;
+            }
+            pthread_mutex_unlock(&g_conn_mutex);
+        }
+        int reuse = req.keep && more && *reserved;
         pthread_mutex_lock(&g_infer_mutex);
-        handle_request(fd, req.method, req.path, req.body);
+        handle_request(fd, req.method, req.path, req.body, &reuse);
         pthread_mutex_unlock(&g_infer_mutex);
+        return reuse;
     }
+    return 0;
+}
 
+/* Idle connections never own the inference lock or delay a clean shutdown
+ * for the full keep-alive timeout. Recheck auth and framing on every request. */
+static int next_request(int fd) {
+    struct pollfd input = {fd, POLLIN, 0};
+    for (int i = 0; g_running && i < IDLE_TIMEOUT_MS / 250; ++i) {
+        int ready = poll(&input, 1, 250);
+        if (ready > 0) {
+            char byte;
+            return g_running && (input.revents & POLLIN) && recv(fd, &byte, 1, MSG_PEEK) == 1;
+        }
+        if (ready < 0 && errno != EINTR) break;
+    }
+    return 0;
+}
+
+static void *conn_worker(void *arg) {
+    conn_t *conn = arg;
+    int fd = conn->fd;
+    free(conn);
+    int reserved = 0;
+    char *buf = malloc(HTTP_BUF_SIZE);
+    for (int n = 1; n <= MAX_REQUESTS; ++n) {
+        if (!serve_request(fd, buf, &reserved, n < MAX_REQUESTS && g_running) || !next_request(fd)) break;
+    }
     free(buf);
     close(fd);
     pthread_mutex_lock(&g_conn_mutex);
+    g_persistent -= reserved;
     g_active_conns--;
     if (g_active_conns == 0) pthread_cond_signal(&g_conn_idle);
     pthread_mutex_unlock(&g_conn_mutex);
@@ -817,6 +899,8 @@ int main(int argc, char **argv) {
         }
 
         const struct timeval tv = {.tv_sec = REQUEST_TIMEOUT_MS / 1000};
+        /* Small, time-sensitive records must not wait for a delayed ACK. */
+        (void)setsockopt(client_fd, IPPROTO_TCP, TCP_NODELAY, &opt, sizeof(opt));
         if (fcntl(client_fd, F_SETFD, FD_CLOEXEC) < 0 ||
             fcntl(client_fd, F_SETFL, 0) < 0 ||
             setsockopt(client_fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)) < 0 ||

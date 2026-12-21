@@ -243,7 +243,8 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     return 0;
 }
 
-int chat_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream) {
+static int run_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream,
+                    chat_progress_fn progress, void *context) {
     *out = (chat_reply){0};
     if (c->memory && c->memory->db.node_count == MAX_TURNS) return 409;
     if (strlen(input) > MAX_USER_BYTES) return 413;
@@ -252,6 +253,7 @@ int chat_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream) {
     if (rc) return rc;
     if (out->abstained) {
         strcpy(out->text, "UNKNOWN");
+        if (progress && progress(context, out->text, strlen(out->text))) return 500;
         if (c->memory && session_add_turn(c->memory, input, out->text)) return 500;
         if (stream) fputs("Moltar: UNKNOWN\n", stream);
         return 0;
@@ -274,12 +276,25 @@ int chat_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream) {
             fflush(stream);
         }
         used += n;
+        if (progress && n) {
+            out->text[used] = 0;
+            if (progress(context, out->text, (size_t)used)) return 500;
+        }
     }
     out->text[used] = 0;
     if (stream) fputc('\n', stream);
     if (!utf8_valid(out->text)) return 500;
     if (c->memory && session_add_turn(c->memory, input, out->text)) return 500;
     return 0;
+}
+
+int chat_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream) {
+    return run_turn(c, input, out, stream, NULL, NULL);
+}
+
+int chat_stream(chat_t *c, const char *input, chat_reply *out,
+                chat_progress_fn progress, void *context) {
+    return run_turn(c, input, out, NULL, progress, context);
 }
 
 const char *chat_error(int status) {

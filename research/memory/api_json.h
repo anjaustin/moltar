@@ -138,12 +138,14 @@ static int api_json_read(const char *p, api_json_field *fields, size_t count) {
     return *p == '\0' ? 0 : 400;
 }
 
-/* The caller reserves six output bytes per input byte, plus the NUL. */
-static void api_json_escape(const char *src, char *dst) {
+/* The caller reserves six output bytes per input byte, plus the NUL.
+ * A prefix must end on a character boundary within the terminated string. */
+static inline void api_json_escape_n(const char *src, size_t n, char *dst) {
     const unsigned char *p = (const unsigned char *)src;
-    while (*p) {
+    const unsigned char *end = p + n;
+    while (p < end) {
         size_t len = utf8_length(p);
-        if (!len) {
+        if (!len || len > (size_t)(end - p)) {
             memcpy(dst, "\\ufffd", 6);
             dst += 6;
             p++;
@@ -160,6 +162,10 @@ static void api_json_escape(const char *src, char *dst) {
         }
     }
     *dst = '\0';
+}
+
+static inline void api_json_escape(const char *src, char *dst) {
+    api_json_escape_n(src, strlen(src), dst);
 }
 
 #endif

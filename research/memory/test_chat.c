@@ -9,6 +9,9 @@
 
 static int calls, fail_at = 2, check_sampler;
 static int32_t checked_decode(struct llama_context *ctx, struct llama_batch batch) {
+#ifdef TEST_INTERRUPTED_SERVER
+    if (!calls && getenv("TEST_LATE_FAILURE")) fail_at = 4;
+#endif
     if (++calls == fail_at) return 1;
     return llama_decode(ctx, batch);
 }
