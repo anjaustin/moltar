@@ -1,5 +1,7 @@
 # Native measurements
 
+The results below describe the builds named in each section. Historical `-n` flags apply to those chat binaries. Current Moltar runs to the model's end token within the shared context; see [natural completion](research/cog-to-cogs/NATURAL_RESULTS.md). The upstream `llama-bench` workload flags are unchanged.
+
 The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline. The [encoder comparison](#reusing-the-colbert-encoder) uses `5613562`. The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. Earlier measurements compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. These studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
 
 | System | Configuration |
@@ -7,9 +9,67 @@ The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline.
 | Host | Apple M4, Darwin arm64, Apple Clang 21, CMake 3.31.6. Generation on CPU. ColBERT on CPU or Metal; backend logs confirmed 0/17 or 17/17 layers offloaded. |
 | Phone | [Moto G Power 5G (2023)](HARDWARE_COMPATIBILITY.md), Android 14, NDK r27c targeting API 33. ADB shell UID 2000, `taskset c0` (CPUs 6–7), Android running, governors unchanged. |
 
+## Cog to Cogs
+
+[Product takeaway](COG_TO_COGS.md) · [Study log](research/cog-to-cogs/README.md#research-log) · [Protocols and reproduction](research/cog-to-cogs/REPRODUCE.md)
+
+The series began at `d92f57f` with the pinned checkpoints and llama.cpp revision above. The [M4 research build](research/cog-to-cogs/RESULTS.md#what-we-measured) used CMake 4.5.1, greedy CPU generation, two threads and 3,072 context positions. Studies 1–7 used historical builds. From study 8 onward generation ran to the model’s end token without a response-token setting. The [replication](research/cog-to-cogs/NATURAL_RESULTS.md#historical-replication) reproduced all 100 scored historical drafts byte for byte. All had already finished naturally.
+
+### What the solver contributed
+
+The [prompt note](research/cog-to-cogs/RESULTS.md#1-the-supplied-sum-helped-but-it-could-lose-to-an-unrelated-number) increased complete passes from 16/36 to 27/36 on the initial test. The following experiments let the model draft an answer without that hint and separately calculated answers from the same retrieved evidence. Each row covers 100 requests. Under the [strict rubric](research/cog-to-cogs/NATURAL.md#grading), “Wrong” includes unsupported assertions and the two later self-corrections in the [original drafts](research/cog-to-cogs/remedy.jsonl). “Incomplete” means an omission with no false assertion.
+
+| Evidence set | Method | Correct | Wrong | Incomplete | Withheld | Both sides correct /50 pairs |
+|---|---|---:|---:|---:|---:|---:|
+| [Controlled counts](research/cog-to-cogs/REMEDY_RESULTS.md#frozen-comparison) | Model | 27 | 71 | 2 | 0 | 0 |
+| Same | Solver alone | 100 | 0 | 0 | 0 | 50 |
+| Same | Check and repair the draft | 100 | 0 | 0 | 0 | 50 |
+| [New mixed questions](research/cog-to-cogs/NATURAL_RESULTS.md#transfer-whose-answer-was-right) | Model | 46 | 54 | 0 | 0 | 16 |
+| Same | Original solver alone | 12 | 0 | 0 | 88 | 6 |
+| Same | Original check with draft fallback | 51 | 49 | 0 | 0 | 20 |
+| Same | Wider solver alone, offline | 20 | 0 | 0 | 80 | 10 |
+| Same | Wider check with draft fallback, offline | 55 | 45 | 0 | 0 | 22 |
+
+On the mixed questions the original check fixed five failures and lost zero passes. Its 88 deferrals delivered 39 correct and 49 wrong drafts. The wider check fixed nine failures and lost zero passes. All gains were on the 20 count questions. The remaining 80 tested irrelevant edits, changed answers, composition and uncertainty. The two sets were deliberately different; the totals cannot estimate accuracy in normal use.
+
+On [120 further requests outside both solvers’ scope](research/cog-to-cogs/MANIFOLD_RESULTS.md#full-answer-accounting), the model passed 61, made unsupported claims on 58 and omitted a requested fact on one. It handled missing evidence correctly on 1/15 and conflicting sources on 0/15. The primary approval rule would have released three correct replies and one incorrect reply while withholding 116. No live approval policy followed.
+
+### When the scores and answers disagree
+
+For a pair known to require opposite answers, calculate a margin on each input: the score for “even” minus “odd”, or K minus M. Assign “even” or K to the input with the larger margin regardless of option order. A correct pair assigns both labels correctly; a reversal gets both wrong. Withhold on a tie or missing decision. The following results count **pairs**, including pairs that share an input.
+
+| Comparison | Correct | Reversed | Withheld | Evidence |
+|---|---:|---:|---:|---|
+| June, even minus odd, even listed first | 116 | 0 | 0 | [Retrospective adjacent dates](research/cog-to-cogs/orientation/README.md#one-winning-token-changed-eight-comparisons-changed) |
+| June, even minus odd, odd listed first | 115 | 1 | 0 | Same 29 adjacent pairs under four rules |
+| July, even minus odd | 125 | 0 | 3 | [New questions, fixed comparison](research/cog-to-cogs/july/README.md#what-transferred-from-june) |
+| Buses, K minus M, “K or M?” | 3 | 13 | 0 | [New scores on previously graded prompts](research/cog-to-cogs/orientation/README.md#what-the-comparison-contributes) |
+| Buses, K minus M, “M or K?” | 10 | 6 | 0 | Same 16 schedule pairs |
+| Buses, require both comparisons to agree | 1 | 4 | 11 | Same 16 pairs, counted once |
+
+On the 128 original July questions, the model’s complete tour replies passed 64 times. Comparing parity scores and looking up the language externally yielded 125 correct names and three deferrals. Reading the day and assignment directly yielded 128 correct names. On the [32 bus questions](research/cog-to-cogs/orientation/README.md#what-the-comparison-contributes), generated destination answers were correct 11 times, wrong 19 times and incomplete twice. Reading the times and routes directly yielded 32 correct names. The literal readers only cover these specified formats.
+
+For [studies 11–18](research/cog-to-cogs/FINDINGS.md#trace-the-failure), 969 distinct natural prompts and 1,189 distinct prompt-and-prefix inputs were counted separately. An independent scalar implementation reproduced all 77,922,304 runtime scores at those positions. A binary64 projection using the same stored weights and the original final vector changed ten winning IDs. Exact checks of the competing options traced those changes to Q8_K encoding of the final activation. On buses that encoding changed eight pair directions; 17 pairs were reversed under both calculations. Reproducing a numerical decision establishes how the token won. The full reply still requires a factual judgment.
+
+### Cost of checking an answer
+
+[Study 8](research/cog-to-cogs/NATURAL_RESULTS.md#delivery-and-timing) measured 100 matched requests per route and condition on M4 loopback. The experimental server waited for the full draft and the worker’s decision before sending text. The paired column is the median of within-question changes, calculated before rounding. [Motorola](research/cog-to-cogs/NATURAL_RESULTS.md#motorola-replication) timings cover ordinary generation on 12 evidence-backed first turns on fresh servers with an established connection over ADB. The phone ran no repair worker.
+
+| Median, ms | M4 ordinary | M4 buffered | M4 paired change | Motorola ordinary |
+|---|---:|---:|---:|---:|
+| First parsed stream text | 282.392 | 335.600 | +45.832 | 1,140.694 |
+| Complete parsed stream | 339.470 | 335.623 | −0.634 | 1,353.571 |
+| Complete parsed JSON | 337.939 | 340.842 | −0.302 | 1,363.487 |
+| Stream time outside native call | 0.130 | 0.232 | +0.102 | 2.402 |
+| JSON time outside native call | 0.255 | 0.237 | −0.015 | 2.951 |
+
+First text arrived later in 96/100 buffered pairs. Startup was excluded. The small completion differences do not establish a speedup. Time outside the native call is client completion minus that request’s native interval. It includes framing, scheduling, client parsing and, on the phone, forwarding. Stream writes occur inside the native interval. The handset subset and host workload differ.
+
+The later comparisons measured **native calls on the M4 with fixed evidence**. In [July](research/cog-to-cogs/july/README.md#arithmetic-replication-and-cost), one language request took a median 182.059 ms, two parity requests together 286.379 ms and the paired increase was 121.5385 ms. On [buses](research/cog-to-cogs/orientation/README.md#cost-and-limits), the median sum of four original calls for both question orders was 834.677 ms. These intervals exclude live retrieval, startup, comparison, lookup, session finalization and HTTP. They give no handset latency for the proposed components.
+
 ## Streaming HTTP
 
-**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the default output budget.** Complete answers took essentially the same time. We compared [`4cf4fbd`](https://github.com/anjaustin/moltar/tree/4cf4fbdbc6e4deb3acfa93b974191ab5a10e2489) on a fresh HTTP connection per request with [`de9669b`](https://github.com/anjaustin/moltar/tree/de9669b3789053ee4640c2fa237db119d990da7c) using [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
+**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the then-default output budget.** Complete answers took essentially the same time. We compared [`4cf4fbd`](https://github.com/anjaustin/moltar/tree/4cf4fbdbc6e4deb3acfa93b974191ab5a10e2489) on a fresh HTTP connection per request with [`de9669b`](https://github.com/anjaustin/moltar/tree/de9669b3789053ee4640c2fa237db119d990da7c) using [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
 
 | Output budget | Warm pairs | Previous JSON | First streamed text | Stream complete | Text arrived earlier by |
 |---|---:|---:|---:|---:|---:|

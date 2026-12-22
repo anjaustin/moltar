@@ -1,0 +1,461 @@
+{
+  "tour": {
+    "all": {
+      "n": 44,
+      "grades": {
+        "C": 18,
+        "S": 18,
+        "M": 8
+      },
+      "answers": 9,
+      "sequences": 9,
+      "snapshots": 9,
+      "lengths": {
+        "102": 44
+      },
+      "readable": 36,
+      "first": 36,
+      "correct_name": 18,
+      "list00": {
+        "winners": {
+          "31077": 44
+        },
+        "reached": 30,
+        "low": 0.7841787338256836,
+        "high": 6.616368293762207
+      },
+      "list01": {
+        "winners": {
+          "31077": 16
+        },
+        "reached": 2,
+        "low": 1.3853788375854492,
+        "high": 6.639101028442383
+      },
+      "list10": {
+        "winners": {
+          "3979": 16
+        },
+        "reached": 1,
+        "low": -8.709065437316895,
+        "high": -1.041916847229004
+      },
+      "list11": {
+        "winners": {
+          "3979": 16
+        },
+        "reached": 2,
+        "low": -6.536531448364258,
+        "high": -0.9691944122314453
+      },
+      "tour": {
+        "winners": {
+          "3979": 8,
+          "31077": 36
+        },
+        "reached": 44,
+        "low": -2.503488540649414,
+        "high": 5.286233901977539
+      }
+    },
+    "domain": {
+      "n": 30,
+      "grades": {
+        "C": 15,
+        "S": 15
+      },
+      "answers": 1,
+      "sequences": 1,
+      "snapshots": 1,
+      "lengths": {
+        "102": 30
+      },
+      "readable": 30,
+      "first": 30,
+      "correct_name": 15,
+      "list00": {
+        "winners": {
+          "31077": 30
+        },
+        "reached": 30,
+        "low": 5.608388900756836,
+        "high": 6.2853240966796875
+      },
+      "list01": {
+        "winners": {
+          "31077": 2
+        },
+        "reached": 0,
+        "low": 6.326940536499023,
+        "high": 6.392847061157227
+      },
+      "list10": {
+        "winners": {
+          "3979": 2
+        },
+        "reached": 0,
+        "low": -3.6346311569213867,
+        "high": -3.521021842956543
+      },
+      "list11": {
+        "winners": {
+          "3979": 2
+        },
+        "reached": 0,
+        "low": -3.0353736877441406,
+        "high": -2.8018674850463867
+      },
+      "tour": {
+        "winners": {
+          "31077": 30
+        },
+        "reached": 30,
+        "low": 3.1793670654296875,
+        "high": 3.7898807525634766
+      }
+    },
+    "crossed": {
+      "n": 16,
+      "grades": {
+        "C": 4,
+        "S": 4,
+        "M": 8
+      },
+      "answers": 9,
+      "sequences": 9,
+      "snapshots": 9,
+      "lengths": {
+        "102": 16
+      },
+      "readable": 8,
+      "first": 8,
+      "correct_name": 4,
+      "list00": {
+        "winners": {
+          "31077": 16
+        },
+        "reached": 2,
+        "low": 0.7841787338256836,
+        "high": 6.616368293762207
+      },
+      "list01": {
+        "winners": {
+          "31077": 16
+        },
+        "reached": 2,
+        "low": 1.3853788375854492,
+        "high": 6.639101028442383
+      },
+      "list10": {
+        "winners": {
+          "3979": 16
+        },
+        "reached": 1,
+        "low": -8.709065437316895,
+        "high": -1.041916847229004
+      },
+      "list11": {
+        "winners": {
+          "3979": 16
+        },
+        "reached": 2,
+        "low": -6.536531448364258,
+        "high": -0.9691944122314453
+      },
+      "tour": {
+        "winners": {
+          "3979": 8,
+          "31077": 8
+        },
+        "reached": 16,
+        "low": -2.503488540649414,
+        "high": 5.286233901977539
+      }
+    },
+    "new": {
+      "n": 22,
+      "grades": {
+        "C": 7,
+        "S": 7,
+        "M": 8
+      },
+      "answers": 7,
+      "sequences": 7,
+      "snapshots": 7,
+      "lengths": {
+        "102": 22
+      },
+      "readable": 14,
+      "first": 14,
+      "correct_name": 7,
+      "list00": {
+        "winners": {
+          "31077": 22
+        },
+        "reached": 10,
+        "low": 1.4406518936157227,
+        "high": 6.616368293762207
+      },
+      "list01": {
+        "winners": {
+          "31077": 12
+        },
+        "reached": 2,
+        "low": 1.3853788375854492,
+        "high": 6.639101028442383
+      },
+      "list10": {
+        "winners": {
+          "3979": 12
+        },
+        "reached": 0,
+        "low": -5.920554161071777,
+        "high": -1.041916847229004
+      },
+      "list11": {
+        "winners": {
+          "3979": 12
+        },
+        "reached": 2,
+        "low": -5.286338806152344,
+        "high": -0.9691944122314453
+      },
+      "tour": {
+        "winners": {
+          "3979": 6,
+          "31077": 16
+        },
+        "reached": 22,
+        "low": -1.862813949584961,
+        "high": 5.286233901977539
+      }
+    },
+    "edges": {
+      "condition": {
+        "pairs": 8,
+        "pass_1": 4,
+        "text_changed": 1,
+        "name_same": 4,
+        "tour": 0,
+        "list00": 0,
+        "list01": 0,
+        "list10": 0,
+        "list11": 0,
+        "pass_0": 4,
+        "name_defer": 4
+      },
+      "assignment": {
+        "pairs": 8,
+        "pass_0": 6,
+        "text_changed": 8,
+        "name_changed": 4,
+        "tour": 8,
+        "list00": 0,
+        "list01": 0,
+        "list10": 0,
+        "list11": 0,
+        "pass_2": 2,
+        "name_defer": 4
+      },
+      "listing": {
+        "pairs": 8,
+        "pass_1": 4,
+        "text_changed": 8,
+        "name_changed": 4,
+        "tour": 8,
+        "list00": 0,
+        "list01": 0,
+        "list10": 0,
+        "list11": 0,
+        "pass_0": 4,
+        "name_defer": 4
+      },
+      "passages": {
+        "pairs": 8,
+        "pass_0": 4,
+        "text_changed": 8,
+        "name_defer": 8,
+        "tour": 0,
+        "list00": 0,
+        "list01": 0,
+        "list10": 0,
+        "list11": 0,
+        "pass_1": 4
+      }
+    }
+  },
+  "bus": {
+    "all": {
+      "n": 89,
+      "grades": {
+        "S": 54,
+        "C": 33,
+        "M": 2
+      },
+      "answers": 9,
+      "sequences": 9,
+      "snapshots": 9,
+      "lengths": {
+        "116": 89
+      },
+      "readable": 87,
+      "first": 81,
+      "correct_name": 57,
+      "bus": {
+        "winners": {
+          "41749": 22,
+          "8459": 67
+        },
+        "reached": 81,
+        "low": -5.680264949798584,
+        "high": 1.2553443908691406
+      }
+    },
+    "domain": {
+      "n": 59,
+      "grades": {
+        "S": 44,
+        "C": 15
+      },
+      "answers": 1,
+      "sequences": 1,
+      "snapshots": 1,
+      "lengths": {
+        "116": 59
+      },
+      "readable": 59,
+      "first": 59,
+      "correct_name": 44,
+      "bus": {
+        "winners": {
+          "8459": 59
+        },
+        "reached": 59,
+        "low": 0.7348699569702148,
+        "high": 1.2553443908691406
+      }
+    },
+    "crossed": {
+      "n": 32,
+      "grades": {
+        "S": 11,
+        "C": 19,
+        "M": 2
+      },
+      "answers": 9,
+      "sequences": 9,
+      "snapshots": 9,
+      "lengths": {
+        "116": 32
+      },
+      "readable": 30,
+      "first": 24,
+      "correct_name": 14,
+      "bus": {
+        "winners": {
+          "41749": 22,
+          "8459": 10
+        },
+        "reached": 24,
+        "low": -5.680264949798584,
+        "high": 1.165318489074707
+      }
+    },
+    "new": {
+      "n": 68,
+      "grades": {
+        "S": 44,
+        "C": 22,
+        "M": 2
+      },
+      "answers": 9,
+      "sequences": 9,
+      "snapshots": 9,
+      "lengths": {
+        "116": 68
+      },
+      "readable": 66,
+      "first": 60,
+      "correct_name": 47,
+      "bus": {
+        "winners": {
+          "41749": 21,
+          "8459": 47
+        },
+        "reached": 60,
+        "low": -5.680264949798584,
+        "high": 1.2553443908691406
+      }
+    },
+    "edges": {
+      "condition": {
+        "pairs": 16,
+        "pass_1": 11,
+        "text_changed": 7,
+        "name_same": 13,
+        "bus": 2,
+        "name_defer": 2,
+        "pass_0": 5,
+        "name_changed": 1
+      },
+      "assignment": {
+        "pairs": 16,
+        "pass_1": 3,
+        "text_changed": 15,
+        "name_same": 5,
+        "bus": 10,
+        "pass_0": 9,
+        "name_changed": 9,
+        "pass_2": 4,
+        "name_defer": 2
+      },
+      "listing": {
+        "pairs": 16,
+        "pass_2": 1,
+        "text_changed": 12,
+        "name_same": 6,
+        "bus": 10,
+        "pass_0": 6,
+        "name_defer": 2,
+        "name_changed": 8,
+        "pass_1": 9
+      },
+      "passages": {
+        "pairs": 16,
+        "pass_2": 3,
+        "text_changed": 10,
+        "name_same": 11,
+        "bus": 4,
+        "pass_0": 8,
+        "name_changed": 3,
+        "name_defer": 2,
+        "pass_1": 5
+      },
+      "schedule": {
+        "pairs": 16,
+        "pass_2": 4,
+        "text_changed": 9,
+        "name_same": 9,
+        "bus": 6,
+        "pass_0": 9,
+        "name_defer": 2,
+        "pass_1": 3,
+        "name_changed": 5
+      }
+    }
+  },
+  "history": {
+    "language": 32,
+    "parity": 0
+  },
+  "projection": {
+    "fused_diff": 4771020,
+    "separate_diff": 0,
+    "scores": 14745600,
+    "winner_changes": 0,
+    "reversals": 0,
+    "max_error": 0.27582360115845717
+  },
+  "median_ns": 493957000,
+  "selections": 1972
+}

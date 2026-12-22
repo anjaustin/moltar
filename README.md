@@ -8,6 +8,12 @@ On the tested Moto (`devonn`, Android 14, UID 2000), the designated passage rank
 
 Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto). [Historical experiments](archive/README.md) are outside the build and test paths.
 
+## Can I rely on the answer?
+
+**Moltar can quote the right rule and still give the wrong answer.** Given a tour schedule with Welsh on even dates and English on odd dates, it [repeated both assignments and chose Welsh for 15 June](research/cog-to-cogs/bedrock/observed/questions.jsonl#L43). Its internal scores sometimes [distinguish cases that get the same reply](research/cog-to-cogs/FINDINGS.md#two-examples), but they can also favor the wrong choice. For decisions that depend on a calculation, comparison or qualification, check the source and the conclusion.
+
+[Cog to Cogs](COG_TO_COGS.md) explores how to improve reliability on the same phone with the same 350M model. The idea is to let the model handle language and give specialized components work we can check independently. A count solver answered all 100 questions in one controlled test correctly. On a broader test it answered 12 correctly and declined 88. The experimental solvers and answer checks remain separate from ordinary chat. See the [measurements](PERFORMANCE.md#cog-to-cogs) and [18-study research log](research/cog-to-cogs/README.md#research-log).
+
 ## Quick start
 
 From the repository root, run model-free tests with Bash, Make, a C compiler and Python 3:
@@ -66,7 +72,11 @@ research/memory/moltar-server "$G" --session data/other.bin --no-rag --temp 0.4
 
 `--prompt` sends one literal message and exits. Without `--session FILE`, the executables keep conversation history only for the running process. The default host paths assume the repository root as the current directory. Both frontends share `data/rag_index`. For a separate installation set `MOLTAR_RAG_BASE` to the directory containing `moltar_rag_native` and the ColBERT GGUF. `--rag-index DIR` overrides just the index location.
 
-The web chat shows the reply as it arrives. In the [Motorola streaming test](PERFORMANCE.md#streaming-http), the first text arrived 970 ms earlier on average with the default response budget. API clients can keep using `POST /api/chat` for one JSON response or send the same body to [`POST /api/chat/stream`](ARCHITECTURE.md#streaming-replies) for incremental text. Wait for `done` before treating the answer as complete. Both chat endpoints and status support [HTTP connection reuse](ARCHITECTURE.md#connection-reuse).
+For a memory-only conversation, use `--no-rag` if the index contains unrelated documents. In the [cabin test](research/cog-to-cogs/NATURAL_RESULTS.md#when-unrelated-documents-compete-with-memory), Moltar recalled every source but answered three questions with an unrelated name from the index.
+
+The agent and server let the model finish naturally. Remove `-n` from older commands. The prompt and reply share `-c` (3,072 positions by default). If the model needs another position after the window fills or the reply exceeds 65,535 bytes, the turn [fails without being stored](ARCHITECTURE.md#a-turn).
+
+The web chat shows the reply as it arrives. In an [earlier Motorola streaming test](PERFORMANCE.md#streaming-http), the first text arrived 970 ms earlier on average with the then-default response budget. API clients can keep using `POST /api/chat` for one JSON response or send the same body to [`POST /api/chat/stream`](ARCHITECTURE.md#streaming-replies) for incremental text. Wait for `done` before treating the answer as complete. Both chat endpoints and status support [HTTP connection reuse](ARCHITECTURE.md#connection-reuse).
 
 The web page uses [single-use tickets](ARCHITECTURE.md#duplicate-submissions) so a browser retry cannot store the same submission twice. API clients can opt in on either chat route. If a reply is interrupted, check the turn count before sending again.
 

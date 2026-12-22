@@ -51,7 +51,16 @@ $(OUT)/test_interrupted: test_chat.c moltar-server.c $(HTTP_HEADERS) chat.c chat
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DTEST_INTERRUPTED_SERVER $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
 
-check-model: agent server $(OUT)/test_chat $(OUT)/test_interrupted
+$(OUT)/test_interrupted_agent: test_chat.c moltar-agent.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -DTEST_INTERRUPTED_AGENT $(LLAMA_INC) $(LDFLAGS) -pthread \
+		-o "$@" test_chat.c $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
+
+# Opt-in first-turn measurements. Historical builds use the original chat sources.
+$(OUT)/cog-natural: ../cog-to-cogs/natural.c moltar-server.c chat.c chat.h $(HTTP_HEADERS) $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LLAMA_INC) $(LDFLAGS) -pthread \
+		-o "$@" $< $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm
+
+check-model: agent server $(OUT)/test_chat $(OUT)/test_interrupted $(OUT)/test_interrupted_agent
 	python3 test_chat.py --bin "$(abspath $(OUT))" --model "$(MODEL)"
 
 test: $(TESTS)
@@ -63,4 +72,5 @@ test: $(TESTS)
 
 clean:
 	rm -f $(foreach program,$(TESTS),"$(program)") "$(OUT)/test_chat" \
-		"$(OUT)/test_interrupted" "$(OUT)/moltar-agent" "$(OUT)/moltar-server"
+		"$(OUT)/test_interrupted" "$(OUT)/test_interrupted_agent" "$(OUT)/moltar-agent" "$(OUT)/moltar-server" \
+		"$(OUT)/cog-natural"

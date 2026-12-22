@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Let the model [finish naturally](ARCHITECTURE.md#a-turn) in the Moltar agent and server. Remove `-n` from launch commands. Context exhaustion (422) and reply storage overflow (507) fail the turn without storing a partial answer. Streaming clients should discard provisional text on a terminal error.
+- Document [Cog to Cogs](COG_TO_COGS.md): where the frozen 350M model misapplies facts, what a count solver contributed and why agreement between answers cannot establish correctness. Record [answer quality and delivery costs](PERFORMANCE.md#cog-to-cogs). Experimental answer correction remains outside ordinary chat.
 - Warn about uncertain submissions if a retry meets a busy server. Reject partial HTTP responses, duplicate JSON keys and inconsistent terminal records in the web chat. Add an optional [concurrent session test](README.md#real-model-tests).
 - Keep incomplete UTF-8 characters out of interactive terminal output when generation stops in the middle of a character.
 - Skip more ambiguous group totals and allow a correction to use the prompt space taken by a previous answer to the same question. Saved conversations keep the original exchanges.

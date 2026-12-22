@@ -5,7 +5,6 @@
 #include "recall.h"
 #include "rag_client.h"
 
-#define MAX_RESPONSE 512
 #define MAX_CONTEXT 131072
 #define DEFAULT_TEMPERATURE 0.0f
 
@@ -17,7 +16,7 @@ typedef struct {
     const struct llama_vocab *vocab;
     session_t *memory;
     rag_config_t *rag;
-    int limit, predict, no_think;
+    int context, limit, no_think; /* Sequence capacity and prompt capacity. */
     llama_token *tokens;
 } chat_t;
 

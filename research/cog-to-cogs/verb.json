@@ -1,0 +1,26 @@
+[
+  {
+    "subject": "Garland",
+    "unit": "flags",
+    "left": 4,
+    "labels": ["blue", "gold"],
+    "other": "There are {} hooks on the wall.",
+    "values": [15, 26, 39, 47]
+  },
+  {
+    "subject": "Harness",
+    "unit": "straps",
+    "left": 7,
+    "labels": ["leather", "canvas"],
+    "other": "A bag holds {} buckles.",
+    "values": [19, 27, 35, 46]
+  },
+  {
+    "subject": "Gallery",
+    "unit": "drawings",
+    "left": 8,
+    "labels": ["ink", "chalk"],
+    "other": "The register lists {} frames.",
+    "values": [21, 29, 33, 41]
+  }
+]
