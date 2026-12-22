@@ -200,7 +200,7 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         out->passage_ids[out->passages++] = hits.ids[i];
     }
     if (hits.count && !out->passages) return 413;
-    int end_passages = tail.length;
+    int end_passages = tail.length, repeated = 0;
     int ids[MAX_HISTORY], offsets[MAX_HISTORY], lengths[MAX_HISTORY], matched = 0;
     int n = c->memory ? recall_rank(c->memory, input, ids, &matched) : 0;
     if (n < 0) return 500;
@@ -221,23 +221,27 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         out->history[j] = ids[i];
         offsets[j] = start;
         lengths[j] = tail.length - start;
+        if (!strcmp(t->user, input)) repeated += lengths[j];
     }
-    /* Derive a total only from whole passages in the actual prompt.
-     * The note gets leftover space, never the question or response budget. */
-    char note[64];
-    int start_note = tail.length;
-    if (out->passages && out->passages == hits.count &&
-        group_count(input, docs, out->passages, note)) {
-        rc = append(&tail, note, 0, 0);
+    /* Only a complete set of ranked passages can support a total. Check
+     * the fit separately: the old answer to this exact question will be
+     * omitted if the note fits, so it must not crowd out its correction. */
+    count_note note;
+    llama_token scratch[sizeof(note.equation)];
+    token_buf total = {c->vocab, scratch, 0, sizeof(note.equation)};
+    if (out->passages && out->passages == hits.count && !truncated_duplicates(&hits) &&
+        group_count(input, docs, out->passages, &note)) {
+        int room = tail.capacity - tail.length + repeated;
+        if (room < total.capacity) total.capacity = room;
+        /* A longer equation must never cost us a total that already fit. */
+        if (!note.equation[0] || (rc = append(&total, note.equation, 0, 0)) == 413)
+            rc = append(&total, note.total, 0, 0);
         if (rc == 500) return rc;
     }
-    int note_len = tail.length - start_note;
     int kept = 0;
     for (int i = 0; i < out->history_count; ++i) {
-        /* An answer to this exact question can repeat an old arithmetic
-         * error. Preserve the saved turn but don't use it as evidence. */
         int id = out->history[i];
-        if (note_len && !strcmp(c->memory->turns[id].user, input)) continue;
+        if (total.length && !strcmp(c->memory->turns[id].user, input)) continue;
         out->history[kept++] = id;
         emit(&head, &tail, offsets[i], lengths[i]);
     }
@@ -257,7 +261,7 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     }
     emit(&head, &tail, 0, prefix);
     emit(&head, &tail, required, end_passages - required);
-    emit(&head, &tail, start_note, note_len);
+    emit(&head, &total, 0, total.length);
     emit(&head, &tail, prefix, required - prefix);
     out->prompt_tokens = head.length;
     return 0;

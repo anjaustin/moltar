@@ -5,6 +5,13 @@
 #include <string.h>
 #include <strings.h>
 
+static inline const char *count_find(const char *text, const char *term) {
+    size_t n = strlen(term);
+    for (; *text; ++text)
+        if (!strncasecmp(text, term, n)) return text;
+    return NULL;
+}
+
 /* A small, literal grammar for a common retrieval error: the generator
  * copies the larger group's size when asked for the size of the whole.
  * Never add unrelated numbers, separate passages or inferred units. */
@@ -48,27 +55,95 @@ static inline const char *group_rating(const char *p) {
     return n ? p + n : NULL;
 }
 
+typedef struct {
+    int size;
+    char label[32];
+    const char *rating;
+    size_t rating_len;
+} count_group;
+
+/* These modifiers do not establish two disjoint, present groups. */
+static inline int count_modifier(const char *text, size_t len) {
+    static const char *const excluded[] = {
+        "of", "or", "and", "not", "no", "missing", "optional", "possible",
+        "proposed", "planned", "shared", "overlapping", "same", "duplicate",
+        "including", "excluding"
+    };
+    for (size_t i = 0; i < sizeof(excluded)/sizeof(*excluded); ++i)
+        if (strlen(excluded[i]) == len && !strncasecmp(text, excluded[i], len)) return 0;
+    return 1;
+}
+
 /* One or two descriptive words followed by the requested noun. */
-static inline int read_group(const char **at, const char *noun, char label[32]) {
+static inline int read_group(const char **at, const char *noun, count_group *group) {
     const char *p = *at;
-    int size = group_size(&p);
-    if (!size) return 0;
-    size_t len = strlen(noun) - (size == 1);
+    group->size = group_size(&p);
+    if (!group->size) return 0;
+    size_t len = strlen(noun) - (group->size == 1);
     const char *letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     for (int i = 0; i < 2; ++i) {
-        if (!*p || !strchr(letters, *p) || !strncasecmp(p, "of ", 3) ||
-            !strncasecmp(p, "or ", 3) || !strncasecmp(p, "and ", 4)) return 0;
+        if (!*p || !strchr(letters, *p)) return 0;
         size_t word = strspn(p, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-");
-        if (word >= 32) return 0;
+        if (word >= sizeof(group->label) || !count_modifier(p, word)) return 0;
         if (!i) {
-            memcpy(label, p, word);
-            label[word] = 0;
+            memcpy(group->label, p, word);
+            group->label[word] = 0;
         }
         p += word;
         if (*p++ != ' ') return 0;
         if (strncasecmp(p, noun, len)) continue;
-        *at = group_rating(p + len);
-        return *at ? size : 0;
+        group->rating = p + len;
+        *at = group_rating(group->rating);
+        if (!*at) return 0;
+        group->rating_len = (size_t)(*at - group->rating);
+        return 1;
+    }
+    return 0;
+}
+
+/* Ratings can be omitted, but two explicit ratings must agree. */
+static inline const char *match_group(const char *p, const count_group *group) {
+    char text[48];
+    int n = snprintf(text, sizeof(text), "%dx %s", group->size, group->label);
+    if (n < 0 || n >= (int)sizeof(text) || strncmp(p, text, (size_t)n)) return NULL;
+    p += n;
+    const char *end = group_rating(p);
+    if (end && end != p && group->rating_len &&
+        ((size_t)(end-p) != group->rating_len || strncmp(p, group->rating, group->rating_len)))
+        return NULL;
+    return end;
+}
+
+/* Other text may mention the component in passing. An explicit competing
+ * count or another list of multiplicities makes the total ambiguous. */
+static inline int other_count(const char *text, const char *noun,
+                              const count_group *first, const count_group *second) {
+    size_t n = strlen(noun);
+    for (const char *p = text; *p; ++p) {
+        if (p != text && !strchr(" \t\n:(", p[-1])) continue;
+        const char *end = p;
+        int size = group_size(&end);
+        if (!size) continue;
+        if (*p >= '0' && *p <= '9' && end[-2] == 'x') return 1;
+        size_t len = n - (size == 1);
+        const char *label = end;
+        for (int i = 0; i <= 2; ++i) {
+            if (!strncasecmp(end, noun, len) &&
+                (!end[len] || strchr(" ,.;:!?\n\t", end[len]))) {
+                /* A third passage can refer to a known subgroup, e.g.
+                 * "the two fast cores". Never add that count again. */
+                if (!i || !first) return 1;
+                size_t word = strcspn(label, " ");
+                if ((first->size != size || strlen(first->label) != word ||
+                     strncasecmp(first->label, label, word)) &&
+                    (second->size != size || strlen(second->label) != word ||
+                     strncasecmp(second->label, label, word))) return 1;
+                break;
+            }
+            end += strcspn(end, " \t\r\n.,;:!?");
+            if (*end != ' ') break;
+            ++end;
+        }
     }
     return 0;
 }
@@ -78,22 +153,33 @@ static inline int read_group(const char **at, const char *noun, char label[32]) 
  * Neither a shared noun nor an association by rank is sufficient. */
 static inline int corroborated(const char *const *docs, int count, int source,
                                const char *name, size_t length, const char *noun,
-                               int a, const char *first, int b, const char *second) {
-    char left[64], right[64];
-    snprintf(left, sizeof(left), "It combines %dx %s", a, first);
-    snprintf(right, sizeof(right), " with %dx %s", b, second);
+                               const char *type, const count_group *first, const count_group *second) {
+    size_t type_len = strcspn(type, " ");
     int found = 0;
     for (int i = 0; i < count; ++i) {
         if (i == source) continue;
         const char *doc = docs[i];
         if (!strncasecmp(doc, "the ", 4)) doc += 4;
-        if (strncasecmp(doc, name, length) || strncmp(doc+length, " is ", 4)) continue;
-        const char *p = strstr(doc+length, ". ");
-        if (!p || strncmp(p+2, left, strlen(left))) return 0;
-        p = group_rating(p+2+strlen(left));
-        if (!p || strncmp(p, right, strlen(right))) return 0;
-        p = group_rating(p + strlen(right));
-        if (!p || strstr(p, noun) || strstr(p, " combines ")) return 0;
+        if (strncasecmp(doc, name, length) || strncmp(doc+length, " is ", 4)) {
+            if (other_count(doc, noun, first, second)) return 0;
+            continue;
+        }
+        const char *desc = doc + length + 4;
+        if (strncmp(desc, "a ", 2) && strncmp(desc, "an ", 3)) return 0;
+        const char *p = strstr(desc, ". ");
+        if (!p || strncmp(p, ". It combines ", 14) || count_find(desc, " not ")) return 0;
+        const char *word = desc;
+        while (word < p) {
+            size_t len = strcspn(word, " .");
+            if (len == type_len && !strncasecmp(word, type, len)) break;
+            word += len + 1;
+        }
+        if (word >= p) return 0;
+        p = match_group(p+14, first);
+        if (!p || strncmp(p, " with ", 6)) return 0;
+        p = match_group(p+6, second);
+        if (!p || count_find(p, noun) || count_find(p, " combines ") ||
+            count_find(p, "total:") || other_count(p, noun, NULL, NULL)) return 0;
         /* Allow a trailing description of the arrangement. Another
          * quantity, alternative or list item invalidates the match. */
         if (!strncmp(p, " in ", 4)) {
@@ -110,10 +196,15 @@ static inline int corroborated(const char *const *docs, int count, int source,
     return found == 1;
 }
 
+typedef struct {
+    char total[64];
+    char equation[64];  /* Optional longer rendering of the same total. */
+} count_note;
+
 /* Only unqualified plural counts. "How many blue pins ...?" must never
  * receive a total for all pins. Don't combine competing descriptions. */
 static inline int group_count(const char *question, const char *const *docs, int count,
-                              char note[64]) {
+                              count_note *note) {
     if (strncasecmp(question, "how many ", 9)) return 0;
     char noun[32], subject[96];
     char mark, extra;
@@ -127,7 +218,7 @@ static inline int group_count(const char *question, const char *const *docs, int
     const char *name = !strncmp(subject, "the ", 4) ? subject+4 : subject;
     if (!*name || *name == ' ') return 0;
     size_t length = strlen(name);
-    int total = 0;
+    int total = 0, left = 0;
     for (int i = 0; i < count; ++i) {
         const char *doc = docs[i];
         for (const char *s = doc; *s; ++s) {
@@ -135,47 +226,62 @@ static inline int group_count(const char *question, const char *const *docs, int
             const char *p = s + length;
             const char *prefix = s;
             int direct = !strncmp(p, " combines ", 10);
+            const char *type = NULL;
             if (direct) {
                 if (s != doc+(name-subject) || strncasecmp(doc, subject, strlen(subject))) return 0;
                 for (int j = 0; j < count; ++j)
-                    if (j != i && strstr(docs[j], name)) return 0;
+                    if (j != i && (count_find(docs[j], name) ||
+                                   other_count(docs[j], noun, NULL, NULL))) return 0;
                 p += 10;
             } else {
-                if (!strncasecmp(p, " has ", 5)) return 0;
+                if (*p == ':' || !strncasecmp(p, " has ", 5)) return 0;
                 /* A named component of a larger product: "... has a
                  * <name> <type> with ...". Require the enclosing claim. */
                 if (*p != ' ' || !strncmp(p, " is ", 4)) continue;
-                const char *type = p+1;
+                type = p+1;
                 p = type + strspn(type, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
                 if (p == type || strncmp(p, " with ", 6)) return 0;
                 const char *start = s;
                 while (start > doc && !strchr(".!?\n", start[-1])) --start;
                 const char *has = strstr(start, " has a ");
-                if (!has || has+7 > s || strstr(doc, " not ")) return 0;
+                if (!has || has+7 > s || count_find(doc, " not ")) return 0;
+                /* Require a simple affirmative subject or a relative clause.
+                 * Do not mine a reported, negated or hypothetical sentence. */
+                start += strspn(start, " \t\r\n");
+                if (has <= start || (strncasecmp(start, "the ", 4) &&
+                    (has-start < 7 || strncmp(has-7, ", which", 7)))) return 0;
+                if (count_find(doc, " that ") || count_find(doc, " if ")) return 0;
                 /* At most one additional word (e.g. the manufacturer). */
                 prefix = has + 7;
                 if (prefix != s && prefix + strcspn(prefix, " ") != s-1) return 0;
                 p += 6;
             }
-            char first[32], second[32];
-            int a = read_group(&p, noun, first);
-            if (!a || total) return 0;
+            count_group first, second;
+            if (total || !read_group(&p, noun, &first)) return 0;
             const char *join = direct ? " with " : " and ";
             if (strncmp(p, join, strlen(join))) return 0;
             p += strlen(join);
-            int b = read_group(&p, noun, second);
-            if (!b || !strcasecmp(first, second)) return 0;
+            if (!read_group(&p, noun, &second) || !strcasecmp(first.label, second.label)) return 0;
             if (*p && (*p != '.' || (p[1] && !strchr(" \t\r\n", p[1])))) return 0;
             if (direct) {
                 if (*p && p[1]) return 0;
-            } else if (strstr(p, noun) ||
-                       !corroborated(docs, count, i, prefix, s-prefix+length, noun, a, first, b, second))
+            } else if (count_find(p, noun) || other_count(p, noun, NULL, NULL) ||
+                       !corroborated(docs, count, i, prefix, s-prefix+length, noun, type, &first, &second))
                 return 0;
-            total = a + b;
+            total = first.size + second.size;
+            /* When the whole claim is in one of several passages, show
+             * which two operands belong to it. Other numbers may be nearby. */
+            if (direct && count > 1) left = first.size;
         }
     }
     if (!total) return 0;
-    snprintf(note, 64, "Total: %d %s.\n", total, noun);
+    snprintf(note->total, sizeof(note->total), "Total: %d %s.\n", total, noun);
+    note->equation[0] = 0;
+    if (left) {
+        int used = snprintf(note->equation, sizeof(note->equation),
+                            "Total: %d + %d = %d %s.\n", left, total-left, total, noun);
+        if (used < 0 || (size_t)used >= sizeof(note->equation)) note->equation[0] = 0;
+    }
     return 1;
 }
 #endif

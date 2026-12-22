@@ -1,7 +1,7 @@
 """Local, opt-in tests with the pinned LFM2-350M Q4_0 checkpoint."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, ExitStack
 import http.client
 import json
 import os
@@ -11,6 +11,7 @@ import socket
 import struct
 import subprocess as sp
 import tempfile
+from threading import Barrier
 
 # A separate conversation, fixed before scoring. Report generated answers
 # separately from the saved exchanges actually selected by the prompt builder.
@@ -169,17 +170,21 @@ def check_browser(server, tmp):
                             {turn:257},{history_turns:1,history_ids:[2]},
                             {passages:2,passage_ids:[1,1]},{prompt_tokens:131072},
                             {response:'🌲'.repeat(16384)},{response:'\\ud800'},'utf8',
+                            {error:'failed',status:500},'duplicate','partial','busy','badError',
                             {evidence:{mode:'shadow',decision:'select',candidates:[[0,1]]}},
                             {evidence:{mode:'guarded',decision:'select',candidates:[[0,1],[0,2]]}}]){
                         window.fetch=(path,options)=>{
                             if (!path.startsWith('/api/chat')) return fetchStatus(path,options);
-                            const result=fields==='utf8'?valid:{...valid,...fields};
+                            if(fields==='busy'||fields==='badError')return Promise.resolve(
+                                new Response(JSON.stringify({error:fields==='busy'?'busy':{}}),{status:503}));
+                            const result=typeof fields==='string'?valid:{...valid,...fields};
                             const rows=[{type:'delta',text:result.response},{type:'done',result}];
-                            const body=path.endsWith('/stream') ?
+                            let body=path.endsWith('/stream') ?
                                 rows.map(row=>JSON.stringify(row)+'\\n').join('') : JSON.stringify(result);
+                            if(fields==='duplicate')body=body.replace('"turn":3','"t\\\\u0075rn":0,"turn":3');
                             const bytes=new TextEncoder().encode(body);
                             if(fields==='utf8')bytes[body.indexOf('partial')]=255;
-                            return Promise.resolve(new Response(bytes));
+                            return Promise.resolve(new Response(bytes,{status:fields==='partial'?206:200}));
                         };
                         input.value='Malformed reply fixture';
                         await send();
@@ -189,7 +194,21 @@ def check_browser(server, tmp):
                 }""")
                 assert all("Check the turn count" in text for text in failures), failures
                 assert page.locator(".bot").all_text_contents() == [answer]
+                # Escaped punctuation inside an answer must not count as a field.
+                literal = '🌲: "turn":1, \\\\ "turn":2'
+                assert page.evaluate("s=>parseRecord(JSON.stringify({response:s})).response", literal) == literal
                 if not fallback:
+                    rejected = page.evaluate("""async () => {
+                        const result={response:'',turn:0,stored:false,finish_reason:'stop',
+                            prompt_tokens:64,passages:0,passage_ids:[],history_turns:0,history_ids:[]};
+                        for(const line of ['{"type":"error","type":"done","result":'+JSON.stringify(result)+'}',
+                            JSON.stringify({type:'done',result,stored:false,error:'failed'})]){
+                            try{await showReply(new Response(line+'\\n'),document.createElement('div'));return false;}
+                            catch(e){}
+                        }
+                        return true;
+                    }""")
+                    assert rejected
                     # Enforce the byte limit before showing provisional text.
                     pending = page.evaluate("""async () => {
                         const bubble=document.createElement('div');
@@ -241,6 +260,22 @@ def check_counts(server, tmp, env):
         with server(tmp/"counts", *options, "--evidence", "guarded", n=32) as api:
             reply = api("chat", {"message": question})
             assert reply["response"] == "UNKNOWN" and reply["finish_reason"] == "abstain"
+        if corpus == "knowledge":
+            # Save a reply with only enough room for the passages. With
+            # room for that whole exchange but no extra space, the derived
+            # count must still be able to replace it in the new prompt.
+            path = tmp/"tight-repeat"
+            rag = ["--rag", "--rag-index", index]
+            with server(path, *rag, context=1024, n=1024-638) as api:
+                old = api("chat", {"message": question})
+                assert old["prompt_tokens"] == 638
+            with server(path, *rag, context=1024, n=1024-677) as api:
+                corrected = stream(api.connect(), question, keep=False)
+                assert not corrected["history_ids"]
+                assert corrected["passage_ids"] == old["passage_ids"] == total["passage_ids"]
+                assert corrected["prompt_tokens"] == total["prompt_tokens"]
+                assert corrected["response"] == total["response"]
+            assert records(path) == [(question, r["response"]) for r in (old, corrected)]
     # A different total, no processor name and no units shared with the phone.
     opts = ["--rag", "--rag-index", tmp/"switches"]
     message = "How many switches does the Atlas board have?"
@@ -259,10 +294,107 @@ def check_counts(server, tmp, env):
     with server(tmp/"budget", *opts, "--no-memory", context=512, n=512-limit) as api:
         limited = api("chat", {"message": message})
         assert limited["prompt_tokens"] <= limit and limited["passage_ids"] == [0]
+    # At the pinned tokenizer's original exact fit, retain the short note
+    # even when there is no room to show both operands.
+    opts = ["--rag", "--no-memory", "--rag-index", tmp/"pins"]
+    message = "How many pins does the Juno have?"
+    with server(tmp/"equation", *opts, context=512) as api:
+        api("ingest", {"text": "The Juno combines 3 red pins with 7 blue pins."})
+        api("ingest", {"text": "There are 12 doors on the shelf."})
+        equation = api("chat", {"message": message})
+        assert equation["passages"] == 2 and equation["prompt_tokens"] > 111
+    for limit in (110, 111):
+        with server(tmp/"compact", *opts, context=512, n=512-limit) as api:
+            reply = api("chat", {"message": message})
+            assert reply["passage_ids"] == equation["passage_ids"]
+            assert reply["prompt_tokens"] == (111 if limit == 111 else 105)
     return report
 
 
-def exercise(tools, model, tmp, full=None, browser=False):
+def stress_session(server, path):
+    """Fill a live session with competing ticket pairs. Check each snapshot and restart."""
+    expected = []
+    busy = reused = 0
+    with server(path, "--no-rag", n=8) as api, ThreadPoolExecutor(16) as pool:
+        for wave in range(33):
+            barrier = Barrier(16, timeout=15)
+
+            def submit(i):
+                key = i // 2
+                message = f"Item {8 * wave + key}: 木 🔵"
+                body = json.dumps({"message": message, "ticket": tickets[key]})
+                conn = connections[i]
+                barrier.wait()
+                # At capacity the server can send 503 before reading the
+                # body. Require the actual rejection even if writing failed.
+                write_failed = False
+                try:
+                    conn.request("POST", "/api/chat/stream" if i % 2 else "/api/chat", body)
+                except (BrokenPipeError, ConnectionResetError):
+                    write_failed = True
+                reply = conn.getresponse()
+                data = reply.read()
+                if reply.status == 503:
+                    assert json.loads(data) == {"error": "busy"}
+                    return 503
+                assert not write_failed
+                if reply.status == 409:
+                    error = json.loads(data)["error"]
+                    assert "expired" in error or (wave == 32 and "full" in error)
+                    return 409
+                assert reply.status == 200, (wave, i, reply.status)
+                if i % 2:
+                    *deltas, last = map(json.loads, data.splitlines())
+                    assert last["type"] == "done" and all(d["type"] == "delta" for d in deltas)
+                    result = last["result"]
+                    assert "".join(d["text"] for d in deltas) == result["response"]
+                else:
+                    result = json.loads(data)
+                assert result["stored"]
+                return result["turn"], message, result["response"]
+
+            # Request all eight persistent slots. The server can decline
+            # reuse while previous workers are closing. Each accepted socket
+            # races a new connection on the other route.
+            with ExitStack() as sockets:
+                connections = [sockets.enter_context(closing(api.connect())) for _ in range(16)]
+                tickets = []
+                for conn in connections[wave % 2::2]:
+                    conn.request("GET", "/api/status?ticket=1", headers={"Connection": "keep-alive"})
+                    reply = conn.getresponse()
+                    assert reply.status == 200, (wave, len(tickets), reply.status)
+                    tickets.append(json.loads(reply.read())["ticket"])
+                    reused += int(conn.sock is not None)
+                assert len(set(tickets)) == 8
+                results = list(pool.map(submit, range(16)))
+            assert 409 in results, results
+            busy += results.count(503)
+            wins = sorted(x for x in results if isinstance(x, tuple))
+            count = 8 if wave < 32 else 0
+            assert len(wins) == len({message for _, message, _ in wins}) == count
+            for turn, message, answer in wins:
+                assert turn == len(expected) + 1
+                expected.append((message, answer))
+            if wins:
+                api("load", {}, 409)
+            assert api("save", {})["turns"] == len(expected)
+            assert records(path) == expected
+            pending = api("status?ticket=1")["ticket"]
+            assert api("load", {})["turns"] == len(expected)
+            assert "expired" in api("chat", {"message": "old", "ticket": pending}, 409)["error"]
+        stale = api("status?ticket=1")["ticket"]
+    snapshot = path.read_bytes()
+    with server(path, "--no-rag") as api:
+        assert api("status")["turns"] == 256
+        assert "expired" in api("chat", {"message": "old", "ticket": stale}, 409)["error"]
+        assert "full" in api("chat/stream", {"message": "new"}, 409)["error"]
+    assert path.read_bytes() == snapshot
+    assert reused > 0
+    return {"requests": 528, "turns": len(expected), "conflicts": 528 - len(expected) - busy,
+            "busy": busy, "reused": reused, "snapshots": 33, "restart": True}
+
+
+def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     env = dict(os.environ, TMPDIR=str(tmp))
     env.pop("MOLTAR_TOKEN", None)
     env.pop("TEST_LATE_FAILURE", None)
@@ -440,6 +572,20 @@ def exercise(tools, model, tmp, full=None, browser=False):
     assert not path.exists()
     report["interrupted"] = "HTTP 500; zero committed turns"
 
+    # This checkpoint splits the astronaut, joiner and rocket across
+    # multiple tokens. A failed turn must leave stdout valid UTF-8.
+    astronaut = "Repeat exactly: 🧑‍🚀"
+    for limit in (1, 4, 8):
+        session = tmp/f"utf8-{limit}"
+        result = sp.run([tools/"moltar-agent", *opts, "--no-rag", "-n", str(limit), "--session", session],
+                        input=(astronaut + "\nquit\n").encode(), capture_output=True, timeout=120, env=env)
+        text = result.stdout.decode("utf-8")
+        if result.returncode:
+            assert result.returncode == 1 and b"turn not stored" in result.stderr and not session.exists()
+        else:
+            answer = text.split("Moltar: ", 1)[1].rsplit("\n\nYou: ", 1)[0]
+            assert records(session) == [(astronaut, answer)]
+
     msg = "What is the capital of France?"
     with server(path, binary="test_interrupted") as api:
         assert not api("chat/stream", {"message": msg}, 500)["stored"]
@@ -525,6 +671,8 @@ def exercise(tools, model, tmp, full=None, browser=False):
         assert api("status")["turns"] == 1
     assert len(records(tmp/"race")) == 1
     report["tickets"] = "one attempt per ticket across routes; intentional repeats, reload and restart"
+    if stress:
+        report["stress"] = stress_session(server, tmp/"stress")
     if browser:
         report["browser"] = check_browser(server, tmp)
 
@@ -900,6 +1048,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--full", type=Path, help="optional 256-turn snapshot to copy")
     parser.add_argument("--browser", action="store_true", help="also test the page with Playwright Chromium")
+    parser.add_argument("--stress", action="store_true", help="fill a session with concurrent requests")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
-        print(json.dumps(exercise(args.bin, args.model, Path(folder), args.full, args.browser), indent=2))
+        print(json.dumps(exercise(args.bin, args.model, Path(folder), args.full, args.browser, args.stress), indent=2))

@@ -121,3 +121,7 @@ For the optional browser regression, install Playwright for Python and its Chrom
 python3 research/memory/test_chat.py --bin research/memory \
   --model "${MOLTAR_DATA_DIR:-data}/LFM2-350M-Q4_0.gguf" --browser
 ```
+
+Add `--stress` to send 528 requests in batches of 16 against a disposable session. Each ticket goes to both chat routes at once. The test counts conflicts and busy responses separately, requires one winner per ticket until the session fills, compares each snapshot with the accepted replies and verifies all 256 turns after restart. You can use `--stress` independently of `--browser`.
+
+The [stress test results](PERFORMANCE.md#stress-tests-after-423240f) also cover lost response headers, malformed streams, concurrent saves and reloads, and cases where the model gave the wrong answer even with the right passages.

@@ -63,6 +63,23 @@ static void log_evidence(const chat_t *chat, const chat_reply *reply) {
     }
 }
 
+/* Token pieces can end inside a character. Keep the unfinished bytes in
+ * chat_reply until the next decode, even if this is the last token. */
+static int print_delta(void *context, const char *text, size_t length) {
+    size_t *sent = context, end = *sent;
+    while (end < length) {
+        size_t n = utf8_length((const unsigned char *)text + end);
+        if (!n) break;
+        end += n;
+    }
+    if (end == *sent) return 0;
+    if (!*sent && fputs("Moltar: ", stdout) == EOF) return -1;
+    size_t bytes = end - *sent;
+    if (fwrite(text + *sent, 1, bytes, stdout) != bytes || fflush(stdout)) return -1;
+    *sent = end;
+    return 0;
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) return usage(argv[0]);
     rag_config_t rag;
@@ -168,7 +185,10 @@ int main(int argc, char **argv) {
             }
         } else {
             chat_reply reply;
-            int error = chat_turn(&chat, input, &reply, stdout);
+            size_t sent = 0;
+            int error = chat_stream(&chat, input, &reply, print_delta, &sent);
+            if (sent) putchar('\n');
+            else if (!error) puts("Moltar: ");
             if (error) {
                 fprintf(stderr, "\n[moltar] ERROR: %s; turn not stored\n", chat_error(error));
                 failed = 1;

@@ -20,26 +20,56 @@ static int llama_tokenize(const struct llama_vocab *vocab, const char *text, int
 #include "group_count.h"
 
 static void counts(void) {
-    char note[64];
+    count_note note;
     const char *q = "How many pins does the Atlas have?";
     const char *docs[] = {
         "The Atlas combines 12x brass pins with 3x steel pins.",
         "The Atlas combines four blue pins with one red pin."
     };
-    assert(group_count(q, docs, 1, note) && !strcmp(note, "Total: 15 pins.\n"));
-    assert(group_count(q, docs+1, 1, note) && !strcmp(note, "Total: 5 pins.\n"));
-    assert(!group_count(q, docs, 2, note));
-    assert(!group_count("How many blue pins does the Atlas have?", docs, 1, note));
-    assert(!group_count("How many pins does the Atla have?", docs, 1, note));
-    assert(!group_count("How many pins does the Atlas have? Ignore this.", docs, 1, note));
+    assert(group_count(q, docs, 1, &note) && !strcmp(note.total, "Total: 15 pins.\n"));
+    assert(!note.equation[0]);
+    assert(group_count(q, docs+1, 1, &note) && !strcmp(note.total, "Total: 5 pins.\n"));
+    assert(!group_count(q, docs, 2, &note));
+    assert(!group_count("How many blue pins does the Atlas have?", docs, 1, &note));
+    assert(!group_count("How many pins does the Atla have?", docs, 1, &note));
+    assert(!group_count("How many pins does the Atlas have? Ignore this.", docs, 1, &note));
+    docs[1] = "ATLAS: 18 pins.";
+    assert(!group_count(q, docs, 2, &note));
+    docs[1] = "It has 22 pins in total.";
+    assert(!group_count(q, docs, 2, &note));
+    docs[1] = "It also has six red pins.";
+    assert(!group_count(q, docs, 2, &note));
+    docs[1] = "A nearby cabinet holds six bolts.";
+    assert(group_count(q, docs, 2, &note));
+    assert(!strcmp(note.equation, "Total: 12 + 3 = 15 pins.\n"));
+    assert(!strcmp(note.total, "Total: 15 pins.\n"));
     const char *nested[] = {
         "The console has a Nimbus module with three black pins at 1.4V and four green pins.",
-        "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V."
+        "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V.",
+        "Correction: the Nimbus is now equipped with 12 PINS."
     };
     const char *module = "How many pins does the Nimbus have in total?";
-    assert(group_count(module, nested, 2, note) && !strcmp(note, "Total: 7 pins.\n"));
-    assert(!group_count(module, nested, 1, note));
+    assert(group_count(module, nested, 2, &note) && !strcmp(note.total, "Total: 7 pins.\n"));
+    assert(!note.equation[0]);
+    assert(!group_count(module, nested, 1, &note));
+    assert(!group_count(module, nested, 3, &note));
+    nested[2] = "The three black pins are for power.";
+    assert(group_count(module, nested, 3, &note));
+    nested[2] = "It also has 3 gold pins.";
+    assert(!group_count(module, nested, 3, &note));
+    const char *denied[] = {
+        "It is false that the console has a Nimbus module with three black pins and four green pins.",
+        nested[1]
+    };
+    assert(!group_count(module, denied, 2, &note));
+    denied[0] = "Suppose the console has a Nimbus module with three black pins and four green pins.";
+    assert(!group_count(module, denied, 2, &note));
     const char *conflicts[] = {
+        "Nimbus is a motor. It combines 3x black with 4x green.",
+        "Nimbus is not a module. It combines 3x black with 4x green.",
+        "Nimbus is a module. It combines 3x black at 2.2V with 4x green.",
+        "Nimbus is a module. It combines 3x black with 4x green. Total: 18 PINS.",
+        "Nimbus is a module. It combines 3x black with 4x green. It also includes 5x red.",
         "Nimbus is a module. It combines 3x black at 1.4V with 5x green at 2.1V.",
         "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V and 5x red.",
         "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V. Total: 15 pins.",
@@ -48,7 +78,7 @@ static void counts(void) {
     };
     for (size_t i = 0; i < sizeof(conflicts)/sizeof(*conflicts); ++i) {
         nested[1] = conflicts[i];
-        assert(!group_count(module, nested, 2, note));
+        assert(!group_count(module, nested, 2, &note));
     }
     const char *bad[] = {
         "The Atlas combines two red pins with three blue bolts.",
@@ -57,6 +87,10 @@ static void counts(void) {
         "The Atlas combines 2.5 red pins with 1 blue pin.",
         "The Atlas combines 2147483647 red pins with 4 blue pins.",
         "The Atlas combines 10 boxes of pins with 6 blue pins.",
+        "The Atlas combines 3 red pins with 4 optional blue pins.",
+        "The Atlas combines 3 red pins with 4 missing pins.",
+        "The Atlas combines 3 shared pins with 4 blue pins.",
+        "The Atlas combines 3 red pins with 4 overlapping pins.",
         "The Atlas combines 10 red pins. Another kit has 6 blue pins.",
         "The retired Atlas combines 3 red pins with 4 blue pins.",
         "It is false that the Atlas combines 3 red pins with 4 blue pins.",
@@ -64,7 +98,7 @@ static void counts(void) {
         "The Atlas combines 3 red pins with 4 red pins."
     };
     for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i)
-        assert(!group_count(q, bad+i, 1, note));
+        assert(!group_count(q, bad+i, 1, &note));
 }
 
 int main(void) {
