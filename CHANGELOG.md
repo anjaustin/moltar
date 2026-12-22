@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Warn about uncertain submissions if a retry meets a busy server. Reject partial HTTP responses, duplicate JSON keys and inconsistent terminal records in the web chat. Add an optional [concurrent session test](README.md#real-model-tests).
+- Keep incomplete UTF-8 characters out of interactive terminal output when generation stops in the middle of a character.
+- Skip more ambiguous group totals and allow a correction to use the prompt space taken by a previous answer to the same question. Saved conversations keep the original exchanges.
 - Prevent duplicate web turns when the browser repeats a POST before receiving headers. Both chat routes accept [single-use tickets](ARCHITECTURE.md#duplicate-submissions). The page ignores stale status responses and discards malformed replies.
 - Add [two-group totals](ARCHITECTURE.md#counts-in-retrieved-text) to qualifying retrieval prompts and document the phone's CPU layout in the demo corpus. The benchmark corpus is unchanged.
 - Measure parsed first text, complete replies and ticket requests separately in `bench_http.py`.

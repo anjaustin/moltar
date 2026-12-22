@@ -75,6 +75,94 @@ Values are means from POST submission through client parsing. We added runs 2 an
 
 The separate ticket request immediately before each chat took a median 0.566 ms across 132 calls. Including that request on both sides gave a mean first-text lead of 188.24 ms. In a status-only test with the normal index check, median time for a fresh connection was 0.356 ms without a ticket and 0.359 ms with one. On reused connections both rounded to 0.283 ms. Each condition included 540 observations after dropping the first request from each of 18 blocks of 31. The [reproduction commands](#reproduce-an-http-block) cover both timings.
 
+### Stress tests after 423240f
+
+We rebuilt [`423240f`](https://github.com/anjaustin/moltar/tree/423240ffed52bef062b9e8e1281f72b30d15e35d) with the same checkpoints and pinned runtime. The stripped Android server matched the published SHA-256. We kept the retrieval corpus, ranking and inference settings fixed.
+
+**Lost headers and a full server.** A loopback proxy let the first POST finish, then dropped the downstream connection before forwarding headers. Chromium 133 repeated the POST. With all 16 upstream slots occupied on the second attempt, the two HTTP statuses were 200 and 503. The published page showed only `busy`, despite one saved turn. The updated page warns the user to check the turn count before resending. With a successful reload or 40 intervening ticket requests the retry returned 409. Each of the nine trials per build (three conditions × streaming, JSON and JSON without `TextDecoder`) saved exactly one turn.
+
+The published page also accepted 11 malformed responses across the three browser modes, including partial HTTP 206 replies, repeated JSON keys and conflicting success and error fields. The updated page rejected all 11. For a 217-byte UTF-8 stream, both versions accepted all 218 split positions and rejected all 217 incomplete prefixes. The updated Chromium page preserved each of 21,952 combinations of punctuation, escapes and multilingual text. It rejected all 43,904 variants with an escaped duplicate key in the reply or its evidence object.
+
+We replayed the 76 earlier challenge questions and 24 transfer questions with evidence scoring off, in shadow mode and in filter mode. All 300 replies and delta counts matched both previous streaming builds, including 36 abstentions. All 300 attempts to reuse those tickets on the other route returned 409. A separate `make check-model` reproduced all 64 retrieval rankings and scores and all 48 continuing-session results.
+
+**Session pressure.** The [opt-in stress test](README.md#real-model-tests) uses 33 waves of 16 simultaneous clients. Each pair competes for the same ticket across JSON and streaming. The normal and ASan/UBSan M4 builds each accepted 256 turns, rejected 272 requests with HTTP 409 and returned no busy responses. We checked each accepted question and answer against V3 storage after every wave and after restart. A separate slow-reader fixture resumed reading three times before stopping. Across six sanitizer runs the cumulative backpressure limit ended writes after 997–998 ms.
+
+In a separate 528-request run per build, we changed the message on one attempt in every fourth pair. Each build reused all 264 ticket connections for a POST. Both accepted 256 turns, returned 272 conflicts and reopened the session byte for byte after restart. The reference accepted 129 JSON and 127 streaming requests. The update accepted 117 JSON and 139 streaming requests.
+
+We also ran 12 races per build with retrieval enabled. Each started with an unsaved turn, then 12 chat requests competing for six tickets, two saves, one status read and one reload without confirmation. All 24 races had a consistent ordering of turns, saved prefixes and dirty flags. On the reference, one successful reload revoked a ticket before either request used it. The reference kept 83 turns and the update kept 84. Both reopened exactly, and all 144 ticket replays failed with 409.
+
+An earlier mixed run exceeded a 60-second client timeout. With a 240-second timeout, the longest requests in the completed runs took 46.54 s on the reference and 15.69 s on the update. Other model jobs were running on the host. These queueing times do not measure a change in inference speed.
+
+Each server granted eight persistent connections and closed a connection after its 32nd request. On `423240f` and the updated build respectively, idle eviction took 5,012 and 5,008 ms. An incomplete request returned HTTP 408 after 10,002 and 10,010 ms. On shutdown during a stream, both builds finished the active reply and saved it. We also reset eight streams per build after receiving between 1 and 96 deltas. All interrupted turns were absent from memory and their tickets were rejected on reuse.
+
+An earlier test required every successful ticket request to keep the connection open. It failed without recording the status or connection header. We then deliberately held one, four and eight persistent slots during three batches of eight ticket requests. Each build issued 24 tickets with HTTP 200, keeping 11 connections and closing 13. All 24 first submissions succeeded, including the 13 sent on new connections. All 24 replays returned 409.
+
+Earlier attempts stopped on a broken pipe and a connection reset while writing. Neither captured the HTTP response, so the outcomes are unknown. In a later attempt the seventh wave produced eight successes, seven conflicts and one broken pipe with a confirmed `503 busy` response. The other route won that ticket. The server reported the expected 56 turns.
+
+We then occupied all 16 slots and submitted 96 more requests per build, varying when we wrote the body. All 192 returned `503 busy`; 35 also had a broken pipe on write, including 34 when we deliberately kept writing after reading the rejection headers. No rejected request stored a turn or consumed the ticket. A new question using that ticket succeeded after the other connections closed.
+
+**Token boundaries.** We asked the model to repeat `🧑‍🚀` and set the output limit to each value from one to nine. Five limits cut a UTF-8 character in the middle. Across both routes and the reference, updated and sanitizer builds, 21 attempts failed with HTTP 500 before sending text. Nine streams sent only complete characters followed by a terminal error. None of the 30 failures stored a turn. All 24 replies ending at character boundaries matched the decoded text, and all 54 replay attempts returned 409.
+
+The interactive CLI printed the incomplete bytes before reporting failure. We switched it to the incremental chat interface and held the unfinished suffix until the next decode. We repeated every limit in interactive and single-prompt mode on normal and sanitized M4 builds. All 36 outputs decoded strictly as UTF-8. No failed turn created a session file. At each successful limit the two modes produced identical V3 files. This CLI change was cross-compiled for Android; the handset runs tested the server, whose binary was unchanged by the CLI fix.
+
+A reference fill also stopped on an unexpected stream record that the original test client did not retain. We tried every possible first message and ordered pair of winners from the first wave in isolation. All 18 individual messages succeeded on each build. At the eight-token output limit, three of the 86 ordered pairs in the message-changing workload produced HTTP 200 followed by a terminal error on both builds. The original CLI output ended with `f0 9f 94`, three bytes of a four-byte character. The server kept only the first turn and rejected reuse of the second ticket. All 56 pairs from the opt-in test succeeded. These results reproduce a failure mode; the original race order is unknown.
+
+We reopened copies of those three one-turn sessions on the reference, updated and sanitized builds. With eight output tokens, JSON, streaming and the CLI all left the original file untouched. With nine, all three completed the `🔵` character and saved the same second turn byte for byte.
+
+**Snapshot recovery.** We tried every incomplete prefix of a 446-byte, two-turn V3 file and three separate corruptions (invalid UTF-8, embedded NUL and trailing data). All 449 reloads failed on each of the reference, updated and sanitized builds. The unsaved third turn and pending ticket survived. After a fourth turn and a save conflict, we reopened both the original two-turn file and the four-turn conflict copy. Both files matched byte for byte across builds.
+
+**Repeated questions.** We saved the six-core answer produced with room for only 638 prompt tokens. At 676 tokens the published build corrected it to eight. From 677 through 682 the old exchange fit and blocked the correction, so the model repeated six. At 683 it answered eight again. Reusing the space of the identical question for its correction restores the eight-core answer throughout that interval, with the original V3 record intact. The note still cannot fit at 643 tokens.
+
+**Adversarial counts.** We fixed 44 cases before testing and held 16 out of prompt development. Each case specified both the expected answer and whether the retrieved passages justified a two-group total. We tested the rule under every ordering of the passages (82 orderings). We also ran the ranker and generator on both chat routes. The table counts each question once. We read the complete replies against the fixture requirements: an unqualified answer fails when it omits a required condition, ignores a conflict or counts the wrong unit.
+
+| Cases | Correct note or omission, `423240f` | Updated | Correct reply, `423240f` | Updated |
+|---|---:|---:|---:|---:|
+| Development | 12/28 | 28/28 | 5/28 | 8/28 |
+| Held out | 11/16 | 16/16 | 8/16 | 8/16 |
+
+The updated rule withheld 21 unsupported notes. **Held-out answer accuracy did not improve.** Both builds got all six supported two-group totals and only two of the ten remaining cases right. For example, given groups of four and two tiles alongside an explicit count of 20, the original reply picked six and the updated one said 22. Neither reported the conflict. The model also counted four sheets as tiles. In the separate experimental `guarded` mode, all 44 replies were `UNKNOWN`, including all ten cases with a supported two-group total.
+
+In an additional comparison we placed an unrelated quantity beside a direct two-group statement. Showing the operands in the note improved complete answers from 6/8 to 7/8 on development cases and from 11/12 to 12/12 on separate transfer cases. One development case overlaps the first table. We counted a reply that correctly added two and ten lamps but then subtracted twelve from the number of doors and concluded “20 lamps” as a failure. These are small, selected tests of a narrow English pattern.
+
+**When the equation does not fit.** We repeated those 20 cases with the prompt allowance set separately for each question to the exact number of tokens used by `423240f` (107–116 tokens). Showing both operands needed six more tokens in every case. An intermediate build dropped the note altogether at these limits. It gave 8/20 correct answers, down from 17/20, including 36 lamps for groups of three and two. Falling back to the short total reproduced all 20 original results exactly, including the three errors. With more space, the full equation still gave 19/20.
+
+**Ticketed chat on the Motorola.** We used the same [11 questions](#workload) in both orders on the updated server, with separate warmups and a 512-token output budget. For each question we reversed which route went first in the second block. Both routes used the same socket within each pair. All 44 replies, source IDs, prompt lengths and finish reasons matched the fresh Android reference. Both builds answered the separate core-count question with eight and the same five passage IDs. We excluded two attempts interrupted by display activation. Both orders in the final run passed the screen, lock, power and thermal checks.
+
+| Android build | Warm pairs | JSON complete | First streamed text | Stream complete | Mean first-text lead |
+|---|---:|---:|---:|---:|---:|
+| Intermediate, before the short-note fallback | 22 | 4,183.64 ms | 3,143.16 ms | 4,196.45 ms | 1,040.48 ms |
+| Final, with fallback | 22 | 4,184.89 ms | 3,140.35 ms | 4,197.66 ms | 1,044.54 ms |
+
+On the final build, first text arrived earlier in every pair (median lead 780.21 ms, range 159.86–1,950.07 ms). Streaming completed **12.77 ms slower** on average, with only 2/22 streams finishing sooner. The mean completion difference was +16.16 ms in the forward block and +9.39 ms in reverse. From reading the last text record to validating the whole reply took another 0.092 ms on average. The first-text lead including the ticket on each side averaged 1,046.88 ms.
+
+The separate ticket request took a median 5.912 ms across 44 chats. With the normal index check, median status latency without/with a ticket was 7.914/8.176 ms on fresh connections and 3.766/3.744 ms on reused connections (180 warm requests per condition). These are client timings over ADB. The M4 was running other stress jobs, so the measurements include host scheduling under load.
+
+Both Android builds saved exactly one turn when Chromium repeated a POST after lost headers on either route. On the final server, three rounds of eight competing requests with one, two and eight tickets stored one, two and eight turns respectively. All 11 survived reload and restart, with a byte-identical snapshot.
+
+After timing, we gave both Android builds the two-document example with three red pins, seven blue pins and twelve unrelated doors. With 110 tokens available both answered 20 pins. With 111 both answered 21. At 128, `423240f` still answered 21; the updated server used 117 prompt tokens and answered ten. Even at the same tight limit of 111, the M4 had answered 19, so we used separate controls for each platform.
+
+**Ticketed chat on the M4.** We waited for the other stress jobs to finish before running the same 11 questions in both orders twice. The one-minute load average on the ten logical CPUs was 6.48 at the start and 4.91 at the end. Both routes used authenticated loopback connections. All 88 answers matched the rebuilt M4 reference, including the passage IDs, prompt lengths and finish reasons.
+
+| Run | Warm pairs | JSON complete | First streamed text | Stream complete | Mean first-text lead |
+|---|---:|---:|---:|---:|---:|
+| 1 | 22 | 1,284.20 ms | 998.42 ms | 1,239.42 ms | 285.78 ms |
+| 2 | 22 | 1,087.78 ms | 883.06 ms | 1,085.48 ms | 204.72 ms |
+| Both | 44 | 1,185.99 ms | 940.74 ms | 1,162.45 ms | 245.25 ms |
+
+First text arrived earlier in every pair (median lead 227.24 ms, range 24.20–598.62 ms). Only 24 of 44 streams finished sooner. Mean completion was 44.78 ms faster in run 1 and 2.30 ms faster in run 2. Individual streams ranged from 312.13 ms faster to 66.79 ms slower. The consistent benefit was earlier feedback.
+
+Ticket acquisition took a median 0.6475 ms over 88 calls. Including that call on both sides, the mean first-text lead was 245.28 ms. Status-only medians without/with a ticket were 0.3423/0.3441 ms on fresh connections and 0.2729/0.2738 ms on reused connections (360 warm observations per condition).
+
+**Did the update itself change speed?** The two runs differed enough to warrant a separate M4 comparison. We kept both versions loaded, sent one request at a time and alternated which version went first, holding the endpoint fixed. Each version went first 11 times per endpoint. All 44 pairs matched on the entire reply. The one-minute host load average went from 3.62 to 3.11.
+
+| Updated minus `423240f` | Mean difference | Median difference | Update earlier |
+|---|---:|---:|---:|
+| JSON completion | +1.86 ms | +1.30 ms | 10/22 |
+| First streamed text | −7.45 ms | −0.57 ms | 11/22 |
+| Stream completion | −7.48 ms | −2.60 ms | 13/22 |
+
+These results do not establish a consistent speedup over `423240f`. Both versions already stream. The larger first-text leads above compare streaming with waiting for a complete JSON reply on the same build.
+
 ### Prompt processing trials
 
 The server still processes the full prompt before sending text. We tested real five-passage prompts of 581, 551 and 671 tokens in a separate Android harness. With the two big cores, prompt inference averaged 2,913.83 ms across the opening and closing controls. Allowing three, four, five, six or eight threads on the corresponding number of highest-numbered CPUs gave 4,613.84, 3,372.02, 3,131.95, 3,133.07 and 2,930.71 ms respectively, one pass per configuration. Clearing only the memory metadata also showed no overall advantage. We retained two threads and the full reset.

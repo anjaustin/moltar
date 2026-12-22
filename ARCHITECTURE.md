@@ -10,7 +10,7 @@ Defaults: two threads, a 3,072-token context, a 512-token response budget and gr
 2. Tokenize the system message, current user request and assistant prefix. Reserve `-n` response tokens from `-c` and respect the runtime batch limit. Both frontends require `1 ≤ -n < -c`, a context of 512 to 131,072 tokens and 1 to 64 threads. The checkpoint and available memory can impose tighter limits. Role markers are tokenized separately. Text from messages, replies and documents stays literal, including lines beginning `Assistant:` and spellings such as `<|im_end|>`.
 3. When retrieval is enabled, run a local [ColBERT query](research/colbert/README.md). The ranker returns the searched count, scores, IDs and verified text together. Require all `min(5, chunk count)` ranked results to be well-formed, unique and readable. Fit a whole prefix of those passages in rank order. Fail if the highest-ranked passage cannot fit.
 4. Rank past exchanges by the new question. Pack whole exchanges in priority order using the remaining budget. Insert the chosen exchanges chronologically before the current user request. For a question with one matching statement and no passages, also quote the user's statement beside the question if space permits. This gives the model a direct source for a fact even when its earlier response was wrong.
-5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. A decode, conversion or storage error fails the turn. The terminal and streaming HTTP clients can display provisional text during generation. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
+5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. The interactive terminal and streaming HTTP clients display provisional text one or more complete UTF-8 characters at a time. If the budget ends inside a character, the turn fails and the unfinished bytes stay out of the output. A decode, conversion or storage error also fails the turn. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
 6. Commit the complete UTF-8 pair to working memory unless `--no-memory` was set. `stored` means the turn is in memory. A successful save confirms persistence. Normal exit saves changes if a path was configured.
 
 The generation context requests CPU inference with embeddings disabled. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval. Prompt construction, sampler reset and model memory clearing run on each generating turn.
@@ -19,9 +19,11 @@ The generation context requests CPU inference with embeddings disabled. The Linu
 
 For a question such as “How many switches does the Atlas board have?”, the [prompt builder](research/memory/group_count.h) can add a short total after the ranked passages. It recognizes two explicitly labelled groups of the same noun, such as “The Atlas board combines 6x blue switches with 4x green switches.” For a component described inside another product, it requires a second passage with the same component name, counts and labels. It adds the two counts from one description exactly once. A question about *blue switches* alone skips this rule.
 
-The note uses space left after packing the question, passages and history. If any ranked passage or the note itself would be cut short, chat uses its ordinary prompt. When the note fits, chat omits earlier exchanges with the identical question from this prompt so that an old arithmetic error is less likely to recur. Those exchanges remain in the saved session. Retrieval order, scores, evidence selection and abstention are unchanged.
+For a component, the second description must also name the same kind of part. When both descriptions give a rating for a group, the ratings must match. The rule skips recognized qualifiers such as “optional” or “shared” and checks for competing counts. It also skips a retrieval window crowded by duplicate passages when more documents exist. For a direct two-group claim alongside other passages, the note can show the addition to distinguish those numbers from nearby quantities.
 
-This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [answer checks](PERFORMANCE.md#correctness-checks) cover both supported examples and remaining limitations.
+The note can use leftover space and space occupied by previous exchanges with the identical question. Those exchanges can otherwise reintroduce an old arithmetic error. When the equation is too long, chat tries the shorter total. If either form fits, chat omits the repeated exchanges from this prompt and keeps them in the saved session. If a ranked passage or the short total would be cut short, chat uses its ordinary prompt. Retrieval order, scores, evidence selection and abstention are unchanged.
+
+This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [stress tests](PERFORMANCE.md#stress-tests-after-423240f) score the decision to add a note separately from the generated answer.
 
 ### Retrieval process lifetime
 
@@ -110,6 +112,8 @@ API clients can opt in:
 
 A ticket allows at most one attempt. A 409 cannot tell you whether an earlier attempt succeeded. The server does not cache the lost answer. Check the conversation before deliberately sending again; the turn count alone can be ambiguous with other writers.
 
+At capacity, the server can return `503 busy` before reading the POST body. Clients may see a write error even when the response is available. Read that response if possible. A write failure alone cannot tell you whether the server stored a turn.
+
 ### Streaming replies
 
 The web page uses `fetch` with a streaming response body where supported. It falls back to `/api/chat` on older browsers. For a command-line client, `-N` disables curl's output buffering:
@@ -126,7 +130,9 @@ Errors before output begins use the usual HTTP status and JSON error body. For H
 2. On `{"type":"done","result":{…}}`, `result` is the entire `/api/chat` object, including the same text in `response`. Replace or verify the assembled text; appending the final response would duplicate it. `stored` refers to working memory. Use `/api/save` to confirm a disk write.
 3. On a terminal `{"type":"error","status":500,"error":"inference or turn storage failed","stored":false}`, discard the provisional text. A failed decode or failed delta write aborts before turn storage. The stream has a cumulative one-second wait budget for a slow reader.
 
-If the connection ends without a terminal record, the outcome is unknown: the last write can fail after a complete turn was stored. The page checks UTF-8, turn and source IDs, evidence metadata and the complete response on both routes. It discards partial text on malformed records, text mismatches or missing or repeated terminal records. It refreshes the turn count and leaves resubmission to the user. [Single-use tickets](#duplicate-submissions) cover retransmissions by the browser itself.
+If the connection ends without a terminal record, the outcome is unknown: the last write can fail after a complete turn was stored. Even a `503 busy` can be the response to a browser retry after a successful first attempt. The page refreshes the turn count and leaves resubmission to the user. [Single-use tickets](#duplicate-submissions) cover retransmissions by the browser itself.
+
+Both browser paths require HTTP 200 for success. They check UTF-8, turn and source IDs, evidence metadata and the complete response. They reject duplicate JSON keys and contradictory success and error fields. Streaming discards provisional text on malformed records, text mismatches or missing or repeated terminal records.
 
 ### Connection reuse
 
