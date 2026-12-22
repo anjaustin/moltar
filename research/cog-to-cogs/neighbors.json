@@ -1,0 +1,26 @@
+[
+  {
+    "subject": "Beacon",
+    "unit": "bulbs",
+    "left": 3,
+    "labels": ["white", "red"],
+    "other": "There are {} windows on the wall.",
+    "values": [16, 23, 37, 45]
+  },
+  {
+    "subject": "Crown",
+    "unit": "gems",
+    "left": 4,
+    "labels": ["blue", "green"],
+    "other": "A box holds {} ribbons.",
+    "values": [17, 25, 34, 48]
+  },
+  {
+    "subject": "Atrium",
+    "unit": "benches",
+    "left": 6,
+    "labels": ["oak", "pine"],
+    "other": "The register lists {} trees.",
+    "values": [18, 24, 36, 43]
+  }
+]

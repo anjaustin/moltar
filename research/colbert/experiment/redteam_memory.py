@@ -26,7 +26,7 @@ def run(agent, rag, data, root):
     args = [agent, data/"LFM2-350M-Q4_0.gguf", "-t", "3", "-c", "2048",
             "--session", session, "--rag-index", index]
     facts = [f"{name} is staying in the {cabin} cabin." for name, cabin in zip(NAMES, CABINS)]
-    subprocess.run([*args, "--no-rag", "-n", "8"], env=env, capture_output=True, check=True,
+    subprocess.run([*args, "--no-rag"], env=env, capture_output=True, check=True,
                    input=("\n".join(facts)+"\nquit\n").encode(), timeout=120)
     snapshot = session.read_bytes()
     probes = list(window())[1]["docs"]
@@ -42,7 +42,7 @@ def run(agent, rag, data, root):
         record = dict(question=question, target=target, history_id=i)
         for mode, flags in (("no_rag", ["--no-rag"]), ("off", []), ("guarded", ["--evidence", "guarded"])):
             session.write_bytes(snapshot)
-            p = subprocess.run([*args, *flags, "-n", "24"], input=(question+"\nquit\n").encode(),
+            p = subprocess.run([*args, *flags], input=(question+"\nquit\n").encode(),
                                env=env, capture_output=True, check=True, timeout=120)
             log = p.stderr.decode(errors="replace")
             recalled = [int(k) for k in re.search(r"history=([0-9,]+)", log)[1].split(",")]

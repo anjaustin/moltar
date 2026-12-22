@@ -9,7 +9,6 @@ static int usage(const char *program) {
         "Usage: %s <model.gguf> [options]\n"
         "  -t N           threads (2)\n"
         "  -c N           context size (3072)\n"
-        "  -n N           response token budget (%d)\n"
         "  --temp F       temperature (0, greedy)\n"
         "  --top-k N      top-k sampling (40)\n"
         "  --top-p F      top-p sampling (0.9)\n"
@@ -23,7 +22,7 @@ static int usage(const char *program) {
         "  --prompt TEXT  answer one literal message and exit\n"
         "  --session F    load F and save changes on normal exit\n"
         "Commands: /memory, /rag, /rag status, /save, /load, /ingest FILE, /learn TEXT, quit\n",
-        program, MAX_RESPONSE);
+        program);
     return 1;
 }
 
@@ -84,7 +83,7 @@ int main(int argc, char **argv) {
     if (argc < 2) return usage(argv[0]);
     rag_config_t rag;
     if (rag_config_init(&rag)) return usage(argv[0]);
-    chat_t chat = {.model_path = argv[1], .predict = MAX_RESPONSE, .memory = &memory, .rag = &rag};
+    chat_t chat = {.model_path = argv[1], .memory = &memory, .rag = &rag};
     int threads = 2, context = 3072, top_k = 40;
     float temp = DEFAULT_TEMPERATURE, top_p = 0.9f;
     const char *path = NULL, *prompt = NULL;
@@ -98,7 +97,6 @@ int main(int argc, char **argv) {
         else if (++i == argc) return usage(argv[0]);
         else if (!strcmp(opt, "-t")) threads = chat_integer(argv[i]);
         else if (!strcmp(opt, "-c")) context = chat_integer(argv[i]);
-        else if (!strcmp(opt, "-n")) chat.predict = chat_integer(argv[i]);
         else if (!strcmp(opt, "--temp")) temp = chat_real(argv[i]);
         else if (!strcmp(opt, "--top-k")) top_k = chat_integer(argv[i]);
         else if (!strcmp(opt, "--top-p")) top_p = chat_real(argv[i]);
@@ -196,7 +194,7 @@ int main(int argc, char **argv) {
             }
             fprintf(stderr, "[moltar] Turn %u %s (%d tokens, %d generated, %s); passages=%d; history=",
                     memory.db.node_count, chat.memory ? "stored" : "memory disabled", reply.prompt_tokens,
-                    reply.generated, reply.abstained ? "abstain" : reply.stopped ? "stop" : "length",
+                    reply.generated, reply.abstained ? "abstain" : "stop",
                     reply.passages);
             for (int i = 0; i < reply.history_count; ++i)
                 fprintf(stderr, "%s%d", i ? "," : "", reply.history[i]);

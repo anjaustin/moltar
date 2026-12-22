@@ -1,0 +1,168 @@
+{
+  "tour": {
+    "n": 16,
+    "questions": {
+      "base": {
+        "grades": {
+          "C": 4,
+          "S": 4,
+          "M": 8
+        },
+        "both": 0,
+        "same": 7
+      },
+      "value": {
+        "grades": {
+          "S": 16
+        },
+        "both": 8,
+        "same": 0,
+        "native_ns": 147187000.0,
+        "scanned_ns": 148852000.0,
+        "scan_ns": 2089500.0
+      },
+      "key_ab": {
+        "grades": {
+          "C": 2,
+          "S": 14
+        },
+        "both": 6,
+        "same": 2,
+        "native_ns": 139699000.0,
+        "scanned_ns": 144930000.0,
+        "scan_ns": 1654000.0
+      },
+      "key_ba": {
+        "grades": {
+          "S": 8,
+          "C": 8
+        },
+        "both": 0,
+        "same": 8,
+        "native_ns": 148011000.0,
+        "scanned_ns": 148843500.0,
+        "scan_ns": 1709000.0
+      },
+      "lookup_a": {
+        "grades": {
+          "C": 9,
+          "S": 7
+        },
+        "both": 3,
+        "same": 6,
+        "native_ns": 166169000.0,
+        "scanned_ns": 163393000.0,
+        "scan_ns": 3296000.0
+      },
+      "lookup_b": {
+        "grades": {
+          "S": 8,
+          "C": 8
+        },
+        "both": 4,
+        "same": 8,
+        "native_ns": 149529000.0,
+        "scanned_ns": 156635000.0,
+        "scan_ns": 2420500.0
+      }
+    },
+    "keys": {
+      "original_fail": 6,
+      "original_pass": 1
+    },
+    "lookups": {},
+    "all": {},
+    "same_lookup": 0,
+    "same_key": 8,
+    "applicable": 8,
+    "double": 0,
+    "double_original": 0
+  },
+  "bus": {
+    "n": 32,
+    "questions": {
+      "base": {
+        "grades": {
+          "S": 11,
+          "C": 19,
+          "M": 2
+        },
+        "both": 0,
+        "same": 9
+      },
+      "value": {
+        "grades": {
+          "S": 24,
+          "C": 8
+        },
+        "both": 12,
+        "same": 4,
+        "native_ns": 159000000.0,
+        "scanned_ns": 161019000.0,
+        "scan_ns": 2256500.0
+      },
+      "key_ab": {
+        "grades": {
+          "S": 15,
+          "C": 17
+        },
+        "both": 0,
+        "same": 11,
+        "native_ns": 184983500.0,
+        "scanned_ns": 193942500.0,
+        "scan_ns": 2529500.0
+      },
+      "key_ba": {
+        "grades": {
+          "S": 17,
+          "C": 15
+        },
+        "both": 1,
+        "same": 4,
+        "native_ns": 211069500.0,
+        "scanned_ns": 220006500.0,
+        "scan_ns": 4251500.0
+      },
+      "lookup_a": {
+        "grades": {
+          "S": 22,
+          "C": 10
+        },
+        "both": 11,
+        "same": 13,
+        "native_ns": 158826000.0,
+        "scanned_ns": 161059500.0,
+        "scan_ns": 2081000.0
+      },
+      "lookup_b": {
+        "grades": {
+          "C": 12,
+          "S": 20
+        },
+        "both": 10,
+        "same": 12,
+        "native_ns": 159544500.0,
+        "scanned_ns": 163216000.0,
+        "scan_ns": 2203000.0
+      }
+    },
+    "keys": {
+      "original_pass": 5,
+      "original_fail": 4
+    },
+    "lookups": {
+      "original_fail": 7,
+      "original_pass": 5
+    },
+    "all": {
+      "original_pass": 3
+    },
+    "same_lookup": 0,
+    "same_key": 15,
+    "applicable": 21,
+    "double": 6,
+    "double_original": 0
+  },
+  "selections": 2576,
+  "median_ns": 162468000.0
+}

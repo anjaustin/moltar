@@ -1,0 +1,6 @@
+# Keep only the five published summaries alongside the two JSONL ledgers.
+!/routes.json
+!/binding.json
+!/residual.json
+!/questions.json
+!/late.json

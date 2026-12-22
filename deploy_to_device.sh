@@ -112,7 +112,7 @@ echo "--- Verification ---"
 "$ADB" shell "env LD_LIBRARY_PATH='$DEVICE_DIR' '$DEVICE_DIR/llama-cli' --version"
 "$ADB" shell "env LD_LIBRARY_PATH='$DEVICE_DIR' '$DEVICE_DIR/llama-tokenize' -m '$DEVICE_DIR/$MODEL' --log-disable --ids -p test"
 "$ADB" shell "env LD_LIBRARY_PATH='$DEVICE_DIR' taskset c0 '$DEVICE_DIR/llama-bench' -m '$DEVICE_DIR/$MODEL' -t 2 -p 0 -n 1 -r 1"
-"$ADB" shell "cd '$DEVICE_DIR' && LD_LIBRARY_PATH=. MOLTAR_RAG_BASE='$DEVICE_DIR' taskset c0 ./moltar-agent '$MODEL' --no-memory --no-rag -n 1 --prompt Hello"
+"$ADB" shell "cd '$DEVICE_DIR' && LD_LIBRARY_PATH=. MOLTAR_RAG_BASE='$DEVICE_DIR' taskset c0 ./moltar-agent '$MODEL' --no-memory --no-rag --prompt Hello"
 if (( ${#models[@]} == 2 )); then
     # Exercise both encoder paths in a private directory. Never open the user's index.
     "$ADB" shell "cd '$DEVICE_DIR' && export LD_LIBRARY_PATH=. MOLTAR_SMOKE_MODEL='$MODEL' && sh -s" <<'SMOKE'
@@ -128,8 +128,8 @@ grep -Eq '^1\|-?[0-9]+\|0$' "$work/hits"
 # A one-shot search alone cannot verify the frontend/worker protocol.
 printf '%s\n' 'What color is the lighthouse?' 'Where is the lighthouse?' quit |
     MOLTAR_RAG_BASE="$PWD" taskset c0 ./moltar-agent "$MOLTAR_SMOKE_MODEL" \
-        --no-memory --rag --rag-index "$work/index" -n 1 > "$work/replies" 2> "$work/log"
-test "$(grep -c 'passages=1; history=; chunks=0$' "$work/log")" -eq 2
+        --no-memory --rag --rag-index "$work/index" > "$work/replies" 2> "$work/log"
+test "$(grep -c 'generated, stop); passages=1; history=; chunks=0$' "$work/log")" -eq 2
 SMOKE
 fi
 

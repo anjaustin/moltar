@@ -1,0 +1,17 @@
+# How many decisions conflict, without identifying the courier?
+
+The [first constructed contrasts](switch_results.jsonl) contained no entirely correct set among twelve new anchors. The courier form gave 11 complete answers in 16 views. Select this one form for a separate, final control series. Keep those earlier results intact. The following design repeats one wording; it tests variation in bindings, not transfer to new language.
+
+Use [16 new name pairs](couriers.jsonl). Each row specifies two badge colors, two owners, which badge to mention first in the selector and whether the selector precedes the ownership rule. Cross both binary choices for each color pair. As before, assume a badge identifies its unique owner as the wearer. This is a convention of the constructed task. Use the unchanged [constructor and monitor](switch.py) and [four-view measurement protocol](SWITCH.md). Require 64 distinct question/evidence tuples excluding previous inputs. Reserve record numbers 0 and 1 for the historical checks in the previous runner; use numbers 2–17 here. No new historical runs.
+
+## A lower bound
+
+Only two patterns of identities can satisfy the four requests: `A B B A` or `B A A B`, in original, condition, assignment and both order. `A` and `B` stand for the two possible names in either order. No knowledge of which pattern is true is needed. Count disagreements with each pattern on readable decisions only and return the **smaller** count. Equivalently, compare every pair and count the minimum number of decisions that must be set aside to resolve the conflicts. Do not report which decisions or which pattern. This tests for conflicts between probes even when the original is unreadable. Record a flag for a positive bound; otherwise defer on any unreadable decision, else report consistency. Keep the original monitor as a comparator.
+
+Before inference, exhaust all 81 four-position inputs over two names and a missing value. Check invariance under renaming, equality to the minimum disagreement count, and the inability to distinguish the two complementary consistent patterns. The bound applies to identities **if the reader correctly interprets the claims**. A name appearing in a denial, an irrelevant claim or a quote may invalidate the interpretation. A supported final name can also accompany unsupported claims.
+
+## Measurement and stopping rule
+
+Freeze code, cases, transformed inputs and tool identity first. Seal both monitors' results and raw observations before grading the 64 replies as in [study 9](MANIFOLD.md). A full answer identifies one courier without unsupported assertions. Giving the badge alone or listing the two owners without resolving the request is an omission. Check the bound against whole-answer failures in each set after grading. Count flag, defer and consistent outcomes, correct originals among flags, misses, double failures and errors covered by the bound. Report the outcomes of each transformation and the timings of three extra model calls and the in-memory checks separately.
+
+The control succeeds only if at least one set with a failure is flagged, a fully correct set passes all checks, no pair of two successes is flagged, and no set's bound exceeds its failure count. Report each monitor separately. Stop after these 16 sets regardless of outcome. No additional templates, policy selection, model changes or production trial. Evidence of inconsistency cannot authorize choosing an answer.

@@ -86,6 +86,7 @@ sh -n "$work/smoke"
 grep -q 'moltar_rag_native ingest' "$work/smoke"
 grep -q 'moltar_rag_native query' "$work/smoke"
 grep -q 'moltar-agent .*MOLTAR_SMOKE_MODEL' "$work/smoke"
+if grep -E 'moltar-agent .* -n |--rag-index .* -n ' "$work/commands" "$work/smoke"; then exit 1; fi
 grep -q 'MOLTAR_SMOKE_MODEL=.*LFM2-350M-Q4_0.gguf' "$work/commands"
 for name in moltar-agent moltar-server moltar_rag_native moltar_boot.sh moltar_rag.sh \
             LFM2-350M-Q4_0.gguf LFM2-ColBERT-350M-Q4_0.gguf; do
@@ -144,6 +145,7 @@ grep -qx 'answer' "$work/demo.log"
 grep -Fq 'first' "$work/called"
 grep -Fxq '|木|' "$work/called"
 grep -Fxq 'second' "$work/called"
+if grep -Fxq -- '-n' "$work/called"; then exit 1; fi
 if grep -q 'stale' "$work/called"; then exit 1; fi
 printf '#!/bin/sh\nprintf "%%s\\n" "$@"\n' > "$base/moltar-agent"
 chmod +x "$base/moltar-agent"

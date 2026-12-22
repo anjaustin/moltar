@@ -65,7 +65,7 @@ def host_server(args, index, env, mode):
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     cmd = [args.server, args.data/GEN, "-p", str(port), "--no-memory", "--rag",
-           "--rag-index", index, "-n", "64"]
+           "--rag-index", index]
     if mode != "off":
         cmd += ["--evidence", mode]
     with sp.Popen(cmd, env=env, stdout=sp.DEVNULL, stderr=sp.PIPE) as p:

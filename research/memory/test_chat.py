@@ -32,15 +32,15 @@ def continuing(cli, path, suffix):
     """Restart between rounds, retaining all questions, answers and edits."""
     facts, questions, targets = zip(*FRESH)
     prompts = [q + suffix for q in questions]
-    cli(path, list(facts), 8, 2048)
+    cli(path, list(facts), context=2048)
     result = {}
     for phase in ("first", "repeat", "updated"):
         updated = phase == "updated"
         if updated:
             edits = ["Update: " + fact.replace(old, new)
                      for fact, old, new in zip(facts, targets, UPDATES)]
-            cli(path, edits, 8, 2048)
-        run = cli(path, prompts, 24, 2048)
+            cli(path, edits, context=2048)
+        run = cli(path, prompts, context=2048)
         history = re.findall(r"history=([0-9,]*)", run.stderr)
         assert len(history) == len(prompts)
         replies = records(path)[-len(prompts):]
@@ -111,7 +111,7 @@ def check_browser(server, tmp):
         browser = playwright.chromium.launch()
         for fallback in (None, "ReadableStream", "TextDecoder"):
             path = tmp/("web-" + (fallback or "stream"))
-            with server(path, "--no-rag", n=24) as api:
+            with server(path, "--no-rag") as api:
                 page = browser.new_page()
                 if fallback:
                     page.add_init_script(f"window.{fallback}=undefined")
@@ -237,7 +237,7 @@ def check_counts(server, tmp, env):
                     base/"LFM2-ColBERT-350M-Q4_0.gguf"], env=env, check=True,
                    capture_output=True, timeout=120)
         options = ["--no-memory", "--rag", "--rag-index", index]
-        with server(tmp/"counts", *options, context=3072, n=128) as api:
+        with server(tmp/"counts", *options, context=3072) as api:
             total = api("chat", {"message": question})
             assert len(total["passage_ids"]) == 5
             assert total["passage_ids"][0] == (17 if corpus == "knowledge" else 4)
@@ -257,7 +257,7 @@ def check_counts(server, tmp, env):
                 assert re.search(rf"\b({value}) {kind} cores\b", reply), reply
                 answers.append(reply)
             report[corpus] = answers
-        with server(tmp/"counts", *options, "--evidence", "guarded", n=32) as api:
+        with server(tmp/"counts", *options, "--evidence", "guarded") as api:
             reply = api("chat", {"message": question})
             assert reply["response"] == "UNKNOWN" and reply["finish_reason"] == "abstain"
         if corpus == "knowledge":
@@ -266,10 +266,10 @@ def check_counts(server, tmp, env):
             # count must still be able to replace it in the new prompt.
             path = tmp/"tight-repeat"
             rag = ["--rag", "--rag-index", index]
-            with server(path, *rag, context=1024, n=1024-638) as api:
+            with server(path, *rag, context=1024, prompt_room=638) as api:
                 old = api("chat", {"message": question})
                 assert old["prompt_tokens"] == 638
-            with server(path, *rag, context=1024, n=1024-677) as api:
+            with server(path, *rag, context=1024, prompt_room=677) as api:
                 corrected = stream(api.connect(), question, keep=False)
                 assert not corrected["history_ids"]
                 assert corrected["passage_ids"] == old["passage_ids"] == total["passage_ids"]
@@ -279,19 +279,19 @@ def check_counts(server, tmp, env):
     # A different total, no processor name and no units shared with the phone.
     opts = ["--rag", "--rag-index", tmp/"switches"]
     message = "How many switches does the Atlas board have?"
-    with server(tmp/"board", *opts, n=32) as api:
+    with server(tmp/"board", *opts) as api:
         api("ingest", {"text": "The Atlas board combines 6x blue switches with 4x green switches."})
         reply = api("chat", {"message": message})
         assert re.search(r"\b(10|ten) switches\b", reply["response"]), reply
         report["switches"] = reply["response"]
         assert api("save", {})["turns"] == 1
-    with server(tmp/"board", *opts, n=32) as api:
+    with server(tmp/"board", *opts) as api:
         again = api("chat", {"message": message})
         assert again["response"] == reply["response"] and not again["history_ids"]
     assert records(tmp/"board") == [(message, reply["response"])] * 2
-    # If the optional total doesn't fit, keep the passage and full output budget.
+    # If the optional total doesn't fit, keep the passage.
     limit = reply["prompt_tokens"] - 1
-    with server(tmp/"budget", *opts, "--no-memory", context=512, n=512-limit) as api:
+    with server(tmp/"budget", *opts, "--no-memory", context=512, prompt_room=limit) as api:
         limited = api("chat", {"message": message})
         assert limited["prompt_tokens"] <= limit and limited["passage_ids"] == [0]
     # At the pinned tokenizer's original exact fit, retain the short note
@@ -304,7 +304,7 @@ def check_counts(server, tmp, env):
         equation = api("chat", {"message": message})
         assert equation["passages"] == 2 and equation["prompt_tokens"] > 111
     for limit in (110, 111):
-        with server(tmp/"compact", *opts, context=512, n=512-limit) as api:
+        with server(tmp/"compact", *opts, context=512, prompt_room=limit) as api:
             reply = api("chat", {"message": message})
             assert reply["passage_ids"] == equation["passage_ids"]
             assert reply["prompt_tokens"] == (111 if limit == 111 else 105)
@@ -315,7 +315,7 @@ def stress_session(server, path):
     """Fill a live session with competing ticket pairs. Check each snapshot and restart."""
     expected = []
     busy = reused = 0
-    with server(path, "--no-rag", n=8) as api, ThreadPoolExecutor(16) as pool:
+    with server(path, "--no-rag") as api, ThreadPoolExecutor(16) as pool:
         for wave in range(33):
             barrier = Barrier(16, timeout=15)
 
@@ -398,20 +398,24 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     env = dict(os.environ, TMPDIR=str(tmp))
     env.pop("MOLTAR_TOKEN", None)
     env.pop("TEST_LATE_FAILURE", None)
+    env.pop("TEST_PROMPT_ROOM", None)
+    env.pop("TEST_BYTE_CASE", None)
     opts = [model, "-t", "3", "--rag-index", tmp/"index"]
     report = {}
 
-    def cli(file, lines, n=4, context=4096, success=True):
-        cmd = [tools/"moltar-agent", *opts, "-c", str(context), "-n", str(n), "--session", file]
+    def cli(file, lines, *, context=4096, success=True):
+        cmd = [tools/"moltar-agent", *opts, "-c", str(context), "--session", file]
         r = sp.run(cmd, input="\n".join(lines + ["quit", ""]), capture_output=True,
                    text=True, errors="replace", timeout=120, env=env)
         assert r.returncode == (0 if success else 1), r.stderr[-1000:]
         return r
 
-    invalid = (["-c", "512", "-n", "512"], ["-n", "0"], ["-n", "abc"], ["-t", "0"],
+    invalid = (["-c", "511"], ["-c", "131073"], ["-t", "0"],
                ["-t", "4294967298"], ["--temp", "nan"], ["--temp", "0.4abc"],
                ["--top-p", "0.92%"], ["--top-k", ""], ["-c", "4096.5"])
     for tool in ("moltar-agent", "moltar-server"):
+        r = sp.run([tools/tool, tmp/"missing.gguf", "-n", "96"], capture_output=True, timeout=10, env=env)
+        assert r.returncode == 1 and (b"Usage:" in r.stderr or b"Unknown option: -n" in r.stderr)
         for flags in (["--evidence"], ["--evidence", "yes"]):
             r = sp.run([tools/tool, tmp/"missing.gguf", *flags], capture_output=True, timeout=10, env=env)
             assert r.returncode == 1 and b"--evidence" in r.stderr, (tool, flags)
@@ -421,14 +425,21 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     r = sp.run([tools/"moltar-server", tmp/"missing.gguf", "-p", "8080abc"],
                capture_output=True, timeout=10, env=env)
     assert r.returncode == 1 and b"invalid port" in r.stderr
-    report["invalid_settings"] = 2 * (len(invalid) + 2) + 1
+    report["invalid_settings"] = 2 * (len(invalid) + 3) + 1
 
     @contextmanager
-    def server(file, *extra, n=8, context=4096, binary="moltar-server", status=0):
+    def server(file, *extra, context=4096, binary="moltar-server", status=0, prompt_room=None, byte_case=None):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
-        cmd = [tools/binary, *opts, "-c", str(context), "-n", str(n), "-p", str(port),
+        server_env = env.copy()
+        if prompt_room is not None:
+            binary = "test_interrupted"
+            server_env["TEST_PROMPT_ROOM"] = str(prompt_room)
+        if byte_case is not None:
+            binary = "test_interrupted"
+            server_env["TEST_BYTE_CASE"] = byte_case
+        cmd = [tools/binary, *opts, "-c", str(context), "-p", str(port),
                "--session", file, *extra]
 
         def request(path, body=None, expect=200):
@@ -444,7 +455,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             finally:
                 conn.close()
 
-        with sp.Popen(cmd, env=env, text=True, errors="replace", stderr=sp.PIPE, stdout=sp.DEVNULL) as p:
+        with sp.Popen(cmd, env=server_env, text=True, errors="replace", stderr=sp.PIPE, stdout=sp.DEVNULL) as p:
             try:
                 log = []
                 for line in p.stderr:
@@ -537,10 +548,52 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
         "Describe the process of photosynthesis in great detail, including the structure and functions of the photosystems. Give an exhaustive answer.",
     ]):
         path = tmp/f"essay{i}"
-        result = cli(path, [question], n=512)
+        result = cli(path, [question])
         printed = result.stdout.split("Moltar: ", 1)[1].rsplit("\n\nYou: ", 1)[0]
         assert records(path) == [(question, printed)] and len(printed.encode()) > 2048
-        report["long_answers"].append(len(printed.encode()))
+        tokens = int(re.search(r"(\d+) generated, stop\)", result.stderr)[1])
+        assert tokens > 512
+        report["long_answers"].append(dict(bytes=len(printed.encode()), tokens=tokens))
+
+    # Run the same request in a genuinely small window. No successful
+    # response, done event or saved turn is permitted on exhaustion.
+    path = tmp/"exhausted"
+    with server(path, context=512) as api:
+        failure = api("chat", {"message": question}, 422)
+        assert not failure["stored"] and "context exhausted" in failure["error"]
+        stream(api.connect(), question, keep=False, error=422)
+        state = api("status")
+        assert not state["turns"] and not state["dirty"]
+        short = api("chat", {"message": "Hello!"})
+        assert short["turn"] == 1 and short["finish_reason"] == "stop"
+    assert records(path) == [("Hello!", short["response"])]
+    rejected = cli(tmp/"cli-exhausted", [question], context=512, success=False)
+    assert "context exhausted" in rejected.stderr and not (tmp/"cli-exhausted").exists()
+
+    # Synthetic token pieces, real generation, JSON escaping and storage.
+    # An error after a large delta must never commit the provisional reply.
+    msg = "What is the capital of France?"
+    path = tmp/"byte-overflow"
+    with server(path, "--no-rag", byte_case="overflow") as api:
+        failed = api("chat", {"message": msg}, 507)
+        assert not failed["stored"] and "storage capacity" in failed["error"]
+        with closing(api.connect()) as conn:
+            stream(conn, msg, error=507)
+        state = api("status")
+        assert not state["turns"] and not state["dirty"]
+    assert not path.exists()
+    for route in ("json", "stream"):
+        path = tmp/("full-bytes-" + route)
+        with server(path, "--no-rag", byte_case="fit") as api:
+            if route == "stream":
+                with closing(api.connect()) as conn:
+                    reply = stream(conn, msg)
+            else:
+                reply = api("chat", {"message": msg})
+            assert reply["response"] == "\x01"*65535 and reply["finish_reason"] == "stop" and reply["stored"]
+        assert records(path) == [(msg, reply["response"])]
+    assert (tmp/"full-bytes-json").read_bytes() == (tmp/"full-bytes-stream").read_bytes()
+    report["byte_boundary"] = {"stored": 65535, "507": 65536}
 
     missing = tmp/"missing"/"state"
     with server(missing, status=1) as api:
@@ -554,19 +607,19 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
 
     path = tmp/"context"
     large = [" ".join([c]*n) for c, n in zip("xyza", (491, 491, 491, 483))]
-    with server(path, n=1) as api:
+    with server(path) as api:
         report["prompt_tokens"] = [api("chat", {"message": msg})["prompt_tokens"] for msg in large + ["hi"]]
-    with server(path, n=1) as api:
+    with server(path) as api:
         assert api("chat", {"message": "?"})["turn"] == 6
-    with server(path, n=16, context=512) as api:
+    with server(path, context=512) as api:
         api("chat", {"message": large[0]}, 413)
         assert api("chat", {"message": "x"})["history_turns"] == 0
     assert len(records(path)) == 7
-    cli(tmp/"cli-context", large + ["hi", "?"], n=1)
+    cli(tmp/"cli-context", large + ["hi", "?"])
     assert len(records(tmp/"cli-context")) == 6
 
     path = tmp/"partial"
-    with server(path, binary="test_interrupted", n=24) as api:
+    with server(path, binary="test_interrupted") as api:
         assert not api("chat", {"message": "What is the capital of France?"}, 500)["stored"]
         assert not api("status")["turns"]
     assert not path.exists()
@@ -575,13 +628,15 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     # This checkpoint splits the astronaut, joiner and rocket across
     # multiple tokens. A failed turn must leave stdout valid UTF-8.
     astronaut = "Repeat exactly: 🧑‍🚀"
-    for limit in (1, 4, 8):
-        session = tmp/f"utf8-{limit}"
-        result = sp.run([tools/"moltar-agent", *opts, "--no-rag", "-n", str(limit), "--session", session],
-                        input=(astronaut + "\nquit\n").encode(), capture_output=True, timeout=120, env=env)
+    for failure in (3, 6, 10, 0):
+        session = tmp/f"utf8-{failure}"
+        tool = "test_interrupted_agent" if failure else "moltar-agent"
+        result = sp.run([tools/tool, *opts, "--no-rag", "--session", session],
+                        input=(astronaut + "\nquit\n").encode(), capture_output=True, timeout=120,
+                        env=dict(env, TEST_FAIL_AT=str(failure)))
         text = result.stdout.decode("utf-8")
         if result.returncode:
-            assert result.returncode == 1 and b"turn not stored" in result.stderr and not session.exists()
+            assert failure and result.returncode == 1 and b"turn not stored" in result.stderr and not session.exists()
         else:
             answer = text.split("Moltar: ", 1)[1].rsplit("\n\nYou: ", 1)[0]
             assert records(session) == [(astronaut, answer)]
@@ -591,7 +646,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
         assert not api("chat/stream", {"message": msg}, 500)["stored"]
         assert not api("status")["turns"]
     env["TEST_LATE_FAILURE"] = "1"
-    with server(path, binary="test_interrupted", n=24) as api:
+    with server(path, binary="test_interrupted") as api:
         conn = api.connect()
         ticket = api("status?ticket=1")["ticket"]
         stream(conn, msg, error=500, ticket=ticket)
@@ -605,9 +660,9 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     assert records(path) == [(msg, reply["response"])]
 
     messages = ['Tell me about "🌲".\nUse two lines.', "What was my previous question?"]
-    with server(tmp/"json", n=24) as api:
+    with server(tmp/"json") as api:
         expected = [api("chat", {"message": m}) for m in messages]
-    with server(tmp/"stream", n=24) as api:
+    with server(tmp/"stream") as api:
         api("chat/stream", b'{"message":"a","message":"b"}', 400)
         api("chat/stream", {"message": "🌲"*1024}, 413)
         assert not api("status")["turns"]
@@ -624,7 +679,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     # A browser may resend a POST on a new socket when the first response
     # never reaches it. One deliberate submission gets one ticket on either route.
     path = tmp/"tickets"
-    with server(path, n=24) as api:
+    with server(path) as api:
         status = api("status")
         tickets = []
         for _ in range(2):
@@ -657,7 +712,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
         api("chat/stream", pending, 409)
         assert not api("status")["dirty"]
     assert path.read_bytes() == original and records(path) == answers
-    with server(tmp/"race", n=8) as api:
+    with server(tmp/"race") as api:
         def submit(route):
             with closing(api.connect()) as conn:
                 conn.request("POST", "/api/" + route, json.dumps(body))
@@ -720,7 +775,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             assert not api("chat", price, 503)["stored"]
             assert not api("chat/stream", price, 503)["stored"]
             assert not api("status")["turns"]
-        with server(path, "--no-memory", "--rag", n=24) as api:
+        with server(path, "--no-memory", "--rag") as api:
             q = {"message": "What color are the tulips in the test garden?"}
             api("chat", q, 503)
             assert api("status")["rag_status"] == "empty"
@@ -741,7 +796,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             api("chat", q)
             assert stream(api.connect(), price["message"], keep=False) == refusal
         assert (tmp/"guarded").read_bytes() == (tmp/"stream-guarded").read_bytes()
-        with server(path, "--no-memory", "--rag", n=24) as api:
+        with server(path, "--no-memory", "--rag") as api:
             (tmp/"index/chunk_0.emb").rename(tmp/"missing.emb")
             api("chat", q, 503)
             assert not api("ingest", {"text": "A second document."}, 500)["success"]
@@ -756,15 +811,15 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             assert api("status")["rag_status"] == "failed"
             assert not api("chat", q, 503)["stored"]
         (tmp/"missing.emb").rename(tmp/"index/chunk_0.emb")
-        with server(path, "--no-memory", n=24) as api:
+        with server(path, "--no-memory") as api:
             assert api("status")["rag_status"] == "enabled"
             assert api("chat", q)["passage_ids"] == [0]
-        with server(path, "--no-memory", "--evidence", "shadow", n=24) as api:
+        with server(path, "--no-memory", "--evidence", "shadow") as api:
             shadow = api("chat", price)
             assert shadow["passage_ids"] == [0] and shadow["prompt_tokens"] > 0
             assert shadow["evidence"]["decision"] == "observe"
             assert shadow["evidence"]["candidates"][0][1] < 0
-        with server(path, "--no-memory", "--evidence", "filter", n=24) as api:
+        with server(path, "--no-memory", "--evidence", "filter") as api:
             skipped = api("chat", q)
             assert skipped.pop("evidence")["decision"] == "bypass" and skipped == healthy
             for message in ["word "*40 + price["message"], "What is the price? How heavy is it?"]:
@@ -791,23 +846,22 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             assert plain["prompt_tokens"] and not plain["passage_ids"]
         for flags, enabled in [([], True), (["--no-rag"], False)]:
             r = sp.run([tools/"moltar-agent", *opts, *flags, "--prompt", "/learn literal",
-                        "--session", tmp/"literal", "-n", "4"], env=env,
+                         "--session", tmp/"literal"], env=env,
                        capture_output=True, timeout=60, check=True)
             # Backend diagnostics may truncate a UTF-8 token; stdout must decode exactly.
             assert (b"searched 1 chunks" in r.stderr) == enabled and b"Temp: 0.0" in r.stderr
             message, response = records(tmp/"literal")[-1]
             assert message == "/learn literal" and r.stdout.decode() == response + "\n"
         report["rag_startup"] = "both frontends: auto, damaged, explicit opt-out"
-        # The one retrieved passage is required. Reserve exactly the remaining
-        # context for response tokens, then ask for a single extra token.
-        remaining = 512 - healthy["prompt_tokens"]
-        with server(path, "--no-memory", "--rag", context=512, n=remaining) as api:
-            assert api("chat", q)["passage_ids"] == [0]
-        with server(path, "--rag", context=512, n=remaining+1) as api:
+        # Force a tight prompt in the test binary only. No output constraint.
+        room = healthy["prompt_tokens"]
+        with server(path, "--no-memory", "--rag", context=512, prompt_room=room) as api:
+            assert api("chat", q) == healthy
+        with server(path, "--rag", context=512, prompt_room=room-1) as api:
             assert not api("chat", q, 413)["stored"]
             assert not api("status")["turns"]
         assert not path.exists()
-        report["passage_budget"] = {"context": 512, "fits": remaining, "413": remaining+1}
+        report["passage_budget"] = {"context": 512, "fits": room, "413": room-1}
         learned = cli(path, ["/learn The telescope is in the attic.", "/rag status"])
         assert "Learned." in learned.stdout and "RAG: ON" in learned.stdout
         # Even if the subprocess exits successfully, incomplete or duplicated
@@ -872,14 +926,14 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             assert api("status")["turns"] == 1
         env["MOLTAR_RAG_BASE"] = os.environ["MOLTAR_RAG_BASE"]
         report["partial_retrieval"] = "short, duplicate, excess, unsorted, malformed hits: 503"
-        with server(path, "--no-memory", n=24) as api:
+        with server(path, "--no-memory") as api:
             api("ingest", {"text": "x1"*310 + " "*640})
             padded = api("chat", q)
             assert 0 in padded["passage_ids"] and api("status")["rag_status"] == "enabled"
             assert all(f.read_bytes().strip() for f in (tmp/"index").glob("chunk_*.txt"))
             report["padded"] = padded
         (tmp/"index").rename(tmp/"completed-index")
-        with server(tmp/"currency", "--no-memory", "--evidence", "guarded", n=32) as api:
+        with server(tmp/"currency", "--no-memory", "--evidence", "guarded") as api:
             api("ingest", {"text": "The red pass costs $12."})
             report["currency"] = {}
             for unit in ("dollars", "€", "£", "euros", "pounds"):
@@ -917,7 +971,7 @@ if (root/"switch").exists():
 """)
         tool.chmod(0o700)
         (tmp/"index").symlink_to(tmp/"price-index")
-        with server(path, "--no-memory", "--rag-per-query", n=24) as api:
+        with server(path, "--no-memory", "--rag-per-query") as api:
             (tmp/"append").write_text("The tulips in the test garden are blue.")
             appended = api("chat", q)
             assert sorted(appended["passage_ids"]) == [0, 1]
@@ -947,7 +1001,7 @@ if (root/"switch").exists():
         tool.unlink()
         tool.symlink_to(env["TEST_RANKER"])
         (tmp/"index").symlink_to(tmp/"completed-index")
-        with server(path, "--no-memory", "--rag", n=24) as api:
+        with server(path, "--no-memory", "--rag") as api:
             assert api("chat", q) == padded
             (tmp/"switch").symlink_to(tmp/"price-index")
             (tmp/"switch").replace(tmp/"index")
@@ -1007,13 +1061,13 @@ if (root/"switch").exists():
     names = "Aida Ben Clara Dara Edgar Fatima Gilbert Hazel Imani John Kate Liam Mira Ned Olivia Pam".split()
     cabins = "Spruce Ash Maple Pine Elm Cedar Birch Alder Walnut Beech Willow Oak Poplar Juniper Cherry Fir".split()
     facts = [f"{name} is staying in the {cabin} cabin." for name, cabin in zip(names, cabins)]
-    cli(path, facts, 8, 2048)
+    cli(path, facts, context=2048)
     snapshot = path.read_bytes()
     answers = []
     for i, (name, cabin) in enumerate(zip(names, cabins)):
         path.write_bytes(snapshot)
         question = f"Which cabin is {name} staying in? Answer with just the cabin name."
-        r = cli(path, [question], 24, 2048)
+        r = cli(path, [question], context=2048)
         ids = re.search(r"history=([0-9,]+)", r.stderr)[1].split(",")
         assert str(i) in ids, (name, ids)
         reply = records(path)[-1][1]
@@ -1023,12 +1077,12 @@ if (root/"switch").exists():
     report["answer_hits"] = sum(row["hit"] for row in answers)
     assert report["answer_hits"] == len(names), answers
     path = tmp/"fresh"
-    cli(path, [fact for fact, _, _ in FRESH], 8, 2048)
+    cli(path, [fact for fact, _, _ in FRESH], context=2048)
     snapshot = path.read_bytes()
     report["fresh"] = []
     for i, (_, question, target) in enumerate(FRESH):
         path.write_bytes(snapshot)
-        r = cli(path, [question + " Answer in one word."], 24, 2048)
+        r = cli(path, [question + " Answer in one word."], context=2048)
         ids = re.search(r"history=([0-9,]+)", r.stderr)[1].split(",")
         answer = records(path)[-1][1]
         report["fresh"].append(dict(question=question, history=ids, selected=str(i) in ids,

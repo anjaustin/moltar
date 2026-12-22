@@ -27,7 +27,6 @@ export TMPDIR=${TMPDIR:-$BASE}
 
 # LLM settings
 LLM_THREADS=2
-LLM_TOKENS=256
 
 # ── Helpers ──
 
@@ -124,7 +123,6 @@ cmd_query() (
         --temp 0 \
         -sys "$sys_prompt" \
         -p "$query" \
-        -n $LLM_TOKENS \
         -t $LLM_THREADS \
         --no-warmup \
         --no-display-prompt \

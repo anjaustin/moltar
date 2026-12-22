@@ -24,7 +24,13 @@ research/memory/test_project
 /research/memory/test_session
 /research/memory/test_chat
 /research/memory/test_interrupted
+/research/memory/test_interrupted_agent
+/research/memory/cog-natural
 /research/memory/test_http_stream
+/research/memory/cog-trace
+/research/memory/cog-probe
+/research/memory/cog-server
+/research/memory/cog-live
 research/memory/moltar-agent
 research/memory/moltar-server
 
@@ -214,6 +220,9 @@ flycheck_*.el
 *.xlsx
 *.xls
 *.json
+!/research/cog-to-cogs/families.json
+!/research/cog-to-cogs/neighbors.json
+!/research/cog-to-cogs/verb.json
 *.xml
 research/data/raw/
 research/data/interim/

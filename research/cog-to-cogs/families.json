@@ -1,0 +1,26 @@
+[
+  {
+    "subject": "Arch",
+    "unit": "lamps",
+    "left": 2,
+    "labels": ["violet", "orange"],
+    "other": "There are {} doors on the shelf.",
+    "values": [12, 22, 32, 42]
+  },
+  {
+    "subject": "Mosaic",
+    "unit": "tiles",
+    "left": 3,
+    "labels": ["amber", "silver"],
+    "other": "A crate contains {} brushes.",
+    "values": [14, 24, 34, 44]
+  },
+  {
+    "subject": "Canopy",
+    "unit": "lights",
+    "left": 5,
+    "labels": ["round", "square"],
+    "other": "The inventory lists {} ropes.",
+    "values": [18, 28, 38, 48]
+  }
+]

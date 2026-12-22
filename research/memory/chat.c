@@ -25,9 +25,9 @@ float chat_real(const char *arg) {
 
 int chat_init(chat_t *c, int context, int threads, float temp, int top_k, float top_p) {
     if (context < 512 || context > MAX_CONTEXT || threads < 1 || threads > 64 ||
-        c->predict < 1 || c->predict >= context || !isfinite(temp) || temp < 0 ||
+        !isfinite(temp) || temp < 0 ||
         !isfinite(top_p) || top_p <= 0 || top_p > 1 || top_k < 0) {
-        fprintf(stderr, "Invalid inference settings: check numeric options; require 1 <= -n < -c\n");
+        fprintf(stderr, "Invalid inference settings: check context, threads and sampling options\n");
         return -1;
     }
     ggml_backend_load_all();
@@ -43,8 +43,13 @@ int chat_init(chat_t *c, int context, int threads, float temp, int top_k, float 
     cp.no_perf = true;
     c->ctx = llama_init_from_model(c->model, cp);
     if (!c->ctx) goto fail;
-    c->limit = context - c->predict;
+    /* The runtime can round the allocation up. Respect the requested window
+     * and leave space to decode at least one token after the prompt. */
+    c->context = context;
+    if (llama_n_ctx_seq(c->ctx) < (uint32_t)context) c->context = llama_n_ctx_seq(c->ctx);
+    c->limit = c->context - 1;
     if (c->limit > (int)llama_n_batch(c->ctx)) c->limit = llama_n_batch(c->ctx);
+    if (c->limit < 1) goto fail;
     c->tokens = malloc(2 * c->limit * sizeof(llama_token));
     if (!c->tokens) goto fail;
     struct llama_sampler_chain_params sp = llama_sampler_chain_default_params();
@@ -289,12 +294,17 @@ static int run_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream,
     if (llama_decode(c->ctx, batch)) return 500;
     if (stream) { fputs("Moltar: ", stream); fflush(stream); }
     int used = 0;
-    for (; out->generated < c->predict; ++out->generated) {
+    for (;;) {
         llama_token tok = llama_sampler_sample(c->sampler, c->ctx, -1);
         if (llama_vocab_is_eog(c->vocab, tok)) { out->stopped = 1; break; }
+        /* EOG itself needs no decode. Sample it even after the final slot.
+         * Never evict evidence or commit a prefix as a completed answer. */
+        if (out->prompt_tokens + out->generated >= c->context) return 422;
         int n = llama_token_to_piece(c->vocab, tok, out->text + used, MAX_ANSWER_BYTES - used, 0, true);
-        if (n < 0 || memchr(out->text + used, 0, n)) return 500;
+        if (n < 0) return 507;
+        if (memchr(out->text + used, 0, n)) return 500;
         if (llama_decode(c->ctx, llama_batch_get_one(&tok, 1))) return 500;
+        ++out->generated;
         if (stream) {
             fwrite(out->text + used, 1, n, stream);
             fflush(stream);
@@ -325,8 +335,10 @@ const char *chat_error(int status) {
     switch (status) {
         case 400: return "invalid UTF-8";
         case 409: return "session full (256 turns); start a new session";
-        case 413: return "prompt too long; shorten input or reduce response budget";
+        case 413: return "prompt too long; shorten input or increase context";
+        case 422: return "context exhausted before the model stopped; increase context or shorten input";
         case 503: return "retrieval unavailable; check index, model and tools";
+        case 507: return "reply exceeds answer storage capacity";
         default: return "inference or turn storage failed";
     }
 }

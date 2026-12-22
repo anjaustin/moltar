@@ -360,7 +360,9 @@ static int http_respond(int fd, int code, const char *content_type,
         (code == 408) ? "Request Timeout" :
         (code == 409) ? "Conflict" :
         (code == 413) ? "Payload Too Large" :
+        (code == 422) ? "Unprocessable Content" :
         (code == 500) ? "Internal Server Error" :
+        (code == 507) ? "Insufficient Storage" :
         (code == 503) ? "Service Unavailable" : "Error";
     char header[512];
     int hlen = snprintf(header, sizeof(header),
@@ -492,7 +494,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
                 "\"passages\":%d,\"history_turns\":%d,\"prompt_tokens\":%d,"
                 "\"passage_ids\":[%s],\"history_ids\":[%s]%s%s,\"response\":\"",
                 memory.db.node_count, chat.memory ? "true" : "false",
-                reply.abstained ? "abstain" : reply.stopped ? "stop" : "length",
+                reply.abstained ? "abstain" : "stop",
                 reply.passages, reply.history_count, reply.prompt_tokens, chunks, history,
                 rag_cfg.evidence ? ",\"evidence\":" : "", evidence);
             api_json_escape(reply.text, json + start);
@@ -832,7 +834,6 @@ int main(int argc, char **argv) {
             "Options:\n"
             "  -t N         threads (default: 2)\n"
             "  -c N         context size (default: 3072)\n"
-            "  -n N         max tokens per response (default: %d)\n"
             "  -p PORT      HTTP port (default: %d)\n"
             "  --host HOST  IPv4 bind address (default: 127.0.0.1)\n"
             "  --token T    API bearer token (or set MOLTAR_TOKEN)\n"
@@ -847,11 +848,11 @@ int main(int argc, char **argv) {
             "  --rag-per-query  release the native encoder after each query\n"
             "  --session F  session file for persistence\n"
             "  --no-memory  disable working memory\n",
-            MAX_RESPONSE, DEFAULT_PORT, rag_base());
+            DEFAULT_PORT, rag_base());
         return 1;
     }
 
-    chat = (chat_t){.model_path = argv[1], .memory = &memory, .rag = &rag_cfg, .predict = MAX_RESPONSE};
+    chat = (chat_t){.model_path = argv[1], .memory = &memory, .rag = &rag_cfg};
     int n_threads = 2, n_ctx = 3072, port = DEFAULT_PORT;
     float temp = DEFAULT_TEMPERATURE;
     int top_k = 40;
@@ -868,7 +869,6 @@ int main(int argc, char **argv) {
     for (int i = 2; i < argc; i++) {
         if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) n_threads = chat_integer(argv[++i]);
         else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) n_ctx = chat_integer(argv[++i]);
-        else if (strcmp(argv[i], "-n") == 0 && i + 1 < argc) chat.predict = chat_integer(argv[++i]);
         else if (strcmp(argv[i], "-p") == 0 && i + 1 < argc) port = chat_integer(argv[++i]);
         else if (strcmp(argv[i], "--host") == 0 && i + 1 < argc)
             host = argv[++i];

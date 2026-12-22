@@ -2,15 +2,15 @@
 
 `moltar-agent` and `moltar-server` own one generation context each. Both call [chat.c](research/memory/chat.c) with the same session, retrieval and sampling interfaces. The HTTP server accepts up to 16 concurrent connections and serializes stateful operations. All clients of one server share the conversation and retrieval setting. Use separate processes, ports, session files and indices for independent users.
 
-Defaults: two threads, a 3,072-token context, a 512-token response budget and greedy generation. `--temp 0.4` restores the earlier sampling setting. Startup uses the selected index if populated. A malformed manifest or missing pair leaves retrieval required and causes a chat error. Use `--no-rag` to skip discovery or `--rag` to require retrieval even when the directory is empty. A later successful ingest enables retrieval. The runtime toggle is local to each process.
+Defaults: two threads, a 3,072-token context and greedy generation. Replies run to the model's end-of-generation token. Remove the retired `-n` option from older launch commands. `--temp 0.4` restores the earlier sampling setting. Startup uses the selected index if populated. A malformed manifest or missing pair leaves retrieval required and causes a chat error. Use `--no-rag` to skip discovery or `--rag` to require retrieval even when the directory is empty. A later successful ingest enables retrieval. The runtime toggle is local to each process.
 
 ## A turn
 
 1. Validate the message and check session capacity. With memory enabled, reject turn 257 before encoding, retrieval or generation.
-2. Tokenize the system message, current user request and assistant prefix. Reserve `-n` response tokens from `-c` and respect the runtime batch limit. Both frontends require `1 ≤ -n < -c`, a context of 512 to 131,072 tokens and 1 to 64 threads. The checkpoint and available memory can impose tighter limits. Role markers are tokenized separately. Text from messages, replies and documents stays literal, including lines beginning `Assistant:` and spellings such as `<|im_end|>`.
+2. Tokenize the system message, current user request and assistant prefix. `-c` sets the combined window for prompt and answer (512 to 131,072 positions). Use the smaller of that window and the runtime's per-sequence capacity. The prompt must fit in one batch and leave at least one position for generation. Previously reserved space can now fit additional whole passages or recalled turns. Both frontends accept 1 to 64 threads. The checkpoint and available memory can impose tighter limits. Role markers are tokenized separately. Text from messages, replies and documents stays literal, including lines beginning `Assistant:` and spellings such as `<|im_end|>`.
 3. When retrieval is enabled, run a local [ColBERT query](research/colbert/README.md). The ranker returns the searched count, scores, IDs and verified text together. Require all `min(5, chunk count)` ranked results to be well-formed, unique and readable. Fit a whole prefix of those passages in rank order. Fail if the highest-ranked passage cannot fit.
 4. Rank past exchanges by the new question. Pack whole exchanges in priority order using the remaining budget. Insert the chosen exchanges chronologically before the current user request. For a question with one matching statement and no passages, also quote the user's statement beside the question if space permits. This gives the model a direct source for a fact even when its earlier response was wrong.
-5. Clear model memory and reset the sampler. Decode the prompt and generate until the model stops or `-n` is reached. The interactive terminal and streaming HTTP clients display provisional text one or more complete UTF-8 characters at a time. If the budget ends inside a character, the turn fails and the unfinished bytes stay out of the output. A decode, conversion or storage error also fails the turn. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
+5. Clear model memory and reset the sampler. Decode the prompt and sample until `llama_vocab_is_eog()` recognizes an end token. It consumes no decode position, so an exact fit can still finish successfully. If the model needs another position after the window fills, fail the turn. Moltar never drops context mid-answer. The interactive terminal and streaming HTTP clients display provisional text one or more complete UTF-8 characters at a time. Decode, conversion, callback or storage errors abort the turn. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
 6. Commit the complete UTF-8 pair to working memory unless `--no-memory` was set. `stored` means the turn is in memory. A successful save confirms persistence. Normal exit saves changes if a path was configured.
 
 The generation context requests CPU inference with embeddings disabled. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval. Prompt construction, sampler reset and model memory clearing run on each generating turn.
@@ -24,6 +24,22 @@ For a component, the second description must also name the same kind of part. Wh
 The note can use leftover space and space occupied by previous exchanges with the identical question. Those exchanges can otherwise reintroduce an old arithmetic error. When the equation is too long, chat tries the shorter total. If either form fits, chat omits the repeated exchanges from this prompt and keeps them in the saved session. If a ranked passage or the short total would be cut short, chat uses its ordinary prompt. Retrieval order, scores, evidence selection and abstention are unchanged.
 
 This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [stress tests](PERFORMANCE.md#stress-tests-after-423240f) score the decision to add a note separately from the generated answer.
+
+### Where factual checks fit
+
+[Cog to Cogs](COG_TO_COGS.md) studies which decisions can be verified independently of generation. The distinction matters at three points in [shared chat](research/memory/chat.c):
+
+| Point in a turn | Current behavior | What the result establishes |
+|---|---|---|
+| [Select evidence](research/memory/chat.c#L169-L207) | Retrieval returns ranked passages. Optional `--evidence` modes can score support, select one passage or abstain. | `passage_ids` and `history_ids` identify context supplied to the model. A passage can contain the requested number in a different role, such as a proposed price. |
+| [Build the prompt](research/memory/chat.c#L231-L271) | The two-group rule can supply an equation or short total if the complete ranked set fits and the rule applies. | The model has access to a calculation. Its subsequent assertions can still contradict the calculation. |
+| [Generate and store](research/memory/chat.c#L275-L322) | On a generating turn the sampler selects a token at a time. Chat validates completion and UTF-8 before adding the exchange to working memory. | `finish_reason: "stop"` records a natural end. `stored` reports a memory operation. Neither checks the factual content of the reply. |
+
+The optional [evidence modes](#http-api) act **before** generation. Their margins score passages. The [research comparisons](research/cog-to-cogs/FINDINGS.md) inspect the model’s scores for competing next tokens on paired inputs. They need an additional input with a known relationship to the first. Ordinary requests supply no such pair. No alternate question, supplied answer prefix or modified network state enters the live session.
+
+**Experimental complete-answer check.** In a separate [host experiment](research/cog-to-cogs/REMEDY_RESULTS.md#delivery-and-session-persistence), the worker received the question, both ranked passages and the finished draft. It derived quantities and their scope from the sources, checked the claims and could retain the draft, replace it with a supported answer or defer. The [fallback trial](research/cog-to-cogs/NATURAL_RESULTS.md#transfer-whose-answer-was-right) delivered the original draft on deferral. Research deferral is a decision by the checker, distinct from the existing `--evidence guarded` behavior and from a model saying it lacks information.
+
+To allow a complete rewrite under the current streaming contract, the checker must decide before releasing text or storing the turn. In the experiment, buffering kept the delivered text identical across the stream, JSON response and V3 session. It [delayed first text](PERFORMANCE.md#cost-of-checking-an-answer). Rewriting only `done` would contradict earlier deltas. The default server continues to stream provisional text; it exposes no general verification status. See [streaming replies](#streaming-replies) and [criteria for future changes](PRD.md#before-changing-default-chat).
 
 ### Retrieval process lifetime
 
@@ -81,7 +97,7 @@ The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page.
 |---|---|
 | `GET /api/status` | `turns`, `memory`, `dirty`, `rag`, `rag_chunks`, `rag_status` (`disabled`, `empty`, `failed`, `enabled`) |
 | `GET /api/status?ticket=1` | Same status plus a [single-use chat ticket](#duplicate-submissions). |
-| `POST /api/chat` | `{"message":"What does ADB stand for?"}` with optional `ticket` → `response`, `turn`, `stored`, `finish_reason` (`stop`, `length`, or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
+| `POST /api/chat` | `{"message":"What does ADB stand for?"}` with optional `ticket` → `response`, `turn`, `stored`, `finish_reason` (`stop` or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
 | `POST /api/chat/stream` | Same body. [Streaming replies](#streaming-replies) use newline-delimited JSON, with the complete chat result in the final `done` record. |
 | `POST /api/ingest` | Exactly one of `{"text":"..."}` or `{"file":"report.txt"}`. Success enables retrieval and returns the total `chunks`. |
 | `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. Enabling with an empty or invalid index returns 503 and leaves retrieval required. |
@@ -99,6 +115,8 @@ Guarded mode checks the candidate texts before accepting a selection. The fronte
 `--ingest-root DIR` permits file imports under an existing directory. The default is `ingest/` under `MOLTAR_RAG_BASE` or `/data/local/tmp/ingest`; a missing default disables file import. Inline text remains available. File imports are limited to regular files of 256 KiB or less. Inline text uses the 4,095-byte message limit. The entire HTTP request must fit in 65,535 bytes.
 
 Common errors: `400` malformed input or missing configuration, `401` authentication required, `403` disallowed file or origin, `404` missing snapshot or endpoint, `409` full session, stale save or unavailable chat ticket, `413` input or prompt too large, `500` failed inference, ingestion or persistence, `503` unavailable retrieval or server capacity. A failed turn does not advance the session.
+
+`422` means the model needed another context position before it could finish. Increase `-c` at launch or reduce the prompt. `507` means the reply exceeded the 65,535-byte text buffer shared by the API and V3, including when memory is disabled. Both return `stored:false`, using a terminal `error` event if streaming has begun. Discard any provisional text. The server no longer reports `length` as a successful finish.
 
 ### Duplicate submissions
 
