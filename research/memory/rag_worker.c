@@ -12,7 +12,7 @@
 
 struct rag_worker {
     pid_t pid;
-    int fd;
+    int fd, limit;
     uint32_t seq;
     struct stat model, tool;
 };
@@ -35,7 +35,8 @@ static int same_file(const char *path, const struct stat *old) {
 }
 
 static int current(const rag_config_t *cfg) {
-    return same_file(cfg->colbert_model, &cfg->worker->model) &&
+    return cfg->worker->limit == rag_snapshot_limit(cfg) &&
+           same_file(cfg->colbert_model, &cfg->worker->model) &&
            same_file(cfg->search_bin, &cfg->worker->tool);
 }
 
@@ -85,7 +86,8 @@ static int start(rag_config_t *cfg) {
         pair[i] = high;
     }
     char top_k[16];
-    snprintf(top_k, sizeof(top_k), "%d", cfg->top_k);
+    w->limit = rag_snapshot_limit(cfg);
+    snprintf(top_k, sizeof(top_k), "%d", w->limit);
     char *args[] = { MOLTAR_RAG_AFFINITY cfg->search_bin, "worker",
         cfg->evidence ? "evidence" : "query", cfg->index_dir, cfg->colbert_model, top_k, NULL };
     w->fd = pair[0];
@@ -129,7 +131,7 @@ static int transfer(int fd, void *data, size_t size, short events, int64_t deadl
 }
 
 int rag_worker_query(rag_config_t *cfg, const char *query, rag_hits_t *out) {
-    out->count = out->total = 0;
+    out->count = out->total = out->inspected = 0;
     size_t len = strlen(query);
     if (!len || len > RAG_MAX_QUERY_BYTES) return -1;
     if (cfg->worker) {
@@ -156,7 +158,7 @@ int rag_worker_query(rag_config_t *cfg, const char *query, rag_hits_t *out) {
     if (!fclose(hits) && !rc) return 0;
 fail:
     /* Never retry in flight: the index could have changed. */
-    out->count = out->total = 0;
+    out->count = out->total = out->inspected = 0;
     rag_stop(cfg);
     return -1;
 }

@@ -1,0 +1,13 @@
+# Study 22: do the responses and interventions reproduce on the Motorola?
+
+**RAW.** [Study 8](../NATURAL_RESULTS.md#motorola-replication) reproduced the grounded short answers and diverged on a longer answer. **NODES.** Separate identical inputs, selections, full replies, session storage, internal intervention effects, client delay and native time. **REFLECT.** A repeated selection does not require identical scores. Scheduling and forwarding affect latency. Original materials on this phone must remain in place.
+
+## SYNTHESIZE
+
+Freeze before any handset inference. Use the two panels, K first in both listings, routes first, K to Knoll and M to Moss, M at the middle time and K at either extreme. Repeat all eight ordinary questions in each of those four cells: 32 first turns on each HTTP route. Use the order fixed by study 19, alternating the first route. No tuning or extra trials. Supply the exact ranked texts and IDs with the [test hook](fixed.c); no retrieval time or index writes. Use fresh servers on loopback only, unique private V3 sessions, a private bearer credential, status and ticket before POST and status after. Require reassembled deltas, terminal event, JSON, prompt IDs, generated IDs to EOG and V3 to agree between routes. Compare with M4 separately, retaining discrepancies.
+
+Record the first client-parsed text, complete stream and JSON times, and for each route the same-call client completion minus the instrumented native call. The residual includes framing, server work outside that call, forwarding, scheduling and client parsing. Report descriptive medians. No claims about an idle handset, battery cost, or deployment timings.
+
+Repeat all six [study 21 interventions](CAUSAL.md) for the first panel and the same K change, in the original task order. Compare unmodified endpoints with these handset HTTP responses. Check the 32 mixtures and high-start controls locally and compare generated IDs against the host per mixture. Report exact score agreement separately. Time every watched native replay to EOG separately from HTTP, including instrumentation, with no session or transport. Stop here. No patched text enters a server or session.
+
+Only use the specified physical device as ADB shell UID 2000 with `taskset c0`, two CPU threads and 3,072 context positions. Verify the fresh API 33 arm64 builds, their libraries, inputs and checkpoint on both ends. Abort on low battery or elevated thermal status. Use an isolated 0700 temporary directory with ownership checks. Remove only the owned forward, servers and files. Compare the original temporary listing, forwards, queried settings, services and CPU governors before and after. Record failures; no attempts to change handset state to force agreement.

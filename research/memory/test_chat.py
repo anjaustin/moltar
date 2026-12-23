@@ -171,6 +171,9 @@ def check_browser(server, tmp):
                             {passages:2,passage_ids:[1,1]},{prompt_tokens:131072},
                             {response:'🌲'.repeat(16384)},{response:'\\ud800'},'utf8',
                             {error:'failed',status:500},'duplicate','partial','busy','badError',
+                            {verification:{mode:'strict',decision:'keep',reason:'supported',passage_ids:[],history_ids:[]}},
+                            {verification:{mode:'shadow',decision:'defer',reason:'source',passage_ids:[1],history_ids:[]}},
+                            {verification:{mode:'strict',decision:'keep',reason:'conflict',passage_ids:[],history_ids:[]}},
                             {evidence:{mode:'shadow',decision:'select',candidates:[[0,1]]}},
                             {evidence:{mode:'guarded',decision:'select',candidates:[[0,1],[0,2]]}}]){
                         window.fetch=(path,options)=>{
@@ -416,16 +419,17 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     for tool in ("moltar-agent", "moltar-server"):
         r = sp.run([tools/tool, tmp/"missing.gguf", "-n", "96"], capture_output=True, timeout=10, env=env)
         assert r.returncode == 1 and (b"Usage:" in r.stderr or b"Unknown option: -n" in r.stderr)
-        for flags in (["--evidence"], ["--evidence", "yes"]):
+        for flags in (["--evidence"], ["--evidence", "yes"], ["--verify"], ["--verify", "yes"],
+                      ["--verify", "strict", "--evidence", "shadow"]):
             r = sp.run([tools/tool, tmp/"missing.gguf", *flags], capture_output=True, timeout=10, env=env)
-            assert r.returncode == 1 and b"--evidence" in r.stderr, (tool, flags)
+            assert r.returncode == 1 and flags[0].encode() in r.stderr, (tool, flags)
         for opt in invalid:
             r = sp.run([tools/tool, tmp/"missing.gguf", *opt], capture_output=True, timeout=10, env=env)
             assert r.returncode == 1 and b"Invalid inference settings" in r.stderr, (tool, opt)
     r = sp.run([tools/"moltar-server", tmp/"missing.gguf", "-p", "8080abc"],
                capture_output=True, timeout=10, env=env)
     assert r.returncode == 1 and b"invalid port" in r.stderr
-    report["invalid_settings"] = 2 * (len(invalid) + 3) + 1
+    report["invalid_settings"] = 2 * (len(invalid) + 6) + 1
 
     @contextmanager
     def server(file, *extra, context=4096, binary="moltar-server", status=0, prompt_room=None, byte_case=None):
@@ -625,6 +629,18 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     assert not path.exists()
     report["interrupted"] = "HTTP 500; zero committed turns"
 
+    # A checked stream can still fail before its first delta. Neither a
+    # provisional token nor a stored answer may escape after a late failure.
+    env["TEST_LATE_FAILURE"] = "1"
+    with server(path, "--verify", "strict", binary="test_interrupted") as api:
+        assert not api("chat/stream", {"message": msg}, 500)["stored"]
+        assert not api("status")["turns"]
+    env.pop("TEST_LATE_FAILURE")
+    assert not path.exists()
+    with server(path, "--verify", "strict", byte_case="overflow") as api:
+        assert not api("chat/stream", {"message": msg}, 507)["stored"]
+    assert not path.exists()
+
     # This checkpoint splits the astronaut, joiner and rocket across
     # multiple tokens. A failed turn must leave stdout valid UTF-8.
     astronaut = "Repeat exactly: 🧑‍🚀"
@@ -769,6 +785,59 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
                 conn.close()
 
     if env.get("MOLTAR_RAG_BASE"):
+        checked = tmp/"checked"
+        opts_check = ["--rag-index", tmp/"checked-index", "--verify", "strict"]
+        question = "Which cabin is Mia staying in?"
+        with server(checked, *opts_check) as api:
+            assert api("ingest", {"text": "The temperature inside the Pine kiln is 450 °C."})["chunks"] == 1
+            for cabin in ("Red", "Blue"):
+                change = ("Update: " if cabin == "Blue" else "") + f"Mia is staying in the {cabin} cabin."
+                assert api("chat", {"message": change})["verification"]["decision"] == "defer"
+                result = stream(api.connect(), question, keep=False)
+                assert result["response"] == f"Mia is staying in the {cabin} cabin."
+                check = result["verification"]
+                assert check["mode"] == "strict" and check["reason"] == "supported" and not check["passage_ids"]
+                assert result["passage_ids"] == [0] and check["history_ids"][-1] == result["turn"]-2
+            assert api("save", {})["success"]
+        assert records(checked)[-1] == (question, result["response"])
+        with server(checked, *opts_check) as api:
+            assert api("chat", {"message": question})["response"] == result["response"]
+            assert api("ingest", {"text": "Mia is staying in the Fern cabin."})["chunks"] == 2
+            clash = api("chat", {"message": question})
+            assert clash["verification"]["reason"] == "conflict" and clash["verification"]["passage_ids"] == [1]
+            for n in range(3, 7):
+                assert api("ingest", {"text": "Mia is staying in the Blue cabin."})["chunks"] == n
+            # Four copies leave the conflicting Fern claim in fifth place.
+            visible = stream(api.connect(), question, keep=False)
+            assert visible["passage_ids"] == [2, 3, 4, 5, 1]
+            assert visible["verification"]["reason"] == "conflict"
+            assert visible["verification"]["passage_ids"] == visible["passage_ids"]
+            # The fifth copy pushes Fern outside the prompt. It now vetoes
+            # approval without providing any content for the answer.
+            assert api("ingest", {"text": "Mia is staying in the Blue cabin."})["chunks"] == 7
+            partial = stream(api.connect(), question, keep=False)
+            assert partial["passage_ids"] == [2, 3, 4, 5, 6] and partial["verification"] == dict(
+                mode="strict", decision="defer", reason="incomplete", passage_ids=[], history_ids=[])
+        assert records(checked)[-1] == (question, partial["response"])
+        # An extra passage can only veto. Ranked text and IDs stay at five.
+        path = tmp/"inspection"
+        index = tmp/"inspection-index"
+        options = ["--verify", "strict", "--rag-index", index]
+        with server(path, *options) as api:
+            api("chat", {"message": "Mia is staying in the Elm cabin."})
+            for n in range(1, 17):
+                assert api("ingest", {"text": "The temperature inside the Jade kiln is 12 °C."})["chunks"] == n
+                if n in (5, 6, 12, 13, 16):
+                    result = api("chat", {"message": question})
+                    assert result["passage_ids"] == list(range(5))
+                    assert result["verification"]["history_ids"] == [0]
+                    assert result["response"] == "Mia is staying in the Elm cabin."
+        with server(path, *options, "--rag-per-query") as api:
+            assert api("chat", {"message": question})["response"] == result["response"]
+            assert api("ingest", {"text": "The temperature inside the Jade kiln is 12 °C."})["chunks"] == 17
+            assert api("chat", {"message": question})["verification"]["reason"] == "incomplete"
+        report["verification"] = "strict failure, update, unrelated retrieval, reload, conflict, inspection and incomplete index"
+
         path = tmp/"rag"
         price = {"message": "What is the price of the tulips in the test garden?"}
         with server(path, "--rag", "--evidence", "filter") as api:

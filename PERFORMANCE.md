@@ -15,6 +15,98 @@ The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline.
 
 The series began at `d92f57f` with the pinned checkpoints and llama.cpp revision above. The [M4 research build](research/cog-to-cogs/RESULTS.md#what-we-measured) used CMake 4.5.1, greedy CPU generation, two threads and 3,072 context positions. Studies 1–7 used historical builds. From study 8 onward generation ran to the model’s end token without a response-token setting. The [replication](research/cog-to-cogs/NATURAL_RESULTS.md#historical-replication) reproduced all 100 scored historical drafts byte for byte. All had already finished naturally.
 
+### Checking a complete answer
+
+[Engineering trial 1](research/cog-to-cogs/verification/README.md) used a new server per request, real native ColBERT retrieval on indexed cases and restored V3 history on memory cases. The same 100 questions ran on each path. The model gave 53 complete supported answers, 46 unsupported replies and one omission per system. The source reader alone and strict delivery each matched all 100 expected answers and qualifications. All 16 additional challenges were declined, including eight correct drafts. These are same-author fixtures.
+
+Medians in milliseconds, from POST to the first parsed nonempty delta or the complete parsed result. The separate ticket request, process startup and shutdown are outside these times. The residual is the median of **client completion − native chat + timed streamed writes** per request. It includes HTTP framing, writes, scheduling, parsing and ADB forwarding on the phone. It cannot isolate wire time.
+
+| Device and path | First text | Complete | Native chat | Retrieval | Residual | Ticket |
+|---|---:|---:|---:|---:|---:|---:|
+| M4 shadow stream | 353.547771 | 431.2036875 | 431.089 | 197.4875 | 0.405979 | 0.183646 |
+| M4 strict stream | 431.2945625 | 431.31875 | 431.092 | 193.736 | 0.2713335 | 0.1821035 |
+| M4 strict JSON | — | 425.342396 | 425.0345 | 187.531 | 0.2644585 | 0.180167 |
+| Motorola shadow stream | 1,131.021771 | 1,369.173146 | 1,366.595654 | 597.3936925 | 3.8658065 | 2.89625 |
+| Motorola strict stream | 1,363.608604 | 1,363.6349165 | 1,361.9084235 | 595.4055385 | 2.756385 | 2.8120625 |
+| Motorola strict JSON | — | 1,359.0059585 | 1,356.1278845 | 596.249385 | 2.9355635 | 2.9358545 |
+
+For each question subtract shadow from strict stream. The median change in first text was +58.3652085 ms on the M4 and +179.586667 ms on the phone. The corresponding completion changes were −1.15402 and −3.640875 ms. This run included concurrent work on the host; the small differences in completion do not establish a speedup.
+
+| Device and path | Source reader (ns) | Comparison (ns) | Stream callbacks (ns) | Median process peak RSS (bytes) |
+|---|---:|---:|---:|---:|
+| M4 shadow stream | 3,000 | 0 | 252,000 | 554,811,392 |
+| M4 strict stream | 3,000 | 0 | 33,000 | 554,786,816 |
+| M4 strict JSON | 3,000 | 0 | 0 | 554,827,776 |
+| Motorola shadow stream | 9,846 | 539 | 1,161,268.5 | 516,995,072 |
+| Motorola strict stream | 9,615 | 384 | 152,577.5 | 517,011,456 |
+| Motorola strict JSON | 9,884.5 | 384 | 0 | 517,031,936 |
+
+The reader and comparison intervals exclude history checks, prompt packing, copying and delivery. A zero measured comparison on the host means the clock did not advance between observations. RSS is `RUSAGE_SELF` and excludes the child encoder. [Recount the records](research/cog-to-cogs/verification/REPRODUCE.md).
+
+### Inspecting extra passages
+
+In [trial 2](research/cog-to-cogs/coverage/README.md), the model answered 34/100 correctly on each system, with 62 unsupported replies and four omissions. The reader alone and strict delivery each supplied 95 answers and five correct qualifications. All 50 pairs passed in strict mode; 13 passed naturally. Strict mode declined all 16 separate challenges, withholding four correct drafts. The different panels preclude comparing the two trials as a change in model accuracy.
+
+Median milliseconds from POST, with the same timing boundaries as trial 1. The 100-case rows are strict streams. For a matched comparison use the rows marked **12**: nine in-scope cases and three deferrals selected before collection. Only these received shadow streams and strict JSON requests. The residual includes timed writes, framing, scheduling, parsing and any ADB forwarding. Tickets were timed separately.
+
+| Device and path | Cases | First text | Complete | Native chat | Retrieval | Residual | Ticket |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M4 strict stream | 100 | 511.8958335 | 511.933396 | 511.66 | 212.123 | 0.28425 | 0.1915 |
+| Motorola strict stream | 100 | 1,902.8522915 | 1,902.8901875 | 1,900.1486925 | 586.5733465 | 3.0830685 | 3.2586665 |
+| M4 shadow stream | 12 | 380.9571245 | 503.763833 | 503.583 | 187.1935 | 0.290021 | 0.1902085 |
+| M4 strict stream | 12 | 514.8595835 | 514.89375 | 514.5795 | 194.172 | 0.2852295 | 0.1966665 |
+| M4 strict JSON | 12 | — | 508.1805 | 507.8125 | 197.299 | 0.267438 | 0.1835415 |
+| Motorola shadow stream | 12 | 1,341.308458 | 2,100.332521 | 2,098.1354235 | 577.4701925 | 3.8913725 | 2.906625 |
+| Motorola strict stream | 12 | 2,092.381729 | 2,092.443166 | 2,089.7030385 | 578.8413465 | 2.657698 | 2.943083 |
+| Motorola strict JSON | 12 | — | 2,091.459271 | 2,088.0966925 | 576.8805385 | 3.1211565 | 3.1417705 |
+
+Within the 12 pairs, strict first text arrived later in 10 M4 and all 12 Motorola requests. Median paired changes were +42.5756255 ms and +879.412187 ms respectively. Completion changes were −0.766062 ms and −5.488501 ms. These are medians of request differences. Host tests ran concurrently. The measurements do not establish faster completion.
+
+| Strict stream, 100 cases | Reader (ns) | Comparison (ns) | Timed writes (ns) | Median server peak RSS (bytes) | Maximum (bytes) |
+|---|---:|---:|---:|---:|---:|
+| M4 | 2,000 | 0 | 36,000 | 556,089,344 | 559,644,672 |
+| Motorola | 9,385 | 308 | 156,423 | 518,174,720 | 521,932,800 |
+
+The reader interval measures `fact_check` alone. Extra-record and omitted-history checks occur outside this interval. The median hides a large difference within the phone run. Cases 0–31 restored the original cabin test or added an update, using three generation threads and 2,048 positions. Their median draft was two tokens, but median completion was **11,944.927813 ms**. Cases 32–39 used two threads and 3,072 positions with different inputs; their median was 1,502.391625 ms. The [replay](research/cog-to-cogs/coverage/REPRODUCE.md) keeps these populations separate.
+
+The [subsequent inventory regression](research/cog-to-cogs/coverage/limits/README.md#delivery-on-the-m4-and-motorola) used a revised reader on 16 new cases. Motorola strict first text, stream completion and residual medians were 1,550.8754375, 1,550.8979165 and 2.9720255 ms. These observations have their own source and record locks.
+
+### Two threads on the Motorola
+
+The [matched thread test](research/cog-to-cogs/coverage/threads/README.md) kept the revised binary, question, V3 history, index, 2,048 positions and CPUs 6–7 fixed. On four cabin cases the strict stream finished earlier with two threads in every pair. The median paired change from three to two was −12,248.0711255 ms to completion, −12,248.220347 ms inside native chat and −0.2872485 ms in the transport residual. Prompt and generation IDs, answers and V3 bytes matched. We have isolated the effect of the setting on these requests. The underlying scheduling or runtime mechanism remains open.
+
+Across all 32 original and updated cabin cases at the default two threads, median first text was 1,445.159188 ms, completion 1,445.250229 ms and residual 3.8378255 ms. On the four matched cases at two threads the median paired first-text delay from strict buffering was 33.1241665 ms. Strict JSON completed in a median 1,458.8701875 ms on those four cases.
+
+### Mixed questions and stories
+
+The [expanded reader](research/cog-to-cogs/transfer/README.md) and strict chat each passed 100/100 and 50/50 pairs on each of two panels per device. The natural model passed 46/100 on the exposed mixture and 39/100 on the reserved stories and controlled changes. These were two-thread CPU runs, with 3,072 context positions and no response-token limit. The handset ran as shell UID 2000 on CPUs 6–7. Earlier and revised builds have separate evidence records.
+
+Median milliseconds for 100 strict streams in each row. First text is the first parsed nonempty delta. Completion includes the final response. The reader measurement is part of native chat. For each request the residual is completion minus native chat plus timed stream writes. It includes scheduling, framing, client parsing and any ADB forwarding. Ticket time is separate. The columns are individual medians and need not sum.
+
+| System and build | Panel | First text | Complete | Native | Retrieval | Reader | Residual |
+|---|---|---:|---:|---:|---:|---:|---:|
+| M4, initial | Mixed | 773.5769165 | 773.6274795 | 773.207 | 351.4745 | 0.007 | 0.476667 |
+| M4, initial | Stories | 621.2537505 | 621.2957915 | 620.8995 | 314.662 | 0.0045 | 0.412729 |
+| Motorola, initial | Mixed | 1,352.040146 | 1,352.0913545 | 1,338.699154 | 587.4267695 | 0.015 | 3.584242 |
+| Motorola, initial | Stories | 1,256.461542 | 1,256.5014585 | 1,253.3758075 | 588.9074995 | 0.009231 | 3.213765 |
+| M4, revised | Mixed | 685.439458 | 685.477479 | 685.069 | 315.859 | 0.009 | 0.4531875 |
+| M4, revised | Stories | 549.243563 | 549.2877295 | 548.9415 | 284.843 | 0.008 | 0.390208 |
+| Motorola, revised | Mixed | 1,613.077479 | 1,613.131583 | 1,610.4418075 | 598.165885 | 0.018615 | 2.7644715 |
+| Motorola, revised | Stories | 1,260.153646 | 1,260.1962915 | 1,257.991808 | 599.316769 | 0.013808 | 2.960337 |
+
+The initial run also compared 12 fixed questions across modes on each device. Here each row covers the same 12 questions. The JSON route gives the entire answer in one response.
+
+| System and mode | First text | Complete | Native | Retrieval | Reader | Residual | Ticket |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M4 shadow stream | 623.6339585 | 698.6299585 | 698.3445 | 341.1575 | 0.005 | 0.6213335 | 0.3954795 |
+| M4 strict stream | 685.3074795 | 685.359646 | 684.8095 | 339.687 | 0.0045 | 0.442896 | 0.472104 |
+| M4 strict JSON | — | 702.39 | 702.0005 | 353.6625 | 0.005 | 0.4007085 | 0.3816875 |
+| Motorola shadow stream | 1,117.979208 | 1,287.0173755 | 1,282.7015 | 589.230923 | 0.0118845 | 3.781762 | 3.291792 |
+| Motorola strict stream | 1,289.1347915 | 1,289.1686665 | 1,286.584038 | 589.215115 | 0.0095385 | 3.3300205 | 3.619437 |
+| Motorola strict JSON | — | 1,282.867 | 1,278.872154 | 583.578308 | 0.013077 | 3.290532 | 2.983125 |
+
+In 11 of 12 M4 comparisons and all 12 Motorola comparisons, strict mode delayed first text. The paired median changes from shadow to strict were +83.5830415 ms and +131.4817915 ms respectively. Completion came later in seven pairs on each device, with median changes of +21.9177285 ms and +3.141 ms. These are differences within requests. Host experiments ran concurrently. Timing variation between builds cannot be attributed to a specific code change. [Replay timings and session checks](research/cog-to-cogs/transfer/REPRODUCE.md).
+
 ### What the solver contributed
 
 The [prompt note](research/cog-to-cogs/RESULTS.md#1-the-supplied-sum-helped-but-it-could-lose-to-an-unrelated-number) increased complete passes from 16/36 to 27/36 on the initial test. The following experiments let the model draft an answer without that hint and separately calculated answers from the same retrieved evidence. Each row covers 100 requests. Under the [strict rubric](research/cog-to-cogs/NATURAL.md#grading), “Wrong” includes unsupported assertions and the two later self-corrections in the [original drafts](research/cog-to-cogs/remedy.jsonl). “Incomplete” means an omission with no false assertion.
@@ -66,6 +158,36 @@ For [studies 11–18](research/cog-to-cogs/FINDINGS.md#trace-the-failure), 969 d
 First text arrived later in 96/100 buffered pairs. Startup was excluded. The small completion differences do not establish a speedup. Time outside the native call is client completion minus that request’s native interval. It includes framing, scheduling, client parsing and, on the phone, forwarding. Stream writes occur inside the native interval. The handset subset and host workload differ.
 
 The later comparisons measured **native calls on the M4 with fixed evidence**. In [July](research/cog-to-cogs/july/README.md#arithmetic-replication-and-cost), one language request took a median 182.059 ms, two parity requests together 286.379 ms and the paired increase was 121.5385 ms. On [buses](research/cog-to-cogs/orientation/README.md#cost-and-limits), the median sum of four original calls for both question orders was 834.677 ms. These intervals exclude live retrieval, startup, comparison, lookup, session finalization and HTTP. They give no handset latency for the proposed components.
+
+### Two times, one destination
+
+The [new schedule series](research/cog-to-cogs/relations/README.md) used fresh builds on `990d972`, the same generation checkpoint and two fixed passages. Both departure times changed across setups. For the direct bus question, all 384 first-position vocabulary arrays agreed with an independent scalar projection (25,165,824 scores). Across 128 comparisons that moved one bus past the other, 66 margins moved in the correct direction. Both complete direct answers passed on zero of those comparisons.
+
+| Destination answers | Correct | Wrong | Omitted | Withheld |
+|---|---:|---:|---:|---:|
+| 384 ordinary requests, complete model answer | 179 | 199 | 6 | 0 |
+| Same, compare two model times then read the route | 220 | 2 | 0 | 162 |
+| Same, read both source sentences directly | 384 | 0 | 0 | 0 |
+| [112 new requests](research/cog-to-cogs/relations/COOPERATION.md), complete model answer | 47 | 61 | 4 | 0 |
+| Same, compare model times after checking inventory | 54 | 12 | 0 | 46 |
+| Same, directly read the four specified forms | 112 | 0 | 0 | 0 |
+| Motorola subset of 28, complete model answer | 12 | 15 | 1 | 0 |
+| Same, native comparison after checking inventory | 14 | 2 | 0 | 12 |
+
+The new requests included explicit uncertainty. The four-form reader gave 96 destinations and 16 qualifications. The native comparison on the phone gained seven and lost five natural successes. It accepted two unsupported assignments. The median sum of two uninspected native time calls on 14 setups was 1,303.1475385 ms. The median cost of a single destination call was 686.3386155 ms. The separate time extraction, inventory check and comparison recorded a median 1,154 ns. These are private measurements; no combined answer was streamed or stored.
+
+In a [separate phone run](research/cog-to-cogs/relations/INTERVENTIONS.md#study-22-physical-motorola) using 32 fixed-evidence requests per route, median first parsed text was 538.8595 ms, complete stream 668.947792 ms and complete JSON 669.521729 ms. Median outside-native times were 2.6589075 ms and 3.105792 ms respectively. The 192 activation mixtures on the phone took a median 657.782616 ms to EOG including instrumentation, without HTTP or session storage. Every continuation matched the M4. Both measured K and M scores matched on 188. The different request sets and retrieval paths preclude a speedup claim against earlier tests.
+
+### Schedule red team
+
+The [adversarial test](research/cog-to-cogs/challenge/README.md) added corrections, unknown assignments and irrelevant clock times. Withholding counted as a loss when a natural reply had been correct.
+
+| Destination requests | Natural correct / wrong / omitted | Native combination correct / wrong / withheld | Gained | Lost |
+|---|---:|---:|---:|---:|
+| M4, 288 | 111 / 165 / 12 | 100 / 42 / 146 | 54 | 65 |
+| Motorola subset, 80 | 27 / 48 / 5 | 20 / 20 / 40 | 8 | 15 |
+
+The phone matched the M4 on 159/160 complete requests and all 40 component decisions. Median native time was 745.481808 ms for one destination, 1,495.216039 ms for two destination calls summed per setup and 1,422.2792695 ms for both time calls. The separate comparison took a median 1,154 ns. There was no HTTP or retrieval in these measurements. The 20 unsupported releases included ten on explicitly reversed labels and ten on unknown assignments.
 
 ## Streaming HTTP
 

@@ -12,7 +12,7 @@ Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spa
 
 **Moltar can quote the right rule and still give the wrong answer.** Given a tour schedule with Welsh on even dates and English on odd dates, it [repeated both assignments and chose Welsh for 15 June](research/cog-to-cogs/bedrock/observed/questions.jsonl#L43). Its internal scores sometimes [distinguish cases that get the same reply](research/cog-to-cogs/FINDINGS.md#two-examples), but they can also favor the wrong choice. For decisions that depend on a calculation, comparison or qualification, check the source and the conclusion.
 
-[Cog to Cogs](COG_TO_COGS.md) explores how to improve reliability on the same phone with the same 350M model. The idea is to let the model handle language and give specialized components work we can check independently. A count solver answered all 100 questions in one controlled test correctly. On a broader test it answered 12 correctly and declined 88. The experimental solvers and answer checks remain separate from ordinary chat. See the [measurements](PERFORMANCE.md#cog-to-cogs) and [18-study research log](research/cog-to-cogs/README.md#research-log).
+[Cog to Cogs](COG_TO_COGS.md) explores how to improve reliability on the same phone with the same 350M model. In [two-bus tests](research/cog-to-cogs/relations/README.md), the model could report departure times correctly yet give the wrong order. In a [red-team test on the phone](research/cog-to-cogs/challenge/README.md), changing “correct” to “reversed” could leave both the model and a separate comparison agreeing on the wrong answer. The experimental solvers and answer checks remain separate from ordinary chat. See the [measurements](PERFORMANCE.md#cog-to-cogs) and [research log](research/cog-to-cogs/README.md#research-log).
 
 ## Quick start
 
@@ -79,6 +79,20 @@ The agent and server let the model finish naturally. Remove `-n` from older comm
 The web chat shows the reply as it arrives. In an [earlier Motorola streaming test](PERFORMANCE.md#streaming-http), the first text arrived 970 ms earlier on average with the then-default response budget. API clients can keep using `POST /api/chat` for one JSON response or send the same body to [`POST /api/chat/stream`](ARCHITECTURE.md#streaming-replies) for incremental text. Wait for `done` before treating the answer as complete. Both chat endpoints and status support [HTTP connection reuse](ARCHITECTURE.md#connection-reuse).
 
 The web page uses [single-use tickets](ARCHITECTURE.md#duplicate-submissions) so a browser retry cannot store the same submission twice. API clients can opt in on either chat route. If a reply is interrupted, check the turn count before sending again.
+
+**Experimental answer verification:** Add `--verify shadow` to inspect the decision while keeping the model’s original answer. `--verify strict` waits for natural completion and sends only the checked answer, a qualification or a refusal. It handles a [limited set of English questions and source forms](research/cog-to-cogs/transfer/README.md), including short movement stories. It withheld every answer on a separate test of questions about Wikipedia paragraphs. Only five passages can enter the prompt. The checker [inspects up to 16](ARCHITECTURE.md#answer-verification) and declines if any extra passage could change the answer. Use it separately from `--evidence`. Update both the ranker and your chat frontend before trying it.
+
+For example, try an isolated conversation with no saved history or documents:
+
+```bash
+printf '%s\n' 'Mia is staying in the Pine cabin.' 'Update: Mia is staying in the Elm cabin.' \
+  'Which cabin is Mia staying in?' quit |
+  research/memory/moltar-agent data/LFM2-350M-Q4_0.gguf --no-rag --verify strict
+```
+
+The first two messages are statements. Strict mode declines to answer them and records the user text in memory. The third message asks for a fact. The checker uses the update and returns “Mia is staying in the Elm cabin.” The CLI writes its decision and evidence IDs to stderr. HTTP includes them in the [verification object](ARCHITECTURE.md#answer-verification).
+
+Keep the default two threads on the Motorola when running on CPUs 6–7. In [four matched cabin tests](PERFORMANCE.md#two-threads-on-the-motorola), three threads took longer every time and produced identical tokens and saved answers.
 
 **Experimental evidence scoring:** With a populated index and the pinned ColBERT checkpoint, add `--evidence shadow` to either frontend to inspect support scores for English questions about quantities. The original `--evidence filter` can select one passage, defer to ordinary chat or answer `UNKNOWN`. It picked one side of all 12 initial conflicts in the [red-team study](research/colbert/experiment/REDTEAM.md). The optional `--evidence guarded` checks the text and returns `UNKNOWN` on deferral. It misses many valid answers and still picked a side in 4/12 differently worded conflicts. See the [experiment and reproduction commands](research/colbert/experiment/README.md).
 

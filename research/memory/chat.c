@@ -24,6 +24,11 @@ float chat_real(const char *arg) {
 }
 
 int chat_init(chat_t *c, int context, int threads, float temp, int top_k, float top_p) {
+    if (c->verify && c->rag->evidence) {
+        fprintf(stderr, "--verify and --evidence cannot be combined\n");
+        return -1;
+    }
+    if (c->rag) c->rag->inspect = c->verify != VERIFY_OFF;
     if (context < 512 || context > MAX_CONTEXT || threads < 1 || threads > 64 ||
         !isfinite(temp) || temp < 0 ||
         !isfinite(top_p) || top_p <= 0 || top_p > 1 || top_k < 0) {
@@ -149,6 +154,54 @@ void chat_evidence(const chat_t *c, const chat_reply *reply, char json[256]) {
     strcpy(json+used, "]}");
 }
 
+void chat_verification(const chat_t *c, const chat_reply *r, char json[256]) {
+    _Static_assert(144 + (RAG_TOP_K + MAX_HISTORY) * 12 < 256, "verification JSON capacity");
+    int used = snprintf(json, 256, "{\"mode\":\"%s\",\"decision\":\"%s\",\"reason\":\"%s\",\"passage_ids\":[",
+                        c->verify == VERIFY_STRICT ? "strict" : "shadow", r->decision,
+                        fact_reason_name(r->check.reason));
+    int comma = 0;
+    for (int i = 0; i < r->passages; ++i) {
+        if (r->check.sources & (1u << i))
+            used += snprintf(json+used, 256-used, "%s%d", comma++ ? "," : "", r->passage_ids[i]);
+    }
+    used += snprintf(json+used, 256-used, "],\"history_ids\":[");
+    comma = 0;
+    for (int i = 0; i < r->history_count; ++i) {
+        if (r->check.sources & (1u << (r->passages+i)))
+            used += snprintf(json+used, 256-used, "%s%d", comma++ ? "," : "", r->history[i]);
+    }
+    strcpy(json+used, "]}");
+}
+
+/* Use the in-memory snapshot that actually supplied the prompt. Neither a
+ * later index read nor a previous assistant reply can establish a fact. */
+static void check_sources(const chat_t *c, const char *input, const rag_hits_t *hits, chat_reply *r) {
+    fact_source sources[RAG_TOP_K + MAX_HISTORY];
+    /* Require the complete snapshot and all model candidates. Outside the
+     * prompt allow only proven irrelevance or an exact copy of an
+     * idempotent fact already in a document the model received. */
+    int n = 0, complete = hits->total == hits->inspected && hits->count == r->passages;
+    for (int i = hits->count; complete && i < hits->inspected; ++i) {
+        complete = fact_irrelevant(input, hits->text[i]);
+        if (!complete && fact_repeatable(input, hits->text[i]))
+            for (int j = 0; j < r->passages && !complete; ++j)
+                complete = !strcmp(hits->text[j], hits->text[i]);
+    }
+    for (int i = 0; i < r->passages; ++i) sources[n++] = (fact_source){hits->text[i], 0};
+    for (int i = 0; i < r->history_count; ++i)
+        sources[n++] = (fact_source){c->memory->turns[r->history[i]].user, 1};
+    if (c->memory) {
+        int next = 0;
+        for (int i = 0; complete && i < (int)c->memory->db.node_count; ++i) {
+            if (next < r->history_count && r->history[next] == i) { ++next; continue; }
+            const turn_t *t = &c->memory->turns[i];
+            if (t->valid && !fact_history_safe(input, t->user, sources+r->passages+next, r->history_count-next))
+                complete = 0;
+        }
+    }
+    fact_check(input, sources, n, complete, &r->check);
+}
+
 static int prompt(chat_t *c, const char *input, chat_reply *out) {
     token_buf head = {c->vocab, c->tokens, 0, c->limit};
     token_buf tail = {c->vocab, c->tokens + c->limit, 0, c->limit};
@@ -210,13 +263,14 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     int n = c->memory ? recall_rank(c->memory, input, ids, &matched) : 0;
     if (n < 0) return 500;
     /* Pack whole exchanges in priority order, then emit them chronologically. */
+    int packed_count = 0;
     for (int i = 0; i < n; ++i) {
         const turn_t *t = &c->memory->turns[ids[i]];
         int start = tail.length;
         rc = exchange(&tail, t->user, t->answer);
         if (rc == 500) return rc;
         if (rc) continue;
-        int j = out->history_count++;
+        int j = packed_count++;
         while (j && out->history[j-1] > ids[i]) {
             out->history[j] = out->history[j-1];
             offsets[j] = offsets[j-1];
@@ -244,7 +298,7 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         if (rc == 500) return rc;
     }
     int kept = 0;
-    for (int i = 0; i < out->history_count; ++i) {
+    for (int i = 0; i < packed_count; ++i) {
         int id = out->history[i];
         if (total.length && !strcmp(c->memory->turns[id].user, input)) continue;
         out->history[kept++] = id;
@@ -259,7 +313,7 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         if (!strchr(user, '?')) {
             int start = head.length, unused;
             rc = question(&head, input, 1, c->no_think, user, &unused);
-            if (!rc) { out->prompt_tokens = head.length; return 0; }
+            if (!rc) goto packed;
             if (rc == 500) return rc;
             head.length = start;
         }
@@ -268,7 +322,9 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     emit(&head, &tail, required, end_passages - required);
     emit(&head, &total, 0, total.length);
     emit(&head, &tail, prefix, required - prefix);
+packed:
     out->prompt_tokens = head.length;
+    if (c->verify) check_sources(c, input, &hits, out);
     return 0;
 }
 
@@ -292,7 +348,8 @@ static int run_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream,
     llama_memory_clear(llama_get_memory(c->ctx), true);
     struct llama_batch batch = llama_batch_get_one(c->tokens, out->prompt_tokens);
     if (llama_decode(c->ctx, batch)) return 500;
-    if (stream) { fputs("Moltar: ", stream); fflush(stream); }
+    int buffer = c->verify == VERIFY_STRICT;
+    if (stream && !buffer) { fputs("Moltar: ", stream); fflush(stream); }
     int used = 0;
     for (;;) {
         llama_token tok = llama_sampler_sample(c->sampler, c->ctx, -1);
@@ -305,19 +362,27 @@ static int run_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream,
         if (memchr(out->text + used, 0, n)) return 500;
         if (llama_decode(c->ctx, llama_batch_get_one(&tok, 1))) return 500;
         ++out->generated;
-        if (stream) {
+        if (stream && !buffer) {
             fwrite(out->text + used, 1, n, stream);
             fflush(stream);
         }
         used += n;
-        if (progress && n) {
+        if (progress && !buffer && n) {
             out->text[used] = 0;
             if (progress(context, out->text, (size_t)used)) return 500;
         }
     }
     out->text[used] = 0;
-    if (stream) fputc('\n', stream);
+    if (stream && !buffer) fputc('\n', stream);
     if (!utf8_valid(out->text)) return 500;
+    if (c->verify) out->decision = fact_decision(&out->check, out->text);
+    if (buffer) {
+        _Static_assert(sizeof(out->check.text) <= sizeof(out->text), "verified answer capacity");
+        if (!out->check.text[0] || !utf8_valid(out->check.text)) return 500;
+        strcpy(out->text, out->check.text);
+        if (progress && progress(context, out->text, strlen(out->text))) return 500;
+        if (stream && (fprintf(stream, "Moltar: %s\n", out->text) < 0 || fflush(stream))) return 500;
+    }
     if (c->memory && session_add_turn(c->memory, input, out->text)) return 500;
     return 0;
 }

@@ -24,7 +24,10 @@
 /* Private, local native-worker protocol. One request in flight. Each frame
  * contains a sequence number, a byte count, then the query or snapshot. */
 #define RAG_TOP_K 5
-#define RAG_SNAPSHOT_MAX (256 + RAG_TOP_K * (256 + RAG_MAX_CHUNK_BYTES + 1))
+/* Verification can inspect additional records from the very same ranking.
+ * They never enter the model prompt or supply facts for the answer. */
+#define RAG_VERIFY_K 16
+#define RAG_SNAPSHOT_MAX (256 + RAG_VERIFY_K * (256 + RAG_MAX_CHUNK_BYTES + 1))
 typedef struct {
     uint32_t seq, bytes;
 } rag_frame;

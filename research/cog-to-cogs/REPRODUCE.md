@@ -35,16 +35,34 @@ print("PASS: 88 draft fallbacks and 16 schedule pairs")
 PY
 ```
 
-`S` and `C` are the [locked whole-answer grades](NATURAL.md#grading). In each [bus pair](orientation/README.md#all-16-comparisons-in-each-wording), M moves from earlier to later than K. A positive change in the K-minus-M margin gives the correct order. This check reuses saved judgments and scores. Run all six test directories separately to include the controls for each study:
+`S` and `C` are the [locked whole-answer grades](NATURAL.md#grading). In each [bus pair](orientation/README.md#all-16-comparisons-in-each-wording), M moves from earlier to later than K. A positive change in the K-minus-M margin gives the correct order. This check reuses saved judgments and scores. The [next series](relations/REPRODUCE.md) varies both times, checks transfers of internal states and tests the association of times with buses on the Motorola. Run the test directories separately to include the controls for each study:
 
 ```bash
 S=research/cog-to-cogs
-for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation"; do
+python3 -IB "$S/relations/audit.py"
+python3 -IB "$S/challenge/recount_challenge.py"
+for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding"; do
     python3 -IB -m unittest discover -s "$suite" || exit 1
 done
 ```
 
-Use the full checkout for the tests: the transport checks import [the HTTP measurement client](../memory/bench_http.py). With the local recordings present all 120 tests run. Without `build/cog-to-cogs/orientation/results.json`, 119 run and the bus summary corruption test skips. No command above runs inference or contacts the phone.
+Use the full checkout for the tests: the transport checks import [the HTTP measurement client](../memory/bench_http.py). Without `build/cog-to-cogs/orientation/results.json`, the historical bus summary corruption test skips. Full-record checks also require the corresponding extracted observations. No command above runs inference or contacts the phone.
+
+## Engineering after study 27
+
+The [verification trial](verification/REPRODUCE.md) adds live retrieval, recalled user statements, an opt-in source check and paired HTTP measurements. The [coverage follow-up](coverage/REPRODUCE.md) tests the sixth document and inconsistent inventory reports. Each has separate source and review locks. The [partial-count regression](coverage/limits/README.md#reproduction) tests a later fix separately. Use the original archived sources to replay each older study after changes to shared chat.
+
+The final host [real-model checks](../../README.md#real-model-tests) included browser and stress tests in both optimized and ASan/UBSan builds. Their JSON reports matched byte for byte. Each run handled 528 stress requests with 256 saved turns, 272 conflicts, 33 snapshots and a restart. The long replies reached the model's end token after 1,683 and 724 tokens. The retrieval regression recorded 17/20, 30/32 and 8/8 at rank one and all 60 in the top five. The local `build/cog-to-cogs/engineering-checks/` directory retains the reports, `make check` pass lines and a `SHA256SUMS` file tied to the final build freeze. Check those files from that directory with `shasum -a 256 -c SHA256SUMS`.
+
+To verify the compact supplements from the checkout without the local archives:
+
+```bash
+python3 -IB research/cog-to-cogs/coverage/limits/trace.py
+python3 -IB research/cog-to-cogs/coverage/threads/table.py
+python3 -IB research/cog-to-cogs/transfer/recount.py
+python3 -IB research/cog-to-cogs/binding/clock_trace.py
+python3 -IB research/cog-to-cogs/binding/order.py
+```
 
 ## Verify the archived evidence
 
@@ -58,8 +76,16 @@ The raw recordings and ZIPs are local under `build/cog-to-cogs/`, outside versio
 | 9–10 | `manifold` | [Evidence dependence and follow-ups](#evidence-dependence) |
 | 11–14 | `bedrock` | [Base extraction for the computational studies](bedrock/REPRODUCE.md) |
 | 15–18 | `slots`, `june`, `july`, `orientation` | Add to that same base, in order: [names](slots/REPRODUCE.md), [June](june/REPRODUCE.md), [July](july/REPRODUCE.md), [buses and cross-study counts](orientation/REPRODUCE.md) |
+| 19–23 | `relations` | [Independent extraction](relations/REPRODUCE.md) under `moltar-relations/`: two times, first-position scores, activation exchanges, Motorola and new wording |
+| 24–27 | `challenge` | [Red-team extraction](challenge/REPRODUCE.md) under `moltar-challenge/`: corrections, option order, hour and minute substitutions, three departures and Motorola |
+| Engineering trial 1 | `verification` | [First reader and six-document control](verification/REPRODUCE.md) |
+| Engineering trial 2 | `coverage` | [Larger checked snapshot and release comparisons](coverage/REPRODUCE.md) |
+| Inventory regression | `coverage-limits` | [Partial reports, phone and host controls](coverage/limits/README.md#reproduction) |
+| Phone timing control | `coverage-threads` | [Two and three threads on the same cabin requests](coverage/threads/README.md#reproduction) |
+| Mixed questions and stories | `transfer` | [Original, expanded and hardened sources, delivery, external tests](transfer/REPRODUCE.md) |
+| Subject binding | `binding` | [Decision, cache, feedback, order controls and cross-device arithmetic](binding/REPRODUCE.md) |
 
-The last five archives have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
+The five archives for studies 11–18 have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
 
 ## Evidence dependence
 

@@ -34,7 +34,25 @@ These are regression thresholds on fixed fixtures. They do not certify the factu
 
 ## Evaluating answer reliability
 
-**P0 research objective:** improve the reliability of complete answers on the target phone while keeping the [generation and retrieval checkpoints](README.md#checkpoints) fixed. [Cog to Cogs](COG_TO_COGS.md) tests which parts of a request can be handled by independently verifiable components. The criteria below guide experiments. Ordinary chat has no general answer verifier.
+**P0, priority 100/100 for every item below.** Improve complete answers on the Motorola with the [generation and retrieval checkpoints](README.md#checkpoints) fixed. The priority is independent of measured accuracy. [Cog to Cogs](COG_TO_COGS.md) separates model answers, checks and actual delivery. Ordinary chat has no general answer verifier.
+
+| P0 requirement | Release check |
+|---|---|
+| Question understanding | Identify the requested subject, relation, units, conditions and every requested part. Reverse options and change the requested relation separately. |
+| Fact association | Preserve the source of each assignment. Swap labels, names, values, units and list positions independently. Unaffected answers must stay correct. |
+| Evidence reconciliation | Apply an explicit correction only within its scope. Preserve unresolved disagreements. Reject obsolete or proposed values as current. |
+| Logical composition | Test each lookup, comparison, calculation and conditional rule on its own and through the final answer. Vary each premise across the decision boundary. |
+| Uncertainty | Distinguish incomplete retrieval, unsupported language, missing information, ties, conflicting claims and explicit uncertainty. Give the supported part of a partial answer. |
+| Independent verification | Derive the result from identified evidence without consulting the draft. Reject a wrong candidate even when two models or two wordings agree. |
+| Memory and retrieval coordination | Protect user corrections against stale assistant text and unrelated documents. Test with memory and retrieval together, including reloads and truncated evidence. |
+| Answer integrity | Check the complete natural response through EOG. Prevent an unsupported opening, addition or correction from leaking into a checked response or memory. |
+| Delivery policy | Distinguish retaining a draft, replacing it, qualifying it and declining to verify. Keep the same final answer across CLI, JSON, stream and saved turn. Measure the waiting time on the phone. |
+
+**Acceptance target for each declared scope:** 100/100 complete, supported answers on a frozen panel, including correct qualifications. A deferral on a supported case is a miss. Require zero unsupported approvals, zero lost correct answers, every paired change correct on both sides, and separate out-of-scope rejection tests. Publish coverage and weaknesses on unfamiliar language and unrelated tasks. A pass on a bounded panel leaves the broader P0 items open. Keep the feature opt-in until these checks also hold on independent transfer cases and actual phone delivery.
+
+**Implementation under evaluation:** [opt-in source verification](research/cog-to-cogs/verification/README.md) exercises all nine requirements on a limited English grammar. `--verify shadow` preserves existing answers. `--verify strict` can replace them, qualify them or decline. The first two trials met the numerical target on host and Motorola within their declared scope. Their separate 16-case challenges withheld eight and four correct answers respectively. The [second trial](research/cog-to-cogs/coverage/README.md) checks documents outside the prompt and inventory constraints. A [further enumeration](research/cog-to-cogs/coverage/limits/README.md) exposed seven errors outside the panel, now covered by regression tests.
+
+**Current gate:** the [expanded reader](research/cog-to-cogs/transfer/README.md) recovered 11 of those 12 answers on unchanged evidence. The remaining case had no source. Adding a reference in a separate request established Lisbon. Both the historical mixed panel and a reserved set of movement stories and changes passed 100/100 and 50/50 pairs on the host and Motorola. The reader still declined 87 of 120 other mixed requests and all 5,928 answerable SQuAD development questions. [Reordering relevant and irrelevant records](research/cog-to-cogs/binding/README.md) also failed as a general repair. Open-English coverage, independent review of custom judgments and safe general delivery remain open. Verification stays opt-in.
 
 Use a question with a known answer and vary the evidence. Score the original and each variant separately, then count how many sets pass together. Judge meaning across the whole reply. For example, awarding credit whenever “12 lamps” appears would pass [a reply that concludes there are 20](research/cog-to-cogs/README.md#the-failure-that-started-the-project).
 
@@ -46,6 +64,10 @@ Use a question with a known answer and vary the evidence. Score the original and
 | Handle uncertainty | Remove a necessary premise or add a credible conflicting source. | States what can still be established and identifies the gap or disagreement. Count a withheld reply separately from a correct qualification. |
 | Work on unfamiliar inputs | Reserve new wording, values and tasks before development. Include cases outside the component’s scope. | Meets the declared criteria on the reserved cases. Report failures and deferrals by group, including forms the component cannot read. |
 
+The [controlled schedule study](research/cog-to-cogs/relations/README.md#which-changes-did-the-answers-follow) illustrates why joint success matters. Test both orderings of the same two times, both requested relations and both destination assignments, then change how the same facts are listed. Check that a claimed departure time belongs to the requested bus. Two authentic times can be assigned to the wrong buses. Include a source that gives both times and explicitly leaves the assignment unknown.
+
+The [red team](research/cog-to-cogs/challenge/README.md) found that both methods could agree even when a one-word correction reversed the answer. Keep the printed assignments fixed and vary the qualification: confirmed, reversed or unknown. Also move an unrelated time before and after the schedule and reverse the order of the options in the question. Record wrong answers accepted despite agreement and correct answers lost to deferral.
+
 ### Before changing default chat
 
 1. **Specify the claim.** Define the supported inputs, what the component can see on a single request, the decision on missing evidence and the conditions for rejecting the approach. Freeze the cases, scoring, coverage and error criteria before collecting replies. Keep discovery cases separate from transfer tests.
@@ -53,6 +75,8 @@ Use a question with a known answer and vary the evidence. Score the original and
 3. **Challenge false confidence.** Include controls where both wordings are right, both are wrong, or only one is right. Inspect the full reply even if the first word is correct. Neither rank, token probability, agreement nor a successful save can substitute for factual review.
 4. **Preserve the turn.** Check retrieval IDs and scores, prompt contents, selected IDs, end events, response bytes and V3 snapshots with observation on and off wherever exposed. For an intentional answer change, verify what the user receives and what memory records. Preserve natural completion, error recovery and the [HTTP contract](ARCHITECTURE.md#http-api).
 5. **Measure delivery.** Separate first parsed text, complete stream, complete JSON and same-request time outside native execution. Record additional generation, checking and startup costs separately. Verify on the target handset before making a device claim.
+
+For verification, test one index where an unrelated sixth passage can be excluded, one where a conflicting sixth passage must veto a positive answer, and one too large for the entire checked snapshot. Require the ordinary top five scores and IDs to remain identical. Test empty groups, overlapping groups, impossible totals and corrections with no original counts for the requested unit. Include absent counts, groups known to be nonempty, and cases with several feasible answers. See the [second protocol](research/cog-to-cogs/coverage/PROTOCOL.md) and [partial-count regression](research/cog-to-cogs/coverage/limits/PROTOCOL.md).
 
 The [single-request approval test](research/cog-to-cogs/MANIFOLD.md#synthesize--evaluation-contract) required zero incorrect or incomplete deliveries and retention of at least half the correct drafts. It also required one question to pass in three forms: the original, an irrelevant edit and a change to the required answer. The [check retained three of 61 correct drafts](research/cog-to-cogs/MANIFOLD_RESULTS.md#full-answer-accounting), accepted one error and passed no complete set of three. The [July](research/cog-to-cogs/july/PROTOCOL.md) and [bus](research/cog-to-cogs/orientation/PROTOCOL.md) studies each required every comparison to succeed. Both missed that requirement. These criteria belong to their respective trials. [Measured results and costs](PERFORMANCE.md#cog-to-cogs) explain why these approaches remain experimental.
 

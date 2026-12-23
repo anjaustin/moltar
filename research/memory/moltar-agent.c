@@ -19,6 +19,7 @@ static int usage(const char *program) {
         "  --rag-per-query  release the native encoder after each query\n"
         "  --rag-index D  index directory\n"
         "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
+        "  --verify shadow|strict  observe or enforce bounded source checks after generation\n"
         "  --prompt TEXT  answer one literal message and exit\n"
         "  --session F    load F and save changes on normal exit\n"
         "Commands: /memory, /rag, /rag status, /save, /load, /ingest FILE, /learn TEXT, quit\n",
@@ -55,6 +56,11 @@ static int learn(rag_config_t *rag, const char *arg, int file) {
 }
 
 static void log_evidence(const chat_t *chat, const chat_reply *reply) {
+    if (chat->verify) {
+        char json[256];
+        chat_verification(chat, reply, json);
+        fprintf(stderr, "[moltar] verification=%s\n", json);
+    }
     if (chat->rag->evidence) {
         char json[256];
         chat_evidence(chat, reply, json);
@@ -100,7 +106,9 @@ int main(int argc, char **argv) {
         else if (!strcmp(opt, "--temp")) temp = chat_real(argv[i]);
         else if (!strcmp(opt, "--top-k")) top_k = chat_integer(argv[i]);
         else if (!strcmp(opt, "--top-p")) top_p = chat_real(argv[i]);
-        else if (!strcmp(opt, "--evidence")) {
+        else if (!strcmp(opt, "--verify")) {
+            if (verify_parse(argv[i], &chat.verify)) return usage(argv[0]);
+        } else if (!strcmp(opt, "--evidence")) {
             if (parse_evidence(argv[i], &rag.evidence)) return usage(argv[0]);
         } else if (!strcmp(opt, "--session") && *argv[i]) path = argv[i];
         else if (!strcmp(opt, "--prompt") && *argv[i]) prompt = argv[i];

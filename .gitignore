@@ -27,6 +27,7 @@ research/memory/test_project
 /research/memory/test_interrupted_agent
 /research/memory/cog-natural
 /research/memory/test_http_stream
+/research/memory/test_facts
 /research/memory/cog-trace
 /research/memory/cog-probe
 /research/memory/cog-server

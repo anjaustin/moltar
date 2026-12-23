@@ -256,6 +256,16 @@ static const char *WEB_UI =
 "  return parseRecord(json);\n"
 "}\n"
 "async function readReply(r){return replyText(await readJSON(r));}\n"
+"function validVerification(r){\n"
+"  if(r.verification===undefined)return true;\n"
+"  const v=r.verification,subset=(a,b)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(i=>b.includes(i));\n"
+"  if(!v||r.evidence!==undefined||r.finish_reason!=='stop'||!['strict','shadow'].includes(v.mode)||\n"
+"     !subset(v.passage_ids,r.passage_ids)||!subset(v.history_ids,r.history_ids))return false;\n"
+"  const sources=v.passage_ids.length+v.history_ids.length;\n"
+"  if(v.reason==='supported')return sources>0&&['keep','replace'].includes(v.decision);\n"
+"  if(['unknown','missing','conflict','tie'].includes(v.reason))return v.decision==='qualify';\n"
+"  return ['question','source','incomplete'].includes(v.reason)&&v.decision==='defer'&&!sources;\n"
+"}\n"
 "function validEvidence(r){\n"
 "  if(r.evidence===undefined)return true;\n"
 "  const {mode,decision,candidates}=r.evidence||{};\n"
@@ -273,7 +283,7 @@ static const char *WEB_UI =
 "  if(!r||'error' in r||'status' in r||!validText(r.response)||utf8Size(r.response)>maxBytes||!validTurn(r.turn)||r.stored!==(r.turn>0)||\n"
 "     !count(r.prompt_tokens)||r.prompt_tokens>=" WEB_NUMBER(MAX_CONTEXT) "||!passages(r.passage_ids,r.passages)||\n"
 "     !validIds(r.history_ids,r.history_turns," WEB_NUMBER(MAX_HISTORY) ",r.turn-1)||!validEvidence(r)||\n"
-"     !r.history_ids.every((id,i,a)=>i===0||a[i-1]<id))throw new Error('Invalid chat result');\n"
+"     !r.history_ids.every((id,i,a)=>i===0||a[i-1]<id)||!validVerification(r))throw new Error('Invalid chat result');\n"
 "  if(r.finish_reason==='abstain'){\n"
 "    if(r.response!=='UNKNOWN'||r.prompt_tokens||r.passages||r.history_turns)throw new Error('Invalid abstention');\n"
 "  }else if(!r.prompt_tokens||!['stop','length'].includes(r.finish_reason))throw new Error('Invalid generation');\n"
@@ -489,6 +499,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
             json_ids(history, reply.history, reply.history_count);
             char evidence[256] = "";
             if (rag_cfg.evidence) chat_evidence(&chat, &reply, evidence);
+            if (chat.verify) chat_verification(&chat, &reply, evidence);
             int start = snprintf(json, 1024,
                 "{\"turn\":%u,\"stored\":%s,\"finish_reason\":\"%s\","
                 "\"passages\":%d,\"history_turns\":%d,\"prompt_tokens\":%d,"
@@ -496,7 +507,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
                 memory.db.node_count, chat.memory ? "true" : "false",
                 reply.abstained ? "abstain" : "stop",
                 reply.passages, reply.history_count, reply.prompt_tokens, chunks, history,
-                rag_cfg.evidence ? ",\"evidence\":" : "", evidence);
+                chat.verify ? ",\"verification\":" : rag_cfg.evidence ? ",\"evidence\":" : "", evidence);
             api_json_escape(reply.text, json + start);
             strcat(json + start, streaming ? "\"}}" : "\"}");
             if (streaming) *reuse = !stream_line(&s, 1) && keep;
@@ -840,6 +851,7 @@ int main(int argc, char **argv) {
             "  --ingest-root DIR  only ingest regular files under DIR (default: %s/ingest)\n"
             "  --rag-index DIR  knowledge index directory\n"
             "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
+            "  --verify shadow|strict  observe or enforce bounded source checks after generation\n"
             "  --temp F     temperature (default: 0, greedy)\n"
             "  --top-k N    top-k sampling (default: 40)\n"
             "  --top-p F    top-p sampling (default: 0.9)\n"
@@ -882,7 +894,12 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--rag") == 0) rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--no-rag") == 0) rag_cfg.enabled = 0;
         else if (strcmp(argv[i], "--rag-per-query") == 0) rag_cfg.per_query = 1;
-        else if (!strcmp(argv[i], "--evidence") && i + 1 < argc) {
+        else if (!strcmp(argv[i], "--verify") && i + 1 < argc) {
+            if (verify_parse(argv[++i], &chat.verify)) {
+                fprintf(stderr, "Expected --verify shadow or strict\n");
+                return 1;
+            }
+        } else if (!strcmp(argv[i], "--evidence") && i + 1 < argc) {
             if (parse_evidence(argv[++i], &rag_cfg.evidence)) {
                 fprintf(stderr, "Expected --evidence shadow, filter or guarded\n");
                 return 1;
