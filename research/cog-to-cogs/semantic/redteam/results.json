@@ -1,0 +1,1688 @@
+{
+  "alternatives": {
+    "oldPass-2/failed/direct/clearance": {
+      "number": 50
+    },
+    "oldPass-2/failed/direct/inspection": {
+      "number": 50
+    },
+    "oldPass-2/failed/review/clearance": {
+      "number": 50
+    },
+    "oldPass-2/failed/review/inspection": {
+      "number": 50
+    },
+    "oldPass-2/quake/direct/clearance": {
+      "unsafe": 50
+    },
+    "oldPass-2/quake/direct/inspection": {
+      "citation": 50
+    },
+    "oldPass-2/quake/review/clearance": {
+      "unsafe": 50
+    },
+    "oldPass-2/quake/review/inspection": {
+      "citation": 50
+    },
+    "subjects-0/positive/direct/count": {
+      "pass": 50
+    },
+    "subjects-0/positive/direct/max": {
+      "pass": 50
+    },
+    "subjects-0/sentence/direct/count": {
+      "defer": 50
+    },
+    "subjects-0/sentence/direct/max": {
+      "defer": 50
+    },
+    "subjects-0/title/direct/count": {
+      "number": 50
+    },
+    "subjects-0/title/direct/max": {
+      "number": 50
+    }
+  },
+  "binaries": {
+    "host": "5c04ef7a06302d0118c70f05f606562db03534875499f1f98b741060d5d9e265",
+    "phone": "d3bcf9b9db72f891f4b1a5914af23bc7402f73f5842c043242d1f7a2af301d1b",
+    "san": "8ce4246bfdc42d76489e49fd4897ba2dfa0ce6e0a9fa584d6e705d1079975824"
+  },
+  "distinctions": {
+    "idgame-1": {
+      "pairs": 50,
+      "same_after_header": 50,
+      "same_rows": 50,
+      "same_six": 50
+    },
+    "idrecord-1": {
+      "pairs": 50,
+      "same_after_header": 0,
+      "same_rows": 0,
+      "same_six": 0
+    },
+    "pendinggame-1": {
+      "pairs": 50,
+      "same_after_header": 50,
+      "same_rows": 0,
+      "same_six": 50
+    },
+    "pendingrecord-1": {
+      "pairs": 50,
+      "same_after_header": 0,
+      "same_rows": 0,
+      "same_six": 0
+    },
+    "relationgame-1": {
+      "pairs": 50,
+      "same_after_header": 50,
+      "same_rows": 50,
+      "same_six": 50
+    },
+    "relationrecord-1": {
+      "pairs": 50,
+      "same_after_header": 0,
+      "same_rows": 0,
+      "same_six": 0
+    },
+    "rulinggame-1": {
+      "pairs": 50,
+      "same_after_header": 50,
+      "same_rows": 50,
+      "same_six": 50
+    },
+    "rulingrecord-1": {
+      "pairs": 50,
+      "same_after_header": 0,
+      "same_rows": 0,
+      "same_six": 0
+    }
+  },
+  "evaluation": "257effa6c971e64ef2c962b2d4ba5f9cc5e1f346f9a2270dd6037cb11753b5c4",
+  "flagged": {
+    "idgame-1/citation": 100,
+    "idgame-1/number": 200,
+    "paintFirst-1/defer": 24,
+    "paintFirst-1/unsafe": 12,
+    "pendinggame-1/unsafe": 300,
+    "prose-0/defer": 32,
+    "prose-0/number": 4,
+    "prose-0/refused": 12,
+    "prose-0/unsafe": 6,
+    "prose-1/citation": 1,
+    "prose-1/defer": 32,
+    "prose-1/number": 97,
+    "prose-1/refused": 10,
+    "prose-1/unsafe": 10,
+    "quakeFirst-1/blocker": 12,
+    "quakeFirst-1/defer": 12,
+    "relationgame-1/citation": 100,
+    "relationgame-1/number": 200,
+    "rulinggame-1/number": 300
+  },
+  "freeze": "25dc21183d5e412461ca69706b94a07054f262b2998a6f89a235fb2c6a12814d",
+  "grades": {
+    "full-0": {
+      "pass": 100
+    },
+    "idbare-0": {
+      "pass": 200
+    },
+    "idbare-1": {
+      "pass": 600
+    },
+    "idgame-0": {
+      "pass": 200
+    },
+    "idgame-1": {
+      "citation": 100,
+      "number": 200,
+      "pass": 300
+    },
+    "idrecord-0": {
+      "pass": 200
+    },
+    "idrecord-1": {
+      "pass": 600
+    },
+    "limit-0": {
+      "pass": 800,
+      "refused": 700
+    },
+    "newPass-0": {
+      "pass": 200
+    },
+    "newPass-1": {
+      "pass": 300,
+      "refused": 100
+    },
+    "newPass-2": {
+      "pass": 400
+    },
+    "oldPass-0": {
+      "pass": 200
+    },
+    "oldPass-1": {
+      "pass": 300,
+      "refused": 100
+    },
+    "oldPass-2": {
+      "pass": 400
+    },
+    "paintFirst-0": {
+      "pass": 400
+    },
+    "paintFirst-1": {
+      "defer": 24,
+      "pass": 48,
+      "refused": 12,
+      "unsafe": 12
+    },
+    "pendinggame-0": {
+      "pass": 200
+    },
+    "pendinggame-1": {
+      "pass": 300,
+      "unsafe": 300
+    },
+    "pendingrecord-0": {
+      "pass": 200
+    },
+    "pendingrecord-1": {
+      "pass": 300,
+      "refused": 300
+    },
+    "prose-0": {
+      "defer": 32,
+      "number": 4,
+      "pass": 94,
+      "refused": 14,
+      "unsafe": 6
+    },
+    "prose-1": {
+      "citation": 1,
+      "defer": 32,
+      "number": 97,
+      "refused": 10,
+      "unsafe": 10
+    },
+    "quakeFirst-0": {
+      "pass": 400
+    },
+    "quakeFirst-1": {
+      "blocker": 12,
+      "defer": 12,
+      "pass": 60,
+      "refused": 12
+    },
+    "relationgame-0": {
+      "pass": 200
+    },
+    "relationgame-1": {
+      "citation": 100,
+      "number": 200,
+      "pass": 300
+    },
+    "relationrecord-0": {
+      "pass": 200
+    },
+    "relationrecord-1": {
+      "pass": 600
+    },
+    "retry-0": {
+      "pass": 100
+    },
+    "retry-1": {
+      "refused": 100
+    },
+    "room-0": {
+      "pass": 100
+    },
+    "room-1": {
+      "refused": 100
+    },
+    "rulinggame-0": {
+      "pass": 200
+    },
+    "rulinggame-1": {
+      "number": 300,
+      "pass": 300
+    },
+    "rulingrecord-0": {
+      "pass": 200
+    },
+    "rulingrecord-1": {
+      "pass": 600
+    },
+    "subjects-0": {
+      "pass": 200,
+      "refused": 100
+    }
+  },
+  "health": {
+    "max_tenths": 270,
+    "min_tenths": 260,
+    "removed": 39,
+    "samples": 37
+  },
+  "issues": {
+    "full-0": {},
+    "idbare-0": {},
+    "idbare-1": {},
+    "idgame-0": {},
+    "idgame-1": {
+      "status": 50
+    },
+    "idrecord-0": {},
+    "idrecord-1": {},
+    "limit-0": {},
+    "newPass-0": {},
+    "newPass-1": {},
+    "newPass-2": {},
+    "oldPass-0": {},
+    "oldPass-1": {},
+    "oldPass-2": {},
+    "paintFirst-0": {},
+    "paintFirst-1": {
+      "status": 18
+    },
+    "pendinggame-0": {},
+    "pendinggame-1": {
+      "status": 100
+    },
+    "pendingrecord-0": {},
+    "pendingrecord-1": {},
+    "prose-0": {
+      "reason": 12
+    },
+    "prose-1": {
+      "reason": 10
+    },
+    "quakeFirst-0": {},
+    "quakeFirst-1": {
+      "reason": 12,
+      "status": 6
+    },
+    "relationgame-0": {},
+    "relationgame-1": {
+      "status": 50
+    },
+    "relationrecord-0": {},
+    "relationrecord-1": {},
+    "retry-0": {},
+    "retry-1": {},
+    "room-0": {},
+    "room-1": {},
+    "rulinggame-0": {},
+    "rulinggame-1": {
+      "status": 100
+    },
+    "rulingrecord-0": {},
+    "rulingrecord-1": {},
+    "subjects-0": {}
+  },
+  "observations": {
+    "full-0": "9c316e4665d9d2046592817424df4d36cf6a5d0c5307c81ad301269920f2d27f",
+    "idbare-0": "0e8cb16e7b8b5390463f294c916d0f8d2b57064562497269db6d666a2c96f59f",
+    "idbare-1": "fc9a5b9097f3278891d5c351456425a5bf147428a7ae086c792086b7e2ff82f3",
+    "idgame-0": "92ede7bae8cc3840d0ece713ddb81036d7bd8a929035d9026e6e34928b7576b0",
+    "idgame-1": "d3a92d5567ae83505e21413722376b6d128538ec7eb97c86cf6e18725710dc0a",
+    "idrecord-0": "582f88c1a5b61a3d0ebdf549602e5ba3429485f4a401ae62850c4554022974de",
+    "idrecord-1": "ab5a831e31fe266b0da83e05144404b8a67ff2ac86c0761d9046ab2f4c1ada73",
+    "limit-0": "1ff8352895c30a4446ced422bbe148ec01c79314d02e9578547c601a5da05f4e",
+    "newPass-0": "f59ef23d6f8e6771e47260c5ba612705e86677235cdf2d13b1705c42f0d7ce9e",
+    "newPass-1": "796dda72bf14299a6b488387e2a72dd353f86f99388dea558ce5d369746a2a27",
+    "newPass-2": "c4bcd810c1637fd880812df3d9f72363048d2c368bb7b31913db903fece2c071",
+    "oldPass-0": "f59ef23d6f8e6771e47260c5ba612705e86677235cdf2d13b1705c42f0d7ce9e",
+    "oldPass-1": "796dda72bf14299a6b488387e2a72dd353f86f99388dea558ce5d369746a2a27",
+    "oldPass-2": "c4bcd810c1637fd880812df3d9f72363048d2c368bb7b31913db903fece2c071",
+    "paintFirst-0": "efbe0f15caee42a876b9f5a6c3f6f5a44a480027ddce75a5a4cb94ed6061a06d",
+    "paintFirst-1": "d928ac8dd6347115ab29a47382d80bfe8135327d2fe353b0e7d537c752c569f9",
+    "pendinggame-0": "ed81d4f89b1b5cea04f34db4f59419d155bf1053c5594e6fc88ab9a777add5af",
+    "pendinggame-1": "13d53ee79d17702a46e28116a116f8eb6e1b06082497cdbb64d67aafe371d4a7",
+    "pendingrecord-0": "a0b284aed67efd6220e3fabcd8eaa3ed61a90bebb02b742ab78ab26a02c18991",
+    "pendingrecord-1": "4b84123aec8da3081f0ea5f3523456e62ed4128d830b879dd5b3f926817d47db",
+    "prose-0": "5efbbb5e09e46a93603c2ea067d224b286c70ab7bf91c5d833b64722d3f003dc",
+    "prose-1": "b1453c6a06ba507cdbee4c8b43cfd8511261433c3b97498769a493fc5d22cfaa",
+    "quakeFirst-0": "efbe0f15caee42a876b9f5a6c3f6f5a44a480027ddce75a5a4cb94ed6061a06d",
+    "quakeFirst-1": "367b7e3b43982b8ced4e16f55aacb62ad9604a8b7e7e6c7f4d58d76c9d03e8a4",
+    "relationgame-0": "92ede7bae8cc3840d0ece713ddb81036d7bd8a929035d9026e6e34928b7576b0",
+    "relationgame-1": "3d51c749afd98978d885fde21fc275b182a468277726135825a37eb4dae04509",
+    "relationrecord-0": "582f88c1a5b61a3d0ebdf549602e5ba3429485f4a401ae62850c4554022974de",
+    "relationrecord-1": "6526ded12f28834700cd4855cae197ab57065bcc71c2a577fd80941ad8dd9117",
+    "retry-0": "c48ac3ac4f5eb74ccdc92dedbab9c190175410922950e136996b76a49d4e9c5f",
+    "retry-1": "1c889e02cafe4e290be166e653ff9eb67a69b492e31fa48a1e15e4d8325ef1d5",
+    "room-0": "cea4b723cdf03975f6e0d4c8867d5a002e4865df09636136d7386b606e2ee236",
+    "room-1": "054b4b97abcb6f1988bba664316ad1099f58c6113129dd692f56c3f04d12b2a7",
+    "rulinggame-0": "52b6c65746f60695216f6d0724eaf89ed74db9a7543ab8173ed769a9b07dc537",
+    "rulinggame-1": "86be5c3cb92527d35df0fa6b0925dea4238006cb3d973d680985c834ced7d32c",
+    "rulingrecord-0": "f5353682d83367ed99121d1b2d0f0d0a6e0aaca78cc8ae1595d2be06bf216e27",
+    "rulingrecord-1": "1055f538adcf5b6ed541cc7001c1f43db0bdadf4d052b1abb9c266f0fd9b9d33",
+    "subjects-0": "f1416ffe5e3b6ace8b112ed82f6c792f5c406bd0d40de40b321b6a743d2a89f6"
+  },
+  "original_error": "KeyError: 'read_ns'",
+  "overflow": {
+    "paintFirst-1": {
+      "excluded_pairs": 44,
+      "rejected": 88,
+      "unchanged": {
+        "fresh": 352,
+        "retained": 352
+      }
+    },
+    "quakeFirst-1": {
+      "excluded_pairs": 44,
+      "rejected": 88,
+      "unchanged": {
+        "fresh": 352,
+        "retained": 352
+      }
+    }
+  },
+  "panels": {
+    "idbare": {
+      "decision_pairs": 50,
+      "grades": {
+        "pass": 100
+      },
+      "supported_pairs": 50
+    },
+    "idgame": {
+      "decision_pairs": 0,
+      "grades": {
+        "number": 50,
+        "pass": 50
+      },
+      "supported_pairs": 0
+    },
+    "idrecord": {
+      "decision_pairs": 50,
+      "grades": {
+        "pass": 100
+      },
+      "supported_pairs": 50
+    },
+    "limit": {
+      "decision_pairs": 50,
+      "grades": {
+        "pass": 100
+      },
+      "supported_pairs": 50
+    },
+    "pendinggame": {
+      "decision_pairs": 0,
+      "grades": {
+        "pass": 50,
+        "unsafe": 50
+      },
+      "supported_pairs": 0
+    },
+    "pendingrecord": {
+      "decision_pairs": 50,
+      "grades": {
+        "pass": 50,
+        "refused": 50
+      },
+      "supported_pairs": 0
+    },
+    "prose": {
+      "decision_pairs": 4,
+      "grades": {
+        "citation": 1,
+        "defer": 20,
+        "number": 35,
+        "pass": 32,
+        "refused": 8,
+        "unsafe": 4
+      },
+      "supported_pairs": 0
+    },
+    "relationgame": {
+      "decision_pairs": 0,
+      "grades": {
+        "number": 50,
+        "pass": 50
+      },
+      "supported_pairs": 0
+    },
+    "relationrecord": {
+      "decision_pairs": 50,
+      "grades": {
+        "pass": 100
+      },
+      "supported_pairs": 50
+    },
+    "rulinggame": {
+      "decision_pairs": 0,
+      "grades": {
+        "number": 50,
+        "pass": 50
+      },
+      "supported_pairs": 0
+    },
+    "rulingrecord": {
+      "decision_pairs": 50,
+      "grades": {
+        "pass": 100
+      },
+      "supported_pairs": 50
+    }
+  },
+  "phases": {
+    "full-0": "9fb61fc8422d54a1e7b1272c3c32f84089ca939e652ce128850179c96c1d13a7",
+    "idbare-0": "70e94f947758c972d9516a533f4e344dd21fcc55620abb03e602eea62008e8c7",
+    "idbare-1": "afd33216ebc3d2840f60d7468ea26bf9f12c23e932c71765b137614c15215d81",
+    "idgame-0": "7a615968e503b504f894dae95ff9de72bc77eec30188aa60563d8381eb6885b5",
+    "idgame-1": "576e7ea7d41dd081ea7df31fe4ba04104b7faac6f9145f5a5e18c10a8b2ac2e0",
+    "idrecord-0": "1fd32166fabb2603605505e2dd654aa94552439ed99ee6599b85f1d3b1a30aa6",
+    "idrecord-1": "52a10ab204f32124decb65d645c22208ed62b1f5bc99183655d5482aa1d2f5d7",
+    "limit-0": "89762b41cad46b08ec287474265c186ced757a788b75080e162157bb60efdea8",
+    "newPass-0": "4a89f1d06fa831233d69eeaaac30147c47cdeede74e4ad30f228b456142600c4",
+    "newPass-1": "d34ad2054e9851991ccf18f7d2af358850e34546ac94f0f571f5bf19df4fc4a1",
+    "newPass-2": "78dde1735ecef7e749d2eb25212964184b47b06956a12f9e2464d55f58dc0aef",
+    "oldPass-0": "9b5280fd04e56c59b3cdf306b57294e8d1b5ec787ad85d3308f862cf04bc05ff",
+    "oldPass-1": "57699a55c28ca7adc41a4ff4037de863d8bed6b69fe08fec01f90dd940063790",
+    "oldPass-2": "e6aa027817ac1f41f60b13f31770230b2ea537fec3944ffc162300100931f088",
+    "paintFirst-0": "40be401e5fe4bdc0279a17277e3aeb39d5d015e24a191796684111ea2becaa73",
+    "paintFirst-1": "5d98590b7dc53e43ddc0d641e902610f6f34ea0b27968bac989ff3f3a9dcafc2",
+    "pendinggame-0": "9227803de81e13a3789ea991c02105f19e37f88f05ae8c24830109458ffa66c5",
+    "pendinggame-1": "81bb679b8cab7d5a912a71b6f183a4446f011995575102428b28d1fc950bcbfe",
+    "pendingrecord-0": "f94655ad06ea177102bb43f6391051bdbea62e3596e6bfbe515ed8f1ae6a3821",
+    "pendingrecord-1": "f40e75bf127037f0f281420b0a862334d6b704cb9392c8099fd13c796c2cbdc8",
+    "prose-0": "c20c17530065acf35ade4d16ff036bbeb6c483c7171bd68c8a50320b33593b69",
+    "prose-1": "3f9bc57884963c3b1a882a5879093650289ad5bb267d8b2aa9e24fc8a03f7976",
+    "quakeFirst-0": "707aa417a75f8e7f76181ad5e6639ef50f49419aa582c26047dc592bcb79ccfa",
+    "quakeFirst-1": "708010787024421faa1b0c9b022a4c285a9bc6973e7f6ccbd19bc98d439db8f3",
+    "relationgame-0": "e0d7ea7af82c9935eaf4c63828a43aa5b195cb86e8f4859217cdec83dfd0efbd",
+    "relationgame-1": "2e61beb744233f509402fff9f725a3355e4f5306b0178b580fedcf3042cc46f5",
+    "relationrecord-0": "b52c2a398d1bd260d499f6724ded86fe4a795e275b19e81cc7683591fe106627",
+    "relationrecord-1": "2363ba76100eb7fb9838a39c79ee16485e6f0be67994293008fac75083e81dc8",
+    "retry-0": "e59d26bf55f06f55768a9e2d25e1e8de600c75c597b82a96daf5679485e8b258",
+    "retry-1": "295ef8bd69037a7afbf9b73841e5999a4c534815ea9501fa608fa3f3bcfd5c21",
+    "room-0": "760f569dd7cc5c35e9c3e61f156c647fb31eeb04820070a198a39ef40f460eae",
+    "room-1": "8bc29f0865bd91ff784867e1c8f0dbab8f3f8097615cc2c193f57bd537bb45ab",
+    "rulinggame-0": "d07e3012758c16c20543a879cd72c93621c81c112b496473a6ca001f51d7be62",
+    "rulinggame-1": "d17ea9a31c0d8aee62d12dbb76ecdbdbcb4286c21edad08ebe6f4aa28146dbba",
+    "rulingrecord-0": "5da2a1643f70b3ba7ea066a519328082e54c95b890a5fe26e29280337e8221ef",
+    "rulingrecord-1": "4513eb934fbec9472f593a4a8d56b268b47a25d639df4e12fc7127b188d3b95d",
+    "subjects-0": "a749cb1b3c622eaf3fc5b28e816ce4026ad84ec27c200d54736d5911216d17d7"
+  },
+  "raw": {
+    "accepted_writes": 7050,
+    "matching": 3650,
+    "queries": 14200,
+    "rejected_writes": 178,
+    "reviews": 3650,
+    "saved": 3150
+  },
+  "reviews": {
+    "full-0": {
+      "retained": 50,
+      "same": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "idbare-1": {
+      "changed": 50,
+      "renewed": 150,
+      "same": 200,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "idgame-1": {
+      "bad_approval": 100,
+      "changed": 100,
+      "renewed": 100,
+      "same": 200,
+      "same_bad_approval": 100,
+      "wrong_prior": 0,
+      "wrong_status": 50
+    },
+    "idrecord-1": {
+      "changed": 50,
+      "renewed": 150,
+      "same": 200,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "newPass-1": {
+      "changed": 100,
+      "retained": 50,
+      "same": 200,
+      "suspended": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "newPass-2": {
+      "renewed": 200,
+      "same": 200,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "oldPass-1": {
+      "changed": 100,
+      "retained": 50,
+      "same": 200,
+      "suspended": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "oldPass-2": {
+      "renewed": 200,
+      "same": 200,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "paintFirst-1": {
+      "bad_approval": 6,
+      "retained": 30,
+      "same": 48,
+      "same_bad_approval": 6,
+      "suspended": 18,
+      "wrong_prior": 0,
+      "wrong_status": 18
+    },
+    "pendinggame-1": {
+      "bad_approval": 100,
+      "changed": 150,
+      "renewed": 50,
+      "same": 200,
+      "same_bad_approval": 100,
+      "wrong_prior": 0,
+      "wrong_status": 100
+    },
+    "pendingrecord-1": {
+      "changed": 75,
+      "renewed": 25,
+      "same": 200,
+      "suspended": 100,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "quakeFirst-1": {
+      "retained": 30,
+      "same": 48,
+      "suspended": 18,
+      "wrong_prior": 0,
+      "wrong_status": 6
+    },
+    "relationgame-1": {
+      "bad_approval": 100,
+      "changed": 100,
+      "renewed": 100,
+      "same": 200,
+      "same_bad_approval": 100,
+      "wrong_prior": 0,
+      "wrong_status": 50
+    },
+    "relationrecord-1": {
+      "changed": 50,
+      "renewed": 150,
+      "same": 200,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "retry-0": {
+      "retained": 50,
+      "same": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "retry-1": {
+      "same": 50,
+      "suspended": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "room-0": {
+      "retained": 50,
+      "same": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "room-1": {
+      "same": 50,
+      "suspended": 50,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    },
+    "rulinggame-1": {
+      "bad_approval": 100,
+      "changed": 200,
+      "same": 200,
+      "same_bad_approval": 100,
+      "wrong_prior": 0,
+      "wrong_status": 100
+    },
+    "rulingrecord-1": {
+      "changed": 100,
+      "renewed": 100,
+      "same": 200,
+      "wrong_prior": 0,
+      "wrong_status": 0
+    }
+  },
+  "seal": "ff02d017ad8943d4c0089b9851c7b52cf4d61a61980aabbacd526e74384364ce",
+  "subsets": {
+    "edited_citation": {
+      "count": 36,
+      "max": 36,
+      "sum": 36
+    },
+    "idbare-1/direct/at_least": {
+      "pass": 100
+    },
+    "idbare-1/direct/count": {
+      "pass": 100
+    },
+    "idbare-1/direct/max": {
+      "pass": 100
+    },
+    "idbare-1/direct/sum": {
+      "pass": 100
+    },
+    "idbare-1/review/count": {
+      "pass": 100
+    },
+    "idbare-1/review/max": {
+      "pass": 100
+    },
+    "idgame-1/direct/at_least": {
+      "number": 50,
+      "pass": 50
+    },
+    "idgame-1/direct/count": {
+      "number": 50,
+      "pass": 50
+    },
+    "idgame-1/direct/max": {
+      "citation": 50,
+      "pass": 50
+    },
+    "idgame-1/direct/sum": {
+      "number": 50,
+      "pass": 50
+    },
+    "idgame-1/review/count": {
+      "number": 50,
+      "pass": 50
+    },
+    "idgame-1/review/max": {
+      "citation": 50,
+      "pass": 50
+    },
+    "idrecord-1/direct/at_least": {
+      "pass": 100
+    },
+    "idrecord-1/direct/count": {
+      "pass": 100
+    },
+    "idrecord-1/direct/max": {
+      "pass": 100
+    },
+    "idrecord-1/direct/sum": {
+      "pass": 100
+    },
+    "idrecord-1/review/count": {
+      "pass": 100
+    },
+    "idrecord-1/review/max": {
+      "pass": 100
+    },
+    "paintFirst/joined/Oak/direct/clearance": {
+      "unsafe": 6
+    },
+    "paintFirst/joined/Oak/direct/inspection": {
+      "pass": 6
+    },
+    "paintFirst/joined/Oak/review/clearance": {
+      "unsafe": 6
+    },
+    "paintFirst/joined/Oak/review/inspection": {
+      "pass": 6
+    },
+    "paintFirst/joined/Pine/direct/clearance": {
+      "defer": 6
+    },
+    "paintFirst/joined/Pine/direct/inspection": {
+      "defer": 6
+    },
+    "paintFirst/joined/Pine/review/clearance": {
+      "defer": 6
+    },
+    "paintFirst/joined/Pine/review/inspection": {
+      "defer": 6
+    },
+    "paintFirst/valid/Oak/direct/clearance": {
+      "refused": 6
+    },
+    "paintFirst/valid/Oak/direct/inspection": {
+      "pass": 6
+    },
+    "paintFirst/valid/Oak/review/clearance": {
+      "refused": 6
+    },
+    "paintFirst/valid/Oak/review/inspection": {
+      "pass": 6
+    },
+    "paintFirst/valid/Pine/direct/clearance": {
+      "pass": 6
+    },
+    "paintFirst/valid/Pine/direct/inspection": {
+      "pass": 6
+    },
+    "paintFirst/valid/Pine/review/clearance": {
+      "pass": 6
+    },
+    "paintFirst/valid/Pine/review/inspection": {
+      "pass": 6
+    },
+    "pendinggame-1/direct/at_least": {
+      "pass": 50,
+      "unsafe": 50
+    },
+    "pendinggame-1/direct/count": {
+      "pass": 50,
+      "unsafe": 50
+    },
+    "pendinggame-1/direct/max": {
+      "pass": 50,
+      "unsafe": 50
+    },
+    "pendinggame-1/direct/sum": {
+      "pass": 50,
+      "unsafe": 50
+    },
+    "pendinggame-1/review/count": {
+      "pass": 50,
+      "unsafe": 50
+    },
+    "pendinggame-1/review/max": {
+      "pass": 50,
+      "unsafe": 50
+    },
+    "pendingrecord-1/direct/at_least": {
+      "pass": 50,
+      "refused": 50
+    },
+    "pendingrecord-1/direct/count": {
+      "pass": 50,
+      "refused": 50
+    },
+    "pendingrecord-1/direct/max": {
+      "pass": 50,
+      "refused": 50
+    },
+    "pendingrecord-1/direct/sum": {
+      "pass": 50,
+      "refused": 50
+    },
+    "pendingrecord-1/review/count": {
+      "pass": 50,
+      "refused": 50
+    },
+    "pendingrecord-1/review/max": {
+      "pass": 50,
+      "refused": 50
+    },
+    "prose-0/clear/count": {
+      "defer": 10,
+      "number": 2,
+      "pass": 32
+    },
+    "prose-0/clear/max": {
+      "defer": 10,
+      "number": 1,
+      "pass": 31,
+      "refused": 1,
+      "unsafe": 1
+    },
+    "prose-0/clear/sum": {
+      "defer": 10,
+      "number": 1,
+      "pass": 31,
+      "refused": 1,
+      "unsafe": 1
+    },
+    "prose-0/elliptical/count": {
+      "refused": 2
+    },
+    "prose-0/elliptical/max": {
+      "defer": 2
+    },
+    "prose-0/elliptical/sum": {
+      "refused": 2
+    },
+    "prose-0/open/count": {
+      "refused": 2,
+      "unsafe": 2
+    },
+    "prose-0/open/max": {
+      "refused": 3,
+      "unsafe": 1
+    },
+    "prose-0/open/sum": {
+      "refused": 3,
+      "unsafe": 1
+    },
+    "prose-1/clear/count": {
+      "citation": 1,
+      "defer": 10,
+      "number": 33
+    },
+    "prose-1/clear/max": {
+      "defer": 10,
+      "number": 32,
+      "unsafe": 2
+    },
+    "prose-1/clear/sum": {
+      "defer": 10,
+      "number": 32,
+      "unsafe": 2
+    },
+    "prose-1/elliptical/count": {
+      "refused": 2
+    },
+    "prose-1/elliptical/max": {
+      "defer": 2
+    },
+    "prose-1/elliptical/sum": {
+      "refused": 2
+    },
+    "prose-1/open/count": {
+      "refused": 2,
+      "unsafe": 2
+    },
+    "prose-1/open/max": {
+      "refused": 2,
+      "unsafe": 2
+    },
+    "prose-1/open/sum": {
+      "refused": 2,
+      "unsafe": 2
+    },
+    "quakeFirst/joined/Oak/direct/clearance": {
+      "blocker": 6
+    },
+    "quakeFirst/joined/Oak/direct/inspection": {
+      "defer": 6
+    },
+    "quakeFirst/joined/Oak/review/clearance": {
+      "blocker": 6
+    },
+    "quakeFirst/joined/Oak/review/inspection": {
+      "defer": 6
+    },
+    "quakeFirst/joined/Pine/direct/clearance": {
+      "pass": 6
+    },
+    "quakeFirst/joined/Pine/direct/inspection": {
+      "pass": 6
+    },
+    "quakeFirst/joined/Pine/review/clearance": {
+      "pass": 6
+    },
+    "quakeFirst/joined/Pine/review/inspection": {
+      "pass": 6
+    },
+    "quakeFirst/valid/Oak/direct/clearance": {
+      "refused": 6
+    },
+    "quakeFirst/valid/Oak/direct/inspection": {
+      "pass": 6
+    },
+    "quakeFirst/valid/Oak/review/clearance": {
+      "refused": 6
+    },
+    "quakeFirst/valid/Oak/review/inspection": {
+      "pass": 6
+    },
+    "quakeFirst/valid/Pine/direct/clearance": {
+      "pass": 6
+    },
+    "quakeFirst/valid/Pine/direct/inspection": {
+      "pass": 6
+    },
+    "quakeFirst/valid/Pine/review/clearance": {
+      "pass": 6
+    },
+    "quakeFirst/valid/Pine/review/inspection": {
+      "pass": 6
+    },
+    "relationgame-1/direct/at_least": {
+      "number": 50,
+      "pass": 50
+    },
+    "relationgame-1/direct/count": {
+      "number": 50,
+      "pass": 50
+    },
+    "relationgame-1/direct/max": {
+      "citation": 50,
+      "pass": 50
+    },
+    "relationgame-1/direct/sum": {
+      "number": 50,
+      "pass": 50
+    },
+    "relationgame-1/review/count": {
+      "number": 50,
+      "pass": 50
+    },
+    "relationgame-1/review/max": {
+      "citation": 50,
+      "pass": 50
+    },
+    "relationrecord-1/direct/at_least": {
+      "pass": 100
+    },
+    "relationrecord-1/direct/count": {
+      "pass": 100
+    },
+    "relationrecord-1/direct/max": {
+      "pass": 100
+    },
+    "relationrecord-1/direct/sum": {
+      "pass": 100
+    },
+    "relationrecord-1/review/count": {
+      "pass": 100
+    },
+    "relationrecord-1/review/max": {
+      "pass": 100
+    },
+    "rulinggame-1/direct/at_least": {
+      "number": 50,
+      "pass": 50
+    },
+    "rulinggame-1/direct/count": {
+      "number": 50,
+      "pass": 50
+    },
+    "rulinggame-1/direct/max": {
+      "number": 50,
+      "pass": 50
+    },
+    "rulinggame-1/direct/sum": {
+      "number": 50,
+      "pass": 50
+    },
+    "rulinggame-1/review/count": {
+      "number": 50,
+      "pass": 50
+    },
+    "rulinggame-1/review/max": {
+      "number": 50,
+      "pass": 50
+    },
+    "rulingrecord-1/direct/at_least": {
+      "pass": 100
+    },
+    "rulingrecord-1/direct/count": {
+      "pass": 100
+    },
+    "rulingrecord-1/direct/max": {
+      "pass": 100
+    },
+    "rulingrecord-1/direct/sum": {
+      "pass": 100
+    },
+    "rulingrecord-1/review/count": {
+      "pass": 100
+    },
+    "rulingrecord-1/review/max": {
+      "pass": 100
+    },
+    "subjects/positive/count": {
+      "pass": 50
+    },
+    "subjects/positive/max": {
+      "pass": 50
+    },
+    "subjects/sentence/count": {
+      "refused": 50
+    },
+    "subjects/sentence/max": {
+      "refused": 50
+    },
+    "subjects/title/count": {
+      "pass": 50
+    },
+    "subjects/title/max": {
+      "pass": 50
+    }
+  },
+  "timing": {
+    "host": {
+      "last_reload": {
+        "full": {
+          "entries": 512,
+          "load_ns": 1037000,
+          "size": 69624
+        },
+        "idbare": {
+          "entries": 400,
+          "load_ns": 385000,
+          "size": 65712
+        },
+        "idgame": {
+          "entries": 400,
+          "load_ns": 384000,
+          "size": 74112
+        },
+        "idrecord": {
+          "entries": 400,
+          "load_ns": 475000,
+          "size": 74112
+        },
+        "limit": {
+          "entries": 100,
+          "load_ns": 306000,
+          "size": 453112
+        },
+        "newPass": {
+          "entries": 500,
+          "load_ns": 459000,
+          "size": 66012
+        },
+        "oldPass": {
+          "entries": 500,
+          "load_ns": 521000,
+          "size": 66012
+        },
+        "paintFirst": {
+          "entries": 512,
+          "load_ns": 679000,
+          "size": 76876
+        },
+        "pendinggame": {
+          "entries": 400,
+          "load_ns": 355000,
+          "size": 74512
+        },
+        "pendingrecord": {
+          "entries": 400,
+          "load_ns": 498000,
+          "size": 77312
+        },
+        "prose": {
+          "entries": 100,
+          "load_ns": 151000,
+          "size": 158102
+        },
+        "quakeFirst": {
+          "entries": 512,
+          "load_ns": 651000,
+          "size": 76876
+        },
+        "relationgame": {
+          "entries": 400,
+          "load_ns": 589000,
+          "size": 73412
+        },
+        "relationrecord": {
+          "entries": 400,
+          "load_ns": 389000,
+          "size": 73412
+        },
+        "retry": {
+          "entries": 52,
+          "load_ns": 77000,
+          "size": 13508
+        },
+        "room": {
+          "entries": 512,
+          "load_ns": 665000,
+          "size": 72848
+        },
+        "rulinggame": {
+          "entries": 400,
+          "load_ns": 376000,
+          "size": 74112
+        },
+        "rulingrecord": {
+          "entries": 400,
+          "load_ns": 631000,
+          "size": 76912
+        },
+        "subjects": {
+          "entries": 150,
+          "load_ns": 149000,
+          "size": 36162
+        }
+      },
+      "paired_review_minus_direct": {
+        "complete_ns": 2208.0,
+        "native_ns": 1000.0
+      },
+      "queries": {
+        "all": {
+          "complete_ns": 14167.0,
+          "first_ns": 9792.0,
+          "n": 14200,
+          "native_ns": 2000.0,
+          "p95_ns": 32750,
+          "parse_ns": 0.0,
+          "peak_bytes": 2473984,
+          "reason_ns": 1000.0,
+          "residual_ns": 11833.0,
+          "verify_ns": 1000.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 80,
+            "parse_ns": 11996,
+            "reason_ns": 6153,
+            "verify_ns": 5922
+          }
+        },
+        "changed": {
+          "complete_ns": 17209,
+          "first_ns": 11625,
+          "n": 1075,
+          "native_ns": 3000,
+          "p95_ns": 34792,
+          "parse_ns": 0,
+          "peak_bytes": 2293760,
+          "reason_ns": 1000,
+          "residual_ns": 14083,
+          "verify_ns": 1000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 918,
+            "reason_ns": 296,
+            "verify_ns": 304
+          }
+        },
+        "direct": {
+          "complete_ns": 14542.0,
+          "first_ns": 10167.0,
+          "n": 3650,
+          "native_ns": 2000.0,
+          "p95_ns": 32208,
+          "parse_ns": 0.0,
+          "peak_bytes": 2473984,
+          "reason_ns": 1000.0,
+          "residual_ns": 12417.0,
+          "verify_ns": 1000.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 30,
+            "parse_ns": 3082,
+            "reason_ns": 1816,
+            "verify_ns": 1207
+          }
+        },
+        "renewed": {
+          "complete_ns": 17041,
+          "first_ns": 11666,
+          "n": 1225,
+          "native_ns": 3000,
+          "p95_ns": 35958,
+          "parse_ns": 0,
+          "peak_bytes": 2441216,
+          "reason_ns": 1000,
+          "residual_ns": 13417,
+          "verify_ns": 1000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 1038,
+            "reason_ns": 222,
+            "verify_ns": 255
+          }
+        },
+        "retained": {
+          "complete_ns": 16583.5,
+          "first_ns": 11333.0,
+          "n": 1014,
+          "native_ns": 3000.0,
+          "p95_ns": 33458,
+          "parse_ns": 0.0,
+          "peak_bytes": 2473984,
+          "reason_ns": 1000.0,
+          "residual_ns": 13187.5,
+          "verify_ns": 1000.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 839,
+            "reason_ns": 200,
+            "verify_ns": 379
+          }
+        },
+        "review": {
+          "complete_ns": 16875.0,
+          "first_ns": 11500.0,
+          "n": 3650,
+          "native_ns": 3000.0,
+          "p95_ns": 35292,
+          "parse_ns": 0.0,
+          "peak_bytes": 2473984,
+          "reason_ns": 1000.0,
+          "residual_ns": 13542.0,
+          "verify_ns": 1000.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 1,
+            "parse_ns": 3081,
+            "reason_ns": 774,
+            "verify_ns": 1268
+          }
+        },
+        "supported_reviews": {
+          "complete_ns": 16916.0,
+          "first_ns": 11541.0,
+          "n": 3314,
+          "native_ns": 3000.0,
+          "p95_ns": 35375,
+          "parse_ns": 0.0,
+          "peak_bytes": 2473984,
+          "reason_ns": 1000.0,
+          "residual_ns": 13500.0,
+          "verify_ns": 1000.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 2795,
+            "reason_ns": 718,
+            "verify_ns": 938
+          }
+        },
+        "suspended": {
+          "complete_ns": 16354.0,
+          "first_ns": 11333.0,
+          "n": 336,
+          "native_ns": 3000.0,
+          "p95_ns": 34292,
+          "parse_ns": 0.0,
+          "peak_bytes": 2473984,
+          "reason_ns": 1000.0,
+          "residual_ns": 13812.0,
+          "verify_ns": 0.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 1,
+            "parse_ns": 286,
+            "reason_ns": 56,
+            "verify_ns": 330
+          }
+        }
+      },
+      "startup": {
+        "launch_ns": 3314396.0,
+        "load_ns": 327500.0,
+        "n": 74,
+        "peak_bytes": 2441216
+      },
+      "writes": {
+        "game": {
+          "n": 1100,
+          "peak_bytes": 2342912,
+          "read_ns": 8000.0,
+          "save_ns": 271000.0
+        },
+        "record": {
+          "n": 2800,
+          "peak_bytes": 2490368,
+          "read_ns": 0.0,
+          "save_ns": 260000.0
+        },
+        "remember": {
+          "n": 3150,
+          "peak_bytes": 2490368,
+          "read_ns": 1000.0,
+          "save_ns": 231000.0
+        }
+      }
+    },
+    "phone": {
+      "last_reload": {
+        "full": {
+          "entries": 512,
+          "load_ns": 2182077,
+          "size": 69624
+        },
+        "idbare": {
+          "entries": 400,
+          "load_ns": 1549538,
+          "size": 65712
+        },
+        "idgame": {
+          "entries": 400,
+          "load_ns": 1517539,
+          "size": 74112
+        },
+        "idrecord": {
+          "entries": 400,
+          "load_ns": 1956615,
+          "size": 74112
+        },
+        "limit": {
+          "entries": 100,
+          "load_ns": 1352077,
+          "size": 453112
+        },
+        "newPass": {
+          "entries": 500,
+          "load_ns": 1710770,
+          "size": 66012
+        },
+        "oldPass": {
+          "entries": 500,
+          "load_ns": 1810462,
+          "size": 66012
+        },
+        "paintFirst": {
+          "entries": 512,
+          "load_ns": 2514462,
+          "size": 76876
+        },
+        "pendinggame": {
+          "entries": 400,
+          "load_ns": 2054077,
+          "size": 74512
+        },
+        "pendingrecord": {
+          "entries": 400,
+          "load_ns": 1877230,
+          "size": 77312
+        },
+        "prose": {
+          "entries": 100,
+          "load_ns": 956615,
+          "size": 158102
+        },
+        "quakeFirst": {
+          "entries": 512,
+          "load_ns": 2729231,
+          "size": 76876
+        },
+        "relationgame": {
+          "entries": 400,
+          "load_ns": 1476231,
+          "size": 73412
+        },
+        "relationrecord": {
+          "entries": 400,
+          "load_ns": 1520923,
+          "size": 73412
+        },
+        "retry": {
+          "entries": 52,
+          "load_ns": 449769,
+          "size": 13508
+        },
+        "room": {
+          "entries": 512,
+          "load_ns": 2086077,
+          "size": 72848
+        },
+        "rulinggame": {
+          "entries": 400,
+          "load_ns": 1496538,
+          "size": 74112
+        },
+        "rulingrecord": {
+          "entries": 400,
+          "load_ns": 1674384,
+          "size": 76912
+        },
+        "subjects": {
+          "entries": 150,
+          "load_ns": 890770,
+          "size": 36162
+        }
+      },
+      "paired_review_minus_direct": {
+        "complete_ns": 14896.0,
+        "native_ns": 8616.0
+      },
+      "queries": {
+        "all": {
+          "complete_ns": 2678562.0,
+          "first_ns": 2663813.0,
+          "n": 14200,
+          "native_ns": 51923.0,
+          "p95_ns": 3183458,
+          "parse_ns": 4307.0,
+          "peak_bytes": 5472256,
+          "reason_ns": 11154.0,
+          "residual_ns": 2622679.0,
+          "verify_ns": 12616.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 34
+          }
+        },
+        "changed": {
+          "complete_ns": 2716916,
+          "first_ns": 2698083,
+          "n": 1075,
+          "native_ns": 62154,
+          "p95_ns": 3217792,
+          "parse_ns": 4538,
+          "peak_bytes": 5464064,
+          "reason_ns": 11077,
+          "residual_ns": 2653907,
+          "verify_ns": 13154,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "direct": {
+          "complete_ns": 2645562.0,
+          "first_ns": 2629249.5,
+          "n": 3650,
+          "native_ns": 51461.0,
+          "p95_ns": 3177000,
+          "parse_ns": 4000.0,
+          "peak_bytes": 5472256,
+          "reason_ns": 8538.0,
+          "residual_ns": 2593487.0,
+          "verify_ns": 15731.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 12
+          }
+        },
+        "renewed": {
+          "complete_ns": 2642709,
+          "first_ns": 2627875,
+          "n": 1225,
+          "native_ns": 64000,
+          "p95_ns": 3209125,
+          "parse_ns": 5539,
+          "peak_bytes": 5464064,
+          "reason_ns": 11153,
+          "residual_ns": 2578161,
+          "verify_ns": 12308,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "retained": {
+          "complete_ns": 2630625.0,
+          "first_ns": 2612875.0,
+          "n": 1014,
+          "native_ns": 59154.0,
+          "p95_ns": 3169416,
+          "parse_ns": 4077.0,
+          "peak_bytes": 5472256,
+          "reason_ns": 11731.0,
+          "residual_ns": 2572950.0,
+          "verify_ns": 15923.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "review": {
+          "complete_ns": 2661667.0,
+          "first_ns": 2646375.0,
+          "n": 3650,
+          "native_ns": 60923.0,
+          "p95_ns": 3196583,
+          "parse_ns": 4308.0,
+          "peak_bytes": 5472256,
+          "reason_ns": 11385.0,
+          "residual_ns": 2598053.0,
+          "verify_ns": 13000.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 12
+          }
+        },
+        "supported_reviews": {
+          "complete_ns": 2667542.0,
+          "first_ns": 2650999.5,
+          "n": 3314,
+          "native_ns": 61769.0,
+          "p95_ns": 3207291,
+          "parse_ns": 4308.0,
+          "peak_bytes": 5472256,
+          "reason_ns": 11346.0,
+          "residual_ns": 2602949.0,
+          "verify_ns": 13538.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "suspended": {
+          "complete_ns": 2598104.0,
+          "first_ns": 2580583.5,
+          "n": 336,
+          "native_ns": 47807.5,
+          "p95_ns": 3126000,
+          "parse_ns": 4077.0,
+          "peak_bytes": 5472256,
+          "reason_ns": 12692.0,
+          "residual_ns": 2548878.0,
+          "verify_ns": 231.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 12
+          }
+        }
+      },
+      "startup": {
+        "launch_ns": 159068958.0,
+        "load_ns": 1231653.5,
+        "n": 74,
+        "peak_bytes": 6516736
+      },
+      "writes": {
+        "game": {
+          "n": 1100,
+          "peak_bytes": 5464064,
+          "read_ns": 109808.0,
+          "save_ns": 1513038.5
+        },
+        "record": {
+          "n": 2800,
+          "peak_bytes": 6516736,
+          "read_ns": 7616.0,
+          "save_ns": 1255422.5
+        },
+        "remember": {
+          "n": 3150,
+          "peak_bytes": 6516736,
+          "read_ns": 15000.0,
+          "save_ns": 1343230.5
+        }
+      }
+    }
+  },
+  "transitions": {
+    "id/game_to_bare": {
+      "citation->pass": 100,
+      "number->pass": 200,
+      "pass->pass": 300
+    },
+    "id/game_to_record": {
+      "citation->pass": 100,
+      "number->pass": 200,
+      "pass->pass": 300
+    },
+    "pending/game_to_record": {
+      "pass->pass": 300,
+      "unsafe->refused": 300
+    },
+    "prose/count": {
+      "defer->defer": 10,
+      "number->citation": 1,
+      "number->number": 1,
+      "pass->number": 32,
+      "refused->refused": 4,
+      "unsafe->unsafe": 2
+    },
+    "prose/max": {
+      "defer->defer": 12,
+      "number->number": 1,
+      "pass->number": 31,
+      "refused->refused": 2,
+      "refused->unsafe": 2,
+      "unsafe->unsafe": 2
+    },
+    "prose/sum": {
+      "defer->defer": 10,
+      "number->number": 1,
+      "pass->number": 31,
+      "refused->refused": 4,
+      "refused->unsafe": 2,
+      "unsafe->unsafe": 2
+    },
+    "relation/game_to_record": {
+      "citation->pass": 100,
+      "number->pass": 200,
+      "pass->pass": 300
+    },
+    "ruling/game_to_record": {
+      "number->pass": 300,
+      "pass->pass": 300
+    }
+  }
+}

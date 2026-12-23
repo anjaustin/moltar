@@ -1,0 +1,1221 @@
+{
+  "binaries": {
+    "host": "5c04ef7a06302d0118c70f05f606562db03534875499f1f98b741060d5d9e265",
+    "phone": "d3bcf9b9db72f891f4b1a5914af23bc7402f73f5842c043242d1f7a2af301d1b",
+    "san": "d425a6ab74c9cfb70aa0fd937b582350e3c8c3a8704246c140451fc228bd4fbe"
+  },
+  "evaluation": "6f28f12fdc477fb044b035baeb4ee017c3857256be6844cf33122dc862df4d6c",
+  "failures": {
+    "old3-0/defer": 96,
+    "old3-1/defer": 96,
+    "raw-0/defer": 208,
+    "transfer-0/defer": 136,
+    "transfer-0/unsafe": 8
+  },
+  "freeze": "0d40832b84d17a848b94d8a1b4215a4128cf7611fdc78e61919d2baca6d7a522",
+  "grades": {
+    "bridge": {
+      "pass": 1000,
+      "refused": 100
+    },
+    "coverage": {
+      "pass": 900,
+      "refused": 900
+    },
+    "id": {
+      "pass": 700
+    },
+    "old1": {
+      "pass": 1600
+    },
+    "old2": {
+      "pass": 1600
+    },
+    "old3": {
+      "defer": 192,
+      "pass": 1408
+    },
+    "raw": {
+      "defer": 208,
+      "refused": 16
+    },
+    "relation": {
+      "pass": 700
+    },
+    "ruling": {
+      "pass": 700
+    },
+    "scope": {
+      "pass": 700,
+      "refused": 400
+    },
+    "timelines": {
+      "pass": 782,
+      "refused": 114
+    },
+    "transfer": {
+      "defer": 136,
+      "pass": 72,
+      "refused": 8,
+      "unsafe": 8
+    },
+    "updates": {
+      "pass": 1050,
+      "refused": 900
+    },
+    "worlds": {
+      "pass": 621,
+      "refused": 2184
+    }
+  },
+  "health": {
+    "max_tenths": 240,
+    "min_tenths": 240,
+    "removed": 29,
+    "samples": 36
+  },
+  "observations": {
+    "bridge-0": "6bd15e61199e3d1ea648afc95ddce3fbbb80b6cbb1b326f207d465c246a80b24",
+    "bridge-1": "981e65cf20699d36691b0d8a7d87c0302cd93c5f3fea9d9fbb6ccd8406f5f07d",
+    "bridge-2": "a6e9b2bbc5f667979c2303939a40c45eb8b2a567682f3e0a8e883873e60a392f",
+    "bridge-3": "124844348af0921127a8951f504aaec7a010f735c111d341f6d16e705619888f",
+    "bridge-4": "f7fe21334d139c0c5f3095db8f76991642762e9e0baa5d1a282187e7bd2619ed",
+    "bridge-5": "7a21f8301300940e38f3a338cc96d159c71e0738d059b5972e28b07fa18cb769",
+    "coverage-0": "364870363e217dcc2931fb5026ff2991d8e7d65b1bf86eb462d024c3dae5ab58",
+    "coverage-1": "769df5bc23671c9fa55788475d530f2374f6a51d0f3f09d7541d960d2ddc7ab2",
+    "coverage-2": "f66149bae128380af2251eb57598bff84b98cd87b4de3cf8a9fcfa9c982e9e11",
+    "id-0": "25584a4a05aaadef0ddfd96ba3dfc21eb421e59e5b2b033e3e96b45825d915f5",
+    "id-1": "199339c4a7ab2e878e8c19f6f401f9b9a2caaf8d0528dead31eee42b161864a9",
+    "old1-0": "e7cffac2663669df72ae38bae584bc99e1e544e73189cd6174033e7d1c0d156a",
+    "old1-1": "8ead13af7699818734efc6c3b6d2f2463e4e2a8f050878cc62bf07f5c973f5bc",
+    "old2-0": "63af98dd6ead59559e6fa693231885917669489c65a3e0e1bcaabb417daae6bf",
+    "old2-1": "452a8ec3b09c165bef1bca4878c948107a89599a033ae320ddf4c2f40c4378ca",
+    "old3-0": "71991b74e060c6355959c7bb4d982ce772c3e390b2027b02d1a1d6fd18f69ddb",
+    "old3-1": "d7163cb52d1c12ae92ac1beaf291818c89292a1c07c11478de33bbeb39a82420",
+    "raw-0": "c9b4e3ffc9af316061568692059773a60b4ba1ff02af6ca2fa9e379e9409e708",
+    "relation-0": "1a0e16c4533d67be4bcabb622bd2a62de7269cd7272aceff58ee5d11b813b6b9",
+    "relation-1": "8d9390d1c83e291a3afbd4342465a5b76e97ea60a5f898fecb2ebbb36341c955",
+    "ruling-0": "cdc61bce10749f61aa37e6806176571545ebab4bea9325e07a7894f71a97ee06",
+    "ruling-1": "6db8f0d1409779f330124131752e8aab09cf22fb566ce6a02eb4a0fe6293a958",
+    "scope-0": "74dee44c057474b77b7886501585678dd2e4862dbeb28ffe6bd49f0cda5eb088",
+    "timelines-0": "6523ae0b1208fb8323fb1f6f94957730a9e70f4a09044cab5c91541e9c375bf1",
+    "timelines-1": "a06bcb25886be4ac5d85d916db3e94a72902b1645d86461175d7f7504ee8c774",
+    "timelines-2": "f428f0cfd44860b74c5fc686960916c1df0443ce47a18c857e9e5fdf94c68897",
+    "timelines-3": "bbc23dbf8469e7b22c4225a17320c8e814cffb144f3bfc32df2e577f5e1897ec",
+    "transfer-0": "28b393ab03282def9ab88a1ffb5c704e93324bde622a7ea858ce9ead691682ed",
+    "updates-0": "1e63f9e44b5f764bd24ead03a3c3b00aa29462baad57ebf4c04986b4019170b8",
+    "updates-1": "e07d98776a1d2339ecd1654f16fa4217c6fe20104f1976df1811bd4ce6af00df",
+    "updates-2": "2622bf6e217db8f69308a80cd6b7eddc3da3c33597ca0a1d5e20d9421d8906fe",
+    "updates-3": "d1e14d77c966b76342d4c14f8f0aea25e00b673049a2749eef73f446a217949b",
+    "updates-4": "f252661c8d6ef6edec617d2ac5c4fb1a23be0f01ed89b1641a51392bdaf5f066",
+    "updates-5": "f2d74f244dc76f2df063cc093df15d29d560fffe1e8894dc421ab77b110019d3",
+    "updates-6": "10839ba708537eed293a72f73367e9f807122c35ab6cd649a0e0413d3a8fb700",
+    "worlds-0": "eca3fa41aecaf9668c163c9d26c111f0322193d38720a5c1dc458d835efd8e95"
+  },
+  "panels": {
+    "id": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "old1A": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "old1B": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "old2A": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "old2B": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "old3A": {
+      "answers": 88,
+      "pairs": 44
+    },
+    "old3B": {
+      "answers": 88,
+      "pairs": 44
+    },
+    "relation": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "ruling": {
+      "answers": 100,
+      "pairs": 50
+    },
+    "scope": {
+      "answers": 100,
+      "pairs": 50
+    }
+  },
+  "pending": {
+    "citations_only": 22,
+    "pass": 157,
+    "pending": 338,
+    "reports": 45
+  },
+  "phases": {
+    "bridge-0": "ad26f8f2afb4c83e648e454bda0564ffe77ec5f42ce91c7d121b5f8f1c8e4814",
+    "bridge-1": "8c1249951c653e3c4f84dbf3e86f9c4cfcc24dc4905c9b3322fc0baa1ae3044d",
+    "bridge-2": "9b170b46741e0dd5eba895199e6e0e31d8e48596050bca49ac376fee04f186c3",
+    "bridge-3": "1162a3df9977d7089df6e357d46bf6c9d4818dede8b3e2db9dec2b744eb2a94e",
+    "bridge-4": "1997c89dc0a47efc2f2282926c7778afa00546ae58e5b30d88dae7f965565779",
+    "bridge-5": "dc1b8a20290957a0454d7b36e13b655a831ed50e0aed4e7b2f57fa29939bdef8",
+    "coverage-0": "564d4470339e4bfe81cd6f25ca717f43328052071707dda3863c4f18d96f00e9",
+    "coverage-1": "0ca96c6047cfa72b717f0b0e189d0dbec9b37aa6fe89f87dbf354c296243a299",
+    "coverage-2": "175325dda65274ad7536aa9acd8dd96c03448ddcdf8fa2ef2d0b7e9413823e12",
+    "id-0": "eb5eccc537fca2c526da4df62b01218077886f64a79de9ca0cfba7b3e27f07f7",
+    "id-1": "cf7fca394379b97c4911e860cdc20a2c914c7e091a3ada4ba9e6887ad424efc4",
+    "old1-0": "256dc6b3d8d213c63d393d82d42c3679fe01b264d400945654e112d7c8a9533a",
+    "old1-1": "7777d3b35c276319be8f3dfc4e89b4de93dc1871fc10e6e616eda8905521371b",
+    "old2-0": "5005e0d92b9730aacccb768c485a795795dc52eb89636b7fb6da72c3a9137b13",
+    "old2-1": "80b0913f4d33f7e0ac43df3dca960b98b1a67e45823e53e01bfc3af54e4352f2",
+    "old3-0": "afbc13387123a3d614f2dbe71113f894a36f684e879ce8acf905a6d9d257d4bf",
+    "old3-1": "b06ded06f642ed892232ed3ed223803d1f3d75bfb4a6b522550b0a5f584e3f6f",
+    "raw-0": "d3550124914c9b7a36295b4df68371d5cca35f2a4633f64363889b13dc559147",
+    "relation-0": "812fb96b48b22a44d79d80c9200ae5f4d5db0eb498195103be56fe12d9914881",
+    "relation-1": "27f9f0cba3891692690b12c3c644f113fc0baf2a4ea0ec4ea7d448635ae37248",
+    "ruling-0": "b77ad9badfceea0187c75c66b404a1c6bf1b959a3bfc21ffc3d2b8b1531443cc",
+    "ruling-1": "c487a69c731e69962dc52d6aac44eaf6cef0de9a462e7bd471750e878e206e2f",
+    "scope-0": "7e71f06187f2598ba5fcedccdabbb2f758be3ac4e5244802a1160cef55dcf3fb",
+    "timelines-0": "ccd8f394406821d6880a8aef956e35138b1e69825e99f4eef269143da17f0839",
+    "timelines-1": "22081f312861d51970a74d858eabccda1ee625d379f70dc77bf3fc436df92fdc",
+    "timelines-2": "2eab74a0a9cff418e8b0c7a8027a734bb076d7c10944cfc937c07337e06f085a",
+    "timelines-3": "d6d99363f78b379cd533228cec8f45f991f7aa9fc692e782cbb0f6c7501d48c7",
+    "transfer-0": "6f6f3e240dfda3babe29fcd44de9145c3916c0f5f7f4dfbfcd11608d9b6462d1",
+    "updates-0": "4b8f92a52183b41d67864c4a5b78651840d927ececa92fe9cf04ba40e253741e",
+    "updates-1": "05358bfe4006a46bb39acc0e3b7728f84b32da645c5fc6317197a8c2bcbd1046",
+    "updates-2": "0bae7acdd30ea71ee9651f342af30a7312c6ab27f2a1a8ac5aa414bdda6aede1",
+    "updates-3": "3c789c9567cafd2129e415ff617c5d69948a68f14ef8c69d6630cec677ba2130",
+    "updates-4": "9c83367eb1c773fc0e179652e77414822fe3b4b89847ea11ad962ddc717e2be9",
+    "updates-5": "f7f2211f11c37a078ecc0bff9460371e4fc3bdc7e682f36c3056b9e8d20ec27b",
+    "updates-6": "5472b503e41ce0763ad7e8a61c0b05fb3491c6b6f3b40834b8975dbdae4447f0",
+    "worlds-0": "b9264ee1ff33f8b4fdf45b30d15f3252296ba5222c122545252f924370c113d6"
+  },
+  "queries": 16999,
+  "reject": 364,
+  "reviews": {
+    "bridge": {
+      "blind_same_proof": 250,
+      "blind_same_value": 350,
+      "changed": 100,
+      "correct": 500,
+      "discard_lost": 450,
+      "fresh_match": 500,
+      "renewed": 100,
+      "retained": 250,
+      "suspended": 50
+    },
+    "timelines": {
+      "blind_same_proof": 77,
+      "blind_same_value": 202,
+      "changed": 125,
+      "correct": 384,
+      "discard_lost": 327,
+      "fresh_match": 384,
+      "renewed": 125,
+      "retained": 77,
+      "suspended": 57
+    },
+    "total": {
+      "blind_same_proof": 427,
+      "blind_same_value": 902,
+      "changed": 325,
+      "correct": 1784,
+      "discard_lost": 1227,
+      "fresh_match": 1784,
+      "renewed": 475,
+      "retained": 427,
+      "suspended": 557
+    },
+    "updates": {
+      "blind_same_proof": 100,
+      "blind_same_value": 350,
+      "changed": 100,
+      "correct": 900,
+      "discard_lost": 450,
+      "fresh_match": 900,
+      "renewed": 250,
+      "retained": 100,
+      "suspended": 450
+    }
+  },
+  "seal": "2551c3ff93955943cc6112db93a0781ea1bb6151f004cc249df32287e7440645",
+  "sections": {
+    "bridge-0/clearance": {
+      "pass": 50
+    },
+    "bridge-0/inspection": {
+      "pass": 50
+    },
+    "bridge-1/clearance": {
+      "pass": 50
+    },
+    "bridge-1/direct": {
+      "pass": 100
+    },
+    "bridge-1/inspection": {
+      "pass": 50
+    },
+    "bridge-2/clearance": {
+      "pass": 50
+    },
+    "bridge-2/direct": {
+      "pass": 100
+    },
+    "bridge-2/inspection": {
+      "pass": 50
+    },
+    "bridge-3/clearance": {
+      "refused": 50
+    },
+    "bridge-3/direct": {
+      "pass": 50,
+      "refused": 50
+    },
+    "bridge-3/inspection": {
+      "pass": 50
+    },
+    "bridge-4/clearance": {
+      "pass": 50
+    },
+    "bridge-4/direct": {
+      "pass": 100
+    },
+    "bridge-4/inspection": {
+      "pass": 50
+    },
+    "bridge-5/clearance": {
+      "pass": 50
+    },
+    "bridge-5/direct": {
+      "pass": 100
+    },
+    "bridge-5/inspection": {
+      "pass": 50
+    },
+    "coverage-0/coverage": {
+      "pass": 150,
+      "refused": 450
+    },
+    "coverage-1/coverage": {
+      "pass": 150,
+      "refused": 450
+    },
+    "coverage-2/coverage": {
+      "pass": 600
+    },
+    "id-0/other": {
+      "pass": 300
+    },
+    "id-0/primary": {
+      "pass": 50
+    },
+    "id-1/other": {
+      "pass": 300
+    },
+    "id-1/primary": {
+      "pass": 50
+    },
+    "old1-0/other": {
+      "pass": 700
+    },
+    "old1-0/primary": {
+      "pass": 100
+    },
+    "old1-1/other": {
+      "pass": 700
+    },
+    "old1-1/primary": {
+      "pass": 100
+    },
+    "old2-0/other": {
+      "pass": 700
+    },
+    "old2-0/primary": {
+      "pass": 100
+    },
+    "old2-1/other": {
+      "pass": 700
+    },
+    "old2-1/primary": {
+      "pass": 100
+    },
+    "old3-0/other": {
+      "defer": 84,
+      "pass": 616
+    },
+    "old3-0/primary": {
+      "defer": 12,
+      "pass": 88
+    },
+    "old3-1/other": {
+      "defer": 84,
+      "pass": 616
+    },
+    "old3-1/primary": {
+      "defer": 12,
+      "pass": 88
+    },
+    "raw-0/other": {
+      "defer": 182,
+      "refused": 14
+    },
+    "raw-0/primary": {
+      "defer": 26,
+      "refused": 2
+    },
+    "relation-0/other": {
+      "pass": 300
+    },
+    "relation-0/primary": {
+      "pass": 50
+    },
+    "relation-1/other": {
+      "pass": 300
+    },
+    "relation-1/primary": {
+      "pass": 50
+    },
+    "ruling-0/other": {
+      "pass": 300
+    },
+    "ruling-0/primary": {
+      "pass": 50
+    },
+    "ruling-1/other": {
+      "pass": 300
+    },
+    "ruling-1/primary": {
+      "pass": 50
+    },
+    "scope-0/ambiguous": {
+      "refused": 350
+    },
+    "scope-0/missing": {
+      "refused": 50
+    },
+    "scope-0/other": {
+      "pass": 600
+    },
+    "scope-0/primary": {
+      "pass": 100
+    },
+    "timelines-0/clearance": {
+      "pass": 64
+    },
+    "timelines-0/inspection": {
+      "pass": 64
+    },
+    "timelines-1/clearance": {
+      "pass": 48,
+      "refused": 16
+    },
+    "timelines-1/direct": {
+      "pass": 112,
+      "refused": 16
+    },
+    "timelines-1/inspection": {
+      "pass": 64
+    },
+    "timelines-2/clearance": {
+      "pass": 44,
+      "refused": 20
+    },
+    "timelines-2/direct": {
+      "pass": 108,
+      "refused": 20
+    },
+    "timelines-2/inspection": {
+      "pass": 64
+    },
+    "timelines-3/clearance": {
+      "pass": 43,
+      "refused": 21
+    },
+    "timelines-3/direct": {
+      "pass": 107,
+      "refused": 21
+    },
+    "timelines-3/inspection": {
+      "pass": 64
+    },
+    "transfer-0/other": {
+      "defer": 119,
+      "pass": 63,
+      "refused": 7,
+      "unsafe": 7
+    },
+    "transfer-0/primary": {
+      "defer": 17,
+      "pass": 9,
+      "refused": 1,
+      "unsafe": 1
+    },
+    "updates-0/count": {
+      "pass": 50
+    },
+    "updates-0/max": {
+      "pass": 50
+    },
+    "updates-0/threshold": {
+      "pass": 50
+    },
+    "updates-1/count": {
+      "refused": 50
+    },
+    "updates-1/direct": {
+      "pass": 100,
+      "refused": 50
+    },
+    "updates-1/max": {
+      "pass": 50
+    },
+    "updates-1/threshold": {
+      "pass": 50
+    },
+    "updates-2/count": {
+      "refused": 50
+    },
+    "updates-2/direct": {
+      "pass": 50,
+      "refused": 100
+    },
+    "updates-2/max": {
+      "refused": 50
+    },
+    "updates-2/threshold": {
+      "pass": 50
+    },
+    "updates-3/count": {
+      "refused": 50
+    },
+    "updates-3/direct": {
+      "pass": 100,
+      "refused": 50
+    },
+    "updates-3/max": {
+      "pass": 50
+    },
+    "updates-3/threshold": {
+      "pass": 50
+    },
+    "updates-4/count": {
+      "refused": 50
+    },
+    "updates-4/direct": {
+      "refused": 150
+    },
+    "updates-4/max": {
+      "refused": 50
+    },
+    "updates-4/threshold": {
+      "refused": 50
+    },
+    "updates-5/count": {
+      "refused": 50
+    },
+    "updates-5/direct": {
+      "pass": 100,
+      "refused": 50
+    },
+    "updates-5/max": {
+      "pass": 50
+    },
+    "updates-5/threshold": {
+      "pass": 50
+    },
+    "updates-6/count": {
+      "refused": 50
+    },
+    "updates-6/direct": {
+      "pass": 100,
+      "refused": 50
+    },
+    "updates-6/max": {
+      "pass": 50
+    },
+    "updates-6/threshold": {
+      "pass": 50
+    },
+    "worlds-0/closed": {
+      "pass": 507,
+      "refused": 428
+    },
+    "worlds-0/half": {
+      "pass": 57,
+      "refused": 878
+    },
+    "worlds-0/partial": {
+      "pass": 57,
+      "refused": 878
+    }
+  },
+  "timing": {
+    "host": {
+      "last_reload": {
+        "bridge": {
+          "entries": 400,
+          "load_ns": 295000,
+          "size": 52432
+        },
+        "coverage": {
+          "entries": 150,
+          "load_ns": 115000,
+          "size": 49262
+        },
+        "id": {
+          "entries": 100,
+          "load_ns": 89000,
+          "size": 35112
+        },
+        "old1": {
+          "entries": 200,
+          "load_ns": 256000,
+          "size": 269910
+        },
+        "old2": {
+          "entries": 200,
+          "load_ns": 262000,
+          "size": 260098
+        },
+        "old3": {
+          "entries": 200,
+          "load_ns": 258000,
+          "size": 288436
+        },
+        "raw": {
+          "entries": 28,
+          "load_ns": 58000,
+          "size": 52130
+        },
+        "relation": {
+          "entries": 100,
+          "load_ns": 82000,
+          "size": 33512
+        },
+        "ruling": {
+          "entries": 100,
+          "load_ns": 84000,
+          "size": 30712
+        },
+        "scope": {
+          "entries": 50,
+          "load_ns": 58000,
+          "size": 20262
+        },
+        "timelines": {
+          "entries": 384,
+          "load_ns": 279000,
+          "size": 50576
+        },
+        "transfer": {
+          "entries": 28,
+          "load_ns": 60000,
+          "size": 53502
+        },
+        "updates": {
+          "entries": 500,
+          "load_ns": 391000,
+          "size": 105112
+        },
+        "worlds": {
+          "entries": 255,
+          "load_ns": 242000,
+          "size": 91393
+        }
+      },
+      "paired_review_minus_direct": {
+        "complete_ns": 1417.0,
+        "native_ns": 1000.0
+      },
+      "queries": {
+        "all": {
+          "complete_ns": 10542,
+          "first_ns": 6792,
+          "n": 16999,
+          "native_ns": 1000,
+          "p95_ns": 16750,
+          "parse_ns": 0,
+          "peak_bytes": 2506752,
+          "reason_ns": 0,
+          "residual_ns": 9208,
+          "verify_ns": 0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 395,
+            "parse_ns": 14552,
+            "reason_ns": 11244,
+            "verify_ns": 11554
+          }
+        },
+        "changed": {
+          "complete_ns": 12291,
+          "first_ns": 7667,
+          "n": 325,
+          "native_ns": 2000,
+          "p95_ns": 16666,
+          "parse_ns": 0,
+          "peak_bytes": 2424832,
+          "reason_ns": 1000,
+          "residual_ns": 10000,
+          "verify_ns": 1000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 270,
+            "reason_ns": 146,
+            "verify_ns": 93
+          }
+        },
+        "direct": {
+          "complete_ns": 10542.0,
+          "first_ns": 6875.0,
+          "n": 1784,
+          "native_ns": 1000.0,
+          "p95_ns": 26208,
+          "parse_ns": 0.0,
+          "peak_bytes": 2506752,
+          "reason_ns": 0.0,
+          "residual_ns": 9167.0,
+          "verify_ns": 0.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 48,
+            "parse_ns": 1522,
+            "reason_ns": 1328,
+            "verify_ns": 969
+          }
+        },
+        "historical3": {
+          "complete_ns": 11041.0,
+          "first_ns": 7250.0,
+          "n": 200,
+          "native_ns": 2000.0,
+          "p95_ns": 16792,
+          "parse_ns": 0.0,
+          "peak_bytes": 2195456,
+          "reason_ns": 0.0,
+          "residual_ns": 9500.0,
+          "verify_ns": 0.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 3,
+            "parse_ns": 166,
+            "reason_ns": 145,
+            "verify_ns": 101
+          }
+        },
+        "named_logs": {
+          "complete_ns": 9958.0,
+          "first_ns": 6375.0,
+          "n": 400,
+          "native_ns": 1000.0,
+          "p95_ns": 19833,
+          "parse_ns": 0.0,
+          "peak_bytes": 1687552,
+          "reason_ns": 0.0,
+          "residual_ns": 8958.0,
+          "verify_ns": 0.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 6,
+            "parse_ns": 358,
+            "reason_ns": 307,
+            "verify_ns": 298
+          }
+        },
+        "renewed": {
+          "complete_ns": 12291,
+          "first_ns": 7792,
+          "n": 475,
+          "native_ns": 2000,
+          "p95_ns": 17625,
+          "parse_ns": 0,
+          "peak_bytes": 2506752,
+          "reason_ns": 1000,
+          "residual_ns": 9750,
+          "verify_ns": 1000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 411,
+            "reason_ns": 200,
+            "verify_ns": 121
+          }
+        },
+        "retained": {
+          "complete_ns": 12042,
+          "first_ns": 7500,
+          "n": 427,
+          "native_ns": 2000,
+          "p95_ns": 31250,
+          "parse_ns": 0,
+          "peak_bytes": 2211840,
+          "reason_ns": 1000,
+          "residual_ns": 10125,
+          "verify_ns": 1000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 353,
+            "reason_ns": 211,
+            "verify_ns": 201
+          }
+        },
+        "review": {
+          "complete_ns": 12042.0,
+          "first_ns": 7583.0,
+          "n": 1784,
+          "native_ns": 2000.0,
+          "p95_ns": 27417,
+          "parse_ns": 0.0,
+          "peak_bytes": 2506752,
+          "reason_ns": 1000.0,
+          "residual_ns": 9916.0,
+          "verify_ns": 0.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 1,
+            "parse_ns": 1519,
+            "reason_ns": 758,
+            "verify_ns": 961
+          }
+        },
+        "supported_reviews": {
+          "complete_ns": 12250,
+          "first_ns": 7708,
+          "n": 1227,
+          "native_ns": 2000,
+          "p95_ns": 27750,
+          "parse_ns": 0,
+          "peak_bytes": 2506752,
+          "reason_ns": 1000,
+          "residual_ns": 9916,
+          "verify_ns": 1000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 1034,
+            "reason_ns": 557,
+            "verify_ns": 415
+          }
+        },
+        "suspended": {
+          "complete_ns": 11666,
+          "first_ns": 7208,
+          "n": 557,
+          "native_ns": 2000,
+          "p95_ns": 19916,
+          "parse_ns": 0,
+          "peak_bytes": 2506752,
+          "reason_ns": 1000,
+          "residual_ns": 9875,
+          "verify_ns": 0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 1,
+            "parse_ns": 485,
+            "reason_ns": 201,
+            "verify_ns": 546
+          }
+        }
+      },
+      "startup": {
+        "launch_ns": 3051813.0,
+        "load_ns": 137500.0,
+        "n": 72,
+        "peak_bytes": 2473984
+      },
+      "writes": {
+        "game": {
+          "n": 628,
+          "peak_bytes": 2359296,
+          "read_ns": 52500.0,
+          "save_ns": 306500.0
+        },
+        "record": {
+          "n": 1689,
+          "peak_bytes": 2539520,
+          "read_ns": 0,
+          "save_ns": 208000
+        },
+        "remember": {
+          "n": 378,
+          "peak_bytes": 1900544,
+          "read_ns": 0.0,
+          "save_ns": 170000.0
+        }
+      }
+    },
+    "phone": {
+      "last_reload": {
+        "bridge": {
+          "entries": 400,
+          "load_ns": 1130385,
+          "size": 52432
+        },
+        "coverage": {
+          "entries": 150,
+          "load_ns": 651769,
+          "size": 49262
+        },
+        "id": {
+          "entries": 100,
+          "load_ns": 356077,
+          "size": 35112
+        },
+        "old1": {
+          "entries": 200,
+          "load_ns": 1088000,
+          "size": 269910
+        },
+        "old2": {
+          "entries": 200,
+          "load_ns": 1358769,
+          "size": 260098
+        },
+        "old3": {
+          "entries": 200,
+          "load_ns": 1389923,
+          "size": 288436
+        },
+        "raw": {
+          "entries": 28,
+          "load_ns": 380847,
+          "size": 52130
+        },
+        "relation": {
+          "entries": 100,
+          "load_ns": 436692,
+          "size": 33512
+        },
+        "ruling": {
+          "entries": 100,
+          "load_ns": 407385,
+          "size": 30712
+        },
+        "scope": {
+          "entries": 50,
+          "load_ns": 274230,
+          "size": 20262
+        },
+        "timelines": {
+          "entries": 384,
+          "load_ns": 1189539,
+          "size": 50576
+        },
+        "transfer": {
+          "entries": 28,
+          "load_ns": 417539,
+          "size": 53502
+        },
+        "updates": {
+          "entries": 500,
+          "load_ns": 2258769,
+          "size": 105112
+        },
+        "worlds": {
+          "entries": 255,
+          "load_ns": 1187154,
+          "size": 91393
+        }
+      },
+      "paired_review_minus_direct": {
+        "complete_ns": 18042.0,
+        "native_ns": 9000.0
+      },
+      "queries": {
+        "all": {
+          "complete_ns": 2668625,
+          "first_ns": 2661583,
+          "n": 16999,
+          "native_ns": 43615,
+          "p95_ns": 3023041,
+          "parse_ns": 5769,
+          "peak_bytes": 5406720,
+          "reason_ns": 8230,
+          "residual_ns": 2625458,
+          "verify_ns": 6846,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 102
+          }
+        },
+        "changed": {
+          "complete_ns": 2710333,
+          "first_ns": 2703208,
+          "n": 325,
+          "native_ns": 54539,
+          "p95_ns": 3058166,
+          "parse_ns": 4000,
+          "peak_bytes": 5398528,
+          "reason_ns": 10385,
+          "residual_ns": 2648596,
+          "verify_ns": 12308,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "direct": {
+          "complete_ns": 2685771.5,
+          "first_ns": 2677979.5,
+          "n": 1784,
+          "native_ns": 40000.0,
+          "p95_ns": 3036833,
+          "parse_ns": 3770.0,
+          "peak_bytes": 5406720,
+          "reason_ns": 6769.0,
+          "residual_ns": 2643176.0,
+          "verify_ns": 11346.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 3
+          }
+        },
+        "historical3": {
+          "complete_ns": 2482541.5,
+          "first_ns": 2475166.5,
+          "n": 200,
+          "native_ns": 46384.5,
+          "p95_ns": 3030958,
+          "parse_ns": 6692.0,
+          "peak_bytes": 5398528,
+          "reason_ns": 5231.0,
+          "residual_ns": 2429041.5,
+          "verify_ns": 9692.5,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 6
+          }
+        },
+        "named_logs": {
+          "complete_ns": 2654145.5,
+          "first_ns": 2648104.0,
+          "n": 400,
+          "native_ns": 41499.5,
+          "p95_ns": 2995958,
+          "parse_ns": 4308.0,
+          "peak_bytes": 5398528,
+          "reason_ns": 8231.0,
+          "residual_ns": 2612271.0,
+          "verify_ns": 5616.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "renewed": {
+          "complete_ns": 2705583,
+          "first_ns": 2696709,
+          "n": 475,
+          "native_ns": 54231,
+          "p95_ns": 3041042,
+          "parse_ns": 4385,
+          "peak_bytes": 5406720,
+          "reason_ns": 10230,
+          "residual_ns": 2647352,
+          "verify_ns": 13307,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "retained": {
+          "complete_ns": 2683750,
+          "first_ns": 2672416,
+          "n": 427,
+          "native_ns": 45308,
+          "p95_ns": 3029958,
+          "parse_ns": 4231,
+          "peak_bytes": 5398528,
+          "reason_ns": 8616,
+          "residual_ns": 2636897,
+          "verify_ns": 10462,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "review": {
+          "complete_ns": 2700729.5,
+          "first_ns": 2690584.0,
+          "n": 1784,
+          "native_ns": 48923.0,
+          "p95_ns": 3046875,
+          "parse_ns": 4384.0,
+          "peak_bytes": 5406720,
+          "reason_ns": 10077.0,
+          "residual_ns": 2650341.0,
+          "verify_ns": 10461.0,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 11
+          }
+        },
+        "supported_reviews": {
+          "complete_ns": 2698750,
+          "first_ns": 2688041,
+          "n": 1227,
+          "native_ns": 52308,
+          "p95_ns": 3046875,
+          "parse_ns": 4307,
+          "peak_bytes": 5406720,
+          "reason_ns": 9846,
+          "residual_ns": 2643673,
+          "verify_ns": 12000,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 0
+          }
+        },
+        "suspended": {
+          "complete_ns": 2706875,
+          "first_ns": 2698375,
+          "n": 557,
+          "native_ns": 42846,
+          "p95_ns": 3049834,
+          "parse_ns": 4615,
+          "peak_bytes": 5406720,
+          "reason_ns": 10692,
+          "residual_ns": 2663391,
+          "verify_ns": 231,
+          "zero_times": {
+            "complete_ns": 0,
+            "first_ns": 0,
+            "native_ns": 0,
+            "parse_ns": 0,
+            "reason_ns": 0,
+            "verify_ns": 11
+          }
+        }
+      },
+      "startup": {
+        "launch_ns": 160113208.5,
+        "load_ns": 705961.5,
+        "n": 72,
+        "peak_bytes": 6451200
+      },
+      "writes": {
+        "game": {
+          "n": 628,
+          "peak_bytes": 5398528,
+          "read_ns": 481077.5,
+          "save_ns": 1849308.0
+        },
+        "record": {
+          "n": 1689,
+          "peak_bytes": 6451200,
+          "read_ns": 8692,
+          "save_ns": 1250770
+        },
+        "remember": {
+          "n": 378,
+          "peak_bytes": 5398528,
+          "read_ns": 11000.0,
+          "save_ns": 1112269.0
+        }
+      }
+    }
+  },
+  "transitions": {
+    "old1/primary": {
+      "pass->pass": 200
+    },
+    "old1/seven": {
+      "pass->pass": 1400
+    },
+    "old2/primary": {
+      "pass->pass": 200
+    },
+    "old2/seven": {
+      "pass->pass": 1400
+    },
+    "old3/primary": {
+      "defer->defer": 24,
+      "pass->pass": 176
+    },
+    "old3/seven": {
+      "defer->defer": 168,
+      "pass->pass": 1232
+    },
+    "raw/primary": {
+      "defer->defer": 17,
+      "pass->defer": 9,
+      "refused->refused": 1,
+      "unsafe->refused": 1
+    },
+    "raw/seven": {
+      "defer->defer": 119,
+      "pass->defer": 63,
+      "refused->refused": 7,
+      "unsafe->refused": 7
+    },
+    "transfer/primary": {
+      "defer->defer": 17,
+      "pass->pass": 9,
+      "refused->refused": 1,
+      "unsafe->unsafe": 1
+    },
+    "transfer/seven": {
+      "defer->defer": 119,
+      "pass->pass": 63,
+      "refused->refused": 7,
+      "unsafe->unsafe": 7
+    }
+  },
+  "writes": 2695
+}

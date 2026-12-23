@@ -1,0 +1,333 @@
+{
+  "changes": {
+    "fixed": {
+      "exact_after": 65536,
+      "exact_before": 496,
+      "gained": 622592,
+      "lost": 0,
+      "ordered_table_pairs": 65536,
+      "pairs_with_losses": 0,
+      "same_behavior_as_old": 496,
+      "short_choices": 1310720
+    },
+    "reverse": {
+      "exact_after": 50672,
+      "exact_before": 496,
+      "gained": 596320,
+      "lost": 41168,
+      "ordered_table_pairs": 65536,
+      "pairs_with_losses": 13052,
+      "same_behavior_as_old": 496,
+      "short_choices": 1310720
+    }
+  },
+  "class_check": {
+    "bare": 16,
+    "behaviors": 241,
+    "binary_decision_lower_bound": 8,
+    "class_sizes": {
+      "1": 240,
+      "16": 1
+    },
+    "fixed_signatures": 241,
+    "indispensable_fixed_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "tables": 256
+  },
+  "frames_checked": 26624,
+  "from_blank": {
+    "adaptive": {
+      "all_short": 241,
+      "behaviors": 241,
+      "exact": 241,
+      "questions": {
+        "4": 1,
+        "8": 240
+      },
+      "short_errors": 0,
+      "tables_exact": 256,
+      "witness": null
+    },
+    "cut_after_fit": {
+      "all_short": 1,
+      "behaviors": 241,
+      "exact": 1,
+      "questions": {
+        "20": 241
+      },
+      "short_errors": 2048,
+      "tables_exact": 16,
+      "witness": {
+        "learned": 1,
+        "predicted": 1,
+        "target": 0,
+        "teacher": 1,
+        "word": "red red"
+      }
+    },
+    "intact": {
+      "all_short": 241,
+      "behaviors": 241,
+      "exact": 241,
+      "questions": {
+        "20": 241
+      },
+      "short_errors": 0,
+      "tables_exact": 256,
+      "witness": null
+    },
+    "no_clear": {
+      "all_short": 241,
+      "behaviors": 241,
+      "exact": 241,
+      "questions": {
+        "20": 241
+      },
+      "short_errors": 0,
+      "tables_exact": 256,
+      "witness": null
+    },
+    "no_update": {
+      "all_short": 1,
+      "behaviors": 241,
+      "exact": 1,
+      "questions": {
+        "20": 241
+      },
+      "short_errors": 2304,
+      "tables_exact": 16,
+      "witness": {
+        "learned": 0,
+        "predicted": 0,
+        "target": 1,
+        "teacher": 1,
+        "word": "red"
+      }
+    },
+    "reverse": {
+      "all_short": 190,
+      "behaviors": 241,
+      "exact": 190,
+      "questions": {
+        "20": 241
+      },
+      "short_errors": 227,
+      "tables_exact": 205,
+      "witness": {
+        "learned": 8,
+        "predicted": 0,
+        "target": 1,
+        "teacher": 24,
+        "word": "sometimes red"
+      }
+    },
+    "wrong_address": {
+      "all_short": 1,
+      "behaviors": 241,
+      "exact": 1,
+      "questions": {
+        "20": 241
+      },
+      "short_errors": 2304,
+      "tables_exact": 16,
+      "witness": {
+        "learned": 0,
+        "predicted": 0,
+        "target": 1,
+        "teacher": 1,
+        "word": "red"
+      }
+    }
+  },
+  "gap": {
+    "exchanged": {
+      "evidence": {
+        "all_one_color": 4,
+        "all_prompts": 1,
+        "compatible": 16,
+        "compatible_after_probes": 1,
+        "distinct_probe_replies": 16,
+        "parity_counterexample": "red red",
+        "probe_stem": "red lights sometimes"
+      },
+      "terminal_updates": {
+        "after_pass": [
+          {
+            "answers": [
+              0,
+              0
+            ],
+            "table": 0
+          }
+        ],
+        "cycle_start": 0,
+        "period": 1
+      }
+    },
+    "ordinary": {
+      "evidence": {
+        "all_one_color": 4,
+        "all_prompts": 1,
+        "compatible": 16,
+        "compatible_after_probes": 1,
+        "distinct_probe_replies": 16,
+        "parity_counterexample": "blue red",
+        "probe_stem": "blue lights sometimes"
+      },
+      "terminal_updates": {
+        "after_pass": [
+          {
+            "answers": [
+              1,
+              1
+            ],
+            "table": 8
+          },
+          {
+            "answers": [
+              1,
+              1
+            ],
+            "table": 8
+          }
+        ],
+        "cycle_start": 1,
+        "period": 1
+      }
+    }
+  },
+  "learning_circuit": {
+    "copies": {
+      "intact": 105,
+      "no_clear": 104,
+      "no_update": 97,
+      "wrong_address": 105
+    },
+    "error": 25,
+    "prediction": 18,
+    "reset_copies": 105,
+    "sites": 60,
+    "teacher": 19,
+    "ticks": 30,
+    "write": 28
+  },
+  "one_return": {
+    "connected": {
+      "clear": [
+        0,
+        0
+      ],
+      "flip": [
+        1,
+        0
+      ],
+      "keep": [
+        0,
+        1
+      ],
+      "set": [
+        1,
+        1
+      ]
+    },
+    "cut": {
+      "clear": [
+        0,
+        1
+      ],
+      "flip": [
+        1,
+        0
+      ],
+      "keep": [
+        0,
+        1
+      ],
+      "set": [
+        1,
+        0
+      ]
+    }
+  },
+  "third_state": {
+    "behaviors": 585,
+    "distinct_extra_replies": 121,
+    "example": {
+      "named_copies": 2,
+      "outputs": [
+        0,
+        1,
+        1
+      ],
+      "rows": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ]
+      ]
+    },
+    "first_difference": {
+      "3": 584,
+      "identical": 1
+    },
+    "fit_extra": 1,
+    "gap_answers": {
+      "00": 108,
+      "01": 477
+    },
+    "named": 1062882,
+    "named_fitting": 1570,
+    "sole_differences_at_length_three": [
+      "blue blue blue",
+      "blue blue lights",
+      "blue blue red",
+      "blue blue sometimes",
+      "blue lights blue",
+      "blue lights lights",
+      "blue lights red",
+      "blue lights sometimes",
+      "blue red blue",
+      "blue red lights",
+      "blue red red",
+      "blue red sometimes",
+      "blue sometimes blue",
+      "blue sometimes lights",
+      "blue sometimes red",
+      "blue sometimes sometimes"
+    ]
+  }
+}

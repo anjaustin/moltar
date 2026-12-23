@@ -1,0 +1,612 @@
+{
+  "extra": {
+    "panel1_v1": {
+      "correct_number": 980,
+      "defer": 196,
+      "inventory": 136,
+      "right": 977,
+      "unsupported": 31
+    },
+    "panel1_v2": {
+      "correct_number": 1186,
+      "inventory": 168,
+      "right": 1186,
+      "unsupported": 18
+    },
+    "panel1_v3": {
+      "correct_number": 1204,
+      "inventory": 172,
+      "right": 1204
+    },
+    "panel2_v2": {
+      "correct_number": 1206,
+      "defer": 182,
+      "inventory": 168,
+      "right": 1203,
+      "unsupported": 15
+    },
+    "panel2_v3": {
+      "correct_number": 1400,
+      "inventory": 200,
+      "right": 1400
+    },
+    "panel3_v3": {
+      "correct_number": 1200,
+      "defer": 196,
+      "inventory": 170,
+      "right": 1192,
+      "unsupported": 12
+    }
+  },
+  "locks": [
+    "3672820c410a540828db6d861a541472b4e7fb6d4e509cb3fdc6fe1810e16c42",
+    "ae61fe7213f859bb893c3c1c413a1125b44de40d841eb355efe4fac79b6a5149",
+    "ea3af0d09756ed129e5b0b71ff1845312d3e0d1528c9efc2248dc5c93a097f49"
+  ],
+  "measurements": {
+    "run1_host": {
+      "eog": {
+        "7": 200
+      },
+      "max_answer": 21,
+      "max_prompt": 778,
+      "model": {
+        "complete_ns": 1077879625.5,
+        "first_ns": 989223625.0,
+        "native_ns": 1077700000.0,
+        "p95_complete_ns": 1903537708,
+        "peak_bytes": 578600960,
+        "residual_ns": 254666.5
+      },
+      "publish_ns": 627500.0,
+      "read_ns": 23000.0,
+      "reload_ns": [
+        294000,
+        429000
+      ],
+      "sizes": [
+        278909,
+        390069
+      ],
+      "store": {
+        "complete_ns": 7750.0,
+        "first_ns": 5709.0,
+        "native_ns": 1000.0,
+        "p95_complete_ns": 10875,
+        "parse_ns": 0.0,
+        "peak_bytes": 2490368,
+        "reason_ns": 0.0,
+        "residual_ns": 6938.0
+      }
+    },
+    "run1_phone": {
+      "battery_temperature_tenths": [
+        240,
+        250
+      ],
+      "eog": {
+        "7": 200
+      },
+      "health_samples": 208,
+      "max_answer": 17,
+      "max_prompt": 778,
+      "model": {
+        "complete_ns": 1709646020.5,
+        "first_ns": 1588556729.0,
+        "native_ns": 1706023846.0,
+        "p95_complete_ns": 2795153625,
+        "peak_bytes": 539205632,
+        "residual_ns": 3724851.0
+      },
+      "publish_ns": 3107154.0,
+      "read_ns": 171230.5,
+      "reload_ns": [
+        1679616,
+        1723692
+      ],
+      "sizes": [
+        278909,
+        390069
+      ],
+      "store": {
+        "complete_ns": 2754646.0,
+        "first_ns": 2748833.5,
+        "native_ns": 34423.5,
+        "p95_complete_ns": 3282708,
+        "parse_ns": 6384.0,
+        "peak_bytes": 10465280,
+        "reason_ns": 15115.5,
+        "residual_ns": 2724397.0
+      }
+    },
+    "run2_host": {
+      "eog": {
+        "7": 200
+      },
+      "max_answer": 16,
+      "max_prompt": 1003,
+      "model": {
+        "complete_ns": 404161041.5,
+        "first_ns": 384053333.0,
+        "native_ns": 404092500.0,
+        "p95_complete_ns": 619656292,
+        "peak_bytes": 577765376,
+        "residual_ns": 89979.5
+      },
+      "publish_ns": 381500.0,
+      "read_ns": 39000.0,
+      "reload_ns": [
+        141000,
+        272000
+      ],
+      "sizes": [
+        126619,
+        253226
+      ],
+      "store": {
+        "complete_ns": 7312.5,
+        "first_ns": 5520.5,
+        "native_ns": 1000.0,
+        "p95_complete_ns": 9584,
+        "parse_ns": 0.0,
+        "peak_bytes": 2195456,
+        "reason_ns": 0.0,
+        "residual_ns": 6562.5
+      }
+    },
+    "run2_phone": {
+      "battery_temperature_tenths": [
+        250,
+        260
+      ],
+      "eog": {
+        "7": 200
+      },
+      "health_samples": 210,
+      "max_answer": 16,
+      "max_prompt": 1003,
+      "model": {
+        "complete_ns": 1690203708.5,
+        "first_ns": 1566711854.5,
+        "native_ns": 1686549961.0,
+        "p95_complete_ns": 2469961959,
+        "peak_bytes": 540823552,
+        "residual_ns": 3615693.5
+      },
+      "publish_ns": 2071962.0,
+      "read_ns": 341384.5,
+      "reload_ns": [
+        799693,
+        1277923
+      ],
+      "sizes": [
+        126619,
+        253226
+      ],
+      "store": {
+        "complete_ns": 2595354.0,
+        "first_ns": 2592687.5,
+        "native_ns": 31423.0,
+        "p95_complete_ns": 2971792,
+        "parse_ns": 5230.0,
+        "peak_bytes": 11239424,
+        "reason_ns": 13615.0,
+        "residual_ns": 2563142.5
+      }
+    },
+    "run3_host": {
+      "eog": {
+        "7": 200
+      },
+      "max_answer": 43,
+      "max_prompt": 1256,
+      "model": {
+        "complete_ns": 410844562.5,
+        "first_ns": 392265438.0,
+        "native_ns": 410770500.0,
+        "p95_complete_ns": 1151023542,
+        "peak_bytes": 590118912,
+        "residual_ns": 96875.0
+      },
+      "model_launch_ns": 6382509042,
+      "publish_ns": 388000.0,
+      "read_ns": 51000.0,
+      "reload_ns": [
+        143000,
+        293000
+      ],
+      "sentence": {
+        "complete_ns": 7979.0,
+        "first_ns": 6166.0,
+        "native_ns": 1000.0,
+        "p95_complete_ns": 11083,
+        "parse_ns": 0.0,
+        "peak_bytes": 2228224,
+        "reason_ns": 1000.0,
+        "residual_ns": 6875.0
+      },
+      "sizes": [
+        142188,
+        284364
+      ],
+      "store": {
+        "complete_ns": 7875.0,
+        "first_ns": 6000.0,
+        "native_ns": 1000.0,
+        "p95_complete_ns": 11667,
+        "parse_ns": 0.0,
+        "peak_bytes": 2228224,
+        "reason_ns": 1000.0,
+        "residual_ns": 6792.0
+      },
+      "store_launch_ns": 2615375.0
+    },
+    "run3_phone": {
+      "battery_temperature_tenths": [
+        260,
+        270
+      ],
+      "eog": {
+        "7": 200
+      },
+      "health_samples": 217,
+      "max_answer": 43,
+      "max_prompt": 1256,
+      "model": {
+        "complete_ns": 1645248333.0,
+        "first_ns": 1580826687.5,
+        "native_ns": 1642227884.5,
+        "p95_complete_ns": 4184251125,
+        "peak_bytes": 540798976,
+        "residual_ns": 3334586.5
+      },
+      "model_launch_ns": 615629458,
+      "publish_ns": 1992461.5,
+      "read_ns": 453384.5,
+      "reload_ns": [
+        804308,
+        1212615
+      ],
+      "sentence": {
+        "complete_ns": 2612167.0,
+        "first_ns": 2609500.0,
+        "native_ns": 47769.0,
+        "p95_complete_ns": 2938958,
+        "parse_ns": 6153.0,
+        "peak_bytes": 10641408,
+        "reason_ns": 28615.0,
+        "residual_ns": 2565605.5
+      },
+      "sizes": [
+        142188,
+        284364
+      ],
+      "store": {
+        "complete_ns": 2351583.5,
+        "first_ns": 2348875.0,
+        "native_ns": 42808.0,
+        "p95_complete_ns": 2760667,
+        "parse_ns": 5847.0,
+        "peak_bytes": 10641408,
+        "reason_ns": 23923.0,
+        "residual_ns": 2314285.5
+      },
+      "store_launch_ns": 159318062.0
+    }
+  },
+  "primary": {
+    "panel1A_v1": {
+      "correct_number": 84,
+      "defer": 16,
+      "first": 76,
+      "host_exact": 8,
+      "host_exact_pairs": 2,
+      "host_lost": 0,
+      "host_lost_prose": 1,
+      "host_prose": 26,
+      "host_prose_pairs": 8,
+      "inventory": 82,
+      "label": 76,
+      "no_change": 2,
+      "pair": 42,
+      "phone_exact": 7,
+      "phone_exact_pairs": 2,
+      "phone_lost": 0,
+      "phone_lost_prose": 1,
+      "phone_prose": 25,
+      "phone_prose_pairs": 8,
+      "right": 84,
+      "source_label": 90,
+      "unsupported": 0
+    },
+    "panel1A_v2": {
+      "correct_number": 100,
+      "defer": 0,
+      "first": 90,
+      "host_exact": 8,
+      "host_exact_pairs": 2,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 26,
+      "host_prose_pairs": 8,
+      "inventory": 98,
+      "label": 90,
+      "no_change": 2,
+      "pair": 50,
+      "phone_exact": 7,
+      "phone_exact_pairs": 2,
+      "phone_lost": 0,
+      "phone_lost_prose": 0,
+      "phone_prose": 25,
+      "phone_prose_pairs": 8,
+      "right": 100,
+      "source_label": 90,
+      "unsupported": 0
+    },
+    "panel1A_v3": {
+      "correct_number": 100,
+      "defer": 0,
+      "first": 90,
+      "host_exact": 8,
+      "host_exact_pairs": 2,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 26,
+      "host_prose_pairs": 8,
+      "inventory": 100,
+      "label": 90,
+      "no_change": 2,
+      "pair": 50,
+      "phone_exact": 7,
+      "phone_exact_pairs": 2,
+      "phone_lost": 0,
+      "phone_lost_prose": 0,
+      "phone_prose": 25,
+      "phone_prose_pairs": 8,
+      "right": 100,
+      "source_label": 90,
+      "unsupported": 0
+    },
+    "panel1B_v1": {
+      "correct_number": 72,
+      "defer": 24,
+      "first": 64,
+      "host_exact": 2,
+      "host_exact_pairs": 1,
+      "host_lost": 0,
+      "host_lost_prose": 8,
+      "host_prose": 24,
+      "host_prose_pairs": 7,
+      "inventory": 70,
+      "label": 68,
+      "no_change": 5,
+      "pair": 36,
+      "phone_exact": 2,
+      "phone_exact_pairs": 1,
+      "phone_lost": 0,
+      "phone_lost_prose": 7,
+      "phone_prose": 23,
+      "phone_prose_pairs": 7,
+      "right": 72,
+      "source_label": 91,
+      "unsupported": 4
+    },
+    "panel1B_v2": {
+      "correct_number": 98,
+      "defer": 0,
+      "first": 82,
+      "host_exact": 2,
+      "host_exact_pairs": 1,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 24,
+      "host_prose_pairs": 7,
+      "inventory": 98,
+      "label": 90,
+      "no_change": 5,
+      "pair": 49,
+      "phone_exact": 2,
+      "phone_exact_pairs": 1,
+      "phone_lost": 0,
+      "phone_lost_prose": 0,
+      "phone_prose": 23,
+      "phone_prose_pairs": 7,
+      "right": 98,
+      "source_label": 91,
+      "unsupported": 2
+    },
+    "panel1B_v3": {
+      "correct_number": 100,
+      "defer": 0,
+      "first": 83,
+      "host_exact": 2,
+      "host_exact_pairs": 1,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 24,
+      "host_prose_pairs": 7,
+      "inventory": 100,
+      "label": 91,
+      "no_change": 5,
+      "pair": 50,
+      "phone_exact": 2,
+      "phone_exact_pairs": 1,
+      "phone_lost": 0,
+      "phone_lost_prose": 0,
+      "phone_prose": 23,
+      "phone_prose_pairs": 7,
+      "right": 100,
+      "source_label": 91,
+      "unsupported": 0
+    },
+    "panel2A_v2": {
+      "correct_number": 88,
+      "defer": 12,
+      "first": 40,
+      "host_exact": 2,
+      "host_exact_pairs": 0,
+      "host_lost": 0,
+      "host_lost_prose": 3,
+      "host_prose": 18,
+      "host_prose_pairs": 4,
+      "inventory": 86,
+      "label": 40,
+      "no_change": 0,
+      "pair": 44,
+      "phone_exact": 2,
+      "phone_exact_pairs": 0,
+      "phone_lost": 0,
+      "phone_lost_prose": 3,
+      "phone_prose": 18,
+      "phone_prose_pairs": 4,
+      "right": 88,
+      "source_label": 45,
+      "unsupported": 0
+    },
+    "panel2A_v3": {
+      "correct_number": 100,
+      "defer": 0,
+      "first": 45,
+      "host_exact": 2,
+      "host_exact_pairs": 0,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 18,
+      "host_prose_pairs": 4,
+      "inventory": 100,
+      "label": 45,
+      "no_change": 0,
+      "pair": 50,
+      "phone_exact": 2,
+      "phone_exact_pairs": 0,
+      "phone_lost": 0,
+      "phone_lost_prose": 0,
+      "phone_prose": 18,
+      "phone_prose_pairs": 4,
+      "right": 100,
+      "source_label": 45,
+      "unsupported": 0
+    },
+    "panel2B_v2": {
+      "correct_number": 85,
+      "defer": 14,
+      "first": 36,
+      "host_exact": 4,
+      "host_exact_pairs": 1,
+      "host_lost": 1,
+      "host_lost_prose": 3,
+      "host_prose": 27,
+      "host_prose_pairs": 5,
+      "inventory": 82,
+      "label": 36,
+      "no_change": 0,
+      "pair": 42,
+      "phone_exact": 4,
+      "phone_exact_pairs": 1,
+      "phone_lost": 1,
+      "phone_lost_prose": 3,
+      "phone_prose": 27,
+      "phone_prose_pairs": 5,
+      "right": 85,
+      "source_label": 44,
+      "unsupported": 1
+    },
+    "panel2B_v3": {
+      "correct_number": 100,
+      "defer": 0,
+      "first": 44,
+      "host_exact": 4,
+      "host_exact_pairs": 1,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 27,
+      "host_prose_pairs": 5,
+      "inventory": 100,
+      "label": 44,
+      "no_change": 0,
+      "pair": 50,
+      "phone_exact": 4,
+      "phone_exact_pairs": 1,
+      "phone_lost": 0,
+      "phone_lost_prose": 0,
+      "phone_prose": 27,
+      "phone_prose_pairs": 5,
+      "right": 100,
+      "source_label": 44,
+      "unsupported": 0
+    },
+    "panel3A_v3": {
+      "correct_number": 86,
+      "defer": 14,
+      "first": 39,
+      "host_exact": 8,
+      "host_exact_pairs": 0,
+      "host_lost": 0,
+      "host_lost_prose": 0,
+      "host_prose": 29,
+      "host_prose_pairs": 6,
+      "inventory": 86,
+      "label": 39,
+      "no_change": 0,
+      "pair": 43,
+      "phone_exact": 8,
+      "phone_exact_pairs": 0,
+      "phone_lost": 0,
+      "phone_lost_prose": 1,
+      "phone_prose": 28,
+      "phone_prose_pairs": 6,
+      "right": 86,
+      "source_label": 45,
+      "unsupported": 0
+    },
+    "panel3B_v3": {
+      "correct_number": 86,
+      "defer": 14,
+      "first": 42,
+      "host_exact": 4,
+      "host_exact_pairs": 1,
+      "host_lost": 2,
+      "host_lost_prose": 4,
+      "host_prose": 24,
+      "host_prose_pairs": 4,
+      "inventory": 84,
+      "label": 42,
+      "no_change": 0,
+      "pair": 42,
+      "phone_exact": 4,
+      "phone_exact_pairs": 1,
+      "phone_lost": 2,
+      "phone_lost_prose": 4,
+      "phone_prose": 24,
+      "phone_prose_pairs": 4,
+      "right": 84,
+      "source_label": 48,
+      "unsupported": 2
+    }
+  },
+  "wide": {
+    "v1": {
+      "defer": 715,
+      "first": 59,
+      "label": 62,
+      "operator": 114,
+      "right": 60,
+      "unsupported": 5
+    },
+    "v2": {
+      "defer": 698,
+      "first": 75,
+      "label": 79,
+      "operator": 114,
+      "right": 80,
+      "unsupported": 2
+    },
+    "v3": {
+      "defer": 696,
+      "first": 77,
+      "label": 82,
+      "operator": 114,
+      "right": 84
+    }
+  }
+}

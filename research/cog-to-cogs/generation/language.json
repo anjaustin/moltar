@@ -1,0 +1,205 @@
+{
+  "circuits": {
+    "decode": {
+      "and_taps": 696,
+      "copies": 4236,
+      "sites": 4886,
+      "ticks": 242,
+      "xor_taps": 1422
+    },
+    "select": {
+      "and_taps": 57,
+      "copies": 390,
+      "sites": 424,
+      "ticks": 286,
+      "xor_taps": 138
+    },
+    "update": {
+      "and_taps": 1637,
+      "copies": 7396,
+      "sites": 8058,
+      "ticks": 140,
+      "xor_taps": 2061
+    }
+  },
+  "gap": {
+    "last": {
+      "exact_distributions": 0,
+      "example": {
+        "greedy": [
+          "red lights sometimes flash",
+          "blue lights sometimes flash"
+        ],
+        "probabilities": {
+          "blue lights sometimes flash": "1/4",
+          "blue lights sometimes glow": "1/4",
+          "red lights sometimes flash": "1/4",
+          "red lights sometimes glow": "1/4"
+        }
+      },
+      "fits": 1440,
+      "greedy_pairs": 0,
+      "greedy_supported": 1440,
+      "masks": {
+        "0": 1440
+      },
+      "mass_in_language": "1/2",
+      "same_parameters_on_verb_swap": 720,
+      "words_before_end": {
+        "4": "1"
+      }
+    },
+    "low_bit": {
+      "exact_distributions": 0,
+      "example": {
+        "greedy": [
+          "red lights sometimes flash",
+          "blue lights sometimes flash"
+        ],
+        "probabilities": {
+          "blue lights sometimes flash": "1/4",
+          "blue lights sometimes glow": "1/4",
+          "red lights sometimes flash": "1/4",
+          "red lights sometimes glow": "1/4"
+        }
+      },
+      "fits": 1440,
+      "greedy_pairs": 0,
+      "greedy_supported": 1440,
+      "masks": {
+        "1": 1440
+      },
+      "mass_in_language": "1/2",
+      "same_parameters_on_verb_swap": 720,
+      "words_before_end": {
+        "4": "1"
+      }
+    },
+    "selected": {
+      "exact_distributions": 0,
+      "example": {
+        "greedy": [
+          "red lights sometimes flash",
+          "blue lights sometimes flash"
+        ],
+        "probabilities": {
+          "blue lights sometimes flash": "1/4",
+          "blue lights sometimes glow": "1/4",
+          "red lights sometimes flash": "1/4",
+          "red lights sometimes glow": "1/4"
+        }
+      },
+      "fits": 1440,
+      "greedy_pairs": 0,
+      "greedy_supported": 1440,
+      "masks": {
+        "0": 1440
+      },
+      "mass_in_language": "1/2",
+      "same_parameters_on_verb_swap": 720,
+      "words_before_end": {
+        "4": "1"
+      }
+    }
+  },
+  "literal": {
+    "ids": [
+      1,
+      3,
+      4,
+      0
+    ],
+    "mask": 1,
+    "text": "red lights flash",
+    "updates": 72
+  },
+  "short": {
+    "last": {
+      "exact_distributions": 0,
+      "example": {
+        "greedy": [
+          "red lights flash",
+          "blue lights flash"
+        ],
+        "probabilities": {
+          "blue lights flash": "1/8",
+          "blue lights flash sometimes": "1/8",
+          "blue lights glow": "1/8",
+          "blue lights glow sometimes": "1/8",
+          "red lights flash": "1/8",
+          "red lights flash sometimes": "1/8",
+          "red lights glow": "1/8",
+          "red lights glow sometimes": "1/8"
+        }
+      },
+      "fits": 1440,
+      "greedy_pairs": 0,
+      "greedy_supported": 1440,
+      "masks": {
+        "0": 1440
+      },
+      "mass_in_language": "1/2",
+      "same_parameters_on_verb_swap": 720,
+      "words_before_end": {
+        "3": "1/2",
+        "4": "1/2"
+      }
+    },
+    "low_bit": {
+      "exact_distributions": 864,
+      "example": {
+        "greedy": [
+          "red lights flash",
+          "blue lights glow"
+        ],
+        "probabilities": {
+          "blue lights glow": "1/4",
+          "blue lights glow sometimes": "1/4",
+          "red lights flash": "1/4",
+          "red lights flash sometimes": "1/4"
+        }
+      },
+      "fits": 1440,
+      "greedy_pairs": 864,
+      "greedy_supported": 2304,
+      "masks": {
+        "1": 1440
+      },
+      "mass_in_language": "4/5",
+      "same_parameters_on_verb_swap": 288,
+      "words_before_end": {
+        "3": "1/2",
+        "4": "1/2"
+      }
+    },
+    "selected": {
+      "exact_distributions": 1440,
+      "example": {
+        "greedy": [
+          "red lights flash",
+          "blue lights glow"
+        ],
+        "probabilities": {
+          "blue lights glow": "1/4",
+          "blue lights glow sometimes": "1/4",
+          "red lights flash": "1/4",
+          "red lights flash sometimes": "1/4"
+        }
+      },
+      "fits": 1440,
+      "greedy_pairs": 1440,
+      "greedy_supported": 2880,
+      "masks": {
+        "1": 864,
+        "2": 384,
+        "4": 192
+      },
+      "mass_in_language": "1",
+      "same_parameters_on_verb_swap": 0,
+      "words_before_end": {
+        "3": "1/2",
+        "4": "1/2"
+      }
+    }
+  }
+}

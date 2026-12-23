@@ -41,7 +41,7 @@ PY
 S=research/cog-to-cogs
 python3 -IB "$S/relations/audit.py"
 python3 -IB "$S/challenge/recount_challenge.py"
-for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding"; do
+for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways"; do
     python3 -IB -m unittest discover -s "$suite" || exit 1
 done
 ```
@@ -62,6 +62,7 @@ python3 -IB research/cog-to-cogs/coverage/threads/table.py
 python3 -IB research/cog-to-cogs/transfer/recount.py
 python3 -IB research/cog-to-cogs/binding/clock_trace.py
 python3 -IB research/cog-to-cogs/binding/order.py
+python3 -IB research/cog-to-cogs/semantic/audit.py
 ```
 
 ## Verify the archived evidence
@@ -84,6 +85,22 @@ The raw recordings and ZIPs are local under `build/cog-to-cogs/`, outside versio
 | Phone timing control | `coverage-threads` | [Two and three threads on the same cabin requests](coverage/threads/README.md#reproduction) |
 | Mixed questions and stories | `transfer` | [Original, expanded and hardened sources, delivery, external tests](transfer/REPRODUCE.md) |
 | Subject binding | `binding` | [Decision, cache, feedback, order controls and cross-device arithmetic](binding/REPRODUCE.md) |
+| Semantic memory | `semantic` | [Three frozen readers, event audits, device records and replay](semantic/REPRODUCE.md) |
+| Event identity | `semantic-identity` | [Equal facts, changed meanings, table alignment and replay](semantic/identity/REPRODUCE.md) |
+| Conclusion relevance | `semantic-context` | [Review saved conclusions against changed evidence](semantic/context/REPRODUCE.md) |
+| Adversarial review | `semantic-red` | [Shared reading errors, scope boundaries, failed writes and prose](semantic/redteam/REPRODUCE.md) |
+
+The subsequent [information bounds](semantic/fidelity/README.md#reproduce-the-analysis) use the sealed `semantic-red` archive from the current checkout. They also support local reconstruction without the archive.
+
+The [feedback analysis](semantic/feedback/AUDIT.md) uses one controlled phase of that same archive. It compares fixed and adaptive observations, audits the feedback channel and reproduces the results locally without a phone.
+
+The [generative model](generation/EVIDENCE.md) uses the archived cellular simulator in the repository. Its two score replay tests additionally require the original `bedrock-evidence.zip` and skip if it is absent. The word model runs without the ZIP.
+
+The [retention and learning comparison](retention/AUDIT.md) uses the same simulator to test a fixed circuit, different orders of identical lessons and a larger class of teachers. It requires no model, archive or device.
+
+The [correction experiment](correction/AUDIT.md) preserves the original four-stage counter, learns the consequences of pulses from probes, and checks routing and transfer under hidden wiring. The original executable runs from the repository root. All checks are offline.
+
+The [cellular routing experiment](pathways/AUDIT.md) moves those decisions into switching rectangles. Its Python suite includes a separate trace calculation and checks the exported clock schedules. For the separate C11 replay of all 57,344 intact trials, run `python3 -IBS research/cog-to-cogs/pathways/replay_clock.py` with `cc` available.
 
 The five archives for studies 11–18 have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
 

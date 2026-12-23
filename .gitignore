@@ -224,6 +224,12 @@ flycheck_*.el
 !/research/cog-to-cogs/families.json
 !/research/cog-to-cogs/neighbors.json
 !/research/cog-to-cogs/verb.json
+!/research/cog-to-cogs/semantic/summary.json
+!/research/cog-to-cogs/semantic/identity/results.json
+!/research/cog-to-cogs/semantic/context/results.json
+!/research/cog-to-cogs/semantic/redteam/results.json
+!/research/cog-to-cogs/semantic/fidelity/results.json
+!/research/cog-to-cogs/semantic/feedback/results.json
 *.xml
 research/data/raw/
 research/data/interim/

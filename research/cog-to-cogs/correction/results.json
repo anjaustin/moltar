@@ -1,0 +1,373 @@
+{
+  "blind": {
+    "depths": [
+      {
+        "best": 4416,
+        "complete": 0,
+        "depth": 0,
+        "tried": 5
+      },
+      {
+        "best": 6272,
+        "complete": 0,
+        "depth": 1,
+        "tried": 25
+      },
+      {
+        "best": 7424,
+        "complete": 0,
+        "depth": 2,
+        "tried": 125
+      },
+      {
+        "best": 8064,
+        "complete": 0,
+        "depth": 3,
+        "tried": 625
+      },
+      {
+        "best": 8192,
+        "complete": 312,
+        "depth": 4,
+        "tried": 3125
+      }
+    ],
+    "min_total": {
+      "total": 179670,
+      "wiring": [
+        1,
+        1,
+        1,
+        0,
+        6
+      ],
+      "worst": 151
+    },
+    "min_worst": {
+      "total": 186984,
+      "wiring": [
+        1,
+        1,
+        1,
+        6,
+        0
+      ],
+      "worst": 143
+    },
+    "original": {
+      "total": 202020,
+      "wiring": [
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "worst": 240
+    },
+    "stop_only_lower_bound": 61440
+  },
+  "calibration": {
+    "class_sizes": {
+      "2": 256
+    },
+    "partitions": [
+      16,
+      169,
+      247,
+      256
+    ],
+    "ports": {
+      "0": 4096,
+      "1": 128,
+      "2": 8
+    },
+    "pulses": 4232,
+    "reads": 16384,
+    "states": 256,
+    "visited": 512
+  },
+  "geometry": {
+    "barrier": {
+      "goal": 0,
+      "next_outputs": [
+        3,
+        10,
+        6
+      ],
+      "path": [
+        [
+          13,
+          4,
+          2
+        ],
+        [
+          9,
+          6,
+          2
+        ],
+        [
+          301,
+          0,
+          null
+        ]
+      ]
+    },
+    "first_action": {
+      "affected": 6376,
+      "groups": 240,
+      "incompatible": 173,
+      "witness": {
+        "current": 0,
+        "fields": [
+          {
+            "field": 5,
+            "next_outputs": [
+              12,
+              10,
+              10
+            ],
+            "shortest_ports": [
+              0
+            ]
+          },
+          {
+            "field": 10,
+            "next_outputs": [
+              5,
+              0,
+              0
+            ],
+            "shortest_ports": [
+              1,
+              2
+            ]
+          }
+        ],
+        "goal": 1
+      }
+    },
+    "nonincrease": {
+      "reachable": 5788,
+      "worst": 15
+    },
+    "preserve": {
+      "reachable": 3144,
+      "worst": 8
+    },
+    "strict": {
+      "reachable": 2382,
+      "worst": 4
+    },
+    "unrestricted": {
+      "histogram": {
+        "0": 512,
+        "1": 1038,
+        "2": 1516,
+        "3": 1642,
+        "4": 1316,
+        "5": 906,
+        "6": 546,
+        "7": 300,
+        "8": 178,
+        "9": 112,
+        "10": 70,
+        "11": 36,
+        "12": 16,
+        "13": 4
+      },
+      "total": 27938
+    }
+  },
+  "ports": {
+    "0": {
+      "most_rules": 10,
+      "pairs": 4416
+    },
+    "01": {
+      "most_rules": 15,
+      "pairs": 7680
+    },
+    "012": {
+      "most_rules": 16,
+      "pairs": 8192
+    },
+    "013": {
+      "most_rules": 15,
+      "pairs": 7680
+    },
+    "016": {
+      "most_rules": 16,
+      "pairs": 8192
+    },
+    "02": {
+      "most_rules": 15,
+      "pairs": 6400
+    },
+    "023": {
+      "most_rules": 16,
+      "pairs": 8192
+    },
+    "026": {
+      "most_rules": 15,
+      "pairs": 6400
+    },
+    "03": {
+      "most_rules": 15,
+      "pairs": 7680
+    },
+    "036": {
+      "most_rules": 16,
+      "pairs": 8192
+    },
+    "06": {
+      "most_rules": 15,
+      "pairs": 6400
+    },
+    "1": {
+      "most_rules": 8,
+      "pairs": 2880
+    },
+    "12": {
+      "most_rules": 12,
+      "pairs": 4416
+    },
+    "123": {
+      "most_rules": 14,
+      "pairs": 7168
+    },
+    "126": {
+      "most_rules": 12,
+      "pairs": 6016
+    },
+    "13": {
+      "most_rules": 13,
+      "pairs": 6656
+    },
+    "136": {
+      "most_rules": 14,
+      "pairs": 7168
+    },
+    "16": {
+      "most_rules": 9,
+      "pairs": 4000
+    },
+    "2": {
+      "most_rules": 4,
+      "pairs": 1344
+    },
+    "23": {
+      "most_rules": 9,
+      "pairs": 4000
+    },
+    "236": {
+      "most_rules": 12,
+      "pairs": 6016
+    },
+    "26": {
+      "most_rules": 8,
+      "pairs": 3200
+    },
+    "3": {
+      "most_rules": 8,
+      "pairs": 2880
+    },
+    "36": {
+      "most_rules": 12,
+      "pairs": 4416
+    },
+    "6": {
+      "most_rules": 4,
+      "pairs": 1344
+    }
+  },
+  "routing": {
+    "known": {
+      "cases": 8192,
+      "changes_including_failures": 34900,
+      "max_changes": 16,
+      "probes": 172368,
+      "remaining_wirings": {
+        "1": 8192
+      },
+      "status": {
+        "exact": 8192
+      }
+    },
+    "known_forget": {
+      "cases": 8192,
+      "changes_including_failures": 54972,
+      "max_changes": 37,
+      "probes": 252656,
+      "status": {
+        "cycle": 1708,
+        "exact": 6484
+      }
+    },
+    "stale_changed": {
+      "cases": 40960,
+      "changes_including_failures": 75990,
+      "max_changes": 11,
+      "probes": 467800,
+      "status": {
+        "contradiction": 34302,
+        "exact": 6510,
+        "exact_surprise": 148
+      }
+    },
+    "tracking": {
+      "cases": 49152,
+      "changes_including_failures": 266580,
+      "max_changes": 21,
+      "probes": 1262928,
+      "remaining_wirings": {
+        "1": 33834,
+        "2": 9048,
+        "3": 166,
+        "4": 2028,
+        "6": 4076
+      },
+      "status": {
+        "exact": 49152
+      }
+    },
+    "unknown_forget": {
+      "cases": 49152,
+      "changes_including_failures": 465712,
+      "max_changes": 16,
+      "probes": 2059456,
+      "status": {
+        "cycle": 31872,
+        "exact": 17280
+      }
+    }
+  },
+  "transfer": {
+    "loss": {
+      "carried": 2,
+      "first": [
+        0,
+        0
+      ],
+      "fresh": 1,
+      "retained": [
+        0
+      ],
+      "second": [
+        0,
+        21
+      ],
+      "wiring": 0
+    },
+    "totals": {
+      "carried": 1805262904,
+      "cheaper": 140820932,
+      "dearer": 39295624,
+      "equal": 222536628,
+      "extra": 108572864,
+      "fresh": 2183823360,
+      "saved": 487133320,
+      "unsolved": 0
+    }
+  }
+}
