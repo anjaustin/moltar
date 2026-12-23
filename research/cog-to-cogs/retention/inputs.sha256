@@ -1,0 +1,10 @@
+5713a48545789d989d31dbe337d5f92c5a3e3566e00d02cfba3510da15d24ed8  PLAN.md
+d06c91c2bfa26f6a6e70fd41563aaf7fad10eaa9ea0508e695d11658e07447c2  behaviors.py
+3bf9677f5d7523f6bbeb0cc4bb9f9e86f9b2688dfb54f3d6ff89b0f15fd4a95e  switches.py
+6f33b6bc3aaf15d2c51925e2e038797d709b161689f918eeb0e7f8156c6b22a2  compare.py
+d052fc58a599c8e5353009483cac23cf9fdb81fd3d5bcf50a4ef6a7b4ca67273  ../generation/language.json
+3a8e231967f88752185ceb4b19c5213c6e98c126a5a9cdc80f16069849f27c8d  ../generation/language.py
+1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362  ../generation/pulse.py
+de005562fbe6e40272aa65bd3d46c7e06673c3faeb31cc5bbfecdc898d116887  ../../../archive/research/ca_routing/fabric.py
+b9b422c3e7db37986e451dd72556a337371e6594790cee2cb24bcf747375122d  ../../../archive/research/ca_routing/learn.py
+1b7ffb7dfef74058086130ab62313941589ae910a35f8799272893502a0b7e48  ../../../archive/research/ca_routing/Persistence.lean

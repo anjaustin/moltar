@@ -1,0 +1,24 @@
+{
+  "archive": "c9b51a6ba8d1758f91a15b5cbb0fc9edc0b19db96cf94335ae10a000fab3e3e8",
+  "changed": [],
+  "coarse_maxima": {
+    "1": 225
+  },
+  "comparator": {
+    "and_taps": 144,
+    "copies": 1172,
+    "sites": 1270,
+    "ticks": 708,
+    "xor_taps": 442
+  },
+  "logits": "6e68861b27a9c771d6a5f2838cdbe0d260d032ccb54759129eb9ca6bf548a60d",
+  "totals": {
+    "comparisons": 14745375,
+    "diagnostic": 65,
+    "full_precision_ties": 0,
+    "natural": 160,
+    "refinement_reads": 0,
+    "rows": 225,
+    "scores": 14745600
+  }
+}

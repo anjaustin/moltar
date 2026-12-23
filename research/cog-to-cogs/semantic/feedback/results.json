@@ -1,0 +1,351 @@
+{
+  "all_four": {
+    "both": {
+      "adaptive_max": 20608,
+      "chronological": 12800,
+      "fixed_max": 15424,
+      "gain": 4992,
+      "local": 20416,
+      "loss": 0,
+      "opposite": 10240,
+      "raw": 20416
+    },
+    "either": {
+      "adaptive_max": 20608,
+      "chronological": 12800,
+      "fixed_max": 15424,
+      "gain": 4992,
+      "local": 20416,
+      "loss": 0,
+      "opposite": 10240,
+      "raw": 8896
+    }
+  },
+  "calibration": {
+    "local": {
+      "rule": "01",
+      "scores": {
+        "00": 8,
+        "01": 40,
+        "10": 0,
+        "11": 24
+      }
+    },
+    "raw": {
+      "rule": "01",
+      "scores": {
+        "00": 8,
+        "01": 40,
+        "10": 8,
+        "11": 24
+      }
+    }
+  },
+  "fidelity": "1fa09dbcb8019233124b89f09c8208c2dee275a3600238bfb9a82f29b614c857",
+  "g0": {
+    "both": {
+      "adaptive_max": [
+        0,
+        0,
+        64,
+        128,
+        192,
+        232,
+        248,
+        254,
+        256
+      ],
+      "chronological": [
+        0,
+        0,
+        0,
+        96,
+        144,
+        168,
+        196,
+        226,
+        256
+      ],
+      "fixed_max": [
+        0,
+        0,
+        64,
+        96,
+        144,
+        168,
+        196,
+        226,
+        256
+      ],
+      "four": {
+        "donor_cases": 65536,
+        "donor_proved": 29696,
+        "fixed_plays": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "gain": 48,
+        "loss": 0,
+        "loss_range": [
+          0,
+          39
+        ],
+        "random_cases": 17920,
+        "random_proved": 8800,
+        "ties": 36
+      },
+      "local": [
+        0,
+        0,
+        64,
+        128,
+        192,
+        232,
+        248,
+        254,
+        256
+      ],
+      "opposite": [
+        0,
+        0,
+        0,
+        32,
+        80,
+        128,
+        172,
+        210,
+        256
+      ],
+      "raw": [
+        0,
+        0,
+        64,
+        128,
+        192,
+        232,
+        248,
+        254,
+        256
+      ],
+      "reads_to_proof": {
+        "adaptive_min": 930,
+        "fixed_min": 1154,
+        "local": 930,
+        "read_all": 2048
+      }
+    },
+    "either": {
+      "adaptive_max": [
+        0,
+        0,
+        64,
+        128,
+        192,
+        232,
+        248,
+        254,
+        256
+      ],
+      "chronological": [
+        0,
+        0,
+        0,
+        96,
+        144,
+        168,
+        196,
+        226,
+        256
+      ],
+      "fixed_max": [
+        0,
+        0,
+        64,
+        96,
+        144,
+        168,
+        196,
+        226,
+        256
+      ],
+      "four": {
+        "donor_cases": 65536,
+        "donor_proved": 29696,
+        "fixed_plays": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "gain": 48,
+        "loss": 0,
+        "loss_range": [
+          0,
+          39
+        ],
+        "random_cases": 17920,
+        "random_proved": 8800,
+        "ties": 36
+      },
+      "local": [
+        0,
+        0,
+        64,
+        128,
+        192,
+        232,
+        248,
+        254,
+        256
+      ],
+      "opposite": [
+        0,
+        0,
+        0,
+        32,
+        80,
+        128,
+        172,
+        210,
+        256
+      ],
+      "raw": [
+        0,
+        0,
+        0,
+        32,
+        64,
+        104,
+        152,
+        198,
+        256
+      ],
+      "reads_to_proof": {
+        "adaptive_min": 930,
+        "fixed_min": 1154,
+        "local": 930,
+        "read_all": 2048
+      }
+    },
+    "yards": [
+      21,
+      28,
+      35,
+      42,
+      27,
+      34,
+      41,
+      26
+    ]
+  },
+  "lower_band_sizes": {
+    "2": 16,
+    "3": 44,
+    "4": 28,
+    "5": 12
+  },
+  "messages": {
+    "1": {
+      "any": 160,
+      "local": 160,
+      "raw": 160
+    },
+    "12": {
+      "any": 176,
+      "local": 176,
+      "raw": 176
+    },
+    "123": {
+      "any": 192,
+      "local": 192,
+      "raw": 192
+    },
+    "13": {
+      "any": 176,
+      "local": 176,
+      "raw": 176
+    },
+    "2": {
+      "any": 160,
+      "local": 160,
+      "raw": 160
+    },
+    "23": {
+      "any": 176,
+      "local": 176,
+      "raw": 176
+    },
+    "3": {
+      "any": 160,
+      "local": 160,
+      "raw": 160
+    },
+    "none": {
+      "any": 144,
+      "local": 144,
+      "raw": 144
+    }
+  },
+  "prior": {
+    "best_one_request": 128,
+    "completions": 25600,
+    "first_reads": 51000,
+    "full_reads": 204800,
+    "single_pending": 255,
+    "summaries": 128
+  },
+  "rank_splits": {
+    "1": {
+      "adaptive_max": 240,
+      "fixed_max": 240,
+      "gain": 0,
+      "local": 240,
+      "loss": 0
+    },
+    "2": {
+      "adaptive_max": 224,
+      "fixed_max": 208,
+      "gain": 16,
+      "local": 224,
+      "loss": 0
+    },
+    "3": {
+      "adaptive_max": 208,
+      "fixed_max": 144,
+      "gain": 64,
+      "local": 208,
+      "loss": 0
+    },
+    "4": {
+      "adaptive_max": 192,
+      "fixed_max": 144,
+      "gain": 48,
+      "local": 192,
+      "loss": 0
+    },
+    "5": {
+      "adaptive_max": 208,
+      "fixed_max": 144,
+      "gain": 48,
+      "local": 192,
+      "loss": 0
+    },
+    "6": {
+      "adaptive_max": 224,
+      "fixed_max": 208,
+      "gain": 16,
+      "local": 208,
+      "loss": 16
+    },
+    "7": {
+      "adaptive_max": 240,
+      "fixed_max": 240,
+      "gain": 0,
+      "local": 224,
+      "loss": 16
+    }
+  },
+  "seal": "ff02d017ad8943d4c0089b9851c7b52cf4d61a61980aabbacd526e74384364ce"
+}

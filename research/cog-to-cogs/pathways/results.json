@@ -1,0 +1,1130 @@
+{
+  "clock": {
+    "frames": 91,
+    "streams": [
+      [
+        {
+          "changes": 7,
+          "empty": false,
+          "exact": true,
+          "final": 374,
+          "target": 0
+        },
+        {
+          "changes": 7,
+          "empty": false,
+          "exact": true,
+          "final": 379,
+          "target": 6
+        }
+      ],
+      [
+        {
+          "changes": 2,
+          "empty": false,
+          "exact": true,
+          "final": 365,
+          "target": 0
+        },
+        {
+          "changes": 8,
+          "empty": false,
+          "exact": true,
+          "final": 265,
+          "target": 6
+        }
+      ],
+      [
+        {
+          "changes": 6,
+          "empty": false,
+          "exact": true,
+          "final": 308,
+          "target": 0
+        },
+        {
+          "changes": 6,
+          "empty": false,
+          "exact": true,
+          "final": 248,
+          "target": 6
+        }
+      ],
+      [
+        {
+          "changes": 6,
+          "empty": false,
+          "exact": true,
+          "final": 308,
+          "target": 0
+        },
+        {
+          "changes": 7,
+          "empty": false,
+          "exact": true,
+          "final": 73,
+          "target": 6
+        }
+      ],
+      [
+        {
+          "changes": 1,
+          "empty": false,
+          "exact": true,
+          "final": 292,
+          "target": 0
+        },
+        {
+          "changes": 6,
+          "empty": false,
+          "exact": true,
+          "final": 252,
+          "target": 6
+        }
+      ],
+      [
+        {
+          "changes": 1,
+          "empty": false,
+          "exact": true,
+          "final": 292,
+          "target": 0
+        },
+        {
+          "changes": 10,
+          "empty": false,
+          "exact": true,
+          "final": 96,
+          "target": 6
+        }
+      ]
+    ],
+    "tap_comparisons": 5039944
+  },
+  "comparison": {
+    "hidden": {
+      "changes_with_acquisition": 283980,
+      "decision_frames": 332838,
+      "host_changes": 266580,
+      "host_with_acquisition": 270812,
+      "logical_ticks": 91211370,
+      "pass_direction": true,
+      "probes_with_acquisition": 1332376,
+      "stop_only_bound": 368640
+    },
+    "known": {
+      "changes_with_acquisition": 37698,
+      "decision_frames": 45596,
+      "host_changes": 34900,
+      "host_with_acquisition": 39132,
+      "logical_ticks": 12507062,
+      "pass_direction": true,
+      "probes_with_acquisition": 183408,
+      "stop_only_bound": 61440
+    }
+  },
+  "first_task": [
+    {
+      "goal": 0,
+      "start": 0,
+      "steps": [
+        [
+          8,
+          1,
+          63,
+          1
+        ],
+        [
+          6,
+          2,
+          15,
+          1
+        ],
+        [
+          9,
+          1,
+          1,
+          5
+        ],
+        [
+          6,
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          12,
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "wiring": 0
+    },
+    {
+      "goal": 0,
+      "start": 0,
+      "steps": [
+        [
+          8,
+          1,
+          63,
+          1
+        ],
+        [
+          6,
+          2,
+          15,
+          1
+        ],
+        [
+          0,
+          0,
+          10,
+          0
+        ]
+      ],
+      "wiring": 1
+    },
+    {
+      "goal": 0,
+      "start": 0,
+      "steps": [
+        [
+          8,
+          1,
+          63,
+          1
+        ],
+        [
+          4,
+          1,
+          63,
+          1
+        ],
+        [
+          8,
+          1,
+          12,
+          4
+        ],
+        [
+          12,
+          1,
+          12,
+          3
+        ],
+        [
+          12,
+          1,
+          12,
+          2
+        ],
+        [
+          4,
+          1,
+          12,
+          1
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ]
+      ],
+      "wiring": 2
+    },
+    {
+      "goal": 0,
+      "start": 0,
+      "steps": [
+        [
+          8,
+          1,
+          63,
+          1
+        ],
+        [
+          4,
+          1,
+          63,
+          1
+        ],
+        [
+          8,
+          1,
+          12,
+          4
+        ],
+        [
+          12,
+          1,
+          12,
+          3
+        ],
+        [
+          12,
+          1,
+          12,
+          2
+        ],
+        [
+          4,
+          1,
+          12,
+          1
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ]
+      ],
+      "wiring": 3
+    },
+    {
+      "goal": 0,
+      "start": 0,
+      "steps": [
+        [
+          8,
+          1,
+          63,
+          1
+        ],
+        [
+          0,
+          0,
+          48,
+          0
+        ]
+      ],
+      "wiring": 4
+    },
+    {
+      "goal": 0,
+      "start": 0,
+      "steps": [
+        [
+          8,
+          1,
+          63,
+          1
+        ],
+        [
+          0,
+          0,
+          48,
+          0
+        ]
+      ],
+      "wiring": 5
+    }
+  ],
+  "map": {
+    "checked_edges": 1536,
+    "classes": 256,
+    "learned_sha256": "e5b1eac471a6fff943eea56f02817d889eae3ea1ff5d2db815123db8b2c7682f",
+    "ones": 384,
+    "rules": 16
+  },
+  "original_counter_known": {
+    "total": 202020,
+    "wiring": [
+      1,
+      0,
+      0,
+      0,
+      2
+    ],
+    "worst": 240
+  },
+  "panels": {
+    "exchanged": {
+      "final_assignments": {
+        "0": 21030,
+        "1": 22258,
+        "2": 5864
+      },
+      "status": {
+        "contradiction": 20902,
+        "exact": 28250
+      },
+      "totals": {
+        "cases": 49152,
+        "cases_with_error_increase": 28406,
+        "cases_with_loss": 37946,
+        "changes": 177176,
+        "false_unique_ever": 14374,
+        "false_unique_final": 1840,
+        "lost_entries": 123996,
+        "max_changes": 20,
+        "missing_true_final": 24576,
+        "probes": 905312
+      },
+      "traces_sha256": "ebe051edeed78c59f628d735aa58668264546c09a0d04552edfbeb96940b1c8b",
+      "vs_fresh": {
+        "counts": {
+          "cheaper": 7930,
+          "dearer": 1280,
+          "equal": 19040,
+          "extra": 3488,
+          "saved": 24852,
+          "unsolved": 20902
+        },
+        "loss": {
+          "fresh": {
+            "goal": 4,
+            "start": 6,
+            "steps": [
+              [
+                0,
+                1,
+                63,
+                1
+              ],
+              [
+                8,
+                1,
+                63,
+                1
+              ],
+              [
+                4,
+                0,
+                63,
+                0
+              ]
+            ],
+            "wiring": 2
+          },
+          "prior": {
+            "goal": 4,
+            "start": 6,
+            "steps": [
+              [
+                0,
+                3,
+                1,
+                1
+              ],
+              [
+                0,
+                3,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                2
+              ],
+              [
+                8,
+                3,
+                1,
+                1
+              ],
+              [
+                4,
+                0,
+                1,
+                0
+              ]
+            ],
+            "wiring": 2
+          }
+        }
+      },
+      "witnesses": {
+        "contradiction": {
+          "goal": 0,
+          "start": 1,
+          "steps": [
+            [
+              10,
+              1,
+              1,
+              1
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wiring": 2
+        },
+        "false_unique": {
+          "goal": 0,
+          "start": 0,
+          "steps": [
+            [
+              8,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "wiring": 2
+        }
+      }
+    },
+    "forget_hidden": {
+      "final_assignments": {
+        "6": 49152
+      },
+      "status": {
+        "cycle": 31872,
+        "exact": 17280
+      },
+      "totals": {
+        "cases": 49152,
+        "cases_with_error_increase": 36076,
+        "cases_with_loss": 39868,
+        "changes": 465712,
+        "false_unique_ever": 0,
+        "false_unique_final": 0,
+        "lost_entries": 376736,
+        "max_changes": 16,
+        "missing_true_final": 0,
+        "probes": 2059456
+      },
+      "traces_sha256": "242144bde7e496a855d9472d94753d89b58c7b6ac7ff41911926aad012c0cd59",
+      "witnesses": {
+        "cycle": {
+          "goal": 1,
+          "start": 11,
+          "steps": [
+            [
+              5,
+              1,
+              63,
+              2
+            ],
+            [
+              0,
+              1,
+              63,
+              1
+            ],
+            [
+              0,
+              1,
+              63,
+              1
+            ],
+            [
+              12,
+              1,
+              63,
+              2
+            ],
+            [
+              10,
+              1,
+              63,
+              1
+            ],
+            [
+              3,
+              1,
+              63,
+              1
+            ],
+            [
+              5,
+              1,
+              63,
+              2
+            ],
+            [
+              12,
+              1,
+              63,
+              2
+            ],
+            [
+              10,
+              1,
+              63,
+              1
+            ],
+            [
+              3,
+              1,
+              63,
+              1
+            ],
+            [
+              5,
+              1,
+              63,
+              2
+            ],
+            [
+              0,
+              1,
+              63,
+              1
+            ],
+            [
+              0,
+              1,
+              63,
+              1
+            ],
+            [
+              12,
+              1,
+              63,
+              2
+            ],
+            [
+              10,
+              1,
+              63,
+              1
+            ],
+            [
+              3,
+              1,
+              63,
+              1
+            ],
+            [
+              5,
+              4,
+              63,
+              0
+            ]
+          ],
+          "wiring": 0
+        }
+      }
+    },
+    "forget_known": {
+      "final_assignments": {
+        "1": 8192
+      },
+      "status": {
+        "cycle": 1588,
+        "exact": 6604
+      },
+      "totals": {
+        "cases": 8192,
+        "cases_with_error_increase": 4776,
+        "cases_with_loss": 6082,
+        "changes": 55904,
+        "false_unique_ever": 0,
+        "false_unique_final": 0,
+        "lost_entries": 30780,
+        "max_changes": 37,
+        "missing_true_final": 0,
+        "probes": 256384
+      },
+      "traces_sha256": "2a35ed6f3e88590722b14e7e2f645beb69a7c3582525f1a72e11e932f61c14ec",
+      "witnesses": {
+        "cycle": {
+          "goal": 1,
+          "start": 1,
+          "steps": [
+            [
+              10,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              10,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1,
+              1
+            ],
+            [
+              10,
+              4,
+              1,
+              0
+            ]
+          ],
+          "wiring": 0
+        }
+      }
+    },
+    "hidden": {
+      "final_assignments": {
+        "1": 34678,
+        "2": 8638,
+        "3": 12,
+        "4": 1816,
+        "6": 4008
+      },
+      "status": {
+        "exact": 49152
+      },
+      "totals": {
+        "cases": 49152,
+        "cases_with_error_increase": 36146,
+        "cases_with_loss": 40804,
+        "changes": 283686,
+        "false_unique_ever": 0,
+        "false_unique_final": 0,
+        "lost_entries": 196340,
+        "max_changes": 20,
+        "missing_true_final": 0,
+        "probes": 1331352
+      },
+      "traces_sha256": "858add6e7e3ffa317e704824329140d9f84f50ce5a0dee115eb848d0b57cb338",
+      "witnesses": {}
+    },
+    "known": {
+      "final_assignments": {
+        "1": 8192
+      },
+      "status": {
+        "exact": 8192
+      },
+      "totals": {
+        "cases": 8192,
+        "cases_with_error_increase": 5006,
+        "cases_with_loss": 6268,
+        "changes": 37404,
+        "false_unique_ever": 0,
+        "false_unique_final": 0,
+        "lost_entries": 26080,
+        "max_changes": 19,
+        "missing_true_final": 0,
+        "probes": 182384
+      },
+      "traces_sha256": "3d3b06d8b3e3bf1a119ed87726b84ea1e4b8115a40597df7e6f10c10013577e3",
+      "witnesses": {}
+    },
+    "no_map": {
+      "final_assignments": {
+        "0": 40704,
+        "6": 8448
+      },
+      "status": {
+        "contradiction": 38160,
+        "exact": 3072,
+        "silent": 7920
+      },
+      "totals": {
+        "cases": 49152,
+        "cases_with_error_increase": 0,
+        "cases_with_loss": 0,
+        "changes": 0,
+        "false_unique_ever": 0,
+        "false_unique_final": 0,
+        "lost_entries": 0,
+        "max_changes": 0,
+        "missing_true_final": 40704,
+        "probes": 196608
+      },
+      "traces_sha256": "5be0a5fca1300c990514dd1a6083bf2fdbacbb349e28a08182a80c61c3b509e3",
+      "witnesses": {
+        "contradiction": {
+          "goal": 0,
+          "start": 0,
+          "steps": [
+            [
+              8,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wiring": 0
+        },
+        "silent": {
+          "goal": 1,
+          "start": 2,
+          "steps": [
+            [
+              0,
+              0,
+              63,
+              0
+            ]
+          ],
+          "wiring": 0
+        }
+      }
+    },
+    "other": {
+      "final_assignments": {
+        "1": 31384,
+        "2": 10294,
+        "3": 80,
+        "4": 2946,
+        "6": 4448
+      },
+      "status": {
+        "exact": 18464,
+        "silent": 30688
+      },
+      "totals": {
+        "cases": 49152,
+        "cases_with_error_increase": 34226,
+        "cases_with_loss": 39866,
+        "changes": 255276,
+        "false_unique_ever": 31384,
+        "false_unique_final": 31384,
+        "lost_entries": 194372,
+        "max_changes": 20,
+        "missing_true_final": 41332,
+        "probes": 1217712
+      },
+      "traces_sha256": "981329248e55d41abeb21863a8ed374d6e2415e8f8b5e361996d3dc973530d9f",
+      "witnesses": {
+        "false_unique": {
+          "goal": 0,
+          "start": 9,
+          "steps": [
+            [
+              6,
+              1,
+              63,
+              1
+            ],
+            [
+              1,
+              1,
+              15,
+              2
+            ],
+            [
+              10,
+              2,
+              15,
+              1
+            ],
+            [
+              5,
+              1,
+              4,
+              3
+            ],
+            [
+              12,
+              1,
+              4,
+              2
+            ],
+            [
+              2,
+              1,
+              4,
+              1
+            ],
+            [
+              9,
+              0,
+              4,
+              0
+            ]
+          ],
+          "wiring": 0
+        },
+        "silent": {
+          "goal": 0,
+          "start": 0,
+          "steps": [
+            [
+              8,
+              1,
+              63,
+              1
+            ],
+            [
+              6,
+              1,
+              63,
+              1
+            ],
+            [
+              13,
+              1,
+              12,
+              4
+            ],
+            [
+              2,
+              1,
+              12,
+              3
+            ],
+            [
+              9,
+              1,
+              12,
+              2
+            ],
+            [
+              4,
+              1,
+              12,
+              1
+            ],
+            [
+              3,
+              0,
+              12,
+              0
+            ]
+          ],
+          "wiring": 0
+        }
+      }
+    },
+    "reuse": {
+      "final_assignments": {
+        "1": 41408,
+        "2": 7744
+      },
+      "status": {
+        "exact": 49152
+      },
+      "totals": {
+        "cases": 49152,
+        "cases_with_error_increase": 33618,
+        "cases_with_loss": 38964,
+        "changes": 250666,
+        "false_unique_ever": 0,
+        "false_unique_final": 0,
+        "lost_entries": 170642,
+        "max_changes": 20,
+        "missing_true_final": 0,
+        "probes": 1199272
+      },
+      "traces_sha256": "74597a6de3d9b8b363317b1c2f0948c18918f3c9d0b731b3a19737d090a065f5",
+      "vs_fresh": {
+        "counts": {
+          "cheaper": 12470,
+          "dearer": 3240,
+          "equal": 33442,
+          "extra": 8656,
+          "saved": 41676,
+          "unsolved": 0
+        },
+        "loss": {
+          "fresh": {
+            "goal": 0,
+            "start": 13,
+            "steps": [
+              [
+                4,
+                1,
+                63,
+                1
+              ],
+              [
+                3,
+                1,
+                3,
+                1
+              ],
+              [
+                10,
+                1,
+                3,
+                2
+              ],
+              [
+                4,
+                2,
+                3,
+                1
+              ],
+              [
+                8,
+                2,
+                1,
+                2
+              ],
+              [
+                4,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ],
+            "wiring": 0
+          },
+          "prior": {
+            "goal": 0,
+            "start": 13,
+            "steps": [
+              [
+                4,
+                2,
+                1,
+                1
+              ],
+              [
+                10,
+                2,
+                1,
+                2
+              ],
+              [
+                5,
+                3,
+                1,
+                1
+              ],
+              [
+                4,
+                1,
+                1,
+                4
+              ],
+              [
+                3,
+                1,
+                1,
+                3
+              ],
+              [
+                10,
+                1,
+                1,
+                2
+              ],
+              [
+                4,
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ],
+            "wiring": 0
+          }
+        }
+      },
+      "witnesses": {}
+    }
+  },
+  "resources": {
+    "boards": 55381,
+    "calibration_changes": 294,
+    "calibration_copies": 1024,
+    "calibration_probes": 1024,
+    "calibration_ticks": 13758,
+    "command_ticks": [
+      232,
+      239,
+      249
+    ],
+    "copies": 214303,
+    "distinct_directed_pairs": 108695,
+    "grid": 9,
+    "label_tick": 48,
+    "longest_copy_delay": 257,
+    "neighbor_edges": 144465,
+    "peak_copy_slots": 32123,
+    "predictions": 1536,
+    "registers": 2564,
+    "response_ticks": [
+      6,
+      18,
+      30,
+      42
+    ],
+    "responses": 1024,
+    "restoring_gates": {
+      "&": 20523,
+      "^": 2586,
+      "|": 29695
+    },
+    "return_tick": 269,
+    "separate_delay_bits": 5092775,
+    "sites": 170147,
+    "taps": 55384,
+    "target": 4,
+    "ticks": 274
+  }
+}

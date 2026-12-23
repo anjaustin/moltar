@@ -1,0 +1,6 @@
+0f52628b24616c76c0144066d36b779a4dbf402ae4b542a57e73a4e8dfa4e479  PLAN.md
+1cefe0bf5ea5fe86ff99a37a347cb22c7aa8a3ae6df9b95f3337ea7f382adf8c  compare.py
+7ffb03a5a2ff8c6535b3132fe66030ed9bdcea8bfc6ee206d6746bc14e7d4c8a  loop.py
+76d611cb80bdcf5ec0f010433d2ed0ab564d8f2c0dcce1a46d8aa317dbd43351  ../fidelity/bounds.py
+1fa09dbcb8019233124b89f09c8208c2dee275a3600238bfb9a82f29b614c857  ../fidelity/results.json
+4e256d374a037be87eef0333593eec4ebf9cdec34fc16a2cea2a14d466660644  ../redteam/results.json

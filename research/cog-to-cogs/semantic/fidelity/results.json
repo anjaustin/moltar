@@ -1,0 +1,375 @@
+{
+  "bridge": {
+    "delivered": {
+      "classes": 200,
+      "requests": 400,
+      "stable_values": 100,
+      "stable_with_witnesses": 0
+    },
+    "with_trusted_origin": {
+      "classes": 400,
+      "requests": 400,
+      "stable_values": 350,
+      "stable_with_witnesses": 350
+    }
+  },
+  "games": {
+    "distinct_texts": 375,
+    "views": {
+      "both": {
+        "classes": 1500,
+        "requests": 1600,
+        "stable_values": 1425,
+        "stable_with_witnesses": 1400
+      },
+      "events": {
+        "classes": 700,
+        "requests": 1600,
+        "stable_values": 250,
+        "stable_with_witnesses": 0
+      },
+      "header": {
+        "classes": 900,
+        "requests": 1600,
+        "stable_values": 325,
+        "stable_with_witnesses": 100
+      },
+      "inside": {
+        "classes": 1100,
+        "requests": 1600,
+        "stable_values": 850,
+        "stable_with_witnesses": 800
+      },
+      "outside": {
+        "classes": 1100,
+        "requests": 1600,
+        "stable_values": 825,
+        "stable_with_witnesses": 600
+      },
+      "source": {
+        "classes": 1500,
+        "requests": 1600,
+        "stable_values": 1425,
+        "stable_with_witnesses": 1400
+      },
+      "structured": {
+        "classes": 1500,
+        "requests": 1600,
+        "stable_values": 1425,
+        "stable_with_witnesses": 1400
+      }
+    }
+  },
+  "pending": {
+    "continuations_g0": {
+      "affected_questions": {
+        "first": 4761
+      },
+      "ambiguous": 4761,
+      "bound_witness_classes": 6561,
+      "count_probe_classes": 6561,
+      "example": {
+        "?-+?----": {
+          "first_after": [
+            35,
+            [
+              5
+            ],
+            ""
+          ],
+          "interval_after": [
+            30,
+            31
+          ],
+          "interval_before": [
+            30,
+            32
+          ]
+        },
+        "??+-----": {
+          "first_after": [
+            null,
+            [],
+            "pending"
+          ],
+          "interval_after": [
+            30,
+            31
+          ],
+          "interval_before": [
+            30,
+            32
+          ]
+        }
+      },
+      "largest_class": 70,
+      "present_classes": 1601,
+      "states": 6561,
+      "transitions": 34992
+    },
+    "future": {
+      "adaptive_depth_per_log": {
+        "2": 68,
+        "3": 32
+      },
+      "ambiguous_worlds": 10784,
+      "classes": 19260,
+      "count_witness_classes": 25600,
+      "example": {
+        "book": "g0",
+        "exclude": 1,
+        "included": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            5
+          ]
+        ],
+        "new_counts": [
+          32,
+          31
+        ],
+        "operations": [
+          "min",
+          "max",
+          "first",
+          "last",
+          "count",
+          "sum",
+          "range",
+          1,
+          29,
+          30,
+          37,
+          38,
+          999
+        ],
+        "pending_yards": [
+          21,
+          28,
+          35,
+          42,
+          27,
+          34,
+          41,
+          26
+        ],
+        "values": [
+          18,
+          50,
+          21,
+          50,
+          32,
+          1030,
+          32,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "fixed_sets_by_size": {
+        "3": 22,
+        "4": 57,
+        "5": 56,
+        "6": 28,
+        "7": 8,
+        "8": 1
+      },
+      "new_questions": 204800,
+      "smallest_example": [
+        1,
+        2,
+        4
+      ],
+      "undetermined": 54680,
+      "worlds": 25600
+    },
+    "guaranteed_by_budget": [
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      13
+    ],
+    "initial": {
+      "proofs": 700,
+      "values": 800
+    },
+    "logs": 100,
+    "minimum_disclosures": {
+      "1": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "29": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "30": [
+        0,
+        25500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "37": [
+        0,
+        25500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "38": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "999": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25600
+      ],
+      "first": [
+        0,
+        12800,
+        6400,
+        3200,
+        1600,
+        800,
+        400,
+        200,
+        200
+      ],
+      "last": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min": [
+        25600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25600
+      ],
+      "sum": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25600
+      ]
+    },
+    "one_disclosure": {
+      "00 0: 37": 100,
+      "00 1: first,30": 100,
+      "01 0: 37": 100,
+      "01 1: 30": 100,
+      "02 0: 37": 100,
+      "02 1: 30": 100,
+      "03 0: 37": 100,
+      "03 1: 30": 100,
+      "04 0: 37": 100,
+      "04 1: 30": 100,
+      "05 0: 37": 100,
+      "05 1: 30": 100,
+      "06 0: 37": 100,
+      "06 1: 30": 100,
+      "07 0: 37": 100,
+      "07 1: 30": 100
+    }
+  }
+}

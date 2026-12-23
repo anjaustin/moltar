@@ -4,7 +4,27 @@
 
 We want the answer to stay stable when irrelevant details change, change when the relevant facts change, and acknowledge missing or conflicting evidence. We measure the model’s contribution separately from what an external procedure can establish from the same sources.
 
-**Current engineering result:** The [expanded reader](transfer/README.md) and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test. Verification remains opt-in.
+**Semantic Memory:** A [standalone persistent reader](semantic/README.md) can reuse a source across questions and restarts. The third reader passed the earlier 400 requests on replay, then passed 170/200 with correct citations on fresh reports and changes. A scoring table repeated four plays already described in prose. Counting those plays twice preserved the longest distance and doubled the total.
+
+**Event identity:** The [follow-up experiment](semantic/identity/README.md) traced which distinctions the calculation never receives. Linking two accounts of the same plays raised the historical 170/200 to 176/200 on replay. A test on 28 additional reports exposed a second problem: a single document can cover multiple games.
+
+**Conclusion relevance:** A [standalone reader](semantic/context/README.md) checks scope, identity, validity, completeness and whether a saved conclusion still applies. In 1,784 controlled reviews, 475 answers stayed the same but required new evidence. The historical reader still combined two games when told to treat a report as one complete game.
+
+**Red-team result:** The [frozen reader](semantic/redteam/README.md) gave 800 correct review decisions on structured game logs. The legacy importer approved 400 unsupported reviews on the same text. A change from a newline to a space could also hide an earthquake in a malformed bridge update. The planned separator panel ran out of journal space; the analysis separates rejected writes.
+
+**What must memory preserve?** In the [Lincoln Manifold analysis](semantic/fidelity/README.md), two game histories agreed on all 13 answers, cited plays and reasons for withholding judgment. After the same ruling, one history established the first score and the other left it open. Keeping track of which plays could still count preserved the distinction.
+
+**Can feedback steer attention?** In an [exhaustive simulation](semantic/feedback/README.md), a component reported whether its part of a question was settled. Using that bit to choose where to look next proved 192 of 256 answers with four observations; the best fixed selection proved 144. With uneven groups the same controller could lose 16 answers. The study used hypothetical rulings on existing inventories.
+
+**What can the cellular fabric generate?** An [end-to-end word model](generation/README.md) learned which bit of an earlier word to keep. It reproduced the distribution of four short sentences under every vocabulary assignment tested. One extra intervening word put the deciding feature out of reach. A separate circuit selected all 225 recorded greedy winners from the frozen model's vocabulary scores, including a wrong destination.
+
+**Can the fabric learn when to replace a memory?** In a [four-symbol experiment](retention/README.md), a circuit learned all 241 distinct rules with one bit of working state. Reversing the same 20 lessons reduced that to 190. Allowing the teacher one additional hidden state left 585 behaviors compatible with the same short lessons about colors.
+
+**Can feedback direct a correction?** The [nine-switch experiment](correction/README.md) distinguishes stopping a fixed search from choosing where the next pulse goes. On 8,192 tasks the original counter took 202,020 changes. A host controller using the observed effects of pulses took 34,900, plus 4,232 for calibration. In 2,404 tasks every successful path had to increase the error count somewhere.
+
+**Can the switches learn their own routes?** A [fixed circuit of 170,147 simulated sites](pathways/README.md) measured the effect of pulses, tracked possible wire assignments and chose return ports internally. It reached all 49,152 targets with the wiring hidden. Feeding it observations from another run reduced that to 18,464. The circuit learned which existing paths carried its commands; the designer supplied the paths and the learning rule.
+
+**Live verification:** The [expanded reader](transfer/README.md) and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test. Verification remains opt-in.
 
 **Current model result:** [Four internal vectors](binding/README.md) were sufficient to transfer the other timetable's entire generated answer in 100/100 new tests on both devices, including all 16 mistakes. Listing the requested bus first was insufficient to prevent mistakes in a further 400-prompt experiment.
 
