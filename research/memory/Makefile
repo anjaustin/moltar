@@ -5,15 +5,16 @@ LCVDB_SRC = $(addprefix $(LCVDB_DIR)/,init_ref.c build_ref.c search_ref.c \
              $(if $(ARM64),distance.S,distance_ref.c))
 LCVDB_HEADERS = $(addprefix $(LCVDB_DIR)/,lcvdb.h lcvdb_internal.h)
 COMMON = project.c $(LCVDB_SRC)
-MEM_HEADERS = project.h prompt_builder.h group_count.h session.h recall.h utf8.h $(LCVDB_HEADERS)
+FACT_HEADERS = facts.h movement.h relations.h
+MEM_HEADERS = project.h prompt_builder.h group_count.h $(FACT_HEADERS) session.h recall.h utf8.h $(LCVDB_HEADERS)
 SESSION_SRC = session.c recall.c $(LCVDB_SRC)
 RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h \
               ../evidence/text.h ../evidence/words.h \
               ../evidence/moltar_evidence.h ../evidence/evidence_weights.h ../evidence/lexical_weights.h
-CHAT_SRC = $(SESSION_SRC) rag_worker.c ../evidence/policy.c ../evidence/guard.c
+CHAT_SRC = $(SESSION_SRC) facts.c rag_worker.c ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
-TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream
+TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream $(OUT)/test_facts
 all: agent server $(TESTS)
 agent: $(OUT)/moltar-agent
 server: $(OUT)/moltar-server
@@ -27,6 +28,9 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 
 $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h group_count.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
+
+$(OUT)/test_facts: test_facts.c facts.c $(FACT_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c,$^) $(LDLIBS)
 
 HTTP_HEADERS = http_stream.h http_ticket.h api_json.h
 $(OUT)/test_http_stream: test_http_stream.c $(HTTP_HEADERS) utf8.h | $(OUT)
@@ -69,6 +73,7 @@ test: $(TESTS)
 	$(RUN) "$(OUT)/test_session"
 	$(RUN) "$(OUT)/test_rag_client"
 	$(RUN) "$(OUT)/test_http_stream"
+	$(RUN) "$(OUT)/test_facts"
 
 clean:
 	rm -f $(foreach program,$(TESTS),"$(program)") "$(OUT)/test_chat" \

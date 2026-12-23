@@ -27,7 +27,7 @@ static int read_doc(const char *index, int id, int8_t *out, uint64_t model,
     if (!f) return -1;
     embedding_header header;
     int valid = fread(&header, sizeof(header), 1, f) == 1 && header.magic == EMBED_MAGIC;
-    if (!valid && !model) {
+    if (!valid && !model && !verified_text && !content) {
         /* Explicit low-level search can still read legacy float indices. */
         if (ferror(f) || fseek(f, 0, SEEK_SET)) { fclose(f); return -1; }
         int n = read_rows(f, out, MAX_ROWS, NULL, NULL);
@@ -97,7 +97,8 @@ static int search(const int8_t *query, int n_query, const char *index, int n_chu
     if (!chunks) return 1;
     int8_t tokens[COLBERT_MAX_DTOKENS * COLBERT_EMB_DIM];
     for (int id = 0; id < n_chunks; id++) {
-        int count = read_doc(index, id, tokens, model, NULL, &chunks[id].content);
+        int count = read_doc(index, id, tokens, model, NULL,
+                             snapshot || evidence ? &chunks[id].content : NULL);
         if (count <= 0) {
             fprintf(stderr, "moltar_rag: corrupt or incompatible chunk %d; rebuild into a new index\n", id);
             free(chunks);
@@ -178,7 +179,7 @@ static int rank_text(encoder *e, const char *text, size_t n, const char *index,
  * partial frame. Never retain an index, ranking or evidence decision. */
 static int cmd_worker(const char *mode, const char *index, const char *model, int k) {
     int evidence = !strcmp(mode, "evidence");
-    if ((!evidence && strcmp(mode, "query")) || k < 1 || k > RAG_TOP_K) return 1;
+    if ((!evidence && strcmp(mode, "query")) || k < 1 || k > (evidence ? RAG_TOP_K : RAG_VERIFY_K)) return 1;
     encoder e = {0};
     int result = 1;
     if (encoder_init(&e, "", "native", model, 0)) goto done;
@@ -488,7 +489,7 @@ int main(int argc, char **argv) {
     int evidence = 0;
 #ifdef MOLTAR_LINK_LLAMA
     if (argc == 6 && !strcmp(argv[1], "worker") && *argv[3] && strlen(argv[3]) < PATH_MAX - 64)
-        return cmd_worker(argv[2], argv[3], argv[4], rag_parse_count(argv[5], RAG_TOP_K));
+        return cmd_worker(argv[2], argv[3], argv[4], rag_parse_count(argv[5], RAG_VERIFY_K));
     evidence = argc > 1 && !strcmp(argv[1], "evidence");
 #endif
     int snapshot = argc == 8 && !strcmp(argv[7], "--snapshot");

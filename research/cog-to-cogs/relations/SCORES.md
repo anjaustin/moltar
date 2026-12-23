@@ -1,0 +1,18 @@
+# Study 20: is the effect of a minute conditional on the requested relation?
+
+**RAW.** In [study 18](../orientation/README.md), a shift in the K-minus-M margin often pointed the wrong way. Its direction changed with passage order, sometimes even with the same first token throughout. [Study 19](PROTOCOL.md) varies both times and the requested relation. This plan is specified before inspecting any of its replies or scores. The input and executable lock follows sealing of its judgments.
+
+**NODES.** There are three different propositions. The scores can depend on both minutes; the effects of moving a minute can favor the right answer; the effects can reverse appropriately when the request switches from first to last. Only the third tests sensitivity to both the minute and the requested direction together. A constant first token need not exclude any of them.
+
+**REFLECT.** A detector that always favors a smaller numeral could work for first and fail for last. A model that always favors the first listed bus can be right on half the inputs. Even accurate movement across the boundary can be produced by subtracting two independent estimates of time; it would not locate an internal comparison operation. Absolute position, order and rounding remain possible influences.
+
+## SYNTHESIZE
+
+Use all 384 ordinary direct bus prompts and the exact archived first generation batch of each. Reuse the [two-context observer](../orientation/first.c), two threads, CPU, greedy and 3,072 positions. Require callback-free agreement on every score and confirm the natural winning ID and its probability. Recompute every vocabulary score independently with the [scalar reader](../bedrock/projection.c), and report the alternative using binary64 with the original final activation and the same stored weights. No alternate text generation. No unpacked output can replace a grade.
+
+1. For each panel and each of 16 presentations take all six schedules and both requests. Use `d = logit(K) − logit(M)` at the first selection. If the winner is outside the pair, still record `d` but withhold that selection as a direct field. All ties in score comparisons withhold.
+2. For each request, hold M at the middle time and move K from low to high; repeat with K fixed and M moving. **Primary:** for first, `d` must decrease when K moves later and increase when M moves later. For last, both effects must reverse. Require all four signs per presentation, all 16 presentations per panel and both panels. Separately check for all four changes of actual winner in the correct direction, and count unchanged full score vectors. Each single-time comparison must change exactly one input token.
+3. Also exchange the two times for each unordered pair. Require the same directional behavior under both requests. For a single schedule, a separate external rule gives K the first departure iff `d(first) > d(last)`, withholds on equality, and assigns the other bus last. Count correct, reversed and withheld, including successes on both sides of a time swap. This rule sees two numbers but no timetable or answer key.
+4. For fixed wording, compute `d01 + d12 + d20 − d10 − d21 − d02` where subscripts index K and M times from low to high. Any sum `f(K) + g(M) + constant` on this six-cell table makes this contrast exactly zero. Record exact binary float sums with `fsum`, no fitted tolerance. A nonzero runtime contrast rejects exact additivity of the recorded scores, including rounding. It cannot establish that the interaction is semantically useful. Compare with the binary64 alternative and count changes of primary signs.
+
+Stop after these 384 first positions. Keep full scores locally. Any activation experiment requires a separate protocol.

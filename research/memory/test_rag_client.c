@@ -138,6 +138,25 @@ int main(int argc, char **argv) {
     for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i)
         assert(parse(bad[i], strlen(bad[i])));
 
+    /* Extra inspection records must be as complete and well-formed as the
+     * five returned to the caller. A larger frame is opt-in only. */
+    char extended[512];
+    int len = snprintf(extended, sizeof(extended), "MOLTAR1|%d\n", RAG_VERIFY_K+1);
+    for (int i = 0; i < RAG_VERIFY_K; ++i)
+        len += snprintf(extended+len, sizeof(extended)-len, "%d|9|%d|1\nx\n", i+1, i);
+    assert(parse(extended, len));
+    cfg.inspect = 1;
+    assert(!parse(extended, len));
+    assert(hits.inspected == RAG_VERIFY_K && hits.count == 5 && hits.total == RAG_VERIFY_K+1);
+    for (int i = 1; i < len; ++i) assert(parse(extended, i));
+    char *sixth = strstr(extended, "6|9|5|1");
+    assert(sixth);
+    sixth[4] = '0';
+    assert(parse(extended, len));  /* duplicate between prompt and inspection records */
+    sixth[4] = '5';
+    sixth[2] = '8';
+    assert(parse(extended, len));  /* seventh score now exceeds sixth */
+    cfg.inspect = 0;
     cfg.evidence = EVIDENCE_GUARDED;
     char mixed[] = "MOLTAR1|2\n1|2|0|3000|1\nx\n2|1|1|-2147483648|1\ny\n";
     assert(parse(mixed, sizeof(mixed)-1));  /* cannot partially bypass scoring */

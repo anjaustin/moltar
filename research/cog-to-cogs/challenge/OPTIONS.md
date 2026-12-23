@@ -1,0 +1,15 @@
+# Study 25 — Does a request for “last” favor K or the first offered name?
+
+**RAW.** In [study 20](../relations/README.md#study-20-the-first-choice), changing “first” to “last” increased the K-minus-M margin 192 times out of 192. K was always the first offered option. [Study 18](../orientation/README.md) varied option order on first questions alone.
+
+**NODES.** Distinguish which token wins, which token gains relative score, which bus is right and whether the complete reply is supported. **REFLECT.** A response to order of mention could masquerade as an unconditional preference for K. Reversing options preserves all evidence. Removing both options also changes the length and syntax. Times with distinct hours permit a model to choose by minute only and fail.
+
+## SYNTHESIZE
+
+Before viewing any new natural replies, freeze the 64 base, midnight, carry and shared setups from [study 24](PROTOCOL.md) and six direct questions apiece. Use “Which bus leaves first, K or M?”, the same with M first, and “Which bus leaves first?”; repeat with “last”. Use the same natural generation, inspection and V3 rules as study 24 on the host. No token budget. No device requests, session reuse or acceptance policy.
+
+* Record 384 complete paired replies. Apply the [whole-reply rubric](../relations/PROTOCOL.md). Grade only unambiguous full matches mechanically. Check any reported minute as well as the choice. Review unmatched answers in hash order before inspecting aggregate results or scores, then seal against all source bytes. Count whole-answer grades and successes on both requests by form and option order. Join to study 24's time grades only after both reviews are sealed. Count setups passing both requests given supported time reports. A single joint success refutes transfer of “none” in that condition.
+* Use the unchanged 115-token [first-position observer](../orientation/first.c) on both explicit option orders only, fixed CPU and two threads. Require agreement with a callback-free pass on every score and with the first natural selection and recorded probability. Require just two token positions exchanged by reversing the options and one position changed by switching the request. Recalculate the full arrays independently with the [scalar projection](../bedrock/projection.c). No alternative decoding.
+* For each explicit order compute `D = (K − M)last − (K − M)first` using first-position logits. The claim “always favors K” requires `D > 0` in both orders. “Always favors the first option” requires positive for K first and negative for M first. Count sign tables, ties and shifts favoring the actual later bus. A tie supports neither. Count first-ID changes on option reversal and joint correct first IDs; an ID outside K/M does not count. Repeat the sign test on stored-weight binary64 results. No optimizing a combination of scores. Report the no-option control by whole reply.
+
+Stop at these 384 host pairs and 256 score positions. Preserve the original records. The label K has the same spelling throughout; a shift after removing an option list cannot be attributed to a single token.
