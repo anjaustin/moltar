@@ -41,7 +41,7 @@ PY
 S=research/cog-to-cogs
 python3 -IB "$S/relations/audit.py"
 python3 -IB "$S/challenge/recount_challenge.py"
-for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways"; do
+for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea"; do
     python3 -IB -m unittest discover -s "$suite" || exit 1
 done
 ```
@@ -101,6 +101,10 @@ The [retention and learning comparison](retention/AUDIT.md) uses the same simula
 The [correction experiment](correction/AUDIT.md) preserves the original four-stage counter, learns the consequences of pulses from probes, and checks routing and transfer under hidden wiring. The original executable runs from the repository root. All checks are offline.
 
 The [cellular routing experiment](pathways/AUDIT.md) moves those decisions into switching rectangles. Its Python suite includes a separate trace calculation and checks the exported clock schedules. For the separate C11 replay of all 57,344 intact trials, run `python3 -IBS research/cog-to-cogs/pathways/replay_clock.py` with `cc` available.
+
+The [public Memory Chain length experiment](memory_len/README.md#reproduction) uses a fresh eight-site circuit. The offline tests reproduce all 92 trace digests and scores from the recorded signs. A live rerun needs the pinned DeepMind bsuite checkout and a separate Python 3.12 environment.
+
+The [deterministic Deep Sea experiment](deep_sea/README.md#reproduction) tests communication between location specialists. The offline tests reconstruct the five sweeps and 21 single-report interventions. The live runner uses a separate Python 3.11 environment to preserve compatibility with the upstream scorer. A C11 clock can replay both sides of every intervention from the raw recordings.
 
 The five archives for studies 11–18 have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
 
