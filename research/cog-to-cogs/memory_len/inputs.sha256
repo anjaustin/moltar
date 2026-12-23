@@ -1,0 +1,7 @@
+5b3e2788914f2ecf8bcdd77c8b3b8c6ba49b3cc45b8640f30142f523889b9135  PLAN.md
+3148d1560412bc9bdbe0721a67973328ee2bcf2be514604d6bc17bd9cbc65344  requirements.txt
+aeee7181e4a21579b3e5916ab15d93964231ab49e76e1a3c4f3ee050d27c68fe  upstream.sha256
+140500973f85d116ecc948ac95349d18da616bbc148d99fba7f5c7f2ce3957ba  chain_switches.py
+6cada9fdbc9ae441de3b72452664ef1ba3ce59a9a3114dcfe8d35bca1d9d94c7  run.py
+de005562fbe6e40272aa65bd3d46c7e06673c3faeb31cc5bbfecdc898d116887  ../../../archive/research/ca_routing/fabric.py
+b9b422c3e7db37986e451dd72556a337371e6594790cee2cb24bcf747375122d  ../../../archive/research/ca_routing/learn.py
