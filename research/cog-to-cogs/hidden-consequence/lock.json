@@ -1,0 +1,19 @@
+{
+  "base_commit": "88756e74a2143ec5240a5c52c3bb73daf27bb62e",
+  "inputs": {
+    "archive/research/ca_routing/fabric.py": "de005562fbe6e40272aa65bd3d46c7e06673c3faeb31cc5bbfecdc898d116887",
+    "archive/research/ca_routing/learn.py": "b9b422c3e7db37986e451dd72556a337371e6594790cee2cb24bcf747375122d",
+    "build/cog-to-cogs/hidden-consequence/PLAN.md": "ddd72c5a20f86573a8e3ce9fc0e2a95996a1b56f18e9b15c23e22f245e1a4f30",
+    "build/cog-to-cogs/hidden-consequence/assay.py": "6ac7243be60230b75da95a12ea2e19e1e87959d0c1979c2e224eef53b721a5a9",
+    "build/cog-to-cogs/hidden-consequence/grade.py": "15dfbd3973994d48aca861dd0dc4fe52ff10b6954873204a449c61a1ebc10a52",
+    "build/cog-to-cogs/hidden-consequence/predict.py": "e357e8c750bf622763340abac59135eef2da658e616dc5d12321f909e141735d",
+    "research/cog-to-cogs/generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+    "research/cog-to-cogs/retention/behaviors.py": "d06c91c2bfa26f6a6e70fd41563aaf7fad10eaa9ea0508e695d11658e07447c2",
+    "research/cog-to-cogs/retention/results.json": "3222e3ed3cf4cd78c635b39781131a6f74580f6f6bbc8ee586706c9b52b4d1b5",
+    "research/cog-to-cogs/retention/switches.py": "3bf9677f5d7523f6bbeb0cc4bb9f9e86f9b2688dfb54f3d6ff89b0f15fd4a95e"
+  },
+  "interpreters": {
+    "3.12.15": "803fadf84a565b5445acf715ee9548cb280c58c9c0c6a402d34b11aba11122e5",
+    "3.9.6": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e"
+  }
+}

@@ -30,6 +30,10 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **What if the feedback is wrong?** In the [follow-up experiments](bsuite_redteam/README.md), every one of 295 useful route reports saved an episode. Attributing the same report to the wrong choice permanently closed the route in all 295 trials. A separate circuit waited for confirmation on a later visit. It withstood one false report at the cost of doubling the failures before learning. Two consecutive false reports still defeated it.
 
+**When do identical answers require different memories?** A [circuit trained on outcomes](hidden-consequence/README.md) distinguished 585 rules that agreed on the original twenty lessons. Exchanging one learned bit exchanged both next answers in 6,696 divergent cases. In 14,184 controls the bits differed but the required answers agreed. No answer changed in those controls.
+
+**How many states does the evidence require?** An [incremental circuit](state-discovery/README.md) found the minimum consistent with every complete layer of observations. After five layers it found the right count on all 28,534 binary behaviors tested, with 2,186 rules still wrong. A sixth layer resolved them. A separate four-state example shows how identical lessons can still leave one transition unresolved.
+
 **Live verification:** The [expanded reader](transfer/README.md) and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test. Verification remains opt-in.
 
 **Current model result:** [Four internal vectors](binding/README.md) were sufficient to transfer the other timetable's entire generated answer in 100/100 new tests on both devices, including all 16 mistakes. Listing the requested bus first was insufficient to prevent mistakes in a further 400-prompt experiment.

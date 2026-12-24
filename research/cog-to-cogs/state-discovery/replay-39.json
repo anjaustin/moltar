@@ -1,0 +1,4378 @@
+{
+  "cells": {
+    "compare": {
+      "and_taps": 6,
+      "copies": 30,
+      "literal_inputs": 256,
+      "sites": 40,
+      "ticks": 35,
+      "xor_taps": 9
+    },
+    "connected": {
+      "and_taps": 363,
+      "copies": 1556,
+      "literal_inputs": 64,
+      "sites": 1568,
+      "ticks": 334,
+      "xor_taps": 415
+    },
+    "tally": {
+      "and_taps": 1,
+      "copies": 4,
+      "literal_inputs": 4,
+      "sites": 8,
+      "ticks": 5,
+      "xor_taps": 1
+    }
+  },
+  "census": {
+    "actual_states": {
+      "1": 1,
+      "2": 12,
+      "3": 514,
+      "4": 28007
+    },
+    "arity": 2,
+    "budget": {
+      "answers": 126,
+      "candidate_slots": 127,
+      "comparison_calls": 10548,
+      "difference_bits": 8001,
+      "half_add_calls": 1509,
+      "routing_bits": 8128
+    },
+    "counts": [
+      {
+        "1": 28534
+      },
+      {
+        "1": 8574,
+        "2": 19960
+      },
+      {
+        "1": 1681,
+        "2": 9508,
+        "3": 16865,
+        "4": 480
+      },
+      {
+        "1": 1,
+        "2": 1099,
+        "3": 12494,
+        "4": 14940
+      },
+      {
+        "1": 1,
+        "2": 12,
+        "3": 2846,
+        "4": 25675
+      },
+      {
+        "1": 1,
+        "2": 12,
+        "3": 514,
+        "4": 28007
+      },
+      {
+        "1": 1,
+        "2": 12,
+        "3": 514,
+        "4": 28007
+      }
+    ],
+    "depth": 6,
+    "examples": {
+      "right_count_wrong_rule": {
+        "count": 3,
+        "depth": 2,
+        "teacher": "000001000002010001",
+        "word": "1111"
+      }
+    },
+    "first_plateau": {
+      "at_depth_1": 8574,
+      "at_depth_2": 9508,
+      "at_depth_3": 3580,
+      "at_depth_4": 6872,
+      "exact": 7067,
+      "stopped": 28534,
+      "undercounted": 21467,
+      "wrong": 21467
+    },
+    "mode": "clean",
+    "named": {},
+    "route_sha256": [
+      "2ab5325fee7f91af604450798eb2d0de85b62cf93908d5fb302ce54a714157eb",
+      "ff1a45eadfb49819fb58e63270a4f92a0e3284818bf0d5d5790d28b2f90a5fed",
+      "09bdc6f88cefe16fd46eb41aa1eb6fe535189c05574df9dd271a6de3f1b9fdbf",
+      "efd42a45fbb559637f84fb1a829fcb3e7cce166c040cc7bb487dc2eeafa3eab9",
+      "1a1a64edb4759839e686658694bef340781916d3f76e4eaf56353dd0ac2d846e",
+      "487817bc45f5eef78c1fafdb477094cdfd9339bfe5701673d37427d7885dafa0",
+      "0058bb1a979bd5a6df061c85f8e3dd309e860e0b809926ea01ab3112f5c413e0"
+    ],
+    "scores": [
+      {
+        "correct_size": 1,
+        "correct_size_wrong_rule": 0,
+        "exact": 1,
+        "fits_evidence": 28534,
+        "observed_answers": 0,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 28534,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 9,
+        "delayed_witnesses": 0,
+        "exact": 4,
+        "fits_evidence": 28534,
+        "observed_answers": 57068,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 48494,
+        "unsupported_routes": 0,
+        "witnesses": 19960
+      },
+      {
+        "correct_size": 810,
+        "correct_size_wrong_rule": 746,
+        "delayed_witnesses": 18305,
+        "exact": 64,
+        "fits_evidence": 28534,
+        "observed_answers": 171204,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 73212,
+        "unsupported_routes": 0,
+        "witnesses": 62983
+      },
+      {
+        "correct_size": 15467,
+        "correct_size_wrong_rule": 12499,
+        "delayed_witnesses": 50042,
+        "exact": 2968,
+        "fits_evidence": 28534,
+        "observed_answers": 399476,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 99441,
+        "unsupported_routes": 0,
+        "witnesses": 128221
+      },
+      {
+        "correct_size": 26202,
+        "correct_size_wrong_rule": 9551,
+        "delayed_witnesses": 67623,
+        "exact": 16651,
+        "fits_evidence": 28534,
+        "observed_answers": 856020,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 111263,
+        "unsupported_routes": 0,
+        "witnesses": 162600
+      },
+      {
+        "correct_size": 28534,
+        "correct_size_wrong_rule": 2186,
+        "delayed_witnesses": 71768,
+        "exact": 26348,
+        "fits_evidence": 28534,
+        "observed_answers": 1769108,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 113595,
+        "unsupported_routes": 0,
+        "witnesses": 169596
+      },
+      {
+        "correct_size": 28534,
+        "correct_size_wrong_rule": 0,
+        "delayed_witnesses": 71768,
+        "exact": 28534,
+        "fits_evidence": 28534,
+        "heldout": 3652352,
+        "heldout_errors": 0,
+        "observed_answers": 3595284,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 113595,
+        "unsupported_routes": 0,
+        "witnesses": 169596
+      }
+    ],
+    "tasks": 28534
+  },
+  "cut": {
+    "actual_states": {
+      "1": 1,
+      "2": 12,
+      "3": 514,
+      "4": 28007
+    },
+    "arity": 2,
+    "budget": {
+      "answers": 126,
+      "candidate_slots": 127,
+      "comparison_calls": 10548,
+      "difference_bits": 8001,
+      "half_add_calls": 1509,
+      "routing_bits": 8128
+    },
+    "counts": [
+      {
+        "1": 28534
+      },
+      {
+        "1": 8574,
+        "2": 19960
+      },
+      {
+        "1": 1681,
+        "2": 26853
+      },
+      {
+        "1": 1,
+        "2": 28533
+      },
+      {
+        "1": 1,
+        "2": 28533
+      },
+      {
+        "1": 1,
+        "2": 28533
+      },
+      {
+        "1": 1,
+        "2": 28533
+      }
+    ],
+    "depth": 6,
+    "examples": {
+      "right_count_wrong_rule": {
+        "count": 2,
+        "depth": 1,
+        "teacher": "000001010001",
+        "word": "11"
+      }
+    },
+    "first_plateau": {
+      "at_depth_1": 8574,
+      "at_depth_2": 19960,
+      "exact": 13,
+      "stopped": 28534,
+      "undercounted": 28521,
+      "wrong": 28521
+    },
+    "mode": "cut",
+    "named": {},
+    "route_sha256": [
+      "2ab5325fee7f91af604450798eb2d0de85b62cf93908d5fb302ce54a714157eb",
+      "ff1a45eadfb49819fb58e63270a4f92a0e3284818bf0d5d5790d28b2f90a5fed",
+      "83e9f55a307c01deb1f4730fc9c10cb93b8dd54b910afc3c22fac0107006e36a",
+      "c1ab55f73eb8460389f3c97e1760b3e3bc15da6f08e799c2d36419a7828ad7de",
+      "625038aae2ecea63cabb45faf737822f48b3de3f676213c59afb0177ecb3199b",
+      "9c7f012e3c403fb0139ffc7dc5492e452b58584b12608c3a018284416ba3dfdb",
+      "9c7b0133ef8ec09c0ca88e1c55f10a2f0264deebef61e35d5e63fde4bb501d2e"
+    ],
+    "scores": [
+      {
+        "correct_size": 1,
+        "correct_size_wrong_rule": 0,
+        "exact": 1,
+        "fits_evidence": 28534,
+        "observed_answers": 0,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 28534,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 9,
+        "exact": 4,
+        "fits_evidence": 28534,
+        "observed_answers": 57068,
+        "observed_errors": 0,
+        "runs": 28534,
+        "selected": 48494,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 0,
+        "exact": 13,
+        "fits_evidence": 11189,
+        "observed_answers": 171204,
+        "observed_errors": 24704,
+        "runs": 28534,
+        "selected": 55387,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 0,
+        "exact": 13,
+        "fits_evidence": 1100,
+        "observed_answers": 399476,
+        "observed_errors": 93976,
+        "runs": 28534,
+        "selected": 57067,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 0,
+        "exact": 13,
+        "fits_evidence": 13,
+        "observed_answers": 856020,
+        "observed_errors": 237840,
+        "runs": 28534,
+        "selected": 57067,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 0,
+        "exact": 13,
+        "fits_evidence": 13,
+        "observed_answers": 1769108,
+        "observed_errors": 540314,
+        "runs": 28534,
+        "selected": 57067,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 0,
+        "exact": 13,
+        "fits_evidence": 13,
+        "heldout": 3652352,
+        "heldout_errors": 1247212,
+        "observed_answers": 3595284,
+        "observed_errors": 1155156,
+        "runs": 28534,
+        "selected": 57067,
+        "unsupported_routes": 0
+      }
+    ],
+    "tasks": 28534
+  },
+  "extended": {
+    "actual_states": {
+      "1": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "16": 1,
+      "2": 2,
+      "3": 1,
+      "32": 1,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "64": 1,
+      "7": 1,
+      "8": 2,
+      "9": 1
+    },
+    "arity": 2,
+    "budget": {
+      "answers": 2046,
+      "candidate_slots": 2047,
+      "comparison_calls": 2790072,
+      "difference_bits": 2094081,
+      "half_add_calls": 40895,
+      "routing_bits": 2096128
+    },
+    "counts": [
+      {
+        "1": 18
+      },
+      {
+        "1": 16,
+        "2": 2
+      },
+      {
+        "1": 14,
+        "2": 2,
+        "3": 2
+      },
+      {
+        "1": 12,
+        "2": 2,
+        "3": 1,
+        "4": 3
+      },
+      {
+        "1": 10,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 1
+      },
+      {
+        "1": 8,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 2,
+        "8": 2
+      },
+      {
+        "1": 6,
+        "10": 1,
+        "12": 1,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 1
+      },
+      {
+        "1": 5,
+        "12": 1,
+        "16": 2,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 2
+      },
+      {
+        "1": 4,
+        "16": 1,
+        "2": 2,
+        "20": 1,
+        "24": 1,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "9": 1
+      },
+      {
+        "1": 3,
+        "10": 1,
+        "16": 1,
+        "2": 2,
+        "3": 1,
+        "32": 2,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "9": 1
+      },
+      {
+        "1": 2,
+        "10": 1,
+        "11": 1,
+        "16": 1,
+        "2": 2,
+        "3": 1,
+        "32": 1,
+        "4": 2,
+        "48": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "9": 1
+      }
+    ],
+    "depth": 10,
+    "examples": {
+      "right_count_wrong_rule": {
+        "count": 2,
+        "depth": 1,
+        "teacher": "000100010101",
+        "word": "00"
+      }
+    },
+    "first_plateau": {
+      "at_depth_1": 16,
+      "at_depth_2": 2,
+      "exact": 3,
+      "stopped": 18,
+      "undercounted": 15,
+      "wrong": 15
+    },
+    "mode": "clean",
+    "named": {
+      "constant": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          }
+        ],
+        "true_states": 1
+      },
+      "lag1": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "1",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": "11",
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 2,
+            "slots": [
+              0,
+              2
+            ]
+          }
+        ],
+        "true_states": 2
+      },
+      "lag2": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "110",
+            "probe": 0,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              5
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "1010",
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "true_states": 4
+      },
+      "lag3": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "1100",
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              5,
+              11
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": "10100",
+            "probe": 0,
+            "reachable": 6,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              13
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": "100100",
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14
+            ]
+          }
+        ],
+        "true_states": 8
+      },
+      "lag4": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "1000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "1000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "1000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "1000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": "11000",
+            "probe": 0,
+            "reachable": 5,
+            "slots": [
+              0,
+              2,
+              5,
+              11,
+              23
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": "101000",
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              13,
+              23,
+              27
+            ]
+          },
+          {
+            "count": 12,
+            "errors_on_evidence": 0,
+            "first_error": "1001000",
+            "probe": 0,
+            "reachable": 12,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              25,
+              27,
+              29
+            ]
+          },
+          {
+            "count": 16,
+            "errors_on_evidence": 0,
+            "first_error": "10001000",
+            "probe": 0,
+            "reachable": 16,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ]
+          },
+          {
+            "count": 16,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 16,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ]
+          },
+          {
+            "count": 16,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 16,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ]
+          },
+          {
+            "count": 16,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 16,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ]
+          }
+        ],
+        "true_states": 16
+      },
+      "lag5": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "10000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": "110000",
+            "probe": 0,
+            "reachable": 6,
+            "slots": [
+              0,
+              2,
+              5,
+              11,
+              23,
+              47
+            ]
+          },
+          {
+            "count": 10,
+            "errors_on_evidence": 0,
+            "first_error": "1010000",
+            "probe": 0,
+            "reachable": 10,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              13,
+              23,
+              27,
+              47,
+              55
+            ]
+          },
+          {
+            "count": 16,
+            "errors_on_evidence": 0,
+            "first_error": "10010000",
+            "probe": 0,
+            "reachable": 16,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              25,
+              27,
+              29,
+              47,
+              51,
+              55,
+              59
+            ]
+          },
+          {
+            "count": 24,
+            "errors_on_evidence": 0,
+            "first_error": "100010000",
+            "probe": 0,
+            "reachable": 24,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              47,
+              49,
+              51,
+              53,
+              55,
+              57,
+              59,
+              61
+            ]
+          },
+          {
+            "count": 32,
+            "errors_on_evidence": 0,
+            "first_error": "1000010000",
+            "probe": 0,
+            "reachable": 32,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ]
+          },
+          {
+            "count": 32,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 0,
+            "reachable": 32,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ]
+          }
+        ],
+        "true_states": 32
+      },
+      "lag6": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "100000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 7,
+            "errors_on_evidence": 0,
+            "first_error": "1100000",
+            "probe": 0,
+            "reachable": 7,
+            "slots": [
+              0,
+              2,
+              5,
+              11,
+              23,
+              47,
+              95
+            ]
+          },
+          {
+            "count": 12,
+            "errors_on_evidence": 0,
+            "first_error": "10100000",
+            "probe": 0,
+            "reachable": 12,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              13,
+              23,
+              27,
+              47,
+              55,
+              95,
+              111
+            ]
+          },
+          {
+            "count": 20,
+            "errors_on_evidence": 0,
+            "first_error": "100100000",
+            "probe": 0,
+            "reachable": 20,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              25,
+              27,
+              29,
+              47,
+              51,
+              55,
+              59,
+              95,
+              103,
+              111,
+              119
+            ]
+          },
+          {
+            "count": 32,
+            "errors_on_evidence": 0,
+            "first_error": "1000100000",
+            "probe": 0,
+            "reachable": 32,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              47,
+              49,
+              51,
+              53,
+              55,
+              57,
+              59,
+              61,
+              95,
+              99,
+              103,
+              107,
+              111,
+              115,
+              119,
+              123
+            ]
+          },
+          {
+            "count": 48,
+            "errors_on_evidence": 0,
+            "first_error": "10000100000",
+            "probe": 0,
+            "reachable": 48,
+            "slots": [
+              0,
+              2,
+              5,
+              6,
+              11,
+              12,
+              13,
+              14,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              95,
+              97,
+              99,
+              101,
+              103,
+              105,
+              107,
+              109,
+              111,
+              113,
+              115,
+              117,
+              119,
+              121,
+              123,
+              125
+            ]
+          }
+        ],
+        "true_states": 64
+      },
+      "threshold1": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 2,
+            "slots": [
+              0,
+              1
+            ]
+          }
+        ],
+        "true_states": 2
+      },
+      "threshold10": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 11,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 11,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255,
+              511,
+              1023
+            ]
+          }
+        ],
+        "true_states": 11
+      },
+      "threshold11": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          }
+        ],
+        "true_states": 12
+      },
+      "threshold2": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "000",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              3
+            ]
+          }
+        ],
+        "true_states": 3
+      },
+      "threshold3": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "0000",
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              3,
+              7
+            ]
+          }
+        ],
+        "true_states": 4
+      },
+      "threshold4": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 0,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          },
+          {
+            "count": 5,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 5,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15
+            ]
+          }
+        ],
+        "true_states": 5
+      },
+      "threshold5": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 1,
+            "reachable": 6,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 6,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 6,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 6,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 6,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31
+            ]
+          },
+          {
+            "count": 6,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 6,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31
+            ]
+          }
+        ],
+        "true_states": 6
+      },
+      "threshold6": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 7,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 7,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63
+            ]
+          },
+          {
+            "count": 7,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 7,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63
+            ]
+          },
+          {
+            "count": 7,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 7,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63
+            ]
+          },
+          {
+            "count": 7,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 7,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63
+            ]
+          },
+          {
+            "count": 7,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 7,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63
+            ]
+          }
+        ],
+        "true_states": 7
+      },
+      "threshold7": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "0000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 8,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 8,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 8,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127
+            ]
+          },
+          {
+            "count": 8,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 8,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127
+            ]
+          }
+        ],
+        "true_states": 8
+      },
+      "threshold8": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 9,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 9,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255
+            ]
+          },
+          {
+            "count": 9,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 9,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255
+            ]
+          },
+          {
+            "count": 9,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 9,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255
+            ]
+          }
+        ],
+        "true_states": 9
+      },
+      "threshold9": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "000000000",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 10,
+            "errors_on_evidence": 0,
+            "first_error": "0000000000",
+            "probe": 0,
+            "reachable": 10,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255,
+              511
+            ]
+          },
+          {
+            "count": 10,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 10,
+            "slots": [
+              0,
+              1,
+              3,
+              7,
+              15,
+              31,
+              63,
+              127,
+              255,
+              511
+            ]
+          }
+        ],
+        "true_states": 10
+      }
+    },
+    "route_sha256": [
+      "03fceced46592662b7f4b77cb4e073160ee01678e026e82383a212eef227f7f0",
+      "bb6e066ea35f30a65f1c1c37ac0bb267bea02d270337ddfd371a2f4fb826c793",
+      "4f45f28b6cbf06038c80c8b2871cbbdbe516cd66a2a23c0072978f1a667da455",
+      "379a8b8ec8f2b7d566a85a4522de2082d4da14d944573a5dc7a0afc784abbe1d",
+      "6dfe3cc4f4890105ad0499a63661a28013f97978464976151df8813b43fbcac9",
+      "31e4d824ae9a435f7a6eac9c76e39e23fcc5832b46ecf745d5c33cb1432ea839",
+      "9e0abf2ffa701234168cf15130742dd3e56fe46e654cbd248e1da5b6ec454760",
+      "2cc5033e708729fb1198b0a24dc342c02a37de12236ece86098b8a1a15800ac1",
+      "583c941579e77604328fb7e1c81d37468357e8c0a9d523356ce5c2727102c5ea",
+      "233aa38bc0a7fc2918891973918c39160b7cb0bff20bb6284ef4eaa2cbe19ab0",
+      "e535d971ed09237f01a1c31abd0276132be02c488cf10ebdb0cb38ac350e25f4"
+    ],
+    "scores": [
+      {
+        "correct_size": 1,
+        "correct_size_wrong_rule": 0,
+        "exact": 1,
+        "fits_evidence": 18,
+        "observed_answers": 0,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 18,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 3,
+        "correct_size_wrong_rule": 2,
+        "delayed_witnesses": 0,
+        "exact": 1,
+        "fits_evidence": 18,
+        "observed_answers": 36,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 20,
+        "unsupported_routes": 0,
+        "witnesses": 2
+      },
+      {
+        "correct_size": 4,
+        "correct_size_wrong_rule": 1,
+        "delayed_witnesses": 2,
+        "exact": 3,
+        "fits_evidence": 18,
+        "observed_answers": 108,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 24,
+        "unsupported_routes": 0,
+        "witnesses": 8
+      },
+      {
+        "correct_size": 6,
+        "correct_size_wrong_rule": 2,
+        "delayed_witnesses": 9,
+        "exact": 4,
+        "fits_evidence": 18,
+        "observed_answers": 252,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 31,
+        "unsupported_routes": 0,
+        "witnesses": 23
+      },
+      {
+        "correct_size": 7,
+        "correct_size_wrong_rule": 1,
+        "delayed_witnesses": 25,
+        "exact": 6,
+        "fits_evidence": 18,
+        "observed_answers": 540,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 41,
+        "unsupported_routes": 0,
+        "witnesses": 52
+      },
+      {
+        "correct_size": 9,
+        "correct_size_wrong_rule": 2,
+        "delayed_witnesses": 60,
+        "exact": 7,
+        "fits_evidence": 18,
+        "observed_answers": 1116,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 56,
+        "unsupported_routes": 0,
+        "witnesses": 113
+      },
+      {
+        "correct_size": 10,
+        "correct_size_wrong_rule": 1,
+        "delayed_witnesses": 127,
+        "exact": 9,
+        "fits_evidence": 18,
+        "observed_answers": 2268,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 76,
+        "unsupported_routes": 0,
+        "witnesses": 223
+      },
+      {
+        "correct_size": 12,
+        "correct_size_wrong_rule": 2,
+        "delayed_witnesses": 244,
+        "exact": 10,
+        "fits_evidence": 18,
+        "observed_answers": 4572,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 98,
+        "unsupported_routes": 0,
+        "witnesses": 425
+      },
+      {
+        "correct_size": 13,
+        "correct_size_wrong_rule": 1,
+        "delayed_witnesses": 428,
+        "exact": 12,
+        "fits_evidence": 18,
+        "observed_answers": 9180,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 122,
+        "unsupported_routes": 0,
+        "witnesses": 741
+      },
+      {
+        "correct_size": 15,
+        "correct_size_wrong_rule": 2,
+        "delayed_witnesses": 734,
+        "exact": 13,
+        "fits_evidence": 18,
+        "observed_answers": 18396,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 151,
+        "unsupported_routes": 0,
+        "witnesses": 1312
+      },
+      {
+        "correct_size": 16,
+        "correct_size_wrong_rule": 1,
+        "delayed_witnesses": 1091,
+        "exact": 15,
+        "fits_evidence": 18,
+        "heldout": 36864,
+        "heldout_errors": 524,
+        "observed_answers": 36828,
+        "observed_errors": 0,
+        "runs": 18,
+        "selected": 177,
+        "unsupported_routes": 0,
+        "witnesses": 1999
+      }
+    ],
+    "tasks": 18
+  },
+  "historical": {
+    "actual_states": {
+      "2": 1,
+      "3": 584
+    },
+    "arity": 4,
+    "budget": {
+      "answers": 1364,
+      "candidate_slots": 1365,
+      "comparison_calls": 992690,
+      "difference_bits": 930930,
+      "half_add_calls": 18799,
+      "routing_bits": 932295
+    },
+    "counts": [
+      {
+        "1": 585
+      },
+      {
+        "2": 585
+      },
+      {
+        "2": 585
+      },
+      {
+        "2": 1,
+        "3": 584
+      },
+      {
+        "2": 1,
+        "3": 584
+      },
+      {
+        "2": 1,
+        "3": 584
+      }
+    ],
+    "depth": 5,
+    "examples": {
+      "right_count_wrong_rule": {
+        "count": 2,
+        "depth": 1,
+        "teacher": "00000100000100010101",
+        "word": "11"
+      }
+    },
+    "first_plateau": {
+      "at_depth_2": 585,
+      "exact": 1,
+      "stopped": 585,
+      "undercounted": 584,
+      "wrong": 584
+    },
+    "mode": "clean",
+    "named": {},
+    "route_sha256": [
+      "0eede8fd5e8f08088f13c283aa8b829ccfae3cfa1c94316c667bc24969e76439",
+      "b27adfe912c5cbea9603854a44f573adff40a9c28749ea318c9c5766679d992d",
+      "d03a75829bc86883c1ec62d8d2b494dacd4c839e386d6f846952ca6786c9550c",
+      "c6a058dd88bd51e1081fbf3e622b6ca07c6142180d6c5f0adf59b836b6d805d6",
+      "5fd782c7455b1b6e8ecdc6fe627387f80add9f86387da82154dfe64f182785b1",
+      "610733709dfa61a157d47d29f104afc95bf48e92a1e39fb56fe79541f388d694"
+    ],
+    "scores": [
+      {
+        "correct_size": 0,
+        "correct_size_wrong_rule": 0,
+        "exact": 0,
+        "fits_evidence": 585,
+        "observed_answers": 0,
+        "observed_errors": 0,
+        "runs": 585,
+        "selected": 585,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 1,
+        "correct_size_wrong_rule": 1,
+        "delayed_witnesses": 0,
+        "exact": 0,
+        "fits_evidence": 585,
+        "observed_answers": 2340,
+        "observed_errors": 0,
+        "runs": 585,
+        "selected": 1170,
+        "unsupported_routes": 0,
+        "witnesses": 585
+      },
+      {
+        "correct_size": 1,
+        "correct_size_wrong_rule": 0,
+        "delayed_witnesses": 0,
+        "exact": 1,
+        "fits_evidence": 585,
+        "observed_answers": 11700,
+        "observed_errors": 0,
+        "runs": 585,
+        "selected": 1170,
+        "unsupported_routes": 0,
+        "witnesses": 585
+      },
+      {
+        "correct_size": 585,
+        "correct_size_wrong_rule": 464,
+        "delayed_witnesses": 584,
+        "exact": 121,
+        "fits_evidence": 585,
+        "observed_answers": 49140,
+        "observed_errors": 0,
+        "runs": 585,
+        "selected": 1754,
+        "unsupported_routes": 0,
+        "witnesses": 1753
+      },
+      {
+        "correct_size": 585,
+        "correct_size_wrong_rule": 0,
+        "delayed_witnesses": 584,
+        "exact": 585,
+        "fits_evidence": 585,
+        "observed_answers": 198900,
+        "observed_errors": 0,
+        "runs": 585,
+        "selected": 1754,
+        "unsupported_routes": 0,
+        "witnesses": 1753
+      },
+      {
+        "correct_size": 585,
+        "correct_size_wrong_rule": 0,
+        "delayed_witnesses": 584,
+        "exact": 585,
+        "fits_evidence": 585,
+        "heldout": 2396160,
+        "heldout_errors": 0,
+        "observed_answers": 797940,
+        "observed_errors": 0,
+        "runs": 585,
+        "selected": 1754,
+        "unsupported_routes": 0,
+        "witnesses": 1753
+      }
+    ],
+    "tasks": 585
+  },
+  "interventions": {
+    "clean": {
+      "active_differences": 1004,
+      "adjacent_zero_pairs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "changed_differences": 0,
+      "changed_routes": 0,
+      "count": 9,
+      "errors_on_evidence": 0,
+      "first_error": "000000000",
+      "probe": 1,
+      "reachable": 9,
+      "slots": [
+        0,
+        1,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "unselected_reached": 0
+    },
+    "cut": {
+      "active_differences": 510,
+      "adjacent_zero_pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "changed_differences": 494,
+      "changed_routes": 7,
+      "count": 2,
+      "errors_on_evidence": 1,
+      "first_error": "00000000",
+      "probe": 0,
+      "reachable": 1,
+      "slots": [
+        0,
+        255
+      ],
+      "unselected_reached": 0
+    },
+    "one_cut": {
+      "active_differences": 997,
+      "adjacent_zero_pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "changed_differences": 7,
+      "changed_routes": 7,
+      "count": 2,
+      "errors_on_evidence": 1,
+      "first_error": "00000000",
+      "probe": 0,
+      "reachable": 1,
+      "slots": [
+        0,
+        255
+      ],
+      "unselected_reached": 0
+    },
+    "silence": {
+      "active_differences": 0,
+      "adjacent_zero_pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed_differences": 1004,
+      "changed_routes": 8,
+      "count": 1,
+      "errors_on_evidence": 1,
+      "first_error": "00000000",
+      "probe": 0,
+      "reachable": 1,
+      "slots": [
+        0
+      ],
+      "unselected_reached": 0
+    }
+  },
+  "lock_sha256": "8e4f41a28e2070933bd27a05ebfdcc7e6f7802638d376f0e32eafc7ee9adf630",
+  "periodic": {
+    "actual_states": {
+      "3": 4,
+      "4": 4
+    },
+    "arity": 4,
+    "budget": {
+      "answers": 1364,
+      "candidate_slots": 1365,
+      "comparison_calls": 992690,
+      "difference_bits": 930930,
+      "half_add_calls": 18799,
+      "routing_bits": 932295
+    },
+    "counts": [
+      {
+        "1": 8
+      },
+      {
+        "1": 8
+      },
+      {
+        "3": 8
+      },
+      {
+        "3": 8
+      },
+      {
+        "3": 8
+      },
+      {
+        "3": 4,
+        "4": 4
+      }
+    ],
+    "depth": 5,
+    "examples": {
+      "right_count_wrong_rule": {
+        "count": 3,
+        "depth": 2,
+        "teacher": "000100000000020101010100020202",
+        "word": "001"
+      }
+    },
+    "first_plateau": {
+      "at_depth_1": 8,
+      "exact": 0,
+      "stopped": 8,
+      "undercounted": 8,
+      "wrong": 8
+    },
+    "mode": "clean",
+    "named": {
+      "period3_port0": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "001",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          }
+        ],
+        "true_states": 3
+      },
+      "period3_port1": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "11",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "11",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "101",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          }
+        ],
+        "true_states": 3
+      },
+      "period3_port2": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "22",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "22",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "202",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          }
+        ],
+        "true_states": 3
+      },
+      "period3_port3": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "33",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "33",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "303",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": null,
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          }
+        ],
+        "true_states": 3
+      },
+      "period4_port0": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "00",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "001",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "00000",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              1,
+              5
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "000100",
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              1,
+              5,
+              21
+            ]
+          }
+        ],
+        "true_states": 4
+      },
+      "period4_port1": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "11",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "11",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "101",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "11111",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "11111",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              2,
+              10
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "111011",
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              2,
+              10,
+              42
+            ]
+          }
+        ],
+        "true_states": 4
+      },
+      "period4_port2": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "22",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "22",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "202",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "22222",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "22222",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              3,
+              15
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "222022",
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              3,
+              15,
+              63
+            ]
+          }
+        ],
+        "true_states": 4
+      },
+      "period4_port3": {
+        "layers": [
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "33",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "errors_on_evidence": 0,
+            "first_error": "33",
+            "probe": 0,
+            "reachable": 1,
+            "slots": [
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "303",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "33333",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          },
+          {
+            "count": 3,
+            "errors_on_evidence": 0,
+            "first_error": "33333",
+            "probe": 1,
+            "reachable": 3,
+            "slots": [
+              0,
+              4,
+              20
+            ]
+          },
+          {
+            "count": 4,
+            "errors_on_evidence": 0,
+            "first_error": "333033",
+            "probe": 0,
+            "reachable": 4,
+            "slots": [
+              0,
+              4,
+              20,
+              84
+            ]
+          }
+        ],
+        "true_states": 4
+      }
+    },
+    "route_sha256": [
+      "d6b2ae1aac3ffa769a93d79489d41b5b574f5cc07d17b72b418bbf1dc0fb5b66",
+      "53ee6e8c9dc0d411075b7667c2b19f76490a312b353f4b8f4a9d4b37dca2ad85",
+      "b147a69d23ed03dd227b1f42efa8c958a6614fa059698fd4cd5c7d1118088aa2",
+      "6a4ed63bae85c2a47cc09e1fa73e947b75840904fd7fab362772dcfb2a546711",
+      "4be0f87ec82e733a6830e7160989a96a16b367982f146ca3028c83193995a3cf",
+      "59c50df028e942c9800ee6c323936f3bd1b69431b890ae6333c41d335cf07368"
+    ],
+    "scores": [
+      {
+        "correct_size": 0,
+        "correct_size_wrong_rule": 0,
+        "exact": 0,
+        "fits_evidence": 8,
+        "observed_answers": 0,
+        "observed_errors": 0,
+        "runs": 8,
+        "selected": 8,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 0,
+        "correct_size_wrong_rule": 0,
+        "exact": 0,
+        "fits_evidence": 8,
+        "observed_answers": 32,
+        "observed_errors": 0,
+        "runs": 8,
+        "selected": 8,
+        "unsupported_routes": 0
+      },
+      {
+        "correct_size": 4,
+        "correct_size_wrong_rule": 4,
+        "delayed_witnesses": 8,
+        "exact": 0,
+        "fits_evidence": 8,
+        "observed_answers": 160,
+        "observed_errors": 0,
+        "runs": 8,
+        "selected": 24,
+        "unsupported_routes": 0,
+        "witnesses": 24
+      },
+      {
+        "correct_size": 4,
+        "correct_size_wrong_rule": 0,
+        "delayed_witnesses": 8,
+        "exact": 4,
+        "fits_evidence": 8,
+        "observed_answers": 672,
+        "observed_errors": 0,
+        "runs": 8,
+        "selected": 24,
+        "unsupported_routes": 0,
+        "witnesses": 24
+      },
+      {
+        "correct_size": 4,
+        "correct_size_wrong_rule": 0,
+        "delayed_witnesses": 8,
+        "exact": 4,
+        "fits_evidence": 8,
+        "observed_answers": 2720,
+        "observed_errors": 0,
+        "runs": 8,
+        "selected": 24,
+        "unsupported_routes": 0,
+        "witnesses": 24
+      },
+      {
+        "correct_size": 8,
+        "correct_size_wrong_rule": 4,
+        "delayed_witnesses": 16,
+        "exact": 4,
+        "fits_evidence": 8,
+        "heldout": 32768,
+        "heldout_errors": 12,
+        "observed_answers": 10912,
+        "observed_errors": 0,
+        "runs": 8,
+        "selected": 28,
+        "unsupported_routes": 0,
+        "witnesses": 36
+      }
+    ],
+    "tasks": 8
+  },
+  "previous": {
+    "equal_lessons": 340,
+    "literal": {
+      "copies": 11070,
+      "sites": 10602,
+      "states": [
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "table": 11097090,
+      "taps": 5416,
+      "ticks": 526
+    },
+    "prediction": [
+      1,
+      1
+    ],
+    "test": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "truth": [
+      1,
+      0
+    ]
+  }
+}
