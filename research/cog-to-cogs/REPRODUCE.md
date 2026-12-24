@@ -118,6 +118,27 @@ The [language and order experiments](language/AUDIT.md) use the archived switch 
 
 [WikiText-2 training](wikitext/README.md#reproduce-training-in-a-new-directory) uses pinned Hugging Face data. The [checkpoint audit](wikitext/redteam/README.md#reproduction) requires the original local archive. The [nine-switch write controller](write-control/README.md) runs with the standard library alone.
 
+The [controlled-write WikiText run](plasticity/README.md#reproduce) trains both learners from blank in a C++17 switch simulation. Python replays their decisions from the observed records and checks each frozen checkpoint. The original validation recordings are required for the paired comparison.
+
+The [delayed responses](consequences/README.md#reproduce), [learned attention](consequences/attention/README.md#reproduce) and [row-end write schedule](consequences/attention/consolidation/README.md#reproduce) have separate training locks, paired results and verified archives. Their scoring commands require the referenced original runs, including validation receipts. Each uses the same raw WikiText prompts and preserves all cycle failures.
+
+The [self-taught readout rule](meta-plasticity/README.md#reproduce) compiles its selection and credit circuits from the archived switch pairs, checks them on the tick simulator, trains seven arms from blank in a C++17 simulation and seals them before one validation pass. A separate Python rebuild must reproduce every committed answer and every stored record of the four full arms. Its scoring requires the controlled-write run's validation recording, because a fabric with every score at zero must repeat that reader decision for decision.
+
+For the proposal counts referenced by the [sealed plan](meta-plasticity/PLAN.md), use [the published replay](meta-plasticity/proposals.json). The plan retains its original link to a local `counts.json`. The replay reproduces its measurements and example with the public script's path and hash.
+
+The [carried document state](meta-plasticity/document/README.md#reproduce) adds pairs and challenges for the 16 most recent distinct document units to the same fabric. It trains ten arms, requires the earlier seven saved states to match byte for byte, scores six arms once, and independently rebuilds the 2,000-row document-prefix arm. Its topic measure and generative gap use the recorded validation prompts and responses; the script requires both the earlier meta and plasticity recording directories.
+
+The [separate memory and generation paths](meta-plasticity/document/rails/README.md#reproduce) read the two sealed document checkpoints. Six wiring choices isolate the first forecast, the origin of later cues and the ability to replace emitted choices. A separate replay recounts pair support from the training tape and checks the free responses and interventions inside each cycle.
+
+The [probabilistic generator](probability/README.md#reproduce) trains two checkpoints from blank on the same tape. It needs the class-only document reader and the separated recordings for the handoff comparison. The recorder retains proved periodic failures, runs the five free readers with four fixed seeds, then scores literal validation continuations through END. A separate Python replay verifies the training commitments, probabilities, sampled choices and periods. The standalone generator takes a prompt without reading the evaluation data.
+
+The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting both into a fresh directory:
+
+| Run | Archive | Entries | SHA-256 |
+|---|---|---:|---|
+| `wikitext2-rails` | `wikitext2-rails.zip` | 169 | `66ec32d057aa11881f9e37a1211d3e2d37f49216cbe1db941414ef64b2c6099b` |
+| `wikitext2-probability` | `wikitext2-probability.zip` | 126 | `3800d013cc14d4c5efe579b29363fd64743b4636a07b29e201fc7f16463dc5e8` |
+
 For live reader regressions, pair the [current adapter](transfer/REPRODUCE.md) with a freshly built `fact-tool`. The first [verification regression](verification/REPRODUCE.md) expects the original grammar and belongs with the archived sources. The [application audit](bsuite_redteam/ENGINEERING.md) records the distinction and the paired Mac and Motorola checks.
 
 The five archives for studies 11–18 have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
