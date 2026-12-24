@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "both": 20570,
+    "first": 0,
+    "last": 0,
+    "neither": 0
+  },
+  "elapsed_ns": 104495251917,
+  "inputs": {
+    "local": true,
+    "model_sha256": "76b94e83116afacee5c972380c0bfb4385c236bf66c919c0a8cab3309a345466",
+    "sources": {
+      "language/order/ordered.py": "fd44f510dd80de93c852f3a886cd677277d4b485b5a8970968f5b2ba01276a87",
+      "wikitext/load.py": "47049a9cdce678d84f5e91ddebc919e0de2fe9926ecadb1b4500e2aafda335d3",
+      "wikitext/train_order.py": "d186bb373f67ecd4e935adbf85e841c0c32b60a1966ba2a307ecfdfe2cb2ce0b"
+    },
+    "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+  },
+  "order_bytes": 280061,
+  "order_sha256": "ca055dc966a6bc4742e347c21a5ecf193e825d635d08fcc763ffd79ba166c95e",
+  "peak_rss": 567459840,
+  "platform": "darwin",
+  "policies": 20570,
+  "rows": 36718,
+  "stores": 1908680,
+  "transitions": 2136211,
+  "witnesses": 0
+}

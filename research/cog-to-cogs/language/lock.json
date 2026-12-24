@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "archive/research/ca_routing/fabric.py": "de005562fbe6e40272aa65bd3d46c7e06673c3faeb31cc5bbfecdc898d116887",
+    "archive/research/ca_routing/learn.py": "b9b422c3e7db37986e451dd72556a337371e6594790cee2cb24bcf747375122d",
+    "research/cog-to-cogs/generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+    "research/cog-to-cogs/language/PLAN.md": "b85d9a8ce24b84ef26113d0e0bb690572b1b6763aef4679077c7bc3e65a12b5e",
+    "research/cog-to-cogs/language/PROTOCOL.md": "87b19fa17fa6bf0dcd44364e0747048d65b6fb7661ec59d0b8fcec4765014483",
+    "research/cog-to-cogs/language/audit.py": "729d39593b36ea4f9033b5b6a44cec2f46e21ebc1aa4b0d6d31eb9d90d149a90",
+    "research/cog-to-cogs/language/gates.py": "b39041b133da4aa4326a273bd55a70e084c08ddb691ef17a5d7ee8dae3505516",
+    "research/cog-to-cogs/language/grade.py": "381733e7d7c12d37a3f5ecebfcbff5bf0e2b49f023b07a7bbbb56d88607f2505",
+    "research/cog-to-cogs/language/panels.py": "9970dd97b5f26ed91c92b4abb31d593327afc5bb1d09fc5a943c3cbe15c7b2af",
+    "research/cog-to-cogs/language/run.py": "580f99f2886367dee89c354362ddf008acc509f1ffd864a4abd9ca9a461a5048",
+    "research/cog-to-cogs/language/speaker.py": "2c160b01ce14c53f3c5105a46a5190bab06dc9f4b9e71c26403721985ba923d2",
+    "research/cog-to-cogs/language/trials.py": "46acbc073343743f2812fcb1309d6d52b2d546544f6bfb93643069f680f99cc9",
+    "research/colbert/knowledge/android_linux.txt": "0667d7fb41e24f5e86fe53c700c7c435f7b95ddab814fa95b3fd8ffb9dab69d6",
+    "research/colbert/knowledge/arm_architecture.txt": "3adee515e4fcb256f2eecffc8b234d4b41b3d708f35103ea2259314e2b09d730",
+    "research/colbert/knowledge/llm_quantization.txt": "adf3e3dda8bb032e8aead018b7d08daebea4906e561f519e35907e814e8b51de",
+    "research/colbert/knowledge/moltar.txt": "04143ebf12d4abea0e8c49608160d9fdec04826bf603f94c34efac23a1c2bef7",
+    "research/colbert/knowledge/vector_search.txt": "ce93c79e135aef8bcfb1d85ed78c4dd5c146cdad3e96f2c14ccf576a656fc7b1"
+  },
+  "parent": "bca714ef6f432d2137551dda56e38f09eb35cddf",
+  "python": {
+    "3.12.15": "803fadf84a565b5445acf715ee9548cb280c58c9c0c6a402d34b11aba11122e5",
+    "3.9.6": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e"
+  }
+}

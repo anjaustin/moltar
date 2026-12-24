@@ -1,0 +1,2738 @@
+{
+  "crosscheck": {
+    "agreement": {
+      "arm_predictions": 1112860,
+      "correct": 37830,
+      "emitted_units": 15381,
+      "exact": 0,
+      "free_responses": 1893,
+      "predictions": 222572
+    },
+    "complete_emission_matches_by_length": {
+      "1": 111,
+      "2": 103,
+      "3": 84,
+      "4": 4,
+      "5": 6
+    },
+    "dominant_loop": {
+      "entire_response_follows_frequency": 1183,
+      "five_frequency_steps": 1258,
+      "no_trigger_on_lap": 1192
+    },
+    "evidence": {
+      "frequencies": {
+        ",": {
+          "alternatives": 13616,
+          "count": 11668,
+          "total": 99913,
+          "winner": "and"
+        },
+        "and": {
+          "alternatives": 13978,
+          "count": 4241,
+          "total": 50603,
+          "winner": "the"
+        },
+        "first": {
+          "alternatives": 1235,
+          "count": 238,
+          "total": 3978,
+          "winner": "time"
+        },
+        "species": {
+          "alternatives": 165,
+          "count": 106,
+          "overriding_prediction_count": 17,
+          "total": 723,
+          "winner": "of"
+        },
+        "the": {
+          "alternatives": 16186,
+          "count": 1798,
+          "total": 113161,
+          "winner": "first"
+        },
+        "time": {
+          "alternatives": 415,
+          "count": 440,
+          "total": 2451,
+          "winner": ","
+        }
+      },
+      "training_evidence": [
+        {
+          "cue_context": "Ocean , Homarus gammarus ( the European",
+          "cue_position": 17,
+          "evidence": "centimetres ( 3 @.@ 1 \u2013",
+          "row": 34694
+        },
+        {
+          "cue_context": "was modelled by Vincent Fusco after a",
+          "cue_position": 90,
+          "evidence": "Corythosaurus was 3 @.@ 82 tonnes",
+          "row": 33211
+        },
+        {
+          "cue_context": "pest in St. Vincent , West Indies",
+          "cue_position": 43,
+          "evidence": "this same species was reported as",
+          "row": 29943
+        }
+      ]
+    },
+    "first_end": {
+      "emitted_units": 3,
+      "generated": " life . \n",
+      "prompt": " Adult H. gammarus live on the continental shelf",
+      "row": 29,
+      "status": "end"
+    },
+    "longest_training_match": {
+      "length": 7,
+      "output_offset": 0,
+      "text": "60 @,@ 000 copies in the first",
+      "training_offset": 99,
+      "training_row": 26714,
+      "validation_row": 2573
+    },
+    "matched_eights": 0,
+    "natural_endings": {
+      "ended": 340,
+      "has_letter": 165,
+      "just_newline": 26,
+      "no_alphanumeric": 174,
+      "shorter": 333
+    },
+    "unique_generated_eights": 410
+  },
+  "inputs": {
+    "archive": "8850bf1fba7230e7bd5a6bf58da900b49e46dff7eaa9844a02bce9cca1edf919",
+    "data": {
+      "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+      "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    },
+    "pyarrow": "20.0.0",
+    "python": "803fadf84a565b5445acf715ee9548cb280c58c9c0c6a402d34b11aba11122e5",
+    "sources": {
+      "PLAN.md": "3835dc0a091035c92f21a1df0400f0cd5311da3fa34aae4cade4791178b71546",
+      "README.md": "51ed24d28cc6f3907b86ee9cc1a865dd0f35adabcf4da4018b63037d78a9c79c",
+      "capture.py": "1152b901129c74a9099d9ef5a10bf0cc2934ad818ad5a908822c127fbd9a337d",
+      "collect.py": "bf9db25c31761fbd2c94fdbc0a27929e86f3f7108234fb43be09fd7df7ea07a5",
+      "decisions.py": "1c01d24d753b8a17c0b0ed34eda3885e1b5bff81ac5068ac21b10fbb5fb34474",
+      "generation.py": "e20e9419509265b949df6b5068655032fe3051afe9938cbc4b485033298d55b0",
+      "pins.py": "337145486b5a90388177b72e51d53420cd6ea463eed8faa8a19918b66a4c76d6",
+      "reader.py": "6316d69eb3c899adbc28852dde0c9d82f93d4c0415427c65d92c5833ccb2dde5",
+      "replay.py": "3459453cffd092e633231c0ed54b78b85118b926ec75e2ad61b07493fce0a425",
+      "support.py": "c3cee8313c67c2e4f9153b93f26dd3eef98847cf79a1e94c6c1e3af82b0ade4e",
+      "verify_training.py": "7c85683f3bb2ca8a7e8e99f2a34348579222ce12e545d6d3a75c5f59f7c2805c"
+    }
+  },
+  "measurements": {
+    "capture": {
+      "eligible": 1893,
+      "forced": {
+        "all": {
+          "conflict": 14804,
+          "correct": 37830,
+          "missing": 7183,
+          "total": 222572,
+          "unseen_target": 7183,
+          "wrong": 162755
+        },
+        "end": {
+          "conflict": 0,
+          "correct": 2461,
+          "missing": 0,
+          "total": 3760,
+          "unseen_target": 0,
+          "wrong": 1299
+        },
+        "text": {
+          "conflict": 14795,
+          "correct": 31293,
+          "missing": 7167,
+          "total": 213886,
+          "unseen_target": 7183,
+          "wrong": 160631
+        },
+        "whitespace_or_empty": {
+          "conflict": 9,
+          "correct": 4076,
+          "missing": 16,
+          "total": 4926,
+          "unseen_target": 0,
+          "wrong": 825
+        }
+      },
+      "recordings": {
+        "forced.jsonl": "39c9fe34e6fb973ad55570d652aa714ab5aff657b148427ea45ba1bbfa86da1e",
+        "free.jsonl": "805f8c0011ea77253ccefea1198b20e6be02d38ab41f7ffca325e66649e1806a"
+      },
+      "statuses": {
+        "conflict": 13,
+        "cycle": 1463,
+        "end": 340,
+        "missing": 77
+      }
+    },
+    "decisions": {
+      "bounds": {
+        "always_first": 32745,
+        "always_last": 32812,
+        "per_row_first_or_last": 33785,
+        "per_row_including_frequency": 36168
+      },
+      "conflicts": {
+        "any_vote_or_best": 38148,
+        "any_vote_or_best_hits": 31293,
+        "different": 14795,
+        "different_hits": 0,
+        "direct_hit": 11006,
+        "direct_hit_hits": 8906,
+        "either_endpoint": 34264,
+        "either_endpoint_hits": 31293,
+        "eligible": 78326,
+        "eligible_hits": 13190,
+        "endpoint_or_best": 37591,
+        "endpoint_or_best_hits": 31293,
+        "first_only": 1452,
+        "first_only_hits": 0,
+        "last_only": 1519,
+        "last_only_hits": 0,
+        "middle_only": 916,
+        "middle_only_hits": 0,
+        "silent_middle": 6726,
+        "silent_middle_hits": 1228,
+        "spread": 21521,
+        "spread_hits": 1228,
+        "transfer_hit": 11718,
+        "transfer_hit_hits": 9384
+      },
+      "examples": {
+        "conflict_loss": {
+          "expected": ",",
+          "first": "up",
+          "frequency": ",",
+          "last": ",",
+          "observed": "<conflict>",
+          "position": 93,
+          "prefix": "they must shed in order to grow",
+          "row": 8,
+          "source": "transfer"
+        },
+        "gain": {
+          "expected": ")",
+          "first": ")",
+          "frequency": "the",
+          "last": ")",
+          "observed": ")",
+          "position": 58,
+          "prefix": "length of 60 cm ( 24 in",
+          "row": 4,
+          "source": "direct"
+        },
+        "ignored_middle": {
+          "expected": "(",
+          "first": ")",
+          "frequency": "(",
+          "last": ")",
+          "observed": ")",
+          "position": 48,
+          "prefix": "pots are usually 23 \u2013 38 cm",
+          "row": 8,
+          "source": "direct"
+        },
+        "loss": {
+          "expected": "of",
+          "first": "was",
+          "frequency": "of",
+          "last": "was",
+          "observed": "was",
+          "position": 16,
+          "prefix": "or common lobster , is a species",
+          "row": 4,
+          "source": "transfer"
+        }
+      },
+      "most_common_hits": [
+        [
+          "the",
+          9064
+        ],
+        [
+          "of",
+          3239
+        ],
+        [
+          ",",
+          2784
+        ],
+        [
+          "=",
+          2454
+        ],
+        [
+          "to",
+          1736
+        ],
+        [
+          "and",
+          1452
+        ],
+        [
+          ".",
+          1265
+        ],
+        [
+          "in",
+          738
+        ],
+        [
+          "@-@",
+          704
+        ],
+        [
+          "a",
+          573
+        ],
+        [
+          "was",
+          433
+        ],
+        [
+          "that",
+          413
+        ]
+      ],
+      "original": {
+        "all": {
+          "conflict": 14804,
+          "correct": 37830,
+          "missing": 7183,
+          "total": 222572,
+          "unseen_target": 7183,
+          "wrong": 162755
+        },
+        "end": {
+          "conflict": 0,
+          "correct": 2461,
+          "missing": 0,
+          "total": 3760,
+          "unseen_target": 0,
+          "wrong": 1299
+        },
+        "text": {
+          "conflict": 14795,
+          "correct": 31293,
+          "missing": 7167,
+          "total": 213886,
+          "unseen_target": 7183,
+          "wrong": 160631
+        },
+        "whitespace_or_empty": {
+          "conflict": 9,
+          "correct": 4076,
+          "missing": 16,
+          "total": 4926,
+          "unseen_target": 0,
+          "wrong": 825
+        }
+      },
+      "overlap": {
+        "duplicate": 1542,
+        "nonempty": 2461,
+        "nonempty_duplicate": 243,
+        "rows": 3760
+      },
+      "paired": {
+        "direct": {
+          "changed": 17112,
+          "conflicts": 5061,
+          "correct": 33124,
+          "gains": 1497,
+          "losses": 2663,
+          "missing": 7167,
+          "order_changes": 29620,
+          "order_gains": 1332,
+          "order_losses": 3163,
+          "total": 213886,
+          "wrong": 168534
+        },
+        "frequency": {
+          "changed": 0,
+          "conflicts": 0,
+          "correct": 34290,
+          "gains": 0,
+          "losses": 0,
+          "missing": 7167,
+          "order_changes": 39574,
+          "order_gains": 1949,
+          "order_losses": 4946,
+          "total": 213886,
+          "wrong": 172429
+        },
+        "order": {
+          "changed": 39574,
+          "conflicts": 14795,
+          "correct": 31293,
+          "gains": 1949,
+          "losses": 4946,
+          "missing": 7167,
+          "order_changes": 0,
+          "order_gains": 0,
+          "order_losses": 0,
+          "total": 213886,
+          "wrong": 160631
+        },
+        "order_direct": {
+          "changed": 16375,
+          "conflicts": 3874,
+          "correct": 33564,
+          "gains": 1606,
+          "losses": 2332,
+          "missing": 7167,
+          "order_changes": 28721,
+          "order_gains": 924,
+          "order_losses": 3195,
+          "total": 213886,
+          "wrong": 169281
+        },
+        "speaker": {
+          "changed": 40530,
+          "conflicts": 14375,
+          "correct": 31128,
+          "gains": 2095,
+          "losses": 5257,
+          "missing": 7167,
+          "order_changes": 10310,
+          "order_gains": 921,
+          "order_losses": 756,
+          "total": 213886,
+          "wrong": 161216
+        }
+      },
+      "recordings": {
+        "alternatives.jsonl": "7f541d54a040d072f077fd46d930a767efdcc870e215677aa0b4431a0acfcac6",
+        "forced.jsonl": "39c9fe34e6fb973ad55570d652aa714ab5aff657b148427ea45ba1bbfa86da1e"
+      },
+      "reversal_checked": 218812,
+      "route": {
+        "direct": {
+          "conflicts": 1694,
+          "correct": 3710,
+          "gains": 942,
+          "losses": 1121,
+          "total": 15607
+        },
+        "fallback": {
+          "conflicts": 0,
+          "correct": 18103,
+          "gains": 0,
+          "losses": 0,
+          "total": 128393
+        },
+        "missing": {
+          "conflicts": 0,
+          "correct": 0,
+          "gains": 0,
+          "losses": 0,
+          "total": 7167
+        },
+        "mixed": {
+          "conflicts": 6676,
+          "correct": 5296,
+          "gains": 308,
+          "losses": 1418,
+          "total": 21991
+        },
+        "transfer": {
+          "conflicts": 6425,
+          "correct": 4184,
+          "gains": 699,
+          "losses": 2407,
+          "total": 40728
+        }
+      },
+      "text": {
+        "absent_edge": {
+          "correct": 0,
+          "frequency": 0,
+          "total": 51884
+        },
+        "alphabetic": {
+          "correct": 22680,
+          "frequency": 24459,
+          "total": 176725
+        },
+        "available": {
+          "correct": 31293,
+          "frequency": 34290,
+          "total": 148130
+        },
+        "body": {
+          "correct": 28715,
+          "frequency": 31708,
+          "total": 209338
+        },
+        "heading": {
+          "correct": 2578,
+          "frequency": 2582,
+          "total": 4548
+        },
+        "new_body_with_letters": {
+          "correct": 22580,
+          "frequency": 24360,
+          "total": 175349
+        },
+        "new_record": {
+          "correct": 30255,
+          "frequency": 33287,
+          "total": 212470
+        },
+        "no_letters": {
+          "correct": 8613,
+          "frequency": 9831,
+          "total": 37161
+        },
+        "seen_record": {
+          "correct": 1038,
+          "frequency": 1003,
+          "total": 1416
+        },
+        "unknown_context": {
+          "correct": 0,
+          "frequency": 0,
+          "total": 6689
+        },
+        "unknown_target": {
+          "correct": 0,
+          "frequency": 0,
+          "total": 7183
+        }
+      }
+    },
+    "generation": {
+      "comparing_outcomes": {
+        "conflict_cycle": 12,
+        "conflict_end": 1,
+        "cycle_cycle": 1442,
+        "cycle_end": 21,
+        "end_cycle": 81,
+        "end_end": 259,
+        "missing_missing": 77,
+        "same_cycle_up_to_rotation": 1345
+      },
+      "distinct_prompts": 1880,
+      "examples": {
+        "all_reference_edges": 138,
+        "all_reference_edges_and_new": 134,
+        "all_reference_votable": 105,
+        "all_reference_votable_and_new": 101,
+        "can_reach_end_frequency": 281,
+        "can_reach_end_observed": 1816,
+        "can_reach_end_votable": 1816,
+        "duplicate_rows": 4,
+        "missing": 77,
+        "prompts": 1893
+      },
+      "modes": {
+        "frequency": {
+          "common_emissions": [
+            [
+              "the first time , and the",
+              345
+            ],
+            [
+              ", and the first time ,",
+              223
+            ],
+            [
+              "and the first time ,",
+              115
+            ],
+            [
+              "first time , and the",
+              101
+            ],
+            [
+              ". \n",
+              96
+            ],
+            [
+              "of the first time , and the",
+              94
+            ],
+            [
+              "=",
+              94
+            ],
+            [
+              "in the first time , and the",
+              57
+            ],
+            [
+              "\" . \n",
+              49
+            ],
+            [
+              "a \" . \n",
+              35
+            ]
+          ],
+          "counts": {
+            "changed_emitted_units": 0,
+            "correct_first": 385,
+            "cycle_forced_all_histories": 0,
+            "cycle_freq_path": 1535,
+            "cycle_no_trigger": 1535,
+            "distinct_nonempty": 230,
+            "emitted": 10131,
+            "emitted_all_frequency": 1816,
+            "end_new_record": 281,
+            "end_with_output": 281,
+            "end_without_text": 15,
+            "ever_differed_from_frequency": 0,
+            "exact": 0,
+            "exact_bytes": 0,
+            "exact_new_record": 0,
+            "full_train_row_after_emission": 0,
+            "nonempty": 1816,
+            "prompts": 1893
+          },
+          "cycle_entry": {
+            "0": 346,
+            "1": 620,
+            "2": 421,
+            "3": 93,
+            "4": 20,
+            "5": 4,
+            "6": 11,
+            "7": 16,
+            "8": 4
+          },
+          "cycles": [
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                }
+              ],
+              "count": 1412,
+              "units": ", and the first time"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "=",
+                  "direct_cues": 89,
+                  "other_targets": 3,
+                  "transfer_cues": 17422,
+                  "unit": "="
+                }
+              ],
+              "count": 98,
+              "units": "="
+            },
+            {
+              "addresses": [
+                {
+                  "best": "5",
+                  "direct_cues": 509,
+                  "other_targets": 20,
+                  "transfer_cues": 4997,
+                  "unit": "@.@"
+                },
+                {
+                  "best": "@.@",
+                  "direct_cues": 491,
+                  "other_targets": 32,
+                  "transfer_cues": 5139,
+                  "unit": "5"
+                }
+              ],
+              "count": 25,
+              "units": "@.@ 5"
+            }
+          ],
+          "ended_from": {
+            "\n": 281
+          },
+          "ends": {
+            " \n": 15,
+            " ! \" . \n": 1,
+            " \" . \n": 49,
+            " ' \" . \n": 1,
+            " 'm not be a \" . \n": 2,
+            " . \n": 96,
+            " : \" . \n": 3,
+            " Africa . \n": 1,
+            " Boy \" . \n": 2,
+            " Command . \n": 1,
+            " Down \" . \n": 1,
+            " Fleet . \n": 1,
+            " Hero : \" . \n": 2,
+            " I 'm not be a \" . \n": 2,
+            " Investigations : \" . \n": 2,
+            " Jump Street . \n": 1,
+            " McLeish . \n": 1,
+            " Perimeter as a \" . \n": 1,
+            " Rudolph \" . \n": 1,
+            " Tree \" . \n": 1,
+            " a \" . \n": 35,
+            " areas . \n": 1,
+            " as a \" . \n": 7,
+            " be a \" . \n": 3,
+            " been a \" . \n": 11,
+            " carbonaria . \n": 1,
+            " clerk . \n": 1,
+            " content . \n": 1,
+            " critics . \n": 1,
+            " government . \n": 2,
+            " had been a \" . \n": 2,
+            " intellectual property . \n": 1,
+            " is a \" . \n": 4,
+            " known as a \" . \n": 3,
+            " life . \n": 1,
+            " not be a \" . \n": 2,
+            " other . \n": 3,
+            " own . \n": 1,
+            " reactions . \n": 1,
+            " residential areas . \n": 1,
+            " soils . \n": 1,
+            " stabilizers . \n": 1,
+            " storms . \n": 1,
+            " their own . \n": 1,
+            " times . \n": 5,
+            " titled \" . \n": 1,
+            " troops . \n": 2,
+            " trough . \n": 1,
+            " weaker bases . \n": 1,
+            " who had been a \" . \n": 1
+          },
+          "initial_correct_units": {
+            "0": 1508,
+            "1": 339,
+            "2": 44,
+            "3": 1,
+            "4": 1
+          },
+          "length": {
+            "0": 77,
+            "1": 109,
+            "10": 4,
+            "11": 11,
+            "12": 16,
+            "13": 4,
+            "2": 101,
+            "3": 83,
+            "4": 66,
+            "5": 281,
+            "6": 622,
+            "7": 407,
+            "8": 92,
+            "9": 20
+          },
+          "periods": {
+            "1": 98,
+            "2": 25,
+            "5": 1412
+          },
+          "read_source": {
+            "frequency": 10412
+          },
+          "reference_available": {
+            "cycle": 134,
+            "end": 4
+          },
+          "status": {
+            "cycle": 1535,
+            "end": 281,
+            "missing": 77
+          },
+          "statuses_by_duplicate": {
+            "cycle": 4
+          },
+          "statuses_by_new": {
+            "cycle": 1531,
+            "end": 281,
+            "missing": 77
+          }
+        },
+        "order": {
+          "common_emissions": [
+            [
+              "the first time , and the first time , and",
+              301
+            ],
+            [
+              ", and the first time , and the first time",
+              189
+            ],
+            [
+              "and the first time , and the first time",
+              115
+            ],
+            [
+              "first time , and the first time , and",
+              93
+            ],
+            [
+              ". \n",
+              93
+            ],
+            [
+              "=",
+              83
+            ],
+            [
+              "of the first time , and the first time , and",
+              71
+            ],
+            [
+              "in the first time , and the first time , and",
+              51
+            ],
+            [
+              "\" . \n",
+              50
+            ],
+            [
+              "a \" . \n",
+              35
+            ]
+          ],
+          "counts": {
+            "changed_emitted_units": 419,
+            "correct_first": 373,
+            "cycle_forced_all_histories": 0,
+            "cycle_freq_path": 1374,
+            "cycle_no_trigger": 1308,
+            "distinct_nonempty": 373,
+            "emitted": 15381,
+            "emitted_all_frequency": 1547,
+            "end_new_record": 340,
+            "end_with_output": 340,
+            "end_without_text": 26,
+            "ever_differed_from_frequency": 272,
+            "exact": 0,
+            "exact_bytes": 0,
+            "exact_new_record": 0,
+            "full_train_row_after_emission": 0,
+            "nonempty": 1809,
+            "prompts": 1893
+          },
+          "cycle_entry": {
+            "0": 83,
+            "1": 14,
+            "10": 12,
+            "11": 14,
+            "12": 3,
+            "2": 7,
+            "3": 29,
+            "4": 260,
+            "5": 556,
+            "6": 354,
+            "7": 99,
+            "8": 23,
+            "9": 9
+          },
+          "cycles": [
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                }
+              ],
+              "count": 1258,
+              "units": ", and the first time"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "=",
+                  "direct_cues": 89,
+                  "other_targets": 3,
+                  "transfer_cues": 17422,
+                  "unit": "="
+                }
+              ],
+              "count": 92,
+              "units": "="
+            },
+            {
+              "addresses": [
+                {
+                  "best": "5",
+                  "direct_cues": 509,
+                  "other_targets": 20,
+                  "transfer_cues": 4997,
+                  "unit": "@.@"
+                },
+                {
+                  "best": "@.@",
+                  "direct_cues": 491,
+                  "other_targets": 32,
+                  "transfer_cues": 5139,
+                  "unit": "5"
+                }
+              ],
+              "count": 24,
+              "units": "@.@ 5"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "coaster",
+                  "direct_cues": 171,
+                  "other_targets": 1,
+                  "transfer_cues": 40685,
+                  "unit": "roller"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 6,
+                  "other_targets": 0,
+                  "transfer_cues": 22738,
+                  "unit": "coaster"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1334,
+                  "other_targets": 78,
+                  "transfer_cues": 875,
+                  "unit": "in"
+                }
+              ],
+              "count": 19,
+              "units": "the first roller coaster in"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "year",
+                  "direct_cues": 1003,
+                  "other_targets": 264,
+                  "transfer_cues": 1668,
+                  "unit": "@-@"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 409,
+                  "other_targets": 18,
+                  "transfer_cues": 5224,
+                  "unit": "year"
+                }
+              ],
+              "count": 6,
+              "units": ", and the first @-@ year"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "year",
+                  "direct_cues": 1003,
+                  "other_targets": 264,
+                  "transfer_cues": 1668,
+                  "unit": "@-@"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 409,
+                  "other_targets": 18,
+                  "transfer_cues": 5224,
+                  "unit": "year"
+                }
+              ],
+              "count": 5,
+              "units": "@-@ year"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 201,
+                  "other_targets": 19,
+                  "transfer_cues": 6157,
+                  "unit": "down"
+                }
+              ],
+              "count": 4,
+              "units": "the first down"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 646,
+                  "other_targets": 64,
+                  "transfer_cues": 906,
+                  "unit": "to"
+                }
+              ],
+              "count": 4,
+              "units": "the first time to"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 270,
+                  "other_targets": 17,
+                  "transfer_cues": 10633,
+                  "unit": "since"
+                }
+              ],
+              "count": 4,
+              "units": "the first time since"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                }
+              ],
+              "count": 3,
+              "units": "the first and"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 289,
+                  "other_targets": 27,
+                  "transfer_cues": 6176,
+                  "unit": "single"
+                }
+              ],
+              "count": 3,
+              "units": ", and the first single"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 24,
+                  "other_targets": 0,
+                  "transfer_cues": 29844,
+                  "unit": "sermon"
+                }
+              ],
+              "count": 3,
+              "units": ", and the first sermon"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "line",
+                  "direct_cues": 1,
+                  "other_targets": 0,
+                  "transfer_cues": 9662,
+                  "unit": "telegraph"
+                },
+                {
+                  "best": ".",
+                  "direct_cues": 197,
+                  "other_targets": 15,
+                  "transfer_cues": 7106,
+                  "unit": "line"
+                }
+              ],
+              "count": 3,
+              "units": ", and the first telegraph line"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 120,
+                  "other_targets": 10,
+                  "transfer_cues": 7569,
+                  "unit": "appearance"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1334,
+                  "other_targets": 78,
+                  "transfer_cues": 875,
+                  "unit": "in"
+                }
+              ],
+              "count": 3,
+              "units": "the first appearance in"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "the",
+                  "direct_cues": 1266,
+                  "other_targets": 75,
+                  "transfer_cues": 775,
+                  "unit": "of"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                }
+              ],
+              "count": 2,
+              "units": "of the first time"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "the",
+                  "direct_cues": 1266,
+                  "other_targets": 75,
+                  "transfer_cues": 775,
+                  "unit": "of"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "of",
+                  "direct_cues": 197,
+                  "other_targets": 12,
+                  "transfer_cues": 7356,
+                  "unit": "round"
+                }
+              ],
+              "count": 2,
+              "units": "of the first round"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 357,
+                  "other_targets": 16,
+                  "transfer_cues": 6102,
+                  "unit": "century"
+                }
+              ],
+              "count": 2,
+              "units": ", and the first century"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 289,
+                  "other_targets": 27,
+                  "transfer_cues": 6176,
+                  "unit": "single"
+                },
+                {
+                  "best": "year",
+                  "direct_cues": 1003,
+                  "other_targets": 264,
+                  "transfer_cues": 1668,
+                  "unit": "@-@"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 409,
+                  "other_targets": 18,
+                  "transfer_cues": 5224,
+                  "unit": "year"
+                }
+              ],
+              "count": 2,
+              "units": ", and the first single @-@ year"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "was",
+                  "direct_cues": 174,
+                  "other_targets": 14,
+                  "transfer_cues": 7734,
+                  "unit": "film"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 364,
+                  "other_targets": 71,
+                  "transfer_cues": 2270,
+                  "unit": "was"
+                }
+              ],
+              "count": 2,
+              "units": "the first film was"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 120,
+                  "other_targets": 10,
+                  "transfer_cues": 7569,
+                  "unit": "appearance"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1790,
+                  "other_targets": 74,
+                  "transfer_cues": 4207,
+                  "unit": "on"
+                }
+              ],
+              "count": 1,
+              "units": "the first appearance on"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "the",
+                  "direct_cues": 1266,
+                  "other_targets": 75,
+                  "transfer_cues": 775,
+                  "unit": "of"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "of",
+                  "direct_cues": 30,
+                  "other_targets": 2,
+                  "transfer_cues": 9574,
+                  "unit": "chapter"
+                }
+              ],
+              "count": 1,
+              "units": "of the first chapter"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "\n",
+                  "direct_cues": 698,
+                  "other_targets": 7,
+                  "transfer_cues": 12,
+                  "unit": "."
+                },
+                {
+                  "best": ".",
+                  "direct_cues": 72,
+                  "other_targets": 10,
+                  "transfer_cues": 3521,
+                  "unit": "\""
+                }
+              ],
+              "count": 1,
+              "units": ". \""
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "download",
+                  "direct_cues": 97,
+                  "other_targets": 6,
+                  "transfer_cues": 7295,
+                  "unit": "digital"
+                },
+                {
+                  "best": "on",
+                  "direct_cues": 27,
+                  "other_targets": 4,
+                  "transfer_cues": 8015,
+                  "unit": "download"
+                },
+                {
+                  "best": "year",
+                  "direct_cues": 1003,
+                  "other_targets": 264,
+                  "transfer_cues": 1668,
+                  "unit": "@-@"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 409,
+                  "other_targets": 18,
+                  "transfer_cues": 5224,
+                  "unit": "year"
+                }
+              ],
+              "count": 1,
+              "units": ", and the first digital download @-@ year"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "the",
+                  "direct_cues": 1266,
+                  "other_targets": 75,
+                  "transfer_cues": 775,
+                  "unit": "of"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 289,
+                  "other_targets": 27,
+                  "transfer_cues": 6176,
+                  "unit": "single"
+                },
+                {
+                  "best": "of",
+                  "direct_cues": 14,
+                  "other_targets": 3,
+                  "transfer_cues": 8860,
+                  "unit": "doctrine"
+                }
+              ],
+              "count": 1,
+              "units": "of the first single doctrine"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 80,
+                  "other_targets": 9,
+                  "transfer_cues": 7881,
+                  "unit": "goal"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1334,
+                  "other_targets": 78,
+                  "transfer_cues": 875,
+                  "unit": "in"
+                }
+              ],
+              "count": 1,
+              "units": "the first goal in"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 90,
+                  "other_targets": 7,
+                  "transfer_cues": 6564,
+                  "unit": "movement"
+                }
+              ],
+              "count": 1,
+              "units": ", and the first movement"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1790,
+                  "other_targets": 74,
+                  "transfer_cues": 4207,
+                  "unit": "on"
+                }
+              ],
+              "count": 1,
+              "units": "the first time on"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 119,
+                  "other_targets": 15,
+                  "transfer_cues": 6757,
+                  "unit": "recorded"
+                },
+                {
+                  "best": ".",
+                  "direct_cues": 108,
+                  "other_targets": 26,
+                  "transfer_cues": 6313,
+                  "unit": "her"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 57,
+                  "other_targets": 6,
+                  "transfer_cues": 9341,
+                  "unit": "brother"
+                }
+              ],
+              "count": 1,
+              "units": ", and the first recorded her brother"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 339,
+                  "other_targets": 9,
+                  "transfer_cues": 8351,
+                  "unit": "published"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1334,
+                  "other_targets": 78,
+                  "transfer_cues": 875,
+                  "unit": "in"
+                }
+              ],
+              "count": 1,
+              "units": "the first published in"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 646,
+                  "other_targets": 64,
+                  "transfer_cues": 906,
+                  "unit": "to"
+                }
+              ],
+              "count": 1,
+              "units": "the first to"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1334,
+                  "other_targets": 78,
+                  "transfer_cues": 875,
+                  "unit": "in"
+                }
+              ],
+              "count": 1,
+              "units": "the first time in"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 816,
+                  "other_targets": 61,
+                  "transfer_cues": 2631,
+                  "unit": "with"
+                }
+              ],
+              "count": 1,
+              "units": "the first time with"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "@-@",
+                  "direct_cues": 207,
+                  "other_targets": 54,
+                  "transfer_cues": 5392,
+                  "unit": "two"
+                },
+                {
+                  "best": "year",
+                  "direct_cues": 1003,
+                  "other_targets": 264,
+                  "transfer_cues": 1668,
+                  "unit": "@-@"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 409,
+                  "other_targets": 18,
+                  "transfer_cues": 5224,
+                  "unit": "year"
+                }
+              ],
+              "count": 1,
+              "units": ", and the first two @-@ year"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "'s",
+                  "direct_cues": 179,
+                  "other_targets": 10,
+                  "transfer_cues": 8717,
+                  "unit": "women"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 312,
+                  "other_targets": 114,
+                  "transfer_cues": 2051,
+                  "unit": "'s"
+                }
+              ],
+              "count": 1,
+              "units": "first women 's"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                }
+              ],
+              "count": 1,
+              "units": "the first time"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "the",
+                  "direct_cues": 1266,
+                  "other_targets": 75,
+                  "transfer_cues": 775,
+                  "unit": "of"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                }
+              ],
+              "count": 1,
+              "units": "of the first"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "of",
+                  "direct_cues": 197,
+                  "other_targets": 12,
+                  "transfer_cues": 7356,
+                  "unit": "round"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 646,
+                  "other_targets": 64,
+                  "transfer_cues": 906,
+                  "unit": "to"
+                }
+              ],
+              "count": 1,
+              "units": "the first round to"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": "year",
+                  "direct_cues": 1003,
+                  "other_targets": 264,
+                  "transfer_cues": 1668,
+                  "unit": "@-@"
+                },
+                {
+                  "best": "to",
+                  "direct_cues": 98,
+                  "other_targets": 20,
+                  "transfer_cues": 6354,
+                  "unit": "central"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 40,
+                  "other_targets": 4,
+                  "transfer_cues": 9613,
+                  "unit": "Minnesota"
+                }
+              ],
+              "count": 1,
+              "units": ", and the first @-@ central Minnesota"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "1",
+                  "direct_cues": 838,
+                  "other_targets": 150,
+                  "transfer_cues": 2511,
+                  "unit": "("
+                },
+                {
+                  "best": "@,@",
+                  "direct_cues": 1165,
+                  "other_targets": 33,
+                  "transfer_cues": 4606,
+                  "unit": "1"
+                },
+                {
+                  "best": "000",
+                  "direct_cues": 2284,
+                  "other_targets": 12,
+                  "transfer_cues": 22157,
+                  "unit": "@,@"
+                },
+                {
+                  "best": "copies",
+                  "direct_cues": 371,
+                  "other_targets": 39,
+                  "transfer_cues": 6157,
+                  "unit": "000"
+                },
+                {
+                  "best": "(",
+                  "direct_cues": 454,
+                  "other_targets": 1,
+                  "transfer_cues": 15236,
+                  "unit": "acres"
+                }
+              ],
+              "count": 1,
+              "units": "( 1 @,@ 000 acres"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 420,
+                  "other_targets": 35,
+                  "transfer_cues": 4593,
+                  "unit": "time"
+                },
+                {
+                  "best": ",",
+                  "direct_cues": 7,
+                  "other_targets": 3,
+                  "transfer_cues": 9318,
+                  "unit": "jump"
+                },
+                {
+                  "best": "in",
+                  "direct_cues": 83,
+                  "other_targets": 13,
+                  "transfer_cues": 6960,
+                  "unit": "shot"
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 1334,
+                  "other_targets": 78,
+                  "transfer_cues": 875,
+                  "unit": "in"
+                }
+              ],
+              "count": 1,
+              "units": "the first time jump shot in"
+            },
+            {
+              "addresses": [
+                {
+                  "best": "and",
+                  "direct_cues": 263,
+                  "other_targets": 54,
+                  "transfer_cues": 106,
+                  "unit": ","
+                },
+                {
+                  "best": "the",
+                  "direct_cues": 289,
+                  "other_targets": 77,
+                  "transfer_cues": 256,
+                  "unit": "and"
+                },
+                {
+                  "best": "first",
+                  "direct_cues": 214,
+                  "other_targets": 104,
+                  "transfer_cues": 93,
+                  "unit": "the"
+                },
+                {
+                  "best": "time",
+                  "direct_cues": 310,
+                  "other_targets": 65,
+                  "transfer_cues": 4193,
+                  "unit": "first"
+                }
+              ],
+              "count": 1,
+              "units": ", and the first"
+            }
+          ],
+          "ended_from": {
+            "\n": 340
+          },
+          "ends": {
+            " \n": 26,
+            " ! \" . \n": 1,
+            " \" . \n": 50,
+            " $ 1 @,@ 000 copies in the first time . \n": 1,
+            " ' \" . \n": 1,
+            " 'm not be a \" . \n": 1,
+            " ( 1 @,@ 000 . \n": 1,
+            " , and the first U @-@ year . \n": 1,
+            " , and the first telegraph line . \n": 1,
+            " , and the first time . \n": 3,
+            " . \n": 93,
+            " 000 copies in the first described as a \" . \n": 1,
+            " : \" . \n": 3,
+            " @-@ year . \n": 2,
+            " @.@ 5 metres ( 1 @,@ 000 copies . \n": 1,
+            " Africa . \n": 1,
+            " Boy \" . \n": 1,
+            " Church . \n": 1,
+            " Down \" . \n": 1,
+            " Fleet . \n": 1,
+            " Fletcher scored a \" . \n": 1,
+            " Gamboa wrote that the first song \" . \n": 1,
+            " Hero : \" . \n": 2,
+            " Jump Street . \n": 1,
+            " Louis Blues \" . \n": 1,
+            " Raj Chakraborty with the first film . \n": 1,
+            " Tree \" . \n": 1,
+            " Witchcraft . \n": 1,
+            " a \" . \n": 35,
+            " act as a \" . \n": 1,
+            " and the first telegraph line . \n": 1,
+            " and the first time . \n": 3,
+            " areas . \n": 1,
+            " as a \" . \n": 7,
+            " be a \" . \n": 2,
+            " been a \" . \n": 11,
+            " by Voices . \n": 1,
+            " campus . \n": 1,
+            " carbonaria . \n": 1,
+            " clerk . \n": 1,
+            " content . \n": 1,
+            " critics . \n": 1,
+            " documents , and the first time . \n": 1,
+            " evangelism = \n": 1,
+            " first film was a \" . \n": 1,
+            " first telegraph line . \n": 1,
+            " first time . \n": 1,
+            " from the first U @-@ year . \n": 1,
+            " government . \n": 2,
+            " had been a \" . \n": 3,
+            " her . \n": 1,
+            " history . \n": 1,
+            " is a \" . \n": 3,
+            " known as a \" . \n": 2,
+            " koreanus , and the first U @-@ year . \n": 1,
+            " life . \n": 1,
+            " market . \n": 1,
+            " missions . \n": 1,
+            " more than the first telegraph line coach . \n": 1,
+            " not be a \" . \n": 3,
+            " of the first time . \n": 2,
+            " of the first time : \" . \n": 1,
+            " on the first time . \n": 3,
+            " other . \n": 3,
+            " own . \n": 1,
+            " public . \n": 1,
+            " residential areas . \n": 1,
+            " shown in the first time . \n": 1,
+            " soils . \n": 1,
+            " spherical or the first time . \n": 1,
+            " stabilizers . \n": 1,
+            " storms . \n": 1,
+            " than Allosaurus , and the first run . \n": 1,
+            " the first \" . \n": 1,
+            " the first U @-@ year . \n": 2,
+            " the first goal . \n": 1,
+            " the first telegraph line . \n": 1,
+            " the first time , and a \" . \n": 1,
+            " the first time . \n": 6,
+            " their own . \n": 1,
+            " them . \n": 1,
+            " thousand tonners \" . \n": 1,
+            " times . \n": 5,
+            " titled \" . \n": 1,
+            " to the first telegraph line . \n": 1,
+            " troops . \n": 2,
+            " trough . \n": 1,
+            " was the first . \n": 1,
+            " weaker bases . \n": 1,
+            " who had been a \" . \n": 1,
+            " year . \n": 1
+          },
+          "initial_correct_units": {
+            "0": 1520,
+            "1": 321,
+            "2": 49,
+            "3": 2,
+            "4": 1
+          },
+          "length": {
+            "0": 84,
+            "1": 111,
+            "10": 557,
+            "11": 340,
+            "12": 102,
+            "13": 23,
+            "14": 12,
+            "15": 14,
+            "16": 13,
+            "17": 4,
+            "2": 103,
+            "3": 92,
+            "4": 57,
+            "5": 52,
+            "6": 28,
+            "7": 22,
+            "8": 20,
+            "9": 259
+          },
+          "periods": {
+            "1": 92,
+            "2": 30,
+            "3": 11,
+            "4": 26,
+            "5": 1288,
+            "6": 10,
+            "7": 5,
+            "8": 1
+          },
+          "read_source": {
+            "both": 54,
+            "direct": 226,
+            "frequency": 14843,
+            "transfer": 611
+          },
+          "reference_available": {
+            "cycle": 122,
+            "end": 16
+          },
+          "status": {
+            "conflict": 13,
+            "cycle": 1463,
+            "end": 340,
+            "missing": 77
+          },
+          "statuses_by_duplicate": {
+            "cycle": 4
+          },
+          "statuses_by_new": {
+            "conflict": 13,
+            "cycle": 1459,
+            "end": 340,
+            "missing": 77
+          }
+        }
+      },
+      "overlap": {
+        "counts": {
+          "entire_emission": 308,
+          "entire_emission_8_or_more": 0,
+          "length_8_or_more": 1344,
+          "match_8_or_more": 0,
+          "nonempty": 1809
+        },
+        "longest_match_histogram": {
+          "1": 111,
+          "2": 111,
+          "3": 198,
+          "4": 65,
+          "5": 41,
+          "6": 1282,
+          "7": 1
+        }
+      },
+      "possible_end_from_vocab": {
+        "frequency": 16145,
+        "observed": 76618,
+        "votable": 76586
+      },
+      "recordings": {
+        "free.jsonl": "805f8c0011ea77253ccefea1198b20e6be02d38ab41f7ffca325e66649e1806a",
+        "routes.jsonl": "c03488185d0404796d2e5d40ce0faf702ee9fbf1d2ae75fa33623db7666cfdee"
+      }
+    },
+    "replay": {
+      "boundaries": {
+        "correct_end_after_supplied_newline": 2461,
+        "correct_end_other": 0,
+        "correct_newline": 1614,
+        "end_after_supplied_newline": 2461,
+        "end_other": 1299,
+        "newline_prediction": 8023,
+        "newline_target": 2461
+      },
+      "gates": {
+        "collide": 665617,
+        "eq": 256,
+        "join": 377298,
+        "meet": 19243398,
+        "select": 646167
+      },
+      "groups": {
+        "end": {
+          "correct": 2461,
+          "frequency": 2461,
+          "total": 3760
+        },
+        "letters": {
+          "correct": 22680,
+          "frequency": 24459,
+          "total": 176725
+        },
+        "numbers_without_letters": {
+          "correct": 292,
+          "frequency": 333,
+          "total": 6758
+        },
+        "punctuation": {
+          "correct": 5854,
+          "frequency": 7022,
+          "total": 27299
+        },
+        "remaining_symbols": {
+          "correct": 2467,
+          "frequency": 2476,
+          "total": 3104
+        },
+        "whitespace": {
+          "correct": 4076,
+          "frequency": 4014,
+          "total": 4926
+        }
+      },
+      "losses": {
+        "conflict": 2140,
+        "wrong": 2806
+      },
+      "nonempty_record_text_hits": {
+        "frequency_more": 1116,
+        "order_more": 301,
+        "tied": 1044
+      },
+      "recordings": {
+        "replay.jsonl": "04fa0a5e5d8ed46f4dac728e9ba2f93a1e32cb418c1e4e6cbd74a7a07f36fa71"
+      },
+      "totals": {
+        "correct": 37830,
+        "transitions": 222572
+      }
+    },
+    "support": {
+      "first_override": {
+        "correct": "of",
+        "cue": "gammarus",
+        "distinct_peers": 1,
+        "first_path": [
+          {
+            "count": 2,
+            "cue": "gammarus",
+            "distinct_rows": 1,
+            "first_two": [
+              [
+                34694,
+                39
+              ],
+              [
+                34694,
+                43
+              ]
+            ],
+            "key": "3",
+            "target": "@.@"
+          },
+          {
+            "count": 5,
+            "cue": "Vincent",
+            "distinct_rows": 1,
+            "first_two": [
+              [
+                33211,
+                117
+              ],
+              [
+                33211,
+                122
+              ]
+            ],
+            "key": "3",
+            "target": "@.@"
+          },
+          {
+            "count": 2,
+            "cue": "Vincent",
+            "distinct_rows": 1,
+            "first_two": [
+              [
+                29943,
+                160
+              ],
+              [
+                29943,
+                183
+              ]
+            ],
+            "key": "species",
+            "target": "was"
+          }
+        ],
+        "key": "species",
+        "paths": 1,
+        "position": 16,
+        "predicted": "was",
+        "row": 4
+      },
+      "links": {
+        "different_texts": 493814,
+        "just_two": 668435,
+        "one_row": 352136,
+        "repeat_of_same_row": 358,
+        "total": 846308
+      },
+      "train_text": {
+        "correct": 585651,
+        "direct_active": 327664,
+        "frequency": 437143,
+        "gains": 148508,
+        "total": 2051910
+      }
+    },
+    "training": {
+      "distinct_predictive_cues": 53104,
+      "no_direct": 1806782,
+      "policies": 20570,
+      "separator": "20",
+      "training": {
+        "first_last_disagree": 0,
+        "multiple_direct_occurrences": 231225,
+        "reachable_transfer_links": 0,
+        "with_direct": 329429
+      },
+      "verified": {
+        "branching_rows": 40825,
+        "bytes": 10914845,
+        "direct_links": 846308,
+        "edges": 705260,
+        "rows": 36718,
+        "transfer_links": 333558583,
+        "transitions": 2136211,
+        "units": 2099493,
+        "vocabulary": 76618
+      }
+    }
+  },
+  "run_locks": {
+    "capture": "4e4ba948d87d902a54642d4bfcfb1df9a21b4217de2ee00e4fb18b978fc23caa",
+    "decisions": "98ab995fb19da33cb539cb9943237f1d4a386c1461b76e5bdb484b5faafe06ea",
+    "generation": "dff554d4691c4ee8617ee6492e9b2ed387c8f25100b82c053eecbe07d6008c1a",
+    "replay": "54961e14aec134fdbe19088974a7e31493897516ab84394ece227c1c310f1f43",
+    "support": "e795829ac1c559e00d067664d3dd0698260d0f1eba185294f93e09668bfb95f1",
+    "training": "006f38b74ce09cfeffea58706e36855065f8be9ce47bd70a69754df0122168fa"
+  }
+}

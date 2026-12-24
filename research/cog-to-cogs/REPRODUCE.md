@@ -114,6 +114,10 @@ To check the [33 original inputs and records](predictive.sha256) without a locke
 
 The [application and device audit](predictive_audit/ENGINEERING.md#recheck-the-evidence) covers the separate host and handset regressions after `c4202c2`. Its summaries are in Git. Recounting those measurements requires the local recordings.
 
+The [language and order experiments](language/AUDIT.md) use the archived switch simulator and five local text files. `python3 -IBS -m unittest discover -s research/cog-to-cogs/language -v` regenerates the complete recording and checks both studies in a fresh directory. No model, handset or previous build is needed.
+
+[WikiText-2 training](wikitext/README.md#reproduce-training-in-a-new-directory) uses pinned Hugging Face data. The [checkpoint audit](wikitext/redteam/README.md#reproduction) requires the original local archive. The [nine-switch write controller](write-control/README.md) runs with the standard library alone.
+
 For live reader regressions, pair the [current adapter](transfer/REPRODUCE.md) with a freshly built `fact-tool`. The first [verification regression](verification/REPRODUCE.md) expects the original grammar and belongs with the archived sources. The [application audit](bsuite_redteam/ENGINEERING.md) records the distinction and the paired Mac and Motorola checks.
 
 The five archives for studies 11–18 have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
