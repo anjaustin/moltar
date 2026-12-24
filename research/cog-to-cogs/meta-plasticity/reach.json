@@ -1,0 +1,191 @@
+{
+  "common": "d3bedd75975af8e43835bd99807de83a2ab2dbe9d9f441be4eafdfa4e38ff39f",
+  "measurements": {
+    "blank": {
+      "ceiling": {
+        "positions with a known predecessor": 200014,
+        "right": 34290,
+        "right with an observed transition": 34290,
+        "transition observed in training": 148130
+      },
+      "mean_history_units_read": 2.065,
+      "non_words": {
+        "reads 0": [
+          2259,
+          0
+        ],
+        "reads 1": [
+          11700,
+          2582
+        ],
+        "reads 2": [
+          13304,
+          4134
+        ],
+        "reads 3": [
+          6858,
+          2174
+        ],
+        "reads 4": [
+          2085,
+          675
+        ],
+        "reads 5 or more": [
+          815,
+          266
+        ]
+      },
+      "words": {
+        "reads 0": [
+          4430,
+          0
+        ],
+        "reads 1": [
+          45090,
+          6550
+        ],
+        "reads 2": [
+          69205,
+          10682
+        ],
+        "reads 3": [
+          36893,
+          5523
+        ],
+        "reads 4": [
+          10769,
+          1337
+        ],
+        "reads 5 or more": [
+          3295,
+          367
+        ]
+      }
+    },
+    "half": {
+      "ceiling": {
+        "positions with a known predecessor": 200014,
+        "right": 33900,
+        "right with an observed transition": 33900,
+        "transition observed in training": 148130
+      },
+      "mean_history_units_read": 1.895,
+      "non_words": {
+        "reads 0": [
+          3059,
+          0
+        ],
+        "reads 1": [
+          13371,
+          2718
+        ],
+        "reads 2": [
+          12734,
+          4004
+        ],
+        "reads 3": [
+          5793,
+          2005
+        ],
+        "reads 4": [
+          1560,
+          624
+        ],
+        "reads 5 or more": [
+          504,
+          245
+        ]
+      },
+      "words": {
+        "reads 0": [
+          6741,
+          0
+        ],
+        "reads 1": [
+          53475,
+          7258
+        ],
+        "reads 2": [
+          68250,
+          10613
+        ],
+        "reads 3": [
+          31239,
+          4983
+        ],
+        "reads 4": [
+          7898,
+          1102
+        ],
+        "reads 5 or more": [
+          2079,
+          348
+        ]
+      }
+    },
+    "learned": {
+      "ceiling": {
+        "positions with a known predecessor": 200014,
+        "right": 36351,
+        "right with an observed transition": 36351,
+        "transition observed in training": 148130
+      },
+      "mean_history_units_read": 2.065,
+      "non_words": {
+        "reads 0": [
+          2259,
+          0
+        ],
+        "reads 1": [
+          11700,
+          2303
+        ],
+        "reads 2": [
+          13304,
+          4243
+        ],
+        "reads 3": [
+          6858,
+          2462
+        ],
+        "reads 4": [
+          2085,
+          812
+        ],
+        "reads 5 or more": [
+          815,
+          368
+        ]
+      },
+      "words": {
+        "reads 0": [
+          4430,
+          0
+        ],
+        "reads 1": [
+          45090,
+          6215
+        ],
+        "reads 2": [
+          69205,
+          11318
+        ],
+        "reads 3": [
+          36893,
+          6323
+        ],
+        "reads 4": [
+          10769,
+          1704
+        ],
+        "reads 5 or more": [
+          3295,
+          603
+        ]
+      }
+    }
+  },
+  "reader": "80c75ea25c6f78bba4411218772a5ff25e4250734a594f5beb9c160c9f07db4a",
+  "sealed": "143d271eff16285470a2f97323d6e073a96abc655cc46d962cab779e75d4ce3d",
+  "validation": "077e346edb70617a40b9667694d1b14253729f167042f77affa877d75dcf5f0d"
+}
