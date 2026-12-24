@@ -1,0 +1,1763 @@
+{
+  "reconstruction": {
+    "common": "eb071583606024381fc91349a51781fbb9184f02f5e14c2c164984834dd9b37a",
+    "decisions": {
+      "cut": {
+        "correct": 39531,
+        "cycle": 1,
+        "emitted": 40210,
+        "end": 1892,
+        "exact": 65,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 42102
+      },
+      "full": {
+        "correct": 37692,
+        "cycle": 336,
+        "emitted": 56988,
+        "end": 1557,
+        "exact": 62,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 58545
+      },
+      "gap": {
+        "correct": 35954,
+        "cycle": 790,
+        "emitted": 86799,
+        "end": 1103,
+        "exact": 72,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 87902
+      },
+      "sequence": {
+        "correct": 39762,
+        "cycle": 72,
+        "emitted": 55683,
+        "end": 1821,
+        "exact": 62,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 57504
+      }
+    },
+    "paths": {
+      "depth": 86,
+      "forward_states": 554937,
+      "response_edges": 858879,
+      "responses": 304085
+    },
+    "reader": "6ce252c84b9ec9cd6a9fb3bcdc54c8bf6471c2a8b49c812bdf4363bd0df9f60d",
+    "validation": "77cd285df2ddde468d64b0697f13b5fb802420384455955886c4ffbac65c198a"
+  },
+  "recount": {
+    "challenges": 8187375,
+    "checkpoint": "c30f98087c51dd4c5b624af59a2609d5e1807aa590d5f581411674e298363d24",
+    "checks": {
+      "distinct_responses": 75635584,
+      "prequential_activations": 1336362,
+      "prequential_gains": 58631,
+      "prequential_losses": 81940,
+      "prior_comparisons": 85237126,
+      "reports": 113496409,
+      "retained": 586437
+    },
+    "contests": 42486837,
+    "decisions": 2099493,
+    "joint_misses": 34299462,
+    "reader": "a1729684f527af0c3eaadb59db4b22eae822755d8d1abc9a2b4a861fe88c315b",
+    "with_one_win": 436759
+  },
+  "sources": {
+    "archive/research/ca_routing/fabric.py": "de005562fbe6e40272aa65bd3d46c7e06673c3faeb31cc5bbfecdc898d116887",
+    "archive/research/ca_routing/learn.py": "b9b422c3e7db37986e451dd72556a337371e6594790cee2cb24bcf747375122d",
+    "research/cog-to-cogs/consequences/PLAN.md": "f25d45eed31285a8b9f5933d071a8856bcfdb9fa71f3c6b83f980cd28e14ec41",
+    "research/cog-to-cogs/consequences/build.py": "7539994f7c0479064ae6f62d0a90c31a68307dc7d2ec33242139483248a2e587",
+    "research/cog-to-cogs/consequences/collect.py": "5df8c9a8963287b5354291f1d0327422ad2028b997ace58c8d0533dab51785c3",
+    "research/cog-to-cogs/consequences/fabric.cpp": "d6a3420f454bf0d3fb4e6332da17ba8ae18fd3ee0974479afdc4b63a5c995dff",
+    "research/cog-to-cogs/consequences/generate.py": "44153da8cadd521c844744d2f9356ffe66e1c07567269b7950ff285722b976f0",
+    "research/cog-to-cogs/consequences/reconstruct.py": "6ce252c84b9ec9cd6a9fb3bcdc54c8bf6471c2a8b49c812bdf4363bd0df9f60d",
+    "research/cog-to-cogs/consequences/recount.py": "a1729684f527af0c3eaadb59db4b22eae822755d8d1abc9a2b4a861fe88c315b",
+    "research/cog-to-cogs/consequences/score.py": "2af8b2db32573cd5d82add7eb8bc7edd0664645992f22481de2fbdbe34b0d431",
+    "research/cog-to-cogs/consequences/trace.py": "7905e4ca4270d084d82675c12c91aa3a9f7c62e7ff2aeace7a3c96e2261a9b52",
+    "research/cog-to-cogs/generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+    "research/cog-to-cogs/language/gates.py": "b39041b133da4aa4326a273bd55a70e084c08ddb691ef17a5d7ee8dae3505516",
+    "research/cog-to-cogs/language/speaker.py": "2c160b01ce14c53f3c5105a46a5190bab06dc9f4b9e71c26403721985ba923d2",
+    "research/cog-to-cogs/plasticity/PLAN.md": "02337929d8ec4978f58338eed5a1022feaed7a039a1701afca9f84cf3e54f78d",
+    "research/cog-to-cogs/plasticity/evaluate.py": "3923053b882c70c0a554886b218983911c3c65a5bc599e030606625fa51e7828",
+    "research/cog-to-cogs/plasticity/fabric.cpp": "4e79dc2fd7d6061dd16dce3ea9ff797c4f446adcea9050d4f0afad1dfbcdd6a8",
+    "research/cog-to-cogs/plasticity/replay.py": "eb071583606024381fc91349a51781fbb9184f02f5e14c2c164984834dd9b37a",
+    "research/cog-to-cogs/plasticity/results.json": "170cdc28c8aa1d035ca4cec58d75810175a60c50a60ac6ee147bbd96ede5c21c",
+    "research/cog-to-cogs/plasticity/stream.py": "bc0db43ff7202fe9311039197d2f3ee8933bd536a28cabc284b6d6fa0a1edae3",
+    "research/cog-to-cogs/plasticity/switches.py": "7cbf19d89d9e6fe8a2ad15a41b7bdc1d6b5a014419e98560d7955e1017b75aac",
+    "research/cog-to-cogs/plasticity/train.py": "3860cf8fef344c96ce0214087d18c7b68009016c347e7349fd7b4e5f19e6ca14",
+    "research/cog-to-cogs/wikitext/bank.py": "ee78a7a6036611430d13b5e128f474caf1b96565412898e8d5f689a8b77ca4f0",
+    "research/cog-to-cogs/wikitext/data.py": "b7dd93ebb742153633046b8d27af19e5279840e169a744dde9d9bd9c9f0036ca",
+    "research/cog-to-cogs/write-control/control.py": "3201214486807e31f39d67e98b2ed57a5ff4767a7ee33f4ef36580da7b1ae624"
+  },
+  "trace": {
+    "changes": {
+      "gap": {
+        "changed": 58743,
+        "gains": 5307,
+        "losses": 7255
+      },
+      "gap_local_differs_from_frequency": {
+        "changed": 20344,
+        "gains": 1674,
+        "losses": 2627
+      },
+      "gap_one_win": {
+        "changed": 11619,
+        "gains": 772,
+        "losses": 1566
+      },
+      "gap_outside_local": {
+        "changed": 13771,
+        "gains": 1185,
+        "losses": 1720
+      },
+      "match": {
+        "changed": 11142,
+        "gains": 647,
+        "losses": 538
+      }
+    },
+    "examples": [
+      {
+        "actual": "Places",
+        "contact": 243930,
+        "distance": 117,
+        "history": [
+          "listed",
+          "on",
+          "the",
+          "National",
+          "Register",
+          "of",
+          "Historic"
+        ],
+        "local_paths": [
+          {
+            "leader": "Places",
+            "length": 1,
+            "peak": 24,
+            "review_path": null,
+            "supports_gap": null
+          },
+          {
+            "leader": "Places",
+            "length": 2,
+            "peak": 24,
+            "review_path": null,
+            "supports_gap": null
+          }
+        ],
+        "next_source": null,
+        "position": 122,
+        "predictions": {
+          "cut": "Places",
+          "full": "Site",
+          "gap": "Site",
+          "sequence": "Places"
+        },
+        "row": 159,
+        "source": "site",
+        "without_contact": "Places"
+      },
+      {
+        "actual": "Orleans",
+        "contact": 271236,
+        "distance": 97,
+        "history": [
+          "(",
+          "325",
+          "km",
+          ")",
+          "northeast",
+          "of",
+          "New"
+        ],
+        "local_paths": [
+          {
+            "leader": "York",
+            "length": 1,
+            "peak": 501,
+            "review_path": null,
+            "supports_gap": null
+          },
+          {
+            "leader": "York",
+            "length": 2,
+            "peak": 37,
+            "review_path": null,
+            "supports_gap": null
+          }
+        ],
+        "next_source": "located",
+        "position": 109,
+        "predictions": {
+          "cut": "York",
+          "full": "Orleans",
+          "gap": "Orleans",
+          "sequence": "York"
+        },
+        "row": 203,
+        "source": "Mississippi",
+        "without_contact": "York"
+      },
+      {
+        "actual": "conclusion",
+        "full_exchange": {
+          "answer": "German",
+          "incoming": "German",
+          "supported": true
+        },
+        "history": [
+          "the",
+          "German",
+          "government",
+          "had",
+          "come",
+          "to",
+          "the"
+        ],
+        "path": 22851,
+        "position": 223,
+        "predictions": {
+          "cut": "north",
+          "full": "conclusion",
+          "gap": "German",
+          "sequence": "conclusion"
+        },
+        "previous": [
+          "to",
+          "the"
+        ],
+        "row": 1730,
+        "sequence_exchange": {
+          "answer": "fact",
+          "incoming": "north",
+          "supported": false
+        },
+        "swapped_origin": 361
+      },
+      {
+        "actual": "fact",
+        "full_exchange": {
+          "answer": "conclusion",
+          "incoming": "Church",
+          "supported": false
+        },
+        "history": [
+          "eligible",
+          "for",
+          "tribal",
+          "membership",
+          "due",
+          "to",
+          "the"
+        ],
+        "path": 363,
+        "position": 41,
+        "predictions": {
+          "cut": "north",
+          "full": "fact",
+          "gap": "Church",
+          "sequence": "fact"
+        },
+        "previous": [
+          "to",
+          "the"
+        ],
+        "row": 3007,
+        "sequence_exchange": {
+          "answer": "conclusion",
+          "incoming": "north",
+          "supported": false
+        },
+        "swapped_origin": 5952
+      }
+    ],
+    "pairs": {
+      "different_targets": {
+        "both_correct": 126,
+        "both_three": 17266,
+        "both_three_and_correct": 2,
+        "local_both_correct": 0,
+        "pairs": 283837,
+        "separated": 137109
+      },
+      "same_target": {
+        "both_correct": 10136,
+        "both_three": 64,
+        "both_three_and_correct": 8,
+        "local_both_correct": 10772,
+        "pairs": 11365,
+        "separated": 1012
+      }
+    },
+    "trace": "7905e4ca4270d084d82675c12c91aa3a9f7c62e7ff2aeace7a3c96e2261a9b52",
+    "training": {
+      "gap": {
+        "Mississippi \u2026 New": [
+          {
+            "actual": "Orleans",
+            "local": "York",
+            "position": 113,
+            "row": 25491
+          },
+          {
+            "actual": "Orleans",
+            "local": "York",
+            "position": 31,
+            "row": 31813
+          },
+          {
+            "actual": "Orleans",
+            "local": "York",
+            "position": 84,
+            "row": 31813
+          }
+        ],
+        "site \u2026 Historic": [
+          {
+            "actual": "Site",
+            "local": "Places",
+            "position": 110,
+            "row": 9479
+          },
+          {
+            "actual": "Site",
+            "local": "Landmark",
+            "position": 62,
+            "row": 9515
+          },
+          {
+            "actual": "Site",
+            "local": "Places",
+            "position": 73,
+            "row": 9515
+          },
+          {
+            "actual": "Places",
+            "local": "Places",
+            "position": 45,
+            "row": 14678
+          },
+          {
+            "actual": "Networks",
+            "local": "Places",
+            "position": 35,
+            "row": 18397
+          }
+        ]
+      },
+      "matching": {
+        "a member of the": {
+          "decisive": [],
+          "distinct": 83,
+          "genus": 2,
+          "leaders": [
+            [
+              "audience",
+              3,
+              75
+            ],
+            [
+              "U\u00ed",
+              3,
+              14
+            ],
+            [
+              "British",
+              2,
+              445
+            ]
+          ],
+          "local": {
+            "both_wrong": 95,
+            "visits_with_both": 95
+          },
+          "visits": 96
+        },
+        "come to the": {
+          "decisive": [],
+          "distinct": 5,
+          "genus": 0,
+          "leaders": [
+            [
+              "conclusion",
+              2,
+              22
+            ],
+            [
+              "Carnegie",
+              2,
+              6
+            ],
+            [
+              "table",
+              1,
+              24
+            ]
+          ],
+          "local": {
+            "both_wrong": 6,
+            "visits_with_both": 6
+          },
+          "visits": 7
+        },
+        "due to the": {
+          "decisive": [],
+          "distinct": 156,
+          "genus": 0,
+          "leaders": [
+            [
+              "fact",
+              6,
+              102
+            ],
+            [
+              "presence",
+              6,
+              67
+            ],
+            [
+              "lack",
+              4,
+              57
+            ]
+          ],
+          "local": {
+            "both_wrong": 193,
+            "visits_with_both": 193
+          },
+          "visits": 194
+        },
+        "he was a member of the": {
+          "decisive": [],
+          "distinct": 3,
+          "genus": 0,
+          "leaders": [
+            [
+              "cathedral",
+              1,
+              115
+            ],
+            [
+              "star",
+              1,
+              81
+            ],
+            [
+              "Grand",
+              1,
+              76
+            ]
+          ],
+          "local": {
+            "both_wrong": 2,
+            "visits_with_both": 2
+          },
+          "visits": 3
+        },
+        "member of the": {
+          "decisive": [
+            {
+              "actual": "genus",
+              "inherited": "first",
+              "position": 45,
+              "proposed": "genus",
+              "row": 29632
+            }
+          ],
+          "distinct": 119,
+          "genus": 5,
+          "leaders": [
+            [
+              "genus",
+              5,
+              78
+            ],
+            [
+              "audience",
+              4,
+              75
+            ],
+            [
+              "family",
+              3,
+              140
+            ]
+          ],
+          "local": {
+            "both_wrong": 140,
+            "decisive": 1,
+            "visits_with_both": 141
+          },
+          "visits": 142
+        },
+        "was a member of the": {
+          "decisive": [],
+          "distinct": 14,
+          "genus": 0,
+          "leaders": [
+            [
+              "state",
+              1,
+              256
+            ],
+            [
+              "company",
+              1,
+              221
+            ],
+            [
+              "English",
+              1,
+              142
+            ]
+          ],
+          "local": {
+            "both_wrong": 13,
+            "visits_with_both": 13
+          },
+          "visits": 14
+        }
+      }
+    },
+    "validation": "77cd285df2ddde468d64b0697f13b5fb802420384455955886c4ffbac65c198a"
+  },
+  "training": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "elapsed_ns": {
+      "learn": 17870700916,
+      "local": 10198322708
+    },
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror"
+    ],
+    "gates": {
+      "capture": {
+        "and_taps": 3,
+        "copies": 10,
+        "sites": 16,
+        "ticks": 16,
+        "xor_taps": 2
+      },
+      "offer": {
+        "and_taps": 32,
+        "copies": 192,
+        "sites": 259,
+        "ticks": 12,
+        "xor_taps": 64
+      },
+      "retain": {
+        "and_taps": 4,
+        "copies": 8,
+        "sites": 14,
+        "ticks": 14,
+        "xor_taps": 0
+      },
+      "review": {
+        "and_taps": 2,
+        "copies": 10,
+        "sites": 15,
+        "ticks": 16,
+        "xor_taps": 3
+      },
+      "same": {
+        "and_taps": 32,
+        "copies": 192,
+        "sites": 258,
+        "ticks": 106,
+        "xor_taps": 64
+      }
+    },
+    "hashes": {
+      "circuits.json": "76fe0891794d92d0d931dacb5ecb0f9516d1fe59ebd4fcc5dd7c5c717368dc22",
+      "fabric": "0580b492a11309bb67df9d29573cd7a0f191ce1c50dda6cddf0fc98b31491d0f",
+      "learning.json": "0ef3f3e2e19b8a05feeff52b9ec6eb3440031883f3ed76929967a7aab4c52764",
+      "local.h": "e74520b47258cc96dbc1f4a9eea02779dd1e57b16f9abd3bb9f3dfd47a5e28e1",
+      "local/commitments.bin": "4d64a31cdf15c39570aab0cd9480cde3b8c26831e9916303f39794a61a06acfa",
+      "local/model.bin": "4bd674a62d9e0233ae3f8ca8a20bebd1c39c1d309e891d3e7ab9fb00a54188f4",
+      "local/observed.bin": "027b9167d3bb5397e12a82de5df37e2afdd13a29287b2cfa63e99ba77f6ec4aa",
+      "local/prior.bin": "ddd3dcacfc6a6dad3822be76344e634609ded2ec09cd8fe4389494db107b9c7e",
+      "local/stats.json": "88865a8e99033576ebf57f6247e855ea155a3239f866fbb372456a1aba467e98",
+      "reports.bin": "59e957cb2b55522f9a4c057517417e7bf44066213ea2a275aba7389fe9d2d23a",
+      "states.bin": "65ab16b7410b955627ae6a12d1d9c015d46b54bc220b4ff7599f60f2377f126e",
+      "switches.h": "f45355e19cdceb1ddd841222e7402b20599fe9dfeb94d187a213f13a7596711b"
+    },
+    "learning": {
+      "depth": 86,
+      "distinct_responses": 75635584,
+      "events": 2136211,
+      "feedback": {
+        "both_wrong": 34299462,
+        "challenges": 8187375,
+        "changed": 1849535,
+        "compared": 85237126,
+        "deferred": 669445,
+        "different": 42486837,
+        "left_won": 5760551,
+        "opened": 669445,
+        "protected": 3369596,
+        "undo": 3369596
+      },
+      "forward_states": 554937,
+      "peak_rss": 540622848,
+      "prequential_activations": 1336362,
+      "prequential_gains": 58631,
+      "prequential_losses": 81940,
+      "prior_comparisons": 85237126,
+      "reports": 113496409,
+      "response_edges": 858879,
+      "responses": 304085,
+      "retained": 586437
+    },
+    "local": {
+      "bridge": {
+        "both_wrong": 1221898,
+        "challenges": 322330,
+        "changed": 41714,
+        "compared": 2136211,
+        "deferred": 18251,
+        "different": 1544228,
+        "favor_prior": 25294,
+        "left_won": 264164,
+        "locked": 79958,
+        "opened": 18251,
+        "protected": 98209,
+        "undo": 98209,
+        "written": 106394
+      },
+      "events": 2136211,
+      "feedback": 1,
+      "observed": {
+        "addresses": 2373060,
+        "both_wrong": 1015295,
+        "challenges": 262383,
+        "changed": 85258,
+        "compared": 2059489,
+        "deferred": 15945,
+        "depth": 87,
+        "different": 1277678,
+        "divisions": 480180,
+        "edges": 4337197,
+        "favor_specialist": 66808,
+        "left_won": 112395,
+        "locked": 77769,
+        "opened": 15945,
+        "protected": 93714,
+        "redistributed": 540415,
+        "undo": 93714
+      },
+      "online_hits": 451352,
+      "online_missing": 1497,
+      "peak_rss": 1480015872,
+      "prior": {
+        "addresses": 2575443,
+        "both_wrong": 2194284,
+        "challenges": 287253,
+        "changed": 60698,
+        "compared": 5210632,
+        "deferred": 28682,
+        "depth": 44,
+        "different": 2481537,
+        "divisions": 621569,
+        "edges": 6416929,
+        "favor_specialist": 32008,
+        "left_won": 184628,
+        "locked": 100094,
+        "opened": 28682,
+        "protected": 128776,
+        "redistributed": 646177,
+        "undo": 128776
+      },
+      "rows": 36718,
+      "stream_ns": 8737443500
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "sizes": {
+      "circuits.json": 4317,
+      "fabric": 142408,
+      "learning.json": 505,
+      "local.h": 11958,
+      "local/commitments.bin": 51269064,
+      "local/model.bin": 159628920,
+      "local/observed.bin": 77940032,
+      "local/prior.bin": 111215744,
+      "local/stats.json": 1011,
+      "reports.bin": 41989860,
+      "states.bin": 41853176,
+      "switches.h": 64124
+    },
+    "sources": {
+      "archive/research/ca_routing/fabric.py": "de005562fbe6e40272aa65bd3d46c7e06673c3faeb31cc5bbfecdc898d116887",
+      "archive/research/ca_routing/learn.py": "b9b422c3e7db37986e451dd72556a337371e6594790cee2cb24bcf747375122d",
+      "research/cog-to-cogs/consequences/PLAN.md": "f25d45eed31285a8b9f5933d071a8856bcfdb9fa71f3c6b83f980cd28e14ec41",
+      "research/cog-to-cogs/consequences/build.py": "7539994f7c0479064ae6f62d0a90c31a68307dc7d2ec33242139483248a2e587",
+      "research/cog-to-cogs/consequences/fabric.cpp": "d6a3420f454bf0d3fb4e6332da17ba8ae18fd3ee0974479afdc4b63a5c995dff",
+      "research/cog-to-cogs/generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+      "research/cog-to-cogs/language/gates.py": "b39041b133da4aa4326a273bd55a70e084c08ddb691ef17a5d7ee8dae3505516",
+      "research/cog-to-cogs/language/speaker.py": "2c160b01ce14c53f3c5105a46a5190bab06dc9f4b9e71c26403721985ba923d2",
+      "research/cog-to-cogs/plasticity/PLAN.md": "02337929d8ec4978f58338eed5a1022feaed7a039a1701afca9f84cf3e54f78d",
+      "research/cog-to-cogs/plasticity/fabric.cpp": "4e79dc2fd7d6061dd16dce3ea9ff797c4f446adcea9050d4f0afad1dfbcdd6a8",
+      "research/cog-to-cogs/plasticity/stream.py": "bc0db43ff7202fe9311039197d2f3ee8933bd536a28cabc284b6d6fa0a1edae3",
+      "research/cog-to-cogs/plasticity/switches.py": "7cbf19d89d9e6fe8a2ad15a41b7bdc1d6b5a014419e98560d7955e1017b75aac",
+      "research/cog-to-cogs/plasticity/train.py": "3860cf8fef344c96ce0214087d18c7b68009016c347e7349fd7b4e5f19e6ca14",
+      "research/cog-to-cogs/wikitext/bank.py": "ee78a7a6036611430d13b5e128f474caf1b96565412898e8d5f689a8b77ca4f0",
+      "research/cog-to-cogs/wikitext/data.py": "b7dd93ebb742153633046b8d27af19e5279840e169a744dde9d9bd9c9f0036ca",
+      "research/cog-to-cogs/write-control/control.py": "3201214486807e31f39d67e98b2ed57a5ff4767a7ee33f4ef36580da7b1ae624"
+    },
+    "tape": {
+      "bytes": 10914845,
+      "elapsed_ns": 12165572875,
+      "events": 2136211,
+      "inputs": {
+        "config": "wikitext-2-raw-v1",
+        "dataset": "Salesforce/wikitext",
+        "pyarrow": "20.0.0",
+        "python": "3.12.15",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "sources": {
+          "research/cog-to-cogs/generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+          "research/cog-to-cogs/language/gates.py": "b39041b133da4aa4326a273bd55a70e084c08ddb691ef17a5d7ee8dae3505516",
+          "research/cog-to-cogs/language/speaker.py": "2c160b01ce14c53f3c5105a46a5190bab06dc9f4b9e71c26403721985ba923d2",
+          "research/cog-to-cogs/plasticity/PLAN.md": "02337929d8ec4978f58338eed5a1022feaed7a039a1701afca9f84cf3e54f78d",
+          "research/cog-to-cogs/plasticity/stream.py": "bc0db43ff7202fe9311039197d2f3ee8933bd536a28cabc284b6d6fa0a1edae3",
+          "research/cog-to-cogs/wikitext/bank.py": "ee78a7a6036611430d13b5e128f474caf1b96565412898e8d5f689a8b77ca4f0",
+          "research/cog-to-cogs/wikitext/data.py": "b7dd93ebb742153633046b8d27af19e5279840e169a744dde9d9bd9c9f0036ca"
+        },
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+      },
+      "peak_rss": 193626112,
+      "rows": 36718,
+      "separator": "20",
+      "train_bin": "58b94d1f8da446ef64c153681ed58ef81106be6a6af84a78fa19bce37baaf223",
+      "units": 2099493,
+      "vocab": "1262534c0da47efca32b264bb50fc3961dc1de1081590aac07259b2e2aaee945",
+      "vocabulary": 76618
+    }
+  },
+  "validation": {
+    "elapsed_ns": {
+      "cut-forced": 15161963583,
+      "cut-free": 2161971458,
+      "full-forced": 15353183666,
+      "full-free": 2257905167,
+      "gap-forced": 15393896541,
+      "gap-free": 2264658500,
+      "sequence-forced": 15303242791,
+      "sequence-free": 2180323291
+    },
+    "forced": {
+      "examples": {
+        "gap_gain": {
+          "actual": 15,
+          "age": 10,
+          "depth": 0,
+          "position": 24,
+          "predictions": {
+            "cut": 17,
+            "full": 15,
+            "gap": 15,
+            "sequence": 17
+          },
+          "row": 4
+        },
+        "gap_loss": {
+          "actual": 2696,
+          "age": 5,
+          "depth": 0,
+          "position": 32,
+          "predictions": {
+            "cut": 2696,
+            "full": 4758,
+            "gap": 4758,
+            "sequence": 4758
+          },
+          "row": 4
+        },
+        "review_gain": {
+          "actual": 2049,
+          "age": 27,
+          "depth": 3,
+          "position": 60,
+          "predictions": {
+            "cut": 45,
+            "full": 2049,
+            "gap": 4540,
+            "sequence": 45
+          },
+          "row": 8
+        },
+        "review_loss": {
+          "actual": 1308,
+          "age": 14,
+          "depth": 3,
+          "position": 62,
+          "predictions": {
+            "cut": 1308,
+            "full": 97,
+            "gap": 1308,
+            "sequence": 97
+          },
+          "row": 8
+        }
+      },
+      "groups": {
+        "armed": {
+          "cut": 24989,
+          "full": 23108,
+          "gap": 21412,
+          "sequence": 25178,
+          "total": 144038
+        },
+        "new_body_with_letters": {
+          "cut": 27898,
+          "full": 26315,
+          "gap": 25023,
+          "sequence": 28032,
+          "total": 175349
+        },
+        "outside_previous_87": {
+          "cut": 6015,
+          "full": 5496,
+          "gap": 5144,
+          "sequence": 6043,
+          "total": 34820
+        },
+        "review": {
+          "cut": 2415,
+          "full": 2524,
+          "gap": 786,
+          "sequence": 2543,
+          "total": 18114
+        },
+        "review_with_contact": {
+          "cut": 2328,
+          "full": 2395,
+          "gap": 699,
+          "sequence": 2414,
+          "total": 16250
+        }
+      },
+      "paired": {
+        "full_vs_cut": {
+          "changed": 69885,
+          "gains": 5954,
+          "losses": 7793,
+          "net": -1839,
+          "total": 213886
+        },
+        "full_vs_gap": {
+          "changed": 18114,
+          "gains": 2524,
+          "losses": 786,
+          "net": 1738,
+          "total": 213886
+        },
+        "full_vs_sequence": {
+          "changed": 63032,
+          "gains": 5402,
+          "losses": 7472,
+          "net": -2070,
+          "total": 213886
+        },
+        "gap_vs_cut": {
+          "changed": 73964,
+          "gains": 5896,
+          "losses": 9473,
+          "net": -3577,
+          "total": 213886
+        },
+        "sequence_vs_cut": {
+          "changed": 8171,
+          "gains": 636,
+          "losses": 405,
+          "net": 231,
+          "total": 213886
+        }
+      },
+      "scores": {
+        "cut": {
+          "all": {
+            "conflict": 0,
+            "correct": 46330,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 176181
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 39531,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 174294
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4338,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 588
+          }
+        },
+        "full": {
+          "all": {
+            "conflict": 0,
+            "correct": 44632,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 177879
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 37692,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 176133
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4479,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 447
+          }
+        },
+        "gap": {
+          "all": {
+            "conflict": 0,
+            "correct": 42901,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 179610
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 35954,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 177871
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4486,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 440
+          }
+        },
+        "sequence": {
+          "all": {
+            "conflict": 0,
+            "correct": 46579,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 175932
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 39762,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 174063
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4356,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 570
+          }
+        }
+      }
+    },
+    "free": {
+      "cut": {
+        "common_last_eight": [
+          [
+            "was a member of the genus . \n",
+            1069
+          ],
+          [
+            "in bold songs \" like \" . \n",
+            165
+          ],
+          [
+            "year @-@ old season = = = \n",
+            44
+          ],
+          [
+            "BPI ) in the United States . \n",
+            39
+          ],
+          [
+            "economy , defense , and mobility . \n",
+            37
+          ]
+        ],
+        "counts": {
+          "correct_first": 431,
+          "distinct_nonempty": 601,
+          "emitted": 40210,
+          "end_with_letters": 1684,
+          "end_without_alphanumeric": 205,
+          "end_without_text": 22,
+          "exact": 65,
+          "exact_bytes": 65,
+          "exact_new_record": 64,
+          "full_train_row_after_emission": 1,
+          "longest": 96,
+          "nonempty": 1890,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 0,
+          "exact_body": 0,
+          "responses_with_later_observed_change": 0
+        },
+        "distinct_cycles": 1,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          819,
+          918,
+          922,
+          1006,
+          1011,
+          1026,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1281,
+          1356,
+          1412,
+          1675,
+          1742,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          1996,
+          2003,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2277,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2718,
+          2799,
+          2814,
+          2839,
+          2859,
+          2883,
+          2934,
+          3038,
+          3237,
+          3312,
+          3383,
+          3450,
+          3460,
+          3482,
+          3486,
+          3620,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 30,
+            "generated": " is a \" B \" and \" The first , and last parts of the show stressed the steeliest Beyonc\u00e9 , told in bold songs \" like \" . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 49,
+            "generated": " the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 1 , and the other hand , the first time in his career , he was a member of the genus . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 28,
+            "generated": " a main battery of four 13 , and the other hand , the first time in his career , he was a member of the genus . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 1,
+          "end": 1892
+        },
+        "top_cycles": [
+          [
+            "and Veeru and Jai",
+            1
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_end": 13,
+          "cycle_to_cycle": 1,
+          "cycle_to_end": 1462,
+          "end_to_end": 340,
+          "missing_to_end": 77
+        }
+      },
+      "full": {
+        "common_last_eight": [
+          [
+            "to arrive in the United States . \n",
+            198
+          ],
+          [
+            "time in the club 's history . \n",
+            65
+          ],
+          [
+            "the first time in his career . \n",
+            50
+          ],
+          [
+            "two were on the first day . \n",
+            38
+          ],
+          [
+            "the first day of the season . \n",
+            36
+          ]
+        ],
+        "counts": {
+          "correct_first": 423,
+          "distinct_nonempty": 1305,
+          "emitted": 56988,
+          "end_with_letters": 1307,
+          "end_without_alphanumeric": 243,
+          "end_without_text": 24,
+          "exact": 62,
+          "exact_bytes": 62,
+          "exact_new_record": 62,
+          "full_train_row_after_emission": 0,
+          "longest": 181,
+          "nonempty": 1890,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 0,
+          "exact_body": 0,
+          "later_changes": 15426,
+          "later_changes_from_observed_launch": 6344,
+          "responses_with_later_observed_change": 1402
+        },
+        "distinct_cycles": 95,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          918,
+          922,
+          1006,
+          1011,
+          1026,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1281,
+          1356,
+          1412,
+          1675,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          1996,
+          2132,
+          2137,
+          2213,
+          2221,
+          2238,
+          2260,
+          2266,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2718,
+          2799,
+          2814,
+          2839,
+          2859,
+          2883,
+          2934,
+          3038,
+          3237,
+          3312,
+          3383,
+          3450,
+          3460,
+          3482,
+          3486,
+          3620,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": 110,
+            "emitted_units": 123,
+            "generated": " is a \" New Historical Association of America , and the music video for \" The Wave \" , and the \" water , and the other two were on the first day of the season , and the other two were on the first day of the season , and the other two were on the first day of the season , and the other two were on the first day of the season , and the other two were on the first day of the season , and the other two were on the first day of the season , and the other two were on the first day of the season , and the other two were on the first",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "cycle"
+          },
+          {
+            "cycle_entry": 89,
+            "emitted_units": 119,
+            "generated": " the exception of the first season , and the other two were the first to arrive in the United States , and the band 's first album to be \" closest relatives of the first season , and the other two were the first to arrive in the United States , and the band 's first album to be \" closest relatives of the first season , and the other two were the first to arrive in the United States , and the band 's first album to be \" closest relatives of the first season , and the other two were the first to arrive in the United States , and the band 's first album to be",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "cycle"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 26,
+            "generated": " a main battery of four 13 @-@ year @-@ old , and the other two were the first to arrive in the United States . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 336,
+          "end": 1557
+        },
+        "top_cycles": [
+          [
+            ", and the other two were on the first day of the season",
+            109
+          ],
+          [
+            "@-@ great",
+            43
+          ],
+          [
+            ", and the first time",
+            24
+          ],
+          [
+            ", and the other two were on the first of the thousand tonners",
+            19
+          ],
+          [
+            ", and the song 's music video",
+            12
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 1,
+          "conflict_to_end": 12,
+          "cycle_to_cycle": 278,
+          "cycle_to_end": 1185,
+          "end_to_cycle": 45,
+          "end_to_end": 295,
+          "missing_to_cycle": 12,
+          "missing_to_end": 65
+        }
+      },
+      "gap": {
+        "common_last_eight": [
+          [
+            "the first time in his career . \n",
+            139
+          ],
+          [
+            "was a member of the genus . \n",
+            17
+          ],
+          [
+            "\" a very good and evil . \n",
+            13
+          ],
+          [
+            "other hand , the first time . \n",
+            10
+          ],
+          [
+            "British Phonographic Industry ( BPI ) . \n",
+            10
+          ]
+        ],
+        "counts": {
+          "correct_first": 426,
+          "distinct_nonempty": 1285,
+          "emitted": 86799,
+          "end_with_letters": 837,
+          "end_without_alphanumeric": 256,
+          "end_without_text": 24,
+          "exact": 72,
+          "exact_bytes": 72,
+          "exact_new_record": 72,
+          "full_train_row_after_emission": 0,
+          "longest": 132,
+          "nonempty": 1890,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 1,
+          "exact_body": 0,
+          "later_changes": 21230,
+          "later_changes_from_observed_launch": 21230,
+          "responses_with_later_observed_change": 1523
+        },
+        "distinct_cycles": 321,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          874,
+          918,
+          922,
+          1006,
+          1011,
+          1026,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1281,
+          1356,
+          1412,
+          1675,
+          1742,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          1996,
+          2003,
+          2132,
+          2137,
+          2213,
+          2221,
+          2238,
+          2260,
+          2266,
+          2277,
+          2284,
+          2288,
+          2310,
+          2382,
+          2391,
+          2399,
+          2407,
+          2416,
+          2420,
+          2425,
+          2432,
+          2499,
+          2611,
+          2718,
+          2799,
+          2814,
+          2839,
+          2859,
+          2883,
+          2934,
+          3038,
+          3237,
+          3312,
+          3383,
+          3450,
+          3460,
+          3482,
+          3486,
+          3620,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": 103,
+            "emitted_units": 108,
+            "generated": " is a \" B \" and \" The first , and last parts of the show , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and the other hand , and",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "cycle"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 15,
+            "generated": " the exception of the first season , the first time in his career . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 14,
+            "generated": " a pair of small , but the first time in his career . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 790,
+          "end": 1103
+        },
+        "top_cycles": [
+          [
+            ", and the other hand",
+            224
+          ],
+          [
+            ", the first time , and the other hand",
+            49
+          ],
+          [
+            ", the first time in the key of B @-@ side to the north",
+            21
+          ],
+          [
+            "to @-@ hand @-@",
+            15
+          ],
+          [
+            ", and the \"",
+            10
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 8,
+          "conflict_to_end": 5,
+          "cycle_to_cycle": 643,
+          "cycle_to_end": 820,
+          "end_to_cycle": 115,
+          "end_to_end": 225,
+          "missing_to_cycle": 24,
+          "missing_to_end": 53
+        }
+      },
+      "sequence": {
+        "common_last_eight": [
+          [
+            "to arrive in the United States . \n",
+            1037
+          ],
+          [
+            "display boulders at their distal ends . \n",
+            59
+          ],
+          [
+            "year @-@ old season = = = \n",
+            40
+          ],
+          [
+            "the first day of the season . \n",
+            37
+          ],
+          [
+            "million copies in the United States . \n",
+            27
+          ]
+        ],
+        "counts": {
+          "correct_first": 428,
+          "distinct_nonempty": 834,
+          "emitted": 55683,
+          "end_with_letters": 1612,
+          "end_without_alphanumeric": 205,
+          "end_without_text": 22,
+          "exact": 62,
+          "exact_bytes": 62,
+          "exact_new_record": 61,
+          "full_train_row_after_emission": 1,
+          "longest": 129,
+          "nonempty": 1890,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 0,
+          "exact_body": 0,
+          "later_changes": 5582,
+          "later_changes_from_observed_launch": 714,
+          "responses_with_later_observed_change": 642
+        },
+        "distinct_cycles": 4,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          819,
+          918,
+          922,
+          1006,
+          1011,
+          1026,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1281,
+          1356,
+          1412,
+          1675,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          1996,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2718,
+          2799,
+          2814,
+          2839,
+          2859,
+          2883,
+          2934,
+          3038,
+          3237,
+          3312,
+          3383,
+          3450,
+          3460,
+          3482,
+          3486,
+          3620,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 24,
+            "generated": " is a \" New Historical Association of America ( RIAA ) , denoting shipments of ten million copies in the United States . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 95,
+            "generated": " the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 13 , 1995 . The song debuted at number one on the Billboard Hot 100 , and became Lohan 's first song from her entire career , he was a member of the cathedral . It was the first time in franchise history to the north , the first time in ten games , and the other two were the first to arrive in the United States . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 22,
+            "generated": " a main battery of four 13 , and the other two were the first to arrive in the United States . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 72,
+          "end": 1821
+        },
+        "top_cycles": [
+          [
+            "@-@ great",
+            69
+          ],
+          [
+            ", and the land between the Mississippi River",
+            1
+          ],
+          [
+            ", Burbank , CA ; Glenwood Place Studios",
+            1
+          ],
+          [
+            "and Veeru and Jai",
+            1
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_end": 13,
+          "cycle_to_cycle": 58,
+          "cycle_to_end": 1405,
+          "end_to_cycle": 12,
+          "end_to_end": 328,
+          "missing_to_cycle": 2,
+          "missing_to_end": 75
+        }
+      }
+    },
+    "inputs": {
+      "original": {
+        "audit": "a06ac8edd02463199d8dd39de0a2867ca55111fcee136355ddd37f49f2dfe99b",
+        "baseline": {
+          "alternatives.jsonl": "7f541d54a040d072f077fd46d930a767efdcc870e215677aa0b4431a0acfcac6",
+          "free.jsonl": "805f8c0011ea77253ccefea1198b20e6be02d38ab41f7ffca325e66649e1806a"
+        },
+        "reader": "3923053b882c70c0a554886b218983911c3c65a5bc599e030606625fa51e7828",
+        "sealed": "2afe2bc734e9d9166d6bd7e750c2dfb5bcd539bce39d83e1390c21e9f3efddf7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      },
+      "reader": "2af8b2db32573cd5d82add7eb8bc7edd0664645992f22481de2fbdbe34b0d431",
+      "reference": "ca12574ef2d04b9eac03e3af424598256fce87bfa788df8a48960c294510270e",
+      "sealed": "c30f98087c51dd4c5b624af59a2609d5e1807aa590d5f581411674e298363d24",
+      "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    },
+    "prompts": 1893,
+    "recordings": {
+      "cut-forced.bin": "568fbdfae83ebc6a620d58952baf186fe234590b33f749bf3a5856410664717a",
+      "cut-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cut-free.bin": "dd94be14deb810ef5f864d2945252db48bd51e58f2eb99cc8d05ff03d39ca627",
+      "cut-free.bin.trace": "f90ebf643bad11ffe96304f0c3d64fb844280a400d7ad7da0696127110f88ba6",
+      "cut-free.jsonl": "4c36be8f127d3cd154f32481bf142c813467b68ae910a37b2527eb60c61f7775",
+      "forced.bin": "000b486c5be6dafd1dfdcdd292d612b6c3e2b4f9f361f5f93d3ebf101443ad2a",
+      "free.bin": "fcb7c0dd5d46808f594bdb790b647b8fcf7a804773eda8ccefd86eaf01f13b4e",
+      "full-forced.bin": "e8d77120562d70da1c501d4864983d1a90c93dcafdd97485d9b2a9f1a4373bc7",
+      "full-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "full-free.bin": "ca2544961276cf5a1be068b0e94bd33c2debd87bed28a6393302b21c9907ba45",
+      "full-free.bin.trace": "203b79704fb06e1ec6d5f03ee8255a371e99bb3ff9930e3965255e52acb33043",
+      "full-free.jsonl": "3f350c93860cf1ba001337b7d9ebe0b13223e995f497dc0d8dd750b15e4a6641",
+      "gap-forced.bin": "ebd9c30439bcfed8dc6c53bf11d852a1c81fefbb65dfa595c606d02755c361c4",
+      "gap-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gap-free.bin": "dc66b48c7ea075e76eda12835afc9500f7dfd9025872b93e72e57de8daacee42",
+      "gap-free.bin.trace": "24a2cdb07bbb4b64a5f963885913ee6bc2335bdcffea51c9392befc7e362cf7d",
+      "gap-free.jsonl": "053649c7cbbcef06371b2ece0eddce89880427f5e8325271e3e4f407af7f396b",
+      "lock.json": "8f9109b35203e96c25dffec5b1c93d3e725e221ebfa0eb171b659cc839414ecc",
+      "sequence-forced.bin": "7dfd09442ce7821c4f3b9f74963e8717d0dc6adb3b7bbf8a9058c40c6c84e325",
+      "sequence-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sequence-free.bin": "dae93ec9c16019cf54ed6e0a8630556b0182bae11a511f3edec033709089739c",
+      "sequence-free.bin.trace": "d0eeabdf4dff02f32431fe5379c3a4e0e06ff4451c6df314ab465ede68be60e6",
+      "sequence-free.jsonl": "b62aa693454e28971365aff72cf917217f426ab7a4ce84675cdb0aed67f93c2e"
+    },
+    "rows": 3760
+  }
+}
