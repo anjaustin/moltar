@@ -4,6 +4,8 @@
 
 We want the answer to stay stable when irrelevant details change, change when the relevant facts change, and acknowledge missing or conflicting evidence. We measure the model’s contribution separately from what an external procedure can establish from the same sources.
 
+**Language research direction:** [Integrate the switching paths](integration/README.md). Preserve separate MEM and GEN histories, let growing context revise attention, and give timing and word choice distinct feedback. Measure each connection's contribution to the complete forecast before changing the generator.
+
 **Semantic Memory:** A [standalone persistent reader](semantic/README.md) can reuse a source across questions and restarts. The third reader passed the earlier 400 requests on replay, then passed 170/200 with correct citations on fresh reports and changes. A scoring table repeated four plays already described in prose. Counting those plays twice preserved the longest distance and doubled the total.
 
 **Event identity:** The [follow-up experiment](semantic/identity/README.md) traced which distinctions the calculation never receives. Linking two accounts of the same plays raised the historical 170/200 to 176/200 on replay. A test on 28 additional reports exposed a second problem: a single document can cover multiple games.

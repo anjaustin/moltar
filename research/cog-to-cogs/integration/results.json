@@ -1,0 +1,64 @@
+{
+  "decisions": {
+    "lowered": 25080,
+    "raised": 378818,
+    "unchanged": 4030
+  },
+  "derivative": {
+    "lower": -11902918490487381853881,
+    "scale": 18446744073709551616,
+    "upper": -11902918490487381784293
+  },
+  "half_bits": 5199095.987168884,
+  "hits": {
+    "lowered": 2422,
+    "raised": 67170,
+    "unchanged": 416
+  },
+  "linked": {
+    "bits": 5200202.781003399,
+    "contributions": {
+      "lowered": -15.920082933566972,
+      "raised": -1090.87375158124,
+      "unchanged": 0.0
+    },
+    "mean_bits": 5199779.7329554465,
+    "mean_share": 0.5768529649222368,
+    "rows": {
+      "better": 6382,
+      "tied": 3745,
+      "worse": 9005
+    },
+    "saved_vs_half": -1106.793834514807,
+    "saved_vs_mean": -423.048047952503,
+    "saved_vs_original": 2928.3972448959175
+  },
+  "original_bits": 5203131.178248295,
+  "parent": "02e849537bc3818607e64fbed3becb296a11e5d9ccb141a444240a1ee6890d01",
+  "plan": "86d5904f603eec235c0aed6c938880fc1cc58aa775e3c6e00a1aeab21a31589c",
+  "reader": "db1e570cd0544dd2c56cb64aa8357a14023fb40353931c294e57bc4d148b0e8e",
+  "reversed": {
+    "bits": 5198318.248349266,
+    "contributions": {
+      "lowered": 13.692089554398866,
+      "raised": 764.0467300634184,
+      "unchanged": 0.0
+    },
+    "mean_bits": 5198727.699569844,
+    "mean_share": 0.4231470350777632,
+    "rows": {
+      "better": 8701,
+      "tied": 3745,
+      "worse": 6686
+    },
+    "saved_vs_half": 777.7388196178173,
+    "saved_vs_mean": 409.4512205778381,
+    "saved_vs_original": 4812.9298990285415
+  },
+  "stats": {
+    "bypass": 4030,
+    "cases": 407928,
+    "rows": 19132,
+    "single_part": 0
+  }
+}

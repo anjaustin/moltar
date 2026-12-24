@@ -138,6 +138,8 @@ The [hierarchy calculation](hierarchy/README.md#reproduce) reads the original tr
 
 The [formation calculation](hierarchy/formation/README.md#reproduce) uses those same training observations and commitments. It rebuilds partitions in chronological blocks, checks the learned thresholds and compares all orders of the four objectives. A separate recount uses ordinary word sets to verify conditional word losses and the comparison of timing and choice.
 
+The [integration calculation](integration/README.md#reproduce) reuses the frozen formation rules. It connects, disconnects and reverses the change in probability sent from set timing to word selection. The recount normalizes the proposed words directly.
+
 The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting into a fresh directory:
 
 | Run | Archive | Entries | SHA-256 |
