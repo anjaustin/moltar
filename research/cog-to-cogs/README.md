@@ -34,6 +34,8 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **How many states does the evidence require?** An [incremental circuit](state-discovery/README.md) found the minimum consistent with every complete layer of observations. After five layers it found the right count on all 28,534 binary behaviors tested, with 2,186 rules still wrong. A sixth layer resolved them. A separate four-state example shows how identical lessons can still leave one transition unresolved.
 
+**Does finding that minimum settle the rule?** In a [separate exhaustive check](predictive_audit/README.md), 15,691 of 16,384 binary observation trees admitted several equally small rules. In the historical four-port panel, 176 pairs of rules differed on just one of 340 lessons. A single false observation could exactly imitate the other teacher. The [application checks](predictive_audit/ENGINEERING.md) separately examine delivery, evidence use and answer quality.
+
 **Live verification:** The [expanded reader](transfer/README.md) and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test. Verification remains opt-in.
 
 **Current model result:** [Four internal vectors](binding/README.md) were sufficient to transfer the other timetable's entire generated answer in 100/100 new tests on both devices, including all 16 mistakes. Listing the requested bus first was insufficient to prevent mistakes in a further 400-prompt experiment.

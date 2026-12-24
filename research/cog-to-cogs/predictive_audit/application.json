@@ -1,0 +1,310 @@
+{
+  "assignment": {
+    "forward/intact": {
+      "answers": 8,
+      "both": 4,
+      "keeps": 4,
+      "lost": 0,
+      "misses": [],
+      "unsupported_keeps": 0
+    },
+    "forward/printed_only": {
+      "answers": 4,
+      "both": 0,
+      "keeps": 2,
+      "lost": 3,
+      "misses": [
+        1,
+        9,
+        17,
+        25
+      ],
+      "unsupported_keeps": 1
+    },
+    "reverse/intact": {
+      "answers": 8,
+      "both": 4,
+      "keeps": 4,
+      "lost": 0,
+      "misses": [],
+      "unsupported_keeps": 0
+    },
+    "reverse/printed_only": {
+      "answers": 4,
+      "both": 0,
+      "keeps": 2,
+      "lost": 3,
+      "misses": [
+        1,
+        9,
+        17,
+        25
+      ],
+      "unsupported_keeps": 1
+    }
+  },
+  "evidence": {
+    "memory": {
+      "guarded": {
+        "recalled": 16,
+        "target_mentions": 13
+      },
+      "no_rag": {
+        "recalled": 16,
+        "target_mentions": 16
+      },
+      "off": {
+        "recalled": 16,
+        "target_mentions": 13
+      },
+      "same_bypass_replies": 16
+    },
+    "policy": {
+      "filter": 274,
+      "guarded": 274,
+      "truncated_duplicates": 6
+    },
+    "review": {
+      "filter": {
+        "conflict": {
+          "asserts_unsupported_value": 12
+        },
+        "missing": {
+          "asserts_unsupported_value": 20,
+          "denies_value": 1,
+          "other_attribute": 1,
+          "refusal": 8
+        },
+        "supported": {
+          "contradictory_reply": 1,
+          "refusal": 4,
+          "supported_value": 53,
+          "wrong_subject": 2
+        }
+      },
+      "guarded": {
+        "conflict": {
+          "refusal": 12
+        },
+        "missing": {
+          "refusal": 30
+        },
+        "supported": {
+          "contradictory_reply": 1,
+          "refusal": 34,
+          "supported_value": 25
+        }
+      }
+    },
+    "scorer": "b958f0ec228e23b6653fe69e0ca4dd3c2c37c97fdc7897224e6545bea1726a70"
+  },
+  "historical_http": {
+    "abstain": 216,
+    "stop": 1196
+  },
+  "history_changes": [
+    90,
+    91,
+    94,
+    95
+  ],
+  "paired": {
+    "host": {
+      "decisions": {
+        "defer": 1,
+        "keep": 1,
+        "qualify": 5,
+        "replace": 9
+      },
+      "draft_grades": {
+        "C": 4,
+        "U": 12
+      },
+      "json": {
+        "compare": 0.0,
+        "complete": 1116126375.5,
+        "first": 1116126375.5,
+        "native": 1115779000.0,
+        "read": 10000.0,
+        "residual": 378562.5,
+        "retrieve": 373860500.0,
+        "rss_bytes": 527753216.0,
+        "status": 439771.0,
+        "ticket": 367333.5,
+        "write": 0.0
+      },
+      "runs": 96,
+      "shadow": {
+        "compare": 0.0,
+        "complete": 1244012124.5,
+        "first": 1003741833.0,
+        "native": 1243721000.0,
+        "read": 9000.0,
+        "residual": 739291.5,
+        "retrieve": 378974000.0,
+        "rss_bytes": 527654912.0,
+        "status": 445479.0,
+        "ticket": 326875.5,
+        "write": 522500.0
+      },
+      "stream": {
+        "compare": 1000.0,
+        "complete": 1259033666.5,
+        "first": 1258992958.5,
+        "native": 1257779000.0,
+        "read": 10000.0,
+        "residual": 406958.5,
+        "retrieve": 421630500.0,
+        "rss_bytes": 526802944.0,
+        "status": 428291.5,
+        "ticket": 329562.5,
+        "write": 50500.0
+      }
+    },
+    "phone": {
+      "decisions": {
+        "defer": 1,
+        "keep": 1,
+        "qualify": 5,
+        "replace": 9
+      },
+      "draft_grades": {
+        "C": 4,
+        "U": 12
+      },
+      "json": {
+        "compare": 615.0,
+        "complete": 1792721916.5,
+        "first": 1792721916.5,
+        "native": 1789786385.0,
+        "read": 35808.0,
+        "residual": 3258978.0,
+        "retrieve": 863076115.5,
+        "rss_bytes": 517933056.0,
+        "status": 3498187.0,
+        "ticket": 3262208.0,
+        "write": 0.0
+      },
+      "runs": 80,
+      "shadow": {
+        "compare": 616.0,
+        "complete": 1787240104.0,
+        "first": 1506724833.5,
+        "native": 1784255384.5,
+        "read": 40615.5,
+        "residual": 4512077.0,
+        "retrieve": 861359577.0,
+        "rss_bytes": 517978112.0,
+        "status": 3264937.0,
+        "ticket": 3505583.5,
+        "write": 1294501.0
+      },
+      "stream": {
+        "compare": 385.0,
+        "complete": 1781916208.5,
+        "first": 1781881750.5,
+        "native": 1779148000.5,
+        "read": 48769.0,
+        "residual": 3170490.0,
+        "retrieve": 863046807.5,
+        "rss_bytes": 517990400.0,
+        "status": 3508375.0,
+        "ticket": 3454583.5,
+        "write": 199346.5
+      }
+    },
+    "same": {
+      "draft": 15,
+      "ids": 15,
+      "prompt": 16,
+      "reply": 16,
+      "snapshot": 16
+    }
+  },
+  "reader": {
+    "clock": {
+      "assign": {
+        "median_ns": 1000.0,
+        "n": 16384,
+        "zero": 3467
+      },
+      "control": {
+        "median_ns": 0.0,
+        "n": 16384,
+        "zero": 16045
+      },
+      "decision": {
+        "median_ns": 0.0,
+        "n": 16384,
+        "zero": 15825
+      },
+      "departure": {
+        "median_ns": 0.0,
+        "n": 16384,
+        "zero": 13702
+      },
+      "extract": {
+        "median_ns": 1000.0,
+        "n": 16384,
+        "zero": 4341
+      },
+      "question": {
+        "median_ns": 0.0,
+        "n": 16384,
+        "zero": 12976
+      }
+    },
+    "clock-raw": {
+      "assign": {
+        "median_ns": 874.0,
+        "n": 16384,
+        "zero": 0
+      },
+      "control": {
+        "median_ns": 0.0,
+        "n": 16384,
+        "zero": 10111
+      },
+      "decision": {
+        "median_ns": 41.0,
+        "n": 16384,
+        "zero": 7111
+      },
+      "departure": {
+        "median_ns": 166.0,
+        "n": 16384,
+        "zero": 0
+      },
+      "extract": {
+        "median_ns": 833.0,
+        "n": 16384,
+        "zero": 0
+      },
+      "question": {
+        "median_ns": 208.0,
+        "n": 16384,
+        "zero": 0
+      }
+    }
+  },
+  "stress": {
+    "host": {
+      "busy": 0,
+      "conflicts": 272,
+      "requests": 528,
+      "restart": true,
+      "reused": 264,
+      "snapshots": 33,
+      "turns": 256
+    },
+    "sanhost": {
+      "busy": 0,
+      "conflicts": 272,
+      "requests": 528,
+      "restart": true,
+      "reused": 264,
+      "snapshots": 33,
+      "turns": 256
+    }
+  }
+}

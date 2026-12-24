@@ -1,0 +1,116 @@
+{
+  "equal": {
+    "draft": 115,
+    "ids": 115,
+    "prompt": 116,
+    "reply": 116,
+    "snapshot": 116
+  },
+  "host": {
+    "cases": 100,
+    "decisions": {
+      "keep": 15,
+      "qualify": 12,
+      "replace": 73
+    },
+    "grades": {
+      "C": 53,
+      "O": 1,
+      "U": 46
+    },
+    "ids_matched": 116,
+    "lost": [],
+    "median": {
+      "compare": 1000.0,
+      "complete": 782730896.0,
+      "first": 782687979.0,
+      "native": 782376500.0,
+      "read": 9000.0,
+      "residual": 442500.5,
+      "retrieve": 324358500.0,
+      "rss_bytes": 526295040.0,
+      "status": 456895.5,
+      "ticket": 380625.0,
+      "write": 49000.0
+    },
+    "missed": [],
+    "pairs": 50,
+    "transfer_changes": {
+      "100": "supported",
+      "101": "supported",
+      "102": "supported",
+      "103": "supported",
+      "104": "supported",
+      "105": "supported",
+      "106": "supported",
+      "107": "supported",
+      "109": "supported",
+      "113": "supported",
+      "114": "supported",
+      "115": "missing"
+    },
+    "transfer_decisions": {
+      "defer": 4,
+      "keep": 4,
+      "qualify": 1,
+      "replace": 7
+    },
+    "transfer_matches": 4,
+    "ungraded": [],
+    "wrong_approvals": []
+  },
+  "phone": {
+    "cases": 100,
+    "decisions": {
+      "keep": 15,
+      "qualify": 12,
+      "replace": 73
+    },
+    "grades": {
+      "C": 53,
+      "O": 1,
+      "U": 46
+    },
+    "ids_matched": 116,
+    "lost": [],
+    "median": {
+      "compare": 615.0,
+      "complete": 1686439354.0,
+      "first": 1686401271.0,
+      "native": 1682975653.5,
+      "read": 35346.5,
+      "residual": 3225793.0,
+      "retrieve": 814255115.5,
+      "rss_bytes": 517369856.0,
+      "status": 3632603.5,
+      "ticket": 3411312.5,
+      "write": 203346.0
+    },
+    "missed": [],
+    "pairs": 50,
+    "transfer_changes": {
+      "100": "supported",
+      "101": "supported",
+      "102": "supported",
+      "103": "supported",
+      "104": "supported",
+      "105": "supported",
+      "106": "supported",
+      "107": "supported",
+      "109": "supported",
+      "113": "supported",
+      "114": "supported",
+      "115": "missing"
+    },
+    "transfer_decisions": {
+      "defer": 4,
+      "keep": 4,
+      "qualify": 1,
+      "replace": 7
+    },
+    "transfer_matches": 4,
+    "ungraded": [],
+    "wrong_approvals": []
+  },
+  "removed": 988
+}
