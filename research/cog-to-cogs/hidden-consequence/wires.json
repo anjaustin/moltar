@@ -1,0 +1,8 @@
+{
+  "exchanged_different": 6696,
+  "exchanged_same": 14184,
+  "flip_frames": 9584640,
+  "normal_frames": 12778740,
+  "teachers": 585,
+  "training_outputs_checked": 23400
+}

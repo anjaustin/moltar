@@ -1,0 +1,17 @@
+{
+  "by_size": {
+    "1": 1,
+    "2": 240,
+    "3": 676366
+  },
+  "pairs": {
+    "agree": 6639480,
+    "behaviors_with_divergence": 300,
+    "different_bits_agree": 14184,
+    "diverge": 6696,
+    "matched_histories": 1661544
+  },
+  "primary": 585,
+  "records_sha256": "7168a895e6b9dd69f15bc7e40a3c7af87cb9f7aa2e2d58f78c48006f5e29b47f",
+  "result_sha256": "9c2803d18bac7a3b57aece08cb5795f3dc5125724b1a074619d699cf6f8ce99c"
+}
