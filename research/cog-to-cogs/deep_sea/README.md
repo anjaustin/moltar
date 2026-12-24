@@ -49,7 +49,8 @@ from terminal feedback. In **274 of those 295**, the sender had already
 ruled out both exits before the recipient ever acted. All 274 recipients
 moved right on their next visit. These are **post-run observations** from
 the original histories. The planned interventions below tested the other
-21 route reports.
+21 route reports. A [later experiment](../bsuite_redteam/README.md)
+blocked each of the 295 reports in its own run.
 
 ## What did one message cause?
 
@@ -112,8 +113,10 @@ and won 7,623 episodes. For a grid of width `n`, total return is
   With reports disconnected, only one final-row specialist per size
   changed its choices. Swapping the probes of adjacent column pairs
   delivered **zero** reports: the visited square closed, and its neighbor
-  stayed open. Both controls produced identical public logs. This leaves
-  the effect of receiving plausible but incorrect messages unresolved.
+  stayed open. Both controls produced identical public logs. A separate
+  [follow-up](../bsuite_redteam/README.md) delivered a real report about
+  the wrong square. In all 295 cases the group finished the current
+  episode successfully and lost the next 11.
 * Alternating explored extensively. It changed 6,299,975 choices, including
   209,972 changes away from a correct action on the winning route. The
   linked group made **zero** such changes.

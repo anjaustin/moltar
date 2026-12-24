@@ -2,21 +2,26 @@
 import argparse
 from array import array
 from concurrent.futures import ThreadPoolExecutor
-import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import zlib
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
-from evidence import END, RECORD
+from bsuite_audit import checked_results, read_trace
+from evidence import END, EPISODES, RECORD
 from shoal import Layout, pins
 
 
 def export(layout, trace, cut=None):
     """Serialize only static geometry, ports, probes and exogenous inputs."""
+    if cut is not None:
+        if type(cut) is not int or not 0 <= cut < len(trace)//RECORD.size:
+            raise ValueError("Cut must name a frame in the recording")
+        if RECORD.unpack_from(trace, cut*RECORD.size)[0] == END:
+            raise ValueError("Terminal frames have no reporting square")
     size = layout.sites
     template = layout.frame(None, 0).check()
     edges = []
@@ -65,13 +70,15 @@ def export(layout, trace, cut=None):
     return data.tobytes()
 
 
-def replay(clock, root, pair):
+def replay(clock, root, pair, linked_digest):
     n = pair["size"]
     layout = Layout(n, "linked")
     frames = (n+1)*pair["horizon"]
     cut = (pair["report_episode"]-1)*(n+1) + pair["sender"][0]
-    for suffix, block in (("", None), ("-block", cut)):
-        trace = zlib.decompress((root / f"{n}{suffix}.zlib").read_bytes())[:frames*RECORD.size]
+    for suffix, block, count, digest in (("", None, (n+1)*EPISODES, linked_digest),
+                                         ("-block", cut, frames, pair["blocked_sha256"])):
+        trace = read_trace(root / f"{n}{suffix}.zlib", count*RECORD.size, digest)
+        trace = trace[:frames*RECORD.size]
         job = export(layout, trace, block)
         actual = subprocess.check_output([clock], input=job)
         expected = trace[RECORD.size-1::RECORD.size]
@@ -85,7 +92,8 @@ def main():
     parser.add_argument("--sizes", type=int, nargs="+")
     parser.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
-    data = json.loads((HERE / "results.json").read_bytes())
+    data = checked_results(HERE, args.raw)
+    digests = {r["size"]: r["trace_sha256"] for r in data["arms"]["linked"]["rows"]}
     pairs = [x for x in data["single_message"] if not x.get("absent") and
              (not args.sizes or x["size"] in args.sizes)]
     assert pairs and (not args.sizes or len(pairs) == len(args.sizes))
@@ -96,7 +104,8 @@ def main():
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", *options,
                         HERE / "arrival.c", "-o", clock], check=True)
         with ThreadPoolExecutor(max_workers=3) as pool:
-            jobs = [pool.submit(replay, clock, args.raw / "linked", pair) for pair in pairs]
+            jobs = [pool.submit(replay, clock, args.raw / "linked", pair, digests[pair["size"]])
+                    for pair in pairs]
             total = sum(job.result() for job in jobs)
     print(len(pairs), "pairs,", total, "literal frames,", total*5, "tap comparisons passed")
 
