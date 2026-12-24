@@ -41,7 +41,7 @@ PY
 S=research/cog-to-cogs
 python3 -IB "$S/relations/audit.py"
 python3 -IB "$S/challenge/recount_challenge.py"
-for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea" "$S/bsuite_redteam"; do
+for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea" "$S/bsuite_redteam" "$S/predictive_audit"; do
     python3 -IB -m unittest discover -s "$suite" || exit 1
 done
 ```
@@ -109,6 +109,10 @@ The [deterministic Deep Sea experiment](deep_sea/README.md#reproduction) tests c
 The [feedback red team](bsuite_redteam/README.md#reproduction) tests missing and misdirected feedback, checks a separate circuit that requires confirmation and corrupts disposable copies of the logs. Both public recounts now require the shared [integrity checks](bsuite_audit.py) in this directory.
 
 The [hidden-consequence](hidden-consequence/README.md) and [state discovery](state-discovery/README.md) experiments preserved their original locks, outputs and two interpreter receipts. Run `python3.12 -IBS research/cog-to-cogs/replay_predictive.py` with a locked interpreter. It reconstructs the original paths in temporary storage, runs both comparisons, recounts and signal checks, and compares every output byte. No previous `build/` files are needed.
+
+To check the [33 original inputs and records](predictive.sha256) without a locked executable, use `python3 -IBS research/cog-to-cogs/replay_predictive.py --check`. The [predictive audit](predictive_audit/README.md#reproduction) tests complete observation trees, counts alternative minimum machines and changes each lesson separately. It has its own results and reproduction commands.
+
+The [application and device audit](predictive_audit/ENGINEERING.md#recheck-the-evidence) covers the separate host and handset regressions after `c4202c2`. Its summaries are in Git. Recounting those measurements requires the local recordings.
 
 For live reader regressions, pair the [current adapter](transfer/REPRODUCE.md) with a freshly built `fact-tool`. The first [verification regression](verification/REPRODUCE.md) expects the original grammar and belongs with the archived sources. The [application audit](bsuite_redteam/ENGINEERING.md) records the distinction and the paired Mac and Motorola checks.
 

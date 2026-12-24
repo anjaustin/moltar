@@ -1,0 +1,71 @@
+{
+  "by_length": {
+    "1": {
+      "behavior_changed": 2340,
+      "first_at_1": 2340,
+      "fits": 2340,
+      "fits_clean": 0,
+      "fits_damaged": 24,
+      "probes_changed": 2277,
+      "table_changed": 2340
+    },
+    "2": {
+      "behavior_changed": 8883,
+      "first_at_2": 8883,
+      "fits": 9360,
+      "fits_clean": 477,
+      "fits_damaged": 0,
+      "probes_changed": 8779,
+      "table_changed": 9279
+    },
+    "3": {
+      "behavior_changed": 8679,
+      "first_at_3": 8439,
+      "first_at_4": 240,
+      "fits": 37440,
+      "fits_clean": 28761,
+      "fits_damaged": 0,
+      "probes_changed": 24534,
+      "table_changed": 23391
+    },
+    "4": {
+      "behavior_changed": 1536,
+      "first_at_4": 1536,
+      "fits": 149760,
+      "fits_clean": 148224,
+      "fits_damaged": 352,
+      "probes_changed": 0,
+      "table_changed": 1536
+    }
+  },
+  "clean": 585,
+  "examples": {
+    "fits_damage": {
+      "altered": 283445735085,
+      "clean": 21508,
+      "first_error": "0",
+      "flipped": "0",
+      "teacher": "00000100000100010101"
+    },
+    "misses_damage": {
+      "altered": 144664603311,
+      "clean": 139519328268,
+      "first_error": "0",
+      "flipped": "0",
+      "teacher": "000001000001000101020100000000"
+    }
+  },
+  "fits_sha256": "30ac8552580ab86561f1dd8a60c577c66f7242fcb27fae97a929443f71f3f99c",
+  "totals": {
+    "behavior_changed": 21438,
+    "first_at_1": 2340,
+    "first_at_2": 8883,
+    "first_at_3": 8439,
+    "first_at_4": 1776,
+    "fits": 198900,
+    "fits_clean": 177462,
+    "fits_damaged": 376,
+    "probes_changed": 35590,
+    "table_changed": 36546
+  }
+}

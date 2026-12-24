@@ -1,0 +1,19 @@
+{
+  "examples": {
+    "outside_bound": {
+      "flipped_breadth_first_index": 1,
+      "teacher": "00000100000100010101"
+    },
+    "within_bound": {
+      "flipped_breadth_first_index": 150,
+      "teacher": "000001000001020101010000000000"
+    }
+  },
+  "fits_sha256": "30ac8552580ab86561f1dd8a60c577c66f7242fcb27fae97a929443f71f3f99c",
+  "totals": {
+    "neither": 21062,
+    "original_lessons": 177462,
+    "outside_bound": 24,
+    "within_bound": 352
+  }
+}
