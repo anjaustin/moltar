@@ -96,11 +96,16 @@ int main(void) {
                 uint32_t dst = edges[2*site + bits[site]];
                 bits[site] ^= 1;
                 if (dst < size) activate(t+1, dst, 1);
-                if (key != cut)
+                if (key == cut) {
+                    require(head[key] != 0);
+                    cut = UINT32_MAX;
+                } else {
                     for (uint32_t i = head[key]; i; i = links[i].next) inject(links[i].dest);
+                }
             }
             length[t] = 0;
         }
+        require(cut == UINT32_MAX);  /* the requested source really fired */
     }
     require(getchar() == EOF && fwrite(out, 1, frames, stdout) == frames && !fflush(stdout));
     for (uint32_t i = 0; i < inputs; ++i) free(ports[i].drives);

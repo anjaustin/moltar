@@ -128,8 +128,8 @@ traverses closed squares. No other choice changes. Because P clears
 at termination, the next episode retraces the same decisions and
 delivers the omitted correction then. This accounts for the one-episode
 delay observed in the 21 replays. The 274 first-visit corrections were
-identified by reading those same public runs; they had no additional
-intervention runs.
+identified by reading those same public runs. The [later red team](../bsuite_redteam/README.md)
+tested each of them separately and repeated the original 21 interventions.
 
 ## Cost of the circuit
 

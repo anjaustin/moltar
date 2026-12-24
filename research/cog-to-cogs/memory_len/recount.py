@@ -7,12 +7,14 @@ import argparse
 import csv
 from functools import lru_cache
 from hashlib import sha256
-import json
 from pathlib import Path
 from struct import pack
-import zlib
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from bsuite_audit import checked_results, read_trace
+
 LENGTHS = (*range(1, 11), 12, 14, 17, 20, 25, *range(30, 101, 10))
 
 
@@ -88,22 +90,22 @@ def reconstruct(mode, index, signs, raw=None):
                                    episode_return=reward, total_return=2*wins-n,
                                    total_perfect=wins, total_regret=2*len(losses))
     assert not logs
+    digest = sha256(trace).hexdigest()
     if raw:
-        assert zlib.decompress((raw / mode / f"{length}.zlib").read_bytes()) == trace
+        assert read_trace(raw / mode / f"{length}.zlib", len(trace), digest) == trace
     return dict(id=f"memory_len/{index}", length=length, steps=len(signs)*(length+1),
                 correct=wins, total_return=wins-len(losses), regret=2*len(losses),
                 passed=8*len(losses) < 3*len(signs), losses=len(losses),
                 first_loss=losses[0] if losses else None, losses_on_repeat=repeated,
-                trace_sha256=sha256(trace).hexdigest())
+                trace_sha256=digest)
 
 
 def verify(raw=None):
-    data = json.loads((HERE / "results.json").read_bytes())
+    data = checked_results(HERE, raw)
     signs = "".join((HERE / "cues.txt").read_text().splitlines())
     assert len(signs) == 10_000
     assert data["signs"] == dict(negative=signs.count("-"), positive=signs.count("+"),
                                  sha256=sha256(signs.encode()).hexdigest())
-    assert data["inputs_sha256"] == sha256((HERE / "inputs.sha256").read_bytes()).hexdigest()
     assert set(data["arms"]) == {"learn", "cut", "given", "erase"}
     for mode, arm in data["arms"].items():
         rows = [reconstruct(mode, i, signs, raw) for i in range(len(LENGTHS))]

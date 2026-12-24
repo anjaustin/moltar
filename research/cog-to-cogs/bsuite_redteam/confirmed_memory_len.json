@@ -1,0 +1,1017 @@
+{
+  "cases": {
+    "1": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "7641023c70972942b81d436bd0a929504ec8e682af79023863aef667b0e0d28f"
+    },
+    "1-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "a3f512b698fe98fc4aacc714bcd4693b1d4674635db420ddfffaed838eee38d2"
+    },
+    "1-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "f4e5c46697b23da04b8babc7e98bcb5ba0b57ec1ef6026b4cf1594e2a1165b4a"
+    },
+    "1-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "799d163d2218fb9274b678d9f959f1b745a2a6e1a5c6c441a6076a075c44e253"
+    },
+    "1-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "e9a01f9cf307ddb109ab247cb81af0f2fc533cebae550dbc3992c4ddaa7034b8"
+    },
+    "10": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "e93eb6ee41c7dfa18df510833e78185a1279c2a38a584afcdddf5a90e253f1ee"
+    },
+    "10-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "433de7a85302a3a624966b9572f4bca5e6c1c0bae1a98da95065bd47b0555894"
+    },
+    "10-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "d1979189d08dbcb1e4029aa43cfecf76bfb42e459c09b9797dc511f76e2e3adc"
+    },
+    "10-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "3e4b8c13b7fe3b9b6bca19a47b566d8a0f10571e5c083f959df8921dfadba843"
+    },
+    "10-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "13dd4ac90b87d252a429ccdfa1e30489ccdfc6b87a0c74d7ce129f837492a731"
+    },
+    "100": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "5df9c1993fdc74dd80be9eb609d9a76d57538de57a71f5ed941bb9f952bd09a9"
+    },
+    "100-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "35cbe4d73c4215a2b920930e1d8d8be1e6bb98c15d0148d1be3be32b1faa97d0"
+    },
+    "100-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "6cb31aea2370ed9db4ee09eccbb14fe376969f04ee4a5cdd5435b2d55e3d45f3"
+    },
+    "100-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "ee18df5363a89b2e54868b6cd7d12266def7b55ac055dc7e1493d3af98e7a8f0"
+    },
+    "100-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "0acda60da1d337ebfb843d0ac4409db47f9ec345bf7cdd31d691beab49002ad8"
+    },
+    "12": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "a75514ad96516a523cfda05008db3dce6521e8684d2d44ce52982a6745ad575d"
+    },
+    "12-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "9b83dbe995e48d934743db7698e33634f5a4a7b1463cb8755812e5d0351ffc67"
+    },
+    "12-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "f168f9545800617cf924a922183c2564993e3d037acea0c40a111a1b629acd13"
+    },
+    "12-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "3446dd88795a9acd8129ff88b500ffcba19b0d7dcd213b7414c82b9a7ca74bd7"
+    },
+    "12-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "24a61e7e57f817abbc1cdd319680ddafe97dddfbad9edf1c1addd05eff22affc"
+    },
+    "14": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "33833d524a499a9aa37ad9227f4e5ad529be75b8ad58873b46151f5b144c8a8d"
+    },
+    "14-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "fd865af76cf723146846ee8d3e56d03c95a3d52c20165be9d40858766ceec408"
+    },
+    "14-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "bfbdf534cf861bf30cd2cf06d3ae089dd5fe719955b7d8a541033e9f96b67af2"
+    },
+    "14-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "2403fe043ee1f1c9145029b9eba7c374a25a82f0b95d110f28bb02c30688a40c"
+    },
+    "14-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "7de3b2cbc01e1d575c6a973d4009c5b9cb3ba26f85ecade5da5e3b72e01c87fd"
+    },
+    "17": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "6d41cfc42d356878e03b9e98adc48afb03999983a699627f1d214812cc886e19"
+    },
+    "17-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "80dd2ea9d9d58254d71b22780a20d0a16ecbbb42dfc4861d757d2d4827d2b02d"
+    },
+    "17-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "47ba916d7e8ff485d61cdf8188ee106c9d448d60bb3ceae07c97fc37a98b2348"
+    },
+    "17-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "dd7506c705dc33c2495392df5eb1dccd1a801d28c9ab55a5804f0cb79666e1e6"
+    },
+    "17-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "62d54f0284be9d38658dff2391ea8dac5a0a6bc46188469c6a7330de313e13eb"
+    },
+    "2": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "c6e12ba4a5328b195b57cde37042c3f6dfd886e51e37147b93a9e9717685a6ff"
+    },
+    "2-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "bd1d2f48645863c7efac0e03ed8fe8cc4dde77e71fa230f7124a35b09495cf0c"
+    },
+    "2-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "431ba03a5967491f3f9dbb12f352748366aaa42fb513fd044da6ede6547c77ac"
+    },
+    "2-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "fb712840f961084914ce57b75913e6f1fc365f46ce5ffec30dffb310a4d84703"
+    },
+    "2-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "093eacf40fbfa160fbe1f9712393a00f76b7990e3f478663091ed96bc1f56d6d"
+    },
+    "20": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "551717c321b1c51e08c0faafab994b5aecd4168bf124f86e388e8d4a49264aa3"
+    },
+    "20-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d68f977d327ae96b6f23e8fbf24436304965f29212e950dcbc3d8877385f58e9"
+    },
+    "20-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "d3d72ae7e9a23023e550b641c9fba70c44ad54258c5310053e075de8d640f030"
+    },
+    "20-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "c68f9dbd243321f5a46b1d106ee82d823a40ffbbe1136f47e61af94a72cffd47"
+    },
+    "20-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "ffb447fbfb76d748424358375ec579f3abb26c401751a798f582675c5f1b8f30"
+    },
+    "25": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "bcf7246fc591d212f68515074996a9e527da9ef7115f42e3708e0b267847b4ba"
+    },
+    "25-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "9b0ef41d4f46bfff5a6ce6fe0aacab2dde204eff0306a702173e4f8a290553ae"
+    },
+    "25-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "2ae4461f537f2416ef01a78d5490ebe0d5599baee42d928d7696d0558eb79998"
+    },
+    "25-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "6316591ab21fed2fdfa6640093646001623454741fd02d63ead46a86baefda34"
+    },
+    "25-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "cdc8e4842a239558e7757950b860436588a31274de3f7b3852ca0f740c32a08d"
+    },
+    "3": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "9d27b4aeeb380f2403af7f407284321863b7d4ab6f3db754a14cc6e11017aff8"
+    },
+    "3-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d84677a85f9bdfecb1b0689bf85fab4cc1151c430abd96709b4f3c67a2192ff9"
+    },
+    "3-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "f2365a7d5e4f9ca200b7950444665119c6c9a1f7f2f083173a4937f1c3a9e628"
+    },
+    "3-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "09637289cb86d95dc6c199d97d36b884aad70eeddcb0bcbea816ef1845a6f5c3"
+    },
+    "3-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "ece98040c821f7ebf383128acffc59ff49eb347825b127e823081631ca9ec6d1"
+    },
+    "30": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "f212bd50583d3f354dde033cd5293dcda0f03f1a06ec76a83b37206bd84bef5a"
+    },
+    "30-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "34c16ecc6a72e7e0b00b778a2b0b7a100e2c947226500558a9cf87edcd37cfa1"
+    },
+    "30-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "1a959b2ca14c8833759e437b71c8c99840bec79eaf731858f43b7289a3105763"
+    },
+    "30-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d1bb34ef9d76b8b5ba74f0df9fc4a704bfd48af4c023f9341a82a17b5653589e"
+    },
+    "30-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "649e0b79b6af0d2612767fc782f4e5bf3242a1ee6111ac024c3b11a7095bfbf9"
+    },
+    "4": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "b40b33890bfeb251aaffe75cf1a80143fa9c0557f3edd617e3112c64094ecb86"
+    },
+    "4-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "4f05caa3a0bb659c3e196d67446a5fa4d83bc732bb028873dfc6450592bf9d44"
+    },
+    "4-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "acc072cc7f0e2198b61e6b21b9f65866585fe43c8ad530be6f731d4dddaa5692"
+    },
+    "4-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "f0b92771d1e3d290e642ca043940ee1664a798fc662a61d443903c1f18560752"
+    },
+    "4-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "373c1f45f66ec8f52e8f701d56d6d5c4ada4024b0156fbfb40f1f98a74623638"
+    },
+    "40": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "b45375fb8fb9bc108f6fc28452e1923bcd6bde8ff502d83c40c7eb73027ed5a7"
+    },
+    "40-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "2786ed3540772d2f1902f1ba8b234f23694a10b9486d81584769e78812999f25"
+    },
+    "40-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "cab61062b613853063e11fe2452b9dc5b06c8b240fc5b38b9cc6d01c91a59fbb"
+    },
+    "40-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "38360efb0729306b657f4167e44708999403acfd29e8fc2e6c8986faee676170"
+    },
+    "40-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "669596f878374b621f9ca973b06bbad0ddd702d6ce56ff13cb5d88693e2bda4e"
+    },
+    "5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "a302443948a5b7e3e62327dfda4b0d8d7632171db05ecd61eabb1b040e82820d"
+    },
+    "5-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d892397f38158b253bd32cd8b2325524158852197665c534cbb82faee76f4cd4"
+    },
+    "5-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "75177499dd78f0f83a6b722ecbb12eb78f6d8cd4ffdc85bf592c0a4d2f53cddd"
+    },
+    "5-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "822b52cbc0477dd033d59a70fc2f6317a02434c3026333b2645831f0a4a657c2"
+    },
+    "5-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "d619e708c172fff9a61183c15c8cf2f86ed1ccb94e6a7a2c4664830c027d0f73"
+    },
+    "50": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d38baf5882cc8b28534075f3fc9262c82b2183f972c6853fd0c4cb1360f41509"
+    },
+    "50-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "8bb2883b82eaa10c053c083523a2fa663e00a398e9750ac407c5c7dd2efebbf5"
+    },
+    "50-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "d0b024097192f62cb62d6fbab35553f1d6e78ab7393e5dba52789c4079d86c5b"
+    },
+    "50-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "fa327abd0dd5a5213ff817123309c78f7f89872a73b0499c06d3c5f5a5f4cdd8"
+    },
+    "50-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "3c3125e4704dded590c226139a0aed78257f178e4c6f19b9af49efaaed77cf32"
+    },
+    "6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "2ce1811f98a1c467044609edd1aaa66e23d7c2719338aa33a88b3d6ca73f1413"
+    },
+    "6-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "e6044161132e9a83fea9515a78d2f415483134b47d8822d66d2634abc24061ac"
+    },
+    "6-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "97d378365ea311293cb35f4e4951dd5e158e3544bdbd178d47c29efebb6042ab"
+    },
+    "6-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "3be5de8728313d586ed6afd9dc10570c51aba20df6c4578dab02a95f3c197d99"
+    },
+    "6-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "a0958860cf9c7e7ee6e0adec009c1b97c1b6655b3f25b595e8896d96d05f42ec"
+    },
+    "60": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "4515fbdcb411c4fb3af2afe572eab0229259cb1215dc8d78f0d8ed29d6fced78"
+    },
+    "60-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "aafd262eff9ef6f72c2b5c3e54735db778ea0c8610c80c30a6177370ab05d791"
+    },
+    "60-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "b74fc799bfdc96055c534495037cb563956fad5904c580208d97c05069a2c906"
+    },
+    "60-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "a854c304a90978f3bd7a20ec6a4d51f8b05c8cff3c7ae31e73a2b64e71c19e18"
+    },
+    "60-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "3dd70302b31931d71ab0679092573b865f7ea5bf88da0108ba7372b1cb1fc2a7"
+    },
+    "7": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "a784b423c12809e64523b3504c4238e59303e346e2a6cc203934d8327236e0a3"
+    },
+    "7-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "06880263a0fb94a0c7978ba26c07f2be16cfc3e63e4d76892b8e8cb1abc70874"
+    },
+    "7-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "6999c4e620d384248b767d12a03b4da6f231b0ce8a6319058ec050e7be5f65af"
+    },
+    "7-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d925bf83f4e1f8be38e01f686d9723eb9cffeb94a855e2f47c8556ff27b0a532"
+    },
+    "7-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "171c11c83908e3ac19db3d43cfc15cff9215147f8e7f92eb86d55a20719c048a"
+    },
+    "70": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "44dd2657922d5962d789fcd5d801107fb7019b7c0818ddcb06eabf9a9ee440f4"
+    },
+    "70-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "6ecc50078c90dada3dd42b815dd433e50effdd5be4eaac58d7370887569d9920"
+    },
+    "70-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "bb811e4f4696dcc133a4b446270219d3e8b4ca07385a8ac0f738c9e3f05a2c03"
+    },
+    "70-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "d8f1513daf1854c3e9df2a661286494b2974856a240c08dfb416d2d6e6307815"
+    },
+    "70-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "f75eb0cea8a80832f66d6089e096b92f02c4c31e144d6529ae861ead3f26840d"
+    },
+    "8": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "30bf5e3187772ceb22d131af6191558995bcf7e6d79276335e7950c350d648e1"
+    },
+    "8-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "f6dd7b1d904e59df90ac717c67c8c79dbee3d98eaba45d8edb06048e716cfa83"
+    },
+    "8-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "0376a261dfe254d8d33676a1b76339e8fb4d1cfc38a1ddb5e2ecb44f114e79dc"
+    },
+    "8-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "a2bca44a02b7b31b21f3642c9e6d487e5d1a817dd501a258d6e662d0a7f3976c"
+    },
+    "8-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "c1c0247e5d950127b2730fd75c3d37bf1c4dbddd20479dd193b2f96083a89977"
+    },
+    "80": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "1077baafb55ca90eb43a18e31f4e46b5fcbd006ab763141afca4fa3dea2b17d7"
+    },
+    "80-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "c83ea3f6da3866800314b01606b12e4089ff91e1be5b68e90b7c32901c9be740"
+    },
+    "80-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "d8ca39ce7b331fe2f86b0bf6ae4f33c3d5260fec22ecade8a1d50014be344f1d"
+    },
+    "80-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "f556039a1918a572c192fcf4cbd868dcf389bd68878550dc27925c634aa652c0"
+    },
+    "80-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "0cddaf1ae1cd11465395f762c685afa629ae002b09d043eef922fb558fe8f7a4"
+    },
+    "9": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "0229cd9ef9ee5413b960322405cc8cb9214d00f948290dc5a64ace8d78fb74ec"
+    },
+    "9-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "9da008f2c87d1c6559490faf0a6200381adb694f524c12d9d658068d6ddf3ba8"
+    },
+    "9-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "e3477ebe3524372cf258e4b3de197e6868ef00a972268b7f54fb7e0d127f0162"
+    },
+    "9-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "b7666d1b14b8a41b7e8b1dc6a97fb4c80f1cf9752001618bd77b0855d84283b5"
+    },
+    "9-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "6fa9a4da53071d0831849ddcc262b07f00f9a9918fd16edb58b89ec54bad8cef"
+    },
+    "90": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "9159bbe48ed11e134fe1c832ecdcbbf2624e0eaa13cb812790bf4d100e74d9b1"
+    },
+    "90-5": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "56b1cfc645efe1ba1f2f29778c390cca4b47aae1aa9a414352a51b308b07b625"
+    },
+    "90-5-7": {
+      "losses": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "replies": 1,
+      "trace": "724c099d0852d0463e4123c976961d4295a6fbeabe8d7d7c6af2a56a9b8d3798"
+    },
+    "90-6": {
+      "losses": [
+        1,
+        2
+      ],
+      "replies": 1,
+      "trace": "63c133affc8821c65e99af69a561c604b9a56b3238f2f637bf4afad45acdecdd"
+    },
+    "90-6-9": {
+      "losses": [
+        1,
+        2,
+        14,
+        15
+      ],
+      "replies": 1,
+      "trace": "2df08a8dc29539476fd2ccd3f75ae67c32089858b6295cdc942decf1b72a9186"
+    }
+  },
+  "inputs_sha256": "07898aee228db1463677ef593d3eee6a83028c0985933303742af98bc8b9340a"
+}

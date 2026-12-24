@@ -1,0 +1,6347 @@
+{
+  "cases": {
+    "10": {
+      "changes": 76,
+      "different_actions": 0,
+      "first": 153,
+      "trace": "26707f987a394c41c358a0be8ad947678097040502e7481547810775b9ff3b15",
+      "wins": 12
+    },
+    "10-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "84f9575ab7f70567bd60aa69530845026aca068e7adb40e8ed0216c34ffe5fdd",
+      "wins": 0
+    },
+    "10-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a7a5da8cab13cbdced2e7fdece52975d061c04accdc9aefdd2cf6ef07af0bc16",
+      "wins": 12
+    },
+    "10-1-2": {
+      "changes": 6,
+      "different_actions": 52,
+      "first": 1,
+      "trace": "d0360472a01a9add5da4e7b1be1c5d1fccbd143b2a541c06b3e300bdaee2a1b8",
+      "wins": 2
+    },
+    "10-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "dad02ef69223e27a6c054ce3d0d4ad72fc32ac514cef99be8f31d2a95ef6e3e2",
+      "wins": 0
+    },
+    "10-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d508f4530c24922c11384c07fba00428e31f5f06e08d2bfe5f0bea6104888cb6",
+      "wins": 12
+    },
+    "10-3-2": {
+      "changes": 6,
+      "different_actions": 38,
+      "first": 1,
+      "trace": "7f81362193dc642adf784fa5780d19de3e7ffc55544b6c63f010cd65e2010123",
+      "wins": 2
+    },
+    "10-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "53b313affbb7ddc89e6ec4f62e9a69da3ce7d442292d2b90d3cd65ee271cfd5b",
+      "wins": 0
+    },
+    "10-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ba722c345a33397e81efd602aa58eaf51aa63f0274dec6b1ed0e46f6ac13b69a",
+      "wins": 12
+    },
+    "10-5-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "fc4ba38c0af1e5dc39f2d09d4caf0b01cd2114445d714b07aa245d9f2e55e45c",
+      "wins": 2
+    },
+    "10-8-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "384f063047d2009386d9faaa4085c7f201810860a2d96e3a410cafc428ea03f2",
+      "wins": 1
+    },
+    "10-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f2914bb0f9ca9eff495be80ec1b7d8d390b6cebb99dd71c5d960a5fae37d9f5c",
+      "wins": 12
+    },
+    "10-8-2": {
+      "changes": 6,
+      "different_actions": 14,
+      "first": 1,
+      "trace": "71295324212cbb3d84d4f1c03ac885076b357b7f7dbeb7512a6a990097509b6a",
+      "wins": 2
+    },
+    "12": {
+      "changes": 60,
+      "different_actions": 0,
+      "first": 121,
+      "trace": "3beea698641a600d8863cbe856e3308d52d96051d86c93ffaa9509a9b8ffd89f",
+      "wins": 12
+    },
+    "12-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "723e28ff3cf23ec8d7fe872040277ed634a970e68cfb5072ce55c27c52b71f85",
+      "wins": 0
+    },
+    "12-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5a168b95e0d0e8b6dfed4508833274ebbf0d260b72ddea50a632bbd603a54805",
+      "wins": 12
+    },
+    "12-4-2": {
+      "changes": 6,
+      "different_actions": 48,
+      "first": 1,
+      "trace": "2fa7d4c9bd74efe689fda6d371e2ee9f535d407ad2eecdfad908e4be83b30a4b",
+      "wins": 2
+    },
+    "12-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "dd6665f9f32eacd11a2dd16e6f2d4d69ae8474dd51d8269297bd8cc30e0eac3c",
+      "wins": 0
+    },
+    "12-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "4983e1ce6ab8723e09199332716c5cff8b416602e79a93b4384371997fcc82b2",
+      "wins": 12
+    },
+    "12-5-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "e8cc4c3f169cb24912596df1961afa74112a203d9401cf773a3e2a4a3e7647e9",
+      "wins": 2
+    },
+    "12-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "557ef1bfff5d45fb07fff8b41b017095d30cf8e4e1a15ac13dfc4001e833756b",
+      "wins": 0
+    },
+    "12-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f24963101a372ac1038e9fff2af26ad925b6ce09f84965f71d1b393f38abd591",
+      "wins": 12
+    },
+    "12-7-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "39cf65a1da249c08cbf853d44c47e184051ed1c258a0925bebbf30acf67158bc",
+      "wins": 2
+    },
+    "12-8-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "52d51caf360bbc6e82e854d87e23363557a881b3eb93ac57ad418c98daf502ea",
+      "wins": 1
+    },
+    "12-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1ba9edae83e88afbb7c52160c707ca206bce7b602678426b1d24071a634da57b",
+      "wins": 12
+    },
+    "12-8-2": {
+      "changes": 6,
+      "different_actions": 22,
+      "first": 1,
+      "trace": "5a8ab4d71ea0e98c838543dc22d2973408ede4d431820efb11a7d5fd554372e7",
+      "wins": 2
+    },
+    "14": {
+      "changes": 138,
+      "different_actions": 0,
+      "first": 277,
+      "trace": "d98eeb8d1a8122f500b5efe610cdd16ca075dbf7454835f4e957e903045e7bbf",
+      "wins": 12
+    },
+    "14-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d531e21df532c8fd14464e7ee4187776825b78433529cd23a27252977e01d1b3",
+      "wins": 0
+    },
+    "14-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b50b389259d1f58e370914c6496c66e1fa9ba73d5ff9c78b951b03ef38700cb2",
+      "wins": 12
+    },
+    "14-10-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "68e2ab861a4b9b3c06f4e7ae6006e82acd7d09e05eeb37a0483f0d4a81e5797e",
+      "wins": 2
+    },
+    "14-11-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "a76ec199e9664ddd15d53de9aa16b972a7837674fac88ca64090836395c405e0",
+      "wins": 1
+    },
+    "14-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "735941ad010926285d32394598adf2686a0b7791f25e4da7e0213f754e9e4477",
+      "wins": 12
+    },
+    "14-11-2": {
+      "changes": 6,
+      "different_actions": 22,
+      "first": 1,
+      "trace": "8256c553c33c2a3d440e4f149c85a0976a9024999fbe610ead6eb2eb44285eb0",
+      "wins": 2
+    },
+    "14-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "0acc963d5cd4bb1c2847e705ff66311c2e764e1f8e3e097d069c554d1f0d8405",
+      "wins": 0
+    },
+    "14-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "112a1d46eb42ddbaccdc13336605253413df7182b6ddd53779d67fa8336d2ac3",
+      "wins": 12
+    },
+    "14-2-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "4cc0472dd50e4cd9426a65594c62321f898cae221ddc9adb0733730774a49996",
+      "wins": 2
+    },
+    "14-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9e091714b7b3bbbc5878a11b012def2ec0c7b33998d93f122d4f4624224420db",
+      "wins": 0
+    },
+    "14-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "19bddcd79fbdfb3ea87239b0b90fc12de4472d15d2947242ab0b487be7db5232",
+      "wins": 12
+    },
+    "14-3-2": {
+      "changes": 6,
+      "different_actions": 66,
+      "first": 1,
+      "trace": "c9dfbd4a1a6bbd37ea240a3e5bcc157468deae68fb0fcd4d5e6181d75a6f28cf",
+      "wins": 2
+    },
+    "14-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "071028fccce9df9f90277ed167933d7e7d41c02d5bfb8d56a1db04d5a8bd8f03",
+      "wins": 0
+    },
+    "14-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1e04fb9f56c5fe92ab88ad90ec6ec3802224f23dddd2012d1a80bcd0ebca611b",
+      "wins": 12
+    },
+    "14-5-2": {
+      "changes": 6,
+      "different_actions": 48,
+      "first": 1,
+      "trace": "663d3bd36c5e2bf3b80f8801158d84a2ae034a3a1be874e394e6eff2b49f9614",
+      "wins": 2
+    },
+    "14-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "52651d138a159365310d62120b98d3b6972b164d787282853d6b549dba66e3de",
+      "wins": 0
+    },
+    "14-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b5c9404cc873db3adba5d8490d112fb4aad3e7d20677bc823f072a506eb470b2",
+      "wins": 12
+    },
+    "14-8-2": {
+      "changes": 6,
+      "different_actions": 34,
+      "first": 1,
+      "trace": "f442aaf124783eb26f4b25654847e34bfec18207f0fa0f674d77ff014cbd365f",
+      "wins": 2
+    },
+    "16": {
+      "changes": 221,
+      "different_actions": 0,
+      "first": 443,
+      "trace": "55c7599a7c2b54c721df5042d8e17f8a93c09110f6008e0fbac2a1107cf52e85",
+      "wins": 12
+    },
+    "16-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bfd8bbae1fe0fc0f3f90766d5a6c8c6d099127c80aa1d29cf5eff4951d3b5bb1",
+      "wins": 0
+    },
+    "16-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7767aa0c56121d84260a6790e89ac7a7337482d2fa216290d50b0a72d02df80f",
+      "wins": 12
+    },
+    "16-1-2": {
+      "changes": 6,
+      "different_actions": 110,
+      "first": 1,
+      "trace": "89cface3df7baf3732ef22e80b8ba00c4bac8c704704bf56b49522bcf54498df",
+      "wins": 2
+    },
+    "16-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "408a8182d27cc01da01f38db2315a6cdd811f1cf4df0fc6b2c2acbd12298fbfb",
+      "wins": 0
+    },
+    "16-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "62350e04fe39b79fdfa8ecd39927cf32e1cc894caf192abf2bdf189ccdd83127",
+      "wins": 12
+    },
+    "16-10-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "82da6027367d4c5f625575e1cea4cc4626f3b3a2c877075c3cc23af9f1626484",
+      "wins": 2
+    },
+    "16-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "545a8c8b759278970e18fec7b3d7928f5f3d1ba0814aa44fc58cb5fa128b5295",
+      "wins": 0
+    },
+    "16-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9559c6bb81b0432b576d9a01fdf65194878ad4a0c5a6cafa13d034cd92243648",
+      "wins": 12
+    },
+    "16-11-2": {
+      "changes": 6,
+      "different_actions": 62,
+      "first": 1,
+      "trace": "a733981457348db30fdbf1cbc171c11685b9c5da6a631e39a436e2c938ac76f6",
+      "wins": 2
+    },
+    "16-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e05c5f22a81ed3ef68d0d833212116bf4e3c4f82a57f01ea63eba02ce9e3a6f6",
+      "wins": 0
+    },
+    "16-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c8e9635602e29fdaec61e85d2a162b2eb25ef4ec12836597038eef67dda799f4",
+      "wins": 12
+    },
+    "16-12-2": {
+      "changes": 6,
+      "different_actions": 56,
+      "first": 1,
+      "trace": "38f2f696ff1f6e10292f81b81e0a524c6010e63d66360e54b07c4c7471467272",
+      "wins": 2
+    },
+    "16-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "15179b98222d2a3d26769ec9be6091c7afc0046577135efd80e4aaf65de7047f",
+      "wins": 0
+    },
+    "16-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "74cd24d0463f071a39c8b2af5d8317630b48a609a703fb24fea67d095d690bc2",
+      "wins": 12
+    },
+    "16-13-2": {
+      "changes": 6,
+      "different_actions": 50,
+      "first": 1,
+      "trace": "608a5b8319627bab11a6a1e414e6f7605585f3f74a0d8a222b22172dcf517969",
+      "wins": 2
+    },
+    "16-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "555b0497e664dc7a30d444d6266fd268b6f8fd3af8451355714030f8e44729ca",
+      "wins": 0
+    },
+    "16-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "e9eaa35f258c231092ef9c3c78d55ea53cbf1977bf154a5b617686c1e749b5f2",
+      "wins": 12
+    },
+    "16-14-2": {
+      "changes": 6,
+      "different_actions": 40,
+      "first": 1,
+      "trace": "bb65675cffaed3d07319757bd88775ea580c777d02ba5e348327a11ac16c2a55",
+      "wins": 2
+    },
+    "16-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c11fc7fa6279f56f9edb1073710f1bd22c1662b93763f96c45f6aa6dc8fe17da",
+      "wins": 0
+    },
+    "16-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3a4279f437b2d67b1b88038bc5c8bbe039772867be48f83f3251bdd08c484f42",
+      "wins": 12
+    },
+    "16-2-2": {
+      "changes": 6,
+      "different_actions": 108,
+      "first": 1,
+      "trace": "361cc31aa4da92151672090e259edf24e98b78f41427a2ab88cd01c9258332d4",
+      "wins": 2
+    },
+    "16-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9be6a7cbebd2d7a00b9b72fdbd071326981453227d69d570fa6d11ac0bbcc031",
+      "wins": 0
+    },
+    "16-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "cabd608361bb5add56593d57badafa66fa0de2af95a60871734a17a2d1cb350b",
+      "wins": 12
+    },
+    "16-3-2": {
+      "changes": 6,
+      "different_actions": 106,
+      "first": 1,
+      "trace": "017c2bfdde31a775de2c40b3c311f059eb69d24e9146c82b7e1fcfbc01369a7e",
+      "wins": 2
+    },
+    "16-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "25832a7816ac72c14daaef8b59e56bb7647750e5cc8c8964d358b87ceb7a5b0a",
+      "wins": 0
+    },
+    "16-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "71726910099963fbb98e2921abf22f1e6208063d0ea26ead610216c83cce3882",
+      "wins": 12
+    },
+    "16-7-2": {
+      "changes": 6,
+      "different_actions": 84,
+      "first": 1,
+      "trace": "bc9e914daa338af30c2c778b353553fc6fe33ddd153bbe6907febfa7b33cf029",
+      "wins": 2
+    },
+    "16-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "aa9e511ca5bef28c86e459d094a385d865d58dde9c214d3579dc8a9a956d29c9",
+      "wins": 0
+    },
+    "16-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8b7c9ff732ecbfa93e8ebed83f5ffaa42c14c7c6dbf41873dc53dbf2c1ecfdaa",
+      "wins": 12
+    },
+    "16-8-2": {
+      "changes": 6,
+      "different_actions": 82,
+      "first": 1,
+      "trace": "b4f669ed9ce4120246a18ccd8284db0b7a12cb684c549b5046b2e778aab18129",
+      "wins": 2
+    },
+    "18": {
+      "changes": 247,
+      "different_actions": 0,
+      "first": 495,
+      "trace": "e27e67e1871337ce96acdd16198d13a0c91cc683cdbdf9c880216f0829447dbe",
+      "wins": 12
+    },
+    "18-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5ec632077e9f36b6af1e1226b3ee5d5c970ccf814d8cf8e110925e5de6cc3db5",
+      "wins": 0
+    },
+    "18-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7180978aee1663e21255b0134e2fb978c147557b9af420bf2b0f76d66cbd9f68",
+      "wins": 12
+    },
+    "18-12-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "ab311ea5fbd2713bcc8495b372610071ca2b9cf8fbc363eefc5769d28ceedfff",
+      "wins": 2
+    },
+    "18-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "0dae46988a41822269d05fbd9d342a0abf3f5fae926added854fac3c24f1c768",
+      "wins": 0
+    },
+    "18-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "64ede9f0a1c9878752f7a2ce6874c7bd4a1edfe3345ba3f2aa547ba764804b0b",
+      "wins": 12
+    },
+    "18-13-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "fd4a1bd5bd40bbef5389bf478ad529feec3dba434c087780dd479de4806af5da",
+      "wins": 2
+    },
+    "18-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a2d8ae0c38be7e9bd7b932e8c9af3baeed2bd2f7472b8d20a7e14bb109500e48",
+      "wins": 0
+    },
+    "18-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7ab9f8ec3fdb3b997e3c9d46cd34604b84e4b67fb3d624f1bf8c54d4dc71f7c0",
+      "wins": 12
+    },
+    "18-14-2": {
+      "changes": 6,
+      "different_actions": 36,
+      "first": 1,
+      "trace": "5cfe21e32aee5da46fd2faf112a8d3b2df0ffa96e1d5714e37390b89963c67f3",
+      "wins": 2
+    },
+    "18-16-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "b47f60f98417fcee4c6912d863233e3b299fe3866b6ebb0fa4ea4f9c46b6a391",
+      "wins": 1
+    },
+    "18-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0eca1af95750d21ed98dca5f9f0de8932c82e5d938fc8bb9bed43d03bde273b8",
+      "wins": 12
+    },
+    "18-16-2": {
+      "changes": 6,
+      "different_actions": 18,
+      "first": 1,
+      "trace": "5f7eeb68afa8a6c7260fbd30f9d43612f768418c31e00fc79805ea3f32576470",
+      "wins": 2
+    },
+    "18-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "727ac6ec5bf7970fa22fb1ad30d6cfc5ff1a572dfb9250676010bcceb0acbfdc",
+      "wins": 0
+    },
+    "18-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ea2f19bb97d3ea6f72ebf5ee765b5f51244d734ceceaed0606f244588061b3c7",
+      "wins": 12
+    },
+    "18-2-2": {
+      "changes": 6,
+      "different_actions": 74,
+      "first": 1,
+      "trace": "a0ab85c00aa5573473851693baccb66112b809c2d370c08b82fd08e26aac220e",
+      "wins": 2
+    },
+    "18-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "eb11c46d28e0fb43a9c1ea32f3c9caa8632c48d6130fed173e93f406c1eac64f",
+      "wins": 0
+    },
+    "18-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2c21aac931b7c3dee86d1b112a17e8dff88bc7be34ceb3b66dd8d8d6bdd9ce44",
+      "wins": 12
+    },
+    "18-4-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "635a52b9c9c985be4ece0d9143976e13690ef5832283807a9aa5d373ddf11484",
+      "wins": 2
+    },
+    "18-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f4886213bae9922808859362df1e436bddac9d07fd78eb20d5bfdc5655acf868",
+      "wins": 0
+    },
+    "18-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1c34ff433e3df9435735aaa965b603e24aa9332318e5c536defdb154e7cc7ad8",
+      "wins": 12
+    },
+    "18-6-2": {
+      "changes": 6,
+      "different_actions": 58,
+      "first": 1,
+      "trace": "0abe2d3cff82f3d7ab942a394c832ac06b612e0d96f496f3a81b9824aeab6ab8",
+      "wins": 2
+    },
+    "20": {
+      "changes": 193,
+      "different_actions": 0,
+      "first": 387,
+      "trace": "79d8bff084339a3995bfbefedd318502ae7da6cd36194da5c6f31e8740c972b2",
+      "wins": 12
+    },
+    "20-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "705345f6376c0d3dd8c936e7277d47ec9b520e241136482ea63f50ab725a1ffb",
+      "wins": 0
+    },
+    "20-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7707e4f873ce703355164d233f629cc4288e7a70f4739e6666635642341a102a",
+      "wins": 12
+    },
+    "20-10-2": {
+      "changes": 6,
+      "different_actions": 94,
+      "first": 1,
+      "trace": "ca4d502c971ca9a3a2586077fb51e4fca6f5d35835a08687a800ffc1b9a729f3",
+      "wins": 2
+    },
+    "20-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "331adaf152b919a91fe0125186c69be76df9140df56fd23c24a13029e6f42ffe",
+      "wins": 0
+    },
+    "20-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "97acdd8ca51c09eac2652f32f003b4b29c1ddd9a14f7e438af63ce6505029ea8",
+      "wins": 12
+    },
+    "20-11-2": {
+      "changes": 6,
+      "different_actions": 92,
+      "first": 1,
+      "trace": "8b563f879af495ca1bef643ba27a7777f53b7534034560869390752a27630b17",
+      "wins": 2
+    },
+    "20-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "1ed8381ce49d85337bee22358593bad8b413ea04a13735ac2a3069729e2d2e80",
+      "wins": 0
+    },
+    "20-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1adc7d6b8a8feb915e0eb018210c26210883f87b9934e49fd6b3fb57bf29b354",
+      "wins": 12
+    },
+    "20-12-2": {
+      "changes": 6,
+      "different_actions": 86,
+      "first": 1,
+      "trace": "44103ad20d1311d4080a205e59e22cf80ef127132824159727cd085dd4b1b92a",
+      "wins": 2
+    },
+    "20-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "8ccf7bf1ac52f9fd84b131159442a1b235c9a53c5eec0ca6bc6fdd68167b9f6e",
+      "wins": 0
+    },
+    "20-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2aae7ce14045f7047ce243cefc472ed2f0ba82147abd19380a2cf366f6dae5be",
+      "wins": 12
+    },
+    "20-13-2": {
+      "changes": 6,
+      "different_actions": 80,
+      "first": 1,
+      "trace": "c3fd78ecbad4e85d5e98ddab20eb05851e4b07ad4579060dbecb9ca5ac321394",
+      "wins": 2
+    },
+    "20-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e6effd27b567be65d49a24c0cc0b39c6be0656e18db36aafbc4195c3fcb9a53c",
+      "wins": 0
+    },
+    "20-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "842ac21fa8dec1c2f5fefcb1557ccb0f3ed16f7f1e79c60f3c1d53ac342e6e3b",
+      "wins": 12
+    },
+    "20-15-2": {
+      "changes": 6,
+      "different_actions": 58,
+      "first": 1,
+      "trace": "8d36cb6bbe460d3f0119470e28d8050d6be6f6a596af60931aad3c5cbc30028c",
+      "wins": 2
+    },
+    "20-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3d6d6d986c3f1bcfe78a335ae311a7a0485852e377ee71dda3c568787f37a9a3",
+      "wins": 0
+    },
+    "20-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "15bd77db0e0bb55aadcdfa0c10a512d76e866111f88d68945411f28bec3cc681",
+      "wins": 12
+    },
+    "20-16-2": {
+      "changes": 6,
+      "different_actions": 52,
+      "first": 1,
+      "trace": "0ed356ec50268e09122f3a827fc9798608fc0e91990b396814dd88a545e2ba2e",
+      "wins": 2
+    },
+    "20-17-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "95f4ab6b90e8c0e1353be52e4d5db8ce940421b6eb8aefee5940986f4cdba5be",
+      "wins": 0
+    },
+    "20-17-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "4983a5a2442eb31f651e2836940e04e2439fc6c737f0b596385c22ea61499cc0",
+      "wins": 12
+    },
+    "20-17-2": {
+      "changes": 6,
+      "different_actions": 46,
+      "first": 1,
+      "trace": "43de239477903fff71e51e89309c60ece7d21a261db0bfd052f7c7882d989c88",
+      "wins": 2
+    },
+    "20-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "33e98469226c29cf7a1c620f6fc898c124156aa93e264936766c242dddf65440",
+      "wins": 0
+    },
+    "20-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "36da740e5e8d26fb7e810ab5b742e384cec05497ec8e412a3714d8d00c9eb419",
+      "wins": 12
+    },
+    "20-18-2": {
+      "changes": 6,
+      "different_actions": 40,
+      "first": 1,
+      "trace": "fc74503474d5f0b01714e344b88d8c098066551ca23e82420820f7a8e4fdf9fc",
+      "wins": 2
+    },
+    "20-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "240f0d0acd7b334ad958566ed3c546b860ea82c062bda8fc2bb37820e0cdf206",
+      "wins": 0
+    },
+    "20-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f4badf30c972d0a72b0cacc6bebecdde695dac10e88d1faf24c59a0d6422f275",
+      "wins": 12
+    },
+    "20-6-2": {
+      "changes": 6,
+      "different_actions": 110,
+      "first": 1,
+      "trace": "ed68a27438255c7cfdedd9e1eab5b0513a1dff765fbc91fb4a2526e9b0bd9cb1",
+      "wins": 2
+    },
+    "20-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "8ac5e377a0e71d38e3ae5bde2693f683aa5b9e34ac9d1d73cf3925a508fabe4d",
+      "wins": 0
+    },
+    "20-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5e347f75ea0dffd9c2243e3fa57709ec4e42a46a691ec1494c588c63c9a0e0ab",
+      "wins": 12
+    },
+    "20-7-2": {
+      "changes": 6,
+      "different_actions": 108,
+      "first": 1,
+      "trace": "7087ff21858272a782afe4e4855e732a916f5ecd29584d0c6d69e52c2ca2ca5d",
+      "wins": 2
+    },
+    "22": {
+      "changes": 354,
+      "different_actions": 0,
+      "first": 709,
+      "trace": "af38bab6788b6fb053cbd5cec4eba982202615f1ad86bc5fc0761c5c1b96cdb7",
+      "wins": 12
+    },
+    "22-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b21b9391c313548b06c3eb661c93bcc994ff96de51be47ebb4a0f55544673ee5",
+      "wins": 0
+    },
+    "22-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5bacbb408f7bee08035f6738d78bdea8d1eb836972d4d0796ba16f2cac24c1f1",
+      "wins": 12
+    },
+    "22-10-2": {
+      "changes": 6,
+      "different_actions": 82,
+      "first": 1,
+      "trace": "5f74b15d81a5bd7942399a64396f435647e467723387de2af9e4be3428817271",
+      "wins": 2
+    },
+    "22-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "99737fa8f85088df129da044b6278105e7937fd8d12643fd0c7131809d694706",
+      "wins": 0
+    },
+    "22-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "56ccc4bfcf26539ba97ee93b98d6c9d903e0de856dd9f1df9b6b6f3158b2f6a0",
+      "wins": 12
+    },
+    "22-12-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "9210523cd5c05faf9f1d9d89998e61a0b67b4a554a64c32e0db5fc07bd2a84b3",
+      "wins": 2
+    },
+    "22-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "fc04e1282edf6e3167255c4e413bbd04c0aa8bd34f9caf95f943e421f9627954",
+      "wins": 0
+    },
+    "22-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1cb09d43394906377240612447253480f3b44695f148f3a92b26609e02b41448",
+      "wins": 12
+    },
+    "22-14-2": {
+      "changes": 6,
+      "different_actions": 58,
+      "first": 1,
+      "trace": "4bdd777301868fe4cf8558081d88563b7d6cbea2dd2f116085dea221793896e8",
+      "wins": 2
+    },
+    "22-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c7b5067cf7e09cfa76bd71b36f669025027f6c1667847f7cb79a37d7055f4cc1",
+      "wins": 0
+    },
+    "22-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0e09a50350f6e789a468301391594e24561f9a7c1642a0723498ab33bd79e8d8",
+      "wins": 12
+    },
+    "22-15-2": {
+      "changes": 6,
+      "different_actions": 52,
+      "first": 1,
+      "trace": "16c52d66832f06a36bf8effd41a2a212b299dc2b89f38dff4bd5c78c669b84b2",
+      "wins": 2
+    },
+    "22-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "67b13f85c67f262a3752ac77f3f1da1047cc1d013c8fb53802e472a11ac37802",
+      "wins": 0
+    },
+    "22-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "524644d19af75894766639f0cb21090fad3eecb46e91c18db433c24a4b97c7cc",
+      "wins": 12
+    },
+    "22-18-2": {
+      "changes": 6,
+      "different_actions": 34,
+      "first": 1,
+      "trace": "f7db980183c7bb64e50d4ad14fba4554171dd765f2694ac578431163e93cb361",
+      "wins": 2
+    },
+    "22-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "4bac44eab092f62e38517d8f290919d7662e7febc8c68edc7db6db6e6adf6d51",
+      "wins": 0
+    },
+    "22-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "70c791a06cc888ee6614f4ba3c232a4b8e6cb024f9e94ab364ec5584ce412f67",
+      "wins": 12
+    },
+    "22-19-2": {
+      "changes": 6,
+      "different_actions": 32,
+      "first": 1,
+      "trace": "d456f03306cc3b3eb06de476402ce704b300f540bba5a58f9215ddb7d100120c",
+      "wins": 2
+    },
+    "22-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d4803ea2c21293201664014deb5f9f84e051abdfdcc3ed3957e9416ac49e7e91",
+      "wins": 0
+    },
+    "22-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "851c09c17686ae2dde3793e4d33fead98d3a9acea0b4d4184ad8a0b7f23671c2",
+      "wins": 12
+    },
+    "22-3-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "89dfb64ec9a4c9a627f9661a6cd1be01dc921c1b3af501a9f147c398ea393acc",
+      "wins": 2
+    },
+    "22-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bfdbba3d067362a08bb450876da703144c84708d4cdd48f658f8c0379f0ee7c3",
+      "wins": 0
+    },
+    "22-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b58f135d9c48955bfbcf756f0a11b81d3ee27ab527aa813e401de5d256543322",
+      "wins": 12
+    },
+    "22-4-2": {
+      "changes": 6,
+      "different_actions": 122,
+      "first": 1,
+      "trace": "5584b189f05a8129b4ad3d98161d3a44674195a13a66930aeaea1027d2332ce3",
+      "wins": 2
+    },
+    "22-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bfd00328711f5ccef93b0645261e5caa3fde70f52b0773707754d42529f624f9",
+      "wins": 0
+    },
+    "22-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "81618978e4d6ebaf009cc44677570a20d1afc59f15868be2b32492be80f340c2",
+      "wins": 12
+    },
+    "22-5-2": {
+      "changes": 6,
+      "different_actions": 116,
+      "first": 1,
+      "trace": "0001b8afd49d2fea194ad8f6505ebeac4d50066a5de7579527957609e637f17f",
+      "wins": 2
+    },
+    "22-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f403de77015b50c0f31292a261ae3163ccba297326792ad336fb26850e8e8b60",
+      "wins": 0
+    },
+    "22-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b09feffa845c65ac23990551ca72e9b7d3a122356edcd229cd671344bba441b5",
+      "wins": 12
+    },
+    "22-7-2": {
+      "changes": 6,
+      "different_actions": 98,
+      "first": 1,
+      "trace": "6f386be3d0c8c2fdf5e878839981a64919d91ca055d837fd1e21ea77655414ba",
+      "wins": 2
+    },
+    "22-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b7e0c1602d9580f1680402a830c18fdbd413cda75115d1d6ac6c35e82e0a2a9e",
+      "wins": 0
+    },
+    "22-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "42f1783ee2effdcbe13589e12713bf140be69d178f053fe116bf515a7d6c5d3a",
+      "wins": 12
+    },
+    "22-9-2": {
+      "changes": 6,
+      "different_actions": 88,
+      "first": 1,
+      "trace": "d1de336c4ab913458496a844d35883a187984398d7aa547756d7b2f4099435c6",
+      "wins": 2
+    },
+    "24": {
+      "changes": 520,
+      "different_actions": 0,
+      "first": 1041,
+      "trace": "ff563fcf0e5f260622c01704e0d89df840fb50024aefe3e1791bda9b748d5cc5",
+      "wins": 12
+    },
+    "24-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2f467de834dd70e9d01b2b2f5b82e67e7c33d5551fb29d51737a8480bad5ccb7",
+      "wins": 0
+    },
+    "24-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "13a9a1c6a06180112f3964103e2b94036b0a504957399cdbc8de96ef6c9f91ec",
+      "wins": 12
+    },
+    "24-1-2": {
+      "changes": 6,
+      "different_actions": 144,
+      "first": 1,
+      "trace": "4def753419e1403038cefe6c2e7000a82c3deedc324e43acdb7b90cf25c66e5c",
+      "wins": 2
+    },
+    "24-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "1a6221e4abdd7aac8094219dc3808d17dba7a2986fcc85cd6b2cd32938bccc99",
+      "wins": 0
+    },
+    "24-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "fdd689f6074170659e4bbdab13d6222dbe34fc8c88514d3a00394ea5f916b69a",
+      "wins": 12
+    },
+    "24-11-2": {
+      "changes": 6,
+      "different_actions": 94,
+      "first": 1,
+      "trace": "9a87ff0e60ed59eafeb2858962f7c820b1583d862ab002a3016f0f9ccef2b2ac",
+      "wins": 2
+    },
+    "24-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bf0bd8f598df7ca1f2df469788c3bbec989ed823d355a0078b9d4e508dc11283",
+      "wins": 0
+    },
+    "24-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "75e96d021293f73758d05b187fd152d170b9498f3314821dcd70bb00d261a91f",
+      "wins": 12
+    },
+    "24-13-2": {
+      "changes": 6,
+      "different_actions": 88,
+      "first": 1,
+      "trace": "d34c4f3719b4aa96f2ea25509b03484c46286589caa5faaa680116ce6e4eab2e",
+      "wins": 2
+    },
+    "24-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b67f165178d467b19949d7b2ce5aa30b036fa7087e722d94ae8e6bec67697d4e",
+      "wins": 0
+    },
+    "24-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9289aa6f51b624ab302ed36eb58036f8427a3f981e3522a801abc9ea03627a9b",
+      "wins": 12
+    },
+    "24-14-2": {
+      "changes": 6,
+      "different_actions": 82,
+      "first": 1,
+      "trace": "4999a4a4de9e409efc06b237bbaef76358984ee3fbbe353982524f68cccf83fe",
+      "wins": 2
+    },
+    "24-17-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6a5bb71b8b3fe5921a91833685773e28001ecd0a31f9a6f1bbfd5c6d21d199ca",
+      "wins": 0
+    },
+    "24-17-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3e4aaea1ea69f8b7422f78848140f928368a4c035723fdc589bd37e3899dafb5",
+      "wins": 12
+    },
+    "24-17-2": {
+      "changes": 6,
+      "different_actions": 64,
+      "first": 1,
+      "trace": "ff522edffc8becad6f2a9d228e349d5856b6a88ad96c985ef49fd4908090e711",
+      "wins": 2
+    },
+    "24-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "0beb85c1b05c5688cf464a60662259d6916352b5ebed10b06ca07f6fbf22340b",
+      "wins": 0
+    },
+    "24-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "bf594b22fd2771621a743d58623cb8dad9e39ca091222d1ee2ca30891f416c4c",
+      "wins": 12
+    },
+    "24-18-2": {
+      "changes": 6,
+      "different_actions": 62,
+      "first": 1,
+      "trace": "d04a534bf15a83b53ca28435881c2f6f48e6e4570f5501afff7592415018409e",
+      "wins": 2
+    },
+    "24-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6dbddedd52edd608055cc5cd7c2eb968ffbd041ff44c8d8bc3fe1009233a957e",
+      "wins": 0
+    },
+    "24-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8407df6406af0547272b884e00180d9061fd92f08ad1b23012d90799a8a07eb8",
+      "wins": 12
+    },
+    "24-19-2": {
+      "changes": 6,
+      "different_actions": 56,
+      "first": 1,
+      "trace": "60e3ab2af75458dd849e7c415e50a94d7c015e1d416a09a5e0625db2b88c1cee",
+      "wins": 2
+    },
+    "24-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5860f6f8bad32a30fef576ba015ea3efd4bc7a8dfaec1b0bf4e82015ecbfae43",
+      "wins": 0
+    },
+    "24-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b65742f308a09c1086f5ffc0b73c47b880ecfafa100ba2996bfe603de127cf8b",
+      "wins": 12
+    },
+    "24-2-2": {
+      "changes": 6,
+      "different_actions": 142,
+      "first": 1,
+      "trace": "d7459971ed12b2ee15c77bc8657fd3fb96ba0d38d7a642eaa84134586b4d7edc",
+      "wins": 2
+    },
+    "24-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "96620f39a6591c40f62b9059f234ff68b03017dd9abd625498510192483bb04e",
+      "wins": 0
+    },
+    "24-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8994c581d693352103eba47cd048ab3f8b7910e42fe2d0fa29326046cc5eb3bd",
+      "wins": 12
+    },
+    "24-20-2": {
+      "changes": 6,
+      "different_actions": 50,
+      "first": 1,
+      "trace": "ac08e4ec78b5056783d040057d11e617367fd133e0df1d33c88a651d0a9afa06",
+      "wins": 2
+    },
+    "24-22-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "92364bd981ec9a074c8c4bd8f155d193abc2a08052bec6e343747a995e04dc4e",
+      "wins": 0
+    },
+    "24-22-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "658ac081154c0186b1984819b3d1f3a742fb39895c1901ae1ab630c3e13d64c7",
+      "wins": 12
+    },
+    "24-22-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "981580845214b0b86cb7bb9e6abc295146c7a44052dd16def9863c6ab3af9f76",
+      "wins": 2
+    },
+    "24-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "4999aa2ff01bd6a70c7ea5e1ee04aeb4f7d1e6b83d26f2ceccf28b2ee5b6afad",
+      "wins": 0
+    },
+    "24-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d1c1ee193cfa34a41995551686563f97d03646c2ece6b64fc20102be40976033",
+      "wins": 12
+    },
+    "24-3-2": {
+      "changes": 6,
+      "different_actions": 136,
+      "first": 1,
+      "trace": "49d96e943511059fc96586abb0a6b70b646ed3e1d7100bec2363e2d157e73c57",
+      "wins": 2
+    },
+    "24-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "86bf4af828dd63523faf3c32b86db7238dbb061ca98894601898fd043fe6b673",
+      "wins": 0
+    },
+    "24-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7b58d55ca1722a2adae139438d80ca38aa2352856f9665f040578afaabd45296",
+      "wins": 12
+    },
+    "24-6-2": {
+      "changes": 6,
+      "different_actions": 114,
+      "first": 1,
+      "trace": "b00490991401298bef78c9443646891478ecf1c7cfc4c8419817ed4eea3e4793",
+      "wins": 2
+    },
+    "24-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9020c9097b24996b206f0081339a8031f20ae666f8636349a5373e9f088d805c",
+      "wins": 0
+    },
+    "24-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9f73d185236e528c16a4275e46f6974a2ab24228850d5c6679bcc9128a87eeed",
+      "wins": 12
+    },
+    "24-8-2": {
+      "changes": 6,
+      "different_actions": 108,
+      "first": 1,
+      "trace": "220b09072667930db87af9003013593d6a052ea0218eaed4cd60c5a28f822587",
+      "wins": 2
+    },
+    "26": {
+      "changes": 615,
+      "different_actions": 0,
+      "first": 1231,
+      "trace": "c677c67cae99cdfe9cd3a3029a56d0006a5bb93fe65eda352a6c36e7225945dc",
+      "wins": 12
+    },
+    "26-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c2fdfcec5b812e55b9749df6537313031a5e77bc2986ccd8ebc1698f91dce568",
+      "wins": 0
+    },
+    "26-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "003ef5774bd543a070802b7db0d6a43f5732dfd2258ff4d484c8e36cae9de130",
+      "wins": 12
+    },
+    "26-1-2": {
+      "changes": 6,
+      "different_actions": 150,
+      "first": 1,
+      "trace": "efa2d4f4f8bb78a8a692f9ffe85c09502c36748a96248abf0f8067a4acdcf5a9",
+      "wins": 2
+    },
+    "26-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ee4e38e21371ab540f73e670c92fcb794d253df39cd7a591b67420b962b51de7",
+      "wins": 0
+    },
+    "26-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c4e64bc9151f2ea118fd74e16ca2d352c2309e3186f9a877cd94f54e03bf43b4",
+      "wins": 12
+    },
+    "26-10-2": {
+      "changes": 6,
+      "different_actions": 114,
+      "first": 1,
+      "trace": "f20c5f592390e6900a62a3f0918ec2ebaf611a95126f501ff5d8ba9ebef5a5c2",
+      "wins": 2
+    },
+    "26-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ae53e4f47f9a10be2d4b29ced2e9b84c1291843576ba3d98dd13c2099d399129",
+      "wins": 0
+    },
+    "26-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "6561df7eeeb49aa4a4394a7bfe0cee72923c3c417a794f065ad1b4081b14064f",
+      "wins": 12
+    },
+    "26-12-2": {
+      "changes": 6,
+      "different_actions": 108,
+      "first": 1,
+      "trace": "d606c50185cd1bce07ce4571a2a820166bd2098aa1d87866bebff5637fe9ac22",
+      "wins": 2
+    },
+    "26-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "400de9b86d8cb9f7259eea15a0c5cef51a50533a5c67669dbb6a01bdb9e685c5",
+      "wins": 0
+    },
+    "26-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "def800e32a2a13dce61397eb3fd9f51685f1e1d7350deb9a0b685d27bb571d27",
+      "wins": 12
+    },
+    "26-13-2": {
+      "changes": 6,
+      "different_actions": 102,
+      "first": 1,
+      "trace": "3e0d84f4b071da63c614b687866bc18f76eb196dd1bbf786759a5f2679f5e417",
+      "wins": 2
+    },
+    "26-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "869f4d6e4fa8f9d8750bf150f122fc0c7fe2d9f45eebacf0984b291c389bf11f",
+      "wins": 0
+    },
+    "26-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8dc51b1e5a4938390c7cd064539e4d98ce4aa98fa5b9aca033620254723ef4f6",
+      "wins": 12
+    },
+    "26-14-2": {
+      "changes": 6,
+      "different_actions": 96,
+      "first": 1,
+      "trace": "7845e55b41d5366b4bdeaaff04039d56f96df4b3663375fd710209a16642400d",
+      "wins": 2
+    },
+    "26-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "8eba97fe3d624754dea9aae1c47e5ad9eb00a2527cbff358b1e2d428bf909c70",
+      "wins": 0
+    },
+    "26-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "efdb3cb1e842e6c0642cac41322bab4f25c95cd4cfdf65890c45a3f27d274095",
+      "wins": 12
+    },
+    "26-15-2": {
+      "changes": 6,
+      "different_actions": 90,
+      "first": 1,
+      "trace": "85ae7c87db74861572d57dcf1b57e188e66540dc406a7cdd18f4008a73685321",
+      "wins": 2
+    },
+    "26-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ab80aec97d2c1d34ade5eea06a4b9bd872c72a0f47c83489d2accaa3230dab55",
+      "wins": 0
+    },
+    "26-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c40d52e4fee296df89e42130b92dbc1d96c72d96fe46c0e355424c6b62a7034f",
+      "wins": 12
+    },
+    "26-16-2": {
+      "changes": 6,
+      "different_actions": 80,
+      "first": 1,
+      "trace": "ff26353f8fb4c7cfcc00a31dbe6558fb8fac08ee8c882e7c8f5a413e61741bd7",
+      "wins": 2
+    },
+    "26-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "fdb11fefca2c3fde0af48e00c23ee2c85d38800bf9a79e16fd5ee335efa13586",
+      "wins": 0
+    },
+    "26-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "aa57053532d322f0840552277bcf7fe545f3d35a32ccb5e09d6299ed1826e5db",
+      "wins": 12
+    },
+    "26-19-2": {
+      "changes": 6,
+      "different_actions": 54,
+      "first": 1,
+      "trace": "359b89613f95133ef247c416db6d003d86e611e85decebc66bf813940f4955ae",
+      "wins": 2
+    },
+    "26-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e7a804b6aece1203888acc99b32e291352e054e19196c72bce749145c372c669",
+      "wins": 0
+    },
+    "26-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b444c14f8f2f5ec75e27830b988e5e66c16733a8a98b484f575e4928f9531409",
+      "wins": 12
+    },
+    "26-2-2": {
+      "changes": 6,
+      "different_actions": 148,
+      "first": 1,
+      "trace": "51263291ed2e373c14f6e7d429bbf36f75abc2b7302bdc5b91143605b8eb55c2",
+      "wins": 2
+    },
+    "26-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "cd3d0a0648a20bd9cbf56ebf84e2e719960ebf785f1127c0feb30793d09ae594",
+      "wins": 0
+    },
+    "26-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a49ad341f9e1834e1841a2833c4132f203113a73c249aea2e2e8266077a450c0",
+      "wins": 12
+    },
+    "26-20-2": {
+      "changes": 6,
+      "different_actions": 52,
+      "first": 1,
+      "trace": "206d4a029e825edf6f82966c57b61c0a5fe6e086063d77c081eb977521e869f2",
+      "wins": 2
+    },
+    "26-22-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7e011d3fa41bee51d1829556f6fe73eaa9c212ea6bdbe080e7150093d3fca84c",
+      "wins": 0
+    },
+    "26-22-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "fd91d9e2917b67169e95a81f600bff6363490ca53f45fb9ed5ef322f30d8f609",
+      "wins": 12
+    },
+    "26-22-2": {
+      "changes": 6,
+      "different_actions": 38,
+      "first": 1,
+      "trace": "afa2c7eafbbf13ad8a9f479d2fca3b0bba2eb8d114bad25554b0910f58cc03e3",
+      "wins": 2
+    },
+    "26-24-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "902a47033416b61cbb18ff63affaea7941cc3e4f539a8c489969747e1b2057a3",
+      "wins": 0
+    },
+    "26-24-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "88fa1552d72c6a580b4cf57a754943048cee61168409a2b95e8a0f30514f3bb2",
+      "wins": 12
+    },
+    "26-24-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "c35ff92b4b4397778436e288926cd148789ba0187d4543cd4557392f9117b135",
+      "wins": 2
+    },
+    "26-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2ba12fbaa26ed7a68eb41433ebf1d28732d6b380c262f486ed8f6ad755a64fe3",
+      "wins": 0
+    },
+    "26-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "96f2943c5c3e734b9d9ce9a522735dcc1a8c3b7cf405e2278f3f4f959aefab19",
+      "wins": 12
+    },
+    "26-3-2": {
+      "changes": 6,
+      "different_actions": 146,
+      "first": 1,
+      "trace": "ff11c3a9be46e99e46d7a0fc781530ed8e3069fbd10015b1d3e9fde7b5031927",
+      "wins": 2
+    },
+    "26-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3ba53a79a7f0dba419973b77ea23596abc1367374a0fa07266520bfa4249672a",
+      "wins": 0
+    },
+    "26-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d1981f0a05a1840b9671b6a4bfab10d6e8fcf324881460b2a6d9c35d69c93dc5",
+      "wins": 12
+    },
+    "26-6-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "e7156e0af99a0442d2f0297c4c4643670720ae23d54fd32845a5e68cb04e6fc6",
+      "wins": 2
+    },
+    "28": {
+      "changes": 612,
+      "different_actions": 0,
+      "first": 1225,
+      "trace": "c7fdf1c514f0ca57bd3278b9b15fd254c976b25ef4b8c071978d226922895a81",
+      "wins": 12
+    },
+    "28-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "43da2c2acf8e2c7ada8bd53ead8aa72a55386a8df1555f97021b9826800d3648",
+      "wins": 0
+    },
+    "28-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9f777793cc3c0faaa1a7f15f35c5abbd55867571bb37f22f7cbee89083477fdf",
+      "wins": 12
+    },
+    "28-15-2": {
+      "changes": 6,
+      "different_actions": 64,
+      "first": 1,
+      "trace": "e2246ce5bc0793505d63f2b1fd308bec79568c9437029d19350b6f05fe619937",
+      "wins": 2
+    },
+    "28-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "867276c878ea6571e455ca05f3f0b674fefe08ebe3b27b3e841e5fcdf028e0c9",
+      "wins": 0
+    },
+    "28-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5933babb527b73ee366eb8405a327e77a3d763932cc89bd1d14f1f094741c9f4",
+      "wins": 12
+    },
+    "28-16-2": {
+      "changes": 6,
+      "different_actions": 62,
+      "first": 1,
+      "trace": "d841bf6c9b9e8b7ae24b97edb750740d40f33ebe64d31a63a81f5d0b8b3a71b4",
+      "wins": 2
+    },
+    "28-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a65cb24b490bf7f1ce09597085b09e35b79a262e507e1894a1eb902ed6c7f472",
+      "wins": 0
+    },
+    "28-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b5e36da065926785abb3f4bd060c56b9338adc7323781db3000a94ef57846cd2",
+      "wins": 12
+    },
+    "28-18-2": {
+      "changes": 6,
+      "different_actions": 48,
+      "first": 1,
+      "trace": "0dc80da0fd8d82bae6a8747e19f4e8628fa14b887bcdfccfaaf7f14bbf9d6cf4",
+      "wins": 2
+    },
+    "28-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "cbdeda62afcea3fceebf43474a87d75003b490d2c52963a5af97182a6a7abdfe",
+      "wins": 0
+    },
+    "28-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "792653c80b4bc24ad70235f1c42d857d64f99135755a5e4b6c6172c0113f6eaa",
+      "wins": 12
+    },
+    "28-19-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "0a2863ada279a5e40bad36220f8529a1f5550e38a56ef70aaf7bbb4bc4e408b8",
+      "wins": 2
+    },
+    "28-21-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3e2c6823f89c10ca48ff1654d10b7e69a13b12f38a50fd996d2b72b8d6472bcd",
+      "wins": 0
+    },
+    "28-21-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "189b2f78b5d12362966662443f1d71e800ba0445dc56e6bdc6fa7c3c1bb30ba0",
+      "wins": 12
+    },
+    "28-21-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "32ff4f91bff44402a2385c5e0bc2dd8c667d0747ed7296765225015b7381d0a8",
+      "wins": 2
+    },
+    "28-25-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "d3f1b796bffba6a2569f6a12f2039698ffcdcfe9f53c4bb0448de6dfd6b62bcd",
+      "wins": 1
+    },
+    "28-25-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9c2d7d7a624b86396f68bfd816e20bf5f4b462631e68120c3dbd0a8a905ba272",
+      "wins": 12
+    },
+    "28-25-2": {
+      "changes": 6,
+      "different_actions": 14,
+      "first": 1,
+      "trace": "b7e2807c8820315ce8db7cf36a8ac9b3527253dcc62a0e178f5f09e26dbd09e9",
+      "wins": 2
+    },
+    "28-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "fae090f30050f6baad1c23f652d1e57bd7f665c4c5e604efb6c945cbdaabe358",
+      "wins": 0
+    },
+    "28-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7171b3373362472e0b2391cdebffaccf87ca1b0dc037f16f24f81e94e62de140",
+      "wins": 12
+    },
+    "28-3-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "1e3c6e8b154e9cd9a1801a1d673cb4b1bad69427213b1e61d17d24402351425e",
+      "wins": 2
+    },
+    "28-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "71afb42e69dd4d32d29be94fc13de73e5f4175892fbc101d540a25211ea1bab8",
+      "wins": 0
+    },
+    "28-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0b2c899a8e687819c1e89f4b4de2742eb5ca6e59071b99ac35a96cd2fa964ead",
+      "wins": 12
+    },
+    "28-4-2": {
+      "changes": 6,
+      "different_actions": 122,
+      "first": 1,
+      "trace": "568b913b5a7dff594f1ce45ada6358616071c2dc4eee5b6622e174b2867e4fc5",
+      "wins": 2
+    },
+    "28-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9834a6f44cc47e04c6c3213fe36c225faf10ae0c2b86d5f6947fbc4f3a36ad50",
+      "wins": 0
+    },
+    "28-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f5bf0044fdd268414f6ad64c71c44e0db6ceb9fc4248e8c17a5dca282b5c18bd",
+      "wins": 12
+    },
+    "28-6-2": {
+      "changes": 6,
+      "different_actions": 108,
+      "first": 1,
+      "trace": "d737aae0b354570844b2bb4760ecaf691f516c5a6d5c54c27a0008dd9574ef6c",
+      "wins": 2
+    },
+    "28-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6d728023594d6b88cc7950273be5ed6738a8f2ded5156966e482a59e03d0762d",
+      "wins": 0
+    },
+    "28-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b004c88f9fd4c9ad859e9614f3ee6e2142dcaf37c9304dce50e340f3c28598b1",
+      "wins": 12
+    },
+    "28-7-2": {
+      "changes": 6,
+      "different_actions": 102,
+      "first": 1,
+      "trace": "6d8b918420bc81e200548fcad13211d8d6fd89656817bdb86639a7b7b78acb80",
+      "wins": 2
+    },
+    "28-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f01c202fc864d772feea62c1b44f7b7e0284b5a2a0d103a65850cecee870f9f1",
+      "wins": 0
+    },
+    "28-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "076d9c78f074112d532ff5a5a3405fea4564b7902456bdc212b042bee9edb895",
+      "wins": 12
+    },
+    "28-8-2": {
+      "changes": 6,
+      "different_actions": 96,
+      "first": 1,
+      "trace": "edaea913fcd5dbbcfa2785774594e66694a591d1be343a911cf85a662c9a4554",
+      "wins": 2
+    },
+    "28-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3e96caa1b1e92d4bc46d2f02f8b2281237ed762e84d04445be7369e34a905500",
+      "wins": 0
+    },
+    "28-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2ec9325c808cfe84a263262381da8c3100ed365682ea881064556a82168c0fd3",
+      "wins": 12
+    },
+    "28-9-2": {
+      "changes": 6,
+      "different_actions": 90,
+      "first": 1,
+      "trace": "e65cf746ffab40a3f719452285447c44a2c5a0389523ec4337357276a60c440c",
+      "wins": 2
+    },
+    "30": {
+      "changes": 768,
+      "different_actions": 0,
+      "first": 1537,
+      "trace": "5f4907cce7f3cc0d7286fef996527260b1409772fdd1c1f2be8b3edaae685342",
+      "wins": 12
+    },
+    "30-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f1e9d2d1f5724865e079415a5d5be9222adb7e870bfc33c092d147bb384ebd14",
+      "wins": 0
+    },
+    "30-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "12da1716ea469b55165439f4c983305c22c28454f86344bc48dc65fab0057d7e",
+      "wins": 12
+    },
+    "30-13-2": {
+      "changes": 6,
+      "different_actions": 64,
+      "first": 1,
+      "trace": "6e6afe39c736a168200bdd3de740fe4d338bc62a0f8131fb34f07d465b5c8129",
+      "wins": 2
+    },
+    "30-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a0f568a2bc7bdd1436b279d5675dc55c986935e69d89eeed274caaef20cab132",
+      "wins": 0
+    },
+    "30-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8103cb40e61d1f051fc0bfa424e0844ed3f077fb24b0dced83239facb2300efd",
+      "wins": 12
+    },
+    "30-16-2": {
+      "changes": 6,
+      "different_actions": 54,
+      "first": 1,
+      "trace": "11ce407f1fc970c56a539586d8d960a10772bbe3392d46b29e786bdd55b33365",
+      "wins": 2
+    },
+    "30-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "10efe2afc9de8cbb0186321e9427febffa96270f63c3376466cf3f62cb4c35d3",
+      "wins": 0
+    },
+    "30-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a5e62574a86dbd803cd25588a75069f4572f00eede1bdaf8e115ac9d8abc331a",
+      "wins": 12
+    },
+    "30-18-2": {
+      "changes": 6,
+      "different_actions": 48,
+      "first": 1,
+      "trace": "98d0133a72e0c141f1ea6f58c664a3261ad9cdc1ff6a471f692327ceb9aaeb30",
+      "wins": 2
+    },
+    "30-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b82cf549f1709f3d0db27a5fa38ed26cff6dc5e59b347f457f71213bcdc0a85c",
+      "wins": 0
+    },
+    "30-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "552fbec62ef7ccd2c2d62f783e05c340ebfcfa071bdf4cd6901ab2f8aefc6e20",
+      "wins": 12
+    },
+    "30-2-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "582cfea5ffdd25c50fcacc87357fb7cb63a1480273fe084608a767af30e03072",
+      "wins": 2
+    },
+    "30-21-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5ecc6de5bec5c57752a9c4900ef7394c83f18af370b0e0f64fc81389627f36db",
+      "wins": 0
+    },
+    "30-21-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "84542308f2fc2a1df5ea603ce5fe6bbdc8912ee9bf4b48be78654d2cbbd439fb",
+      "wins": 12
+    },
+    "30-21-2": {
+      "changes": 6,
+      "different_actions": 34,
+      "first": 1,
+      "trace": "c9f49f73addecb41c663340fb980cfb1ef219fe83199f9ed3c45af925f92962b",
+      "wins": 2
+    },
+    "30-26-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3bbf2a54a572029bc021b2eddf4fe201c17aec76017c670a1abc8dcdb2f3e738",
+      "wins": 0
+    },
+    "30-26-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "254ad9dca4bfb28c58662af6db882a5da4060f5a35afd78fa7e63c1306caed52",
+      "wins": 12
+    },
+    "30-26-2": {
+      "changes": 6,
+      "different_actions": 24,
+      "first": 1,
+      "trace": "58544a5d120aa9e53c8bf7057943289eb9bbfc7d8701b4647c514eab8419cd88",
+      "wins": 2
+    },
+    "30-28-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "a337d515e5ba30a55c10c98fd2dbd9c6c76323321b0ab928b946b825b552e3dd",
+      "wins": 1
+    },
+    "30-28-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a29823aa738aaccdbc65cfc0f7153037a72e9a3a244a3ad74b562260838e3db9",
+      "wins": 12
+    },
+    "30-28-2": {
+      "changes": 6,
+      "different_actions": 18,
+      "first": 1,
+      "trace": "ea68beb68b2470c87e146d45d958d2ed94bbe409082ad8717e70647ef4a0dc64",
+      "wins": 2
+    },
+    "30-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b93d038e0fbf62309e3bdbc5cce7011732260ca0042cbc532426d2be836902f3",
+      "wins": 0
+    },
+    "30-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c073e03b59dde7518f9a38fbd113615ef88a324bad0707906acd0cda0f395f49",
+      "wins": 12
+    },
+    "30-3-2": {
+      "changes": 6,
+      "different_actions": 122,
+      "first": 1,
+      "trace": "bffbc18559e83d5b35758299ed238b89bfe521ddbd51dc12eb4e18dd73ec374f",
+      "wins": 2
+    },
+    "30-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "88158486d2089a2691359f8b36bc975656c6b765f48c9d94cb671d9342dcd19e",
+      "wins": 0
+    },
+    "30-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d876f7d4fb93b2438473329d7817158b1a1cd72856dcf0f77841c66245c5910b",
+      "wins": 12
+    },
+    "30-6-2": {
+      "changes": 6,
+      "different_actions": 104,
+      "first": 1,
+      "trace": "d2f1f95906f7da0f0b5440ef811217e1c858a20929ba75c0878412a1c08119a2",
+      "wins": 2
+    },
+    "30-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d248804621dec311f8b221767940cea5287929db262e6440067a1bcbb01245d2",
+      "wins": 0
+    },
+    "30-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "30e5a13deb9f8598ca51809af6bd9b5521e689d3a8231ca0ae427d109e9ab664",
+      "wins": 12
+    },
+    "30-7-2": {
+      "changes": 6,
+      "different_actions": 102,
+      "first": 1,
+      "trace": "da3a37bb445188491b5bd1c5816d69908ee0f0f524dd23f4fccfaa6f81a928bb",
+      "wins": 2
+    },
+    "30-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6126583d0425d76f35ac7b09dfb5f50189a8eaad5c42860fb0ad99ca37b9d7a6",
+      "wins": 0
+    },
+    "30-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "adbf1342f8221528053f0180ca3d3f52c175356fe17019dc9bae1084255bfd70",
+      "wins": 12
+    },
+    "30-8-2": {
+      "changes": 6,
+      "different_actions": 96,
+      "first": 1,
+      "trace": "2c0c5e52551f9fb8483ae163218f7cd7621e2bd71d2865bfe6a174080399914b",
+      "wins": 2
+    },
+    "30-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "02dddce0f71ce3a777ee766618092c0b0e5c464f252f39f1c8dd9c05c718d512",
+      "wins": 0
+    },
+    "30-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b7b255e488fea08fdb7691e34838b5540467068ff54fc8bd1f9eae7212aca525",
+      "wins": 12
+    },
+    "30-9-2": {
+      "changes": 6,
+      "different_actions": 90,
+      "first": 1,
+      "trace": "0043ba39e5fc081261b68ed77cd1b8261d326877f2494ea3acfe657e90ffe0a4",
+      "wins": 2
+    },
+    "32": {
+      "changes": 947,
+      "different_actions": 0,
+      "first": 1895,
+      "trace": "ff7d726d47564136c9b3a5db6671e9399716e6762991ff78b0bcd6bcbc1667c1",
+      "wins": 12
+    },
+    "32-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "811c8c4b13af010d40cb9397504f87e495c6f9ab1563003de078b789250136b6",
+      "wins": 0
+    },
+    "32-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "35cf2d5bef675d4f3ecdd3e1089f8b9050f9deee926538839e42835790e92423",
+      "wins": 12
+    },
+    "32-1-2": {
+      "changes": 6,
+      "different_actions": 178,
+      "first": 1,
+      "trace": "9db77a48b755cd92a2ae2684e41b6733fa1157ddbb585db0f572c2363e54cf03",
+      "wins": 2
+    },
+    "32-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "63bc42a185373eee862eb71fafcb3990ffa5be41a7b0726f648ad9b949a09799",
+      "wins": 0
+    },
+    "32-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "dd1f02a6ba37f3c577302f1ab4effa533d26e4f0528dca449aae8a86d6743c0c",
+      "wins": 12
+    },
+    "32-11-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "604936487c8301b3cbfd3615f05fc43910befe5c9c55efe51ca8c2431721ec20",
+      "wins": 2
+    },
+    "32-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c78b1d5e988653794a4539a44536be03804fedab993745dabf024cdb13db54c6",
+      "wins": 0
+    },
+    "32-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "46c3684019ac37a4e5f46856a384fb704aaff0b136517ef66b7417cccb402e4d",
+      "wins": 12
+    },
+    "32-12-2": {
+      "changes": 6,
+      "different_actions": 122,
+      "first": 1,
+      "trace": "6405d695c14eb8c3d727d56b5cf44940cf5008c3c3ee162326703636862a63df",
+      "wins": 2
+    },
+    "32-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d650a0c1542a3204c1ccef3f5c4a831f93c26beca61d1b5c5cd49d73787d0791",
+      "wins": 0
+    },
+    "32-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a43556aca44c8205a5e0d365d9d57eba75f804522048187b4bca3acc70265b2e",
+      "wins": 12
+    },
+    "32-14-2": {
+      "changes": 6,
+      "different_actions": 108,
+      "first": 1,
+      "trace": "0cd82f513d90c63ea4fad790feaad0dfdab979eb5949ff0b8fb0f0e60978217c",
+      "wins": 2
+    },
+    "32-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "8bf44e2993a18a14a8b29273aa8a2422ccdd865a221f0fa4d7079333dfe228a2",
+      "wins": 0
+    },
+    "32-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7503bb9e5a767e75300d7894e6cb72c9465307532ca6b886dfd47ca3438a24e5",
+      "wins": 12
+    },
+    "32-18-2": {
+      "changes": 6,
+      "different_actions": 94,
+      "first": 1,
+      "trace": "07032e726e1d5f1879534cd681d9cdccd8eaac7f3722439b56fc2e34ba865841",
+      "wins": 2
+    },
+    "32-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f7be315c164d6e1b8350d20d6e41319b77839d8cd6973281e924619e79728cb9",
+      "wins": 0
+    },
+    "32-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7ad59572ab42c5c7fcd63cb0ac030f380d14c2dedd6ed18fb929278fe0c05db9",
+      "wins": 12
+    },
+    "32-19-2": {
+      "changes": 6,
+      "different_actions": 92,
+      "first": 1,
+      "trace": "5f05a449cf59dd86631b625371e7cab1ce45bff216b5f46655cd1d3dfd73b7ff",
+      "wins": 2
+    },
+    "32-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "deb9c417ae0e60fbd4884a15f19524ca46a269f0efb74a085c2fac5cd948f576",
+      "wins": 0
+    },
+    "32-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "aa43a6da57325c70572b394b81616ce1e96140f12372bfe94240677ca9dd1180",
+      "wins": 12
+    },
+    "32-23-2": {
+      "changes": 6,
+      "different_actions": 74,
+      "first": 1,
+      "trace": "79fabc27b9d7f601ecf3f84435622b1a3d4e58cc5f1f2f71d89c30422937e6ed",
+      "wins": 2
+    },
+    "32-24-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f6ff6f49a9c120a98c9932774592530f5bd61ad4d4cd8ca25bec04393e051d5e",
+      "wins": 0
+    },
+    "32-24-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "684fe35ebb9982aa41dadf74a2e22175f06f00705f38a6d0694910ee731d9f5e",
+      "wins": 12
+    },
+    "32-24-2": {
+      "changes": 6,
+      "different_actions": 72,
+      "first": 1,
+      "trace": "d110419c67f65fa867604b4b6ae522257d19b107c272841b5544f1525adccc04",
+      "wins": 2
+    },
+    "32-25-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "357e3b7284114a0888699f46fd3aa9dcdd74b588428b8f6d2aa7ffe07d0be60a",
+      "wins": 0
+    },
+    "32-25-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b711b4f4d6a613943c931f8a9065aaf7d8406b6c213b3d9ad9fcb2b4902afb51",
+      "wins": 12
+    },
+    "32-25-2": {
+      "changes": 6,
+      "different_actions": 66,
+      "first": 1,
+      "trace": "0f50b6c5946ce5dc079ef5d1034618a27c5aa18c016f0e01a8166ecf24ef0b98",
+      "wins": 2
+    },
+    "32-26-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7c022d061bbdc7b27dc3743c238c00e677952ad0e67c8a934d62825cb9b276b4",
+      "wins": 0
+    },
+    "32-26-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9c7815fd8b5d891ac766611514c438f310e1a1f5775586bff4891acca74704f3",
+      "wins": 12
+    },
+    "32-26-2": {
+      "changes": 6,
+      "different_actions": 60,
+      "first": 1,
+      "trace": "ac9ff40fc342e915584737c56c17ca681c6089a69d9fe160233f8f4ec35acde2",
+      "wins": 2
+    },
+    "32-27-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "cd8e06ec59274a1ad6eb1a7f34f71cc65ba69e282023c0c6ce8c8f4d26521060",
+      "wins": 0
+    },
+    "32-27-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "490a84f92b43b2ba528f648a003382b7287094553e233e61472dc7645a0c6ed2",
+      "wins": 12
+    },
+    "32-27-2": {
+      "changes": 6,
+      "different_actions": 50,
+      "first": 1,
+      "trace": "97dfe91a1a7edbda94d552cb38106353a0eb293f06958ca88437d277f07c2fea",
+      "wins": 2
+    },
+    "32-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b59def69af4717ac616552ccbf58249e351cece32079a270f26912bdf8304f64",
+      "wins": 0
+    },
+    "32-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "db6ad48aa5c6e0bf94db880e4074c222e4379ecc50b4c01a03ae376c00aaa12b",
+      "wins": 12
+    },
+    "32-30-2": {
+      "changes": 6,
+      "different_actions": 24,
+      "first": 1,
+      "trace": "a1a220dc6d6c1667a049c35b7d2b9cb4a5171b2d021c699d2bf2533883d15041",
+      "wins": 2
+    },
+    "32-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "da145defc0d1ad2a9ffc1061ab5a1e3bcb442fdd86cd087c36ed010a7f3fb4b3",
+      "wins": 0
+    },
+    "32-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f564074ce0bbc45716b632b4b952fb3b279bca2621634ac87cb2b875c4c86f7f",
+      "wins": 12
+    },
+    "32-5-2": {
+      "changes": 6,
+      "different_actions": 164,
+      "first": 1,
+      "trace": "8fca3bb63083c234232688ca11c480a0f526ebd14556187b5e083b6c53e3b79a",
+      "wins": 2
+    },
+    "32-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6270a8c57911a43217c5e67cd380f5f78276aa51a8b5ea88e7f071b68387bbec",
+      "wins": 0
+    },
+    "32-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9b99f9fa58daa351d4b613963155c1ba0012274fd1583ea3f37a075b235be195",
+      "wins": 12
+    },
+    "32-6-2": {
+      "changes": 6,
+      "different_actions": 162,
+      "first": 1,
+      "trace": "9d2f8d9558980e95256c85e236933b4b6166f354cb5d09513fac6d3dbb5b5f5c",
+      "wins": 2
+    },
+    "32-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2525d062d1326ad5b2737f6f61262908bb886a3655c792b25e11840d533c6e5a",
+      "wins": 0
+    },
+    "32-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2fef0a621e43a4cb5ba4763561118b92b9ca6e2d875d08b4ac1b99693deb0925",
+      "wins": 12
+    },
+    "32-7-2": {
+      "changes": 6,
+      "different_actions": 156,
+      "first": 1,
+      "trace": "6d433cc7844f75b989ca9d1be1acbc1c4161ba05bddf8502ef5cc80a5eafa8a6",
+      "wins": 2
+    },
+    "32-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e3de8b817eb2600f5f979e07a7afc9094107fd41626517ffbab09fb290d704ad",
+      "wins": 0
+    },
+    "32-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "aa33309b8737a0db22689cbb02e9bd3b1830b73476012288aadb2b0afc488ecc",
+      "wins": 12
+    },
+    "32-8-2": {
+      "changes": 6,
+      "different_actions": 150,
+      "first": 1,
+      "trace": "5fd455098d614f5620b1b5fc51bd54f37562b27af755da15900403c47561e70d",
+      "wins": 2
+    },
+    "34": {
+      "changes": 1076,
+      "different_actions": 0,
+      "first": 2153,
+      "trace": "9aed833f37ace88a05934f34e9058f20825aa47cbcd47ee411e47569d72d42b1",
+      "wins": 12
+    },
+    "34-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b351d05bafcb05e41054245ebe904df4af88338df24e0dfcec56d4cddb79ef72",
+      "wins": 0
+    },
+    "34-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "aa8b23db0673f596896614de9c45d7aec27e6504b059f58918b11a0d1fe2b8d7",
+      "wins": 12
+    },
+    "34-1-2": {
+      "changes": 6,
+      "different_actions": 200,
+      "first": 1,
+      "trace": "c6f515f5891bd3a158e1c7cd1f9a5a52909592c638ddd00256f70847a7edb798",
+      "wins": 2
+    },
+    "34-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a75121346daf8b2afde49db3d0aad259113b892e752c91c4710b364c7ffff47b",
+      "wins": 0
+    },
+    "34-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "e2e91ec15c357125c14e0efcb31e84fb3d590ef37d65c279571a036d81c0fbfa",
+      "wins": 12
+    },
+    "34-10-2": {
+      "changes": 6,
+      "different_actions": 150,
+      "first": 1,
+      "trace": "27ca9fb6f61004ca24619f35f633cb3a329bf598f241941adf400f26d3eb74dd",
+      "wins": 2
+    },
+    "34-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3125dc6301294212879aa0bbb02be96e5b07d1170d4496c7b8c8553b22e71c25",
+      "wins": 0
+    },
+    "34-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a90b0bc0bc194106fbb0b7fb0961857623e2c7ad2e4df5475afd1176edbdbac9",
+      "wins": 12
+    },
+    "34-11-2": {
+      "changes": 6,
+      "different_actions": 140,
+      "first": 1,
+      "trace": "f8030f11ae617a4b99f986f401dab06d86c3556530003f653534629b4dec6eee",
+      "wins": 2
+    },
+    "34-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "828064e1e7a03c88d6012d3ce76ae706a894014a6428df7936518fb92addcfa9",
+      "wins": 0
+    },
+    "34-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "cee82fe4ea14691072ff709aa0646b7689efcd9b2ad8fa9e0f11d464131c436f",
+      "wins": 12
+    },
+    "34-12-2": {
+      "changes": 6,
+      "different_actions": 130,
+      "first": 1,
+      "trace": "d6fe15aec08e210502bfd87ae90b8f1d45b1a3e780497164222f06cfed4c4894",
+      "wins": 2
+    },
+    "34-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "43b6bc545cbc1009ee8f64a8563de9dc8cf4d79027aab64101723a37576d6856",
+      "wins": 0
+    },
+    "34-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ec29e9f74f2d24bae3612cb5abd282fc2ab88424285f2cb6edb66f87c0c535b4",
+      "wins": 12
+    },
+    "34-16-2": {
+      "changes": 6,
+      "different_actions": 104,
+      "first": 1,
+      "trace": "069da175337484c5fb083977c62aa54816ce8ff5eb73447f346f9f02dd4df96f",
+      "wins": 2
+    },
+    "34-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e4b9fe65aa57efdccd6b3e9483f07a6a966061e447afe86427c3dff43674b91b",
+      "wins": 0
+    },
+    "34-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "279778e98919ac8bbea8bf760a5886c28df1708e07fdf8d1e0b43169ec8f3e73",
+      "wins": 12
+    },
+    "34-18-2": {
+      "changes": 6,
+      "different_actions": 98,
+      "first": 1,
+      "trace": "b957787a4338c019605dcead22b554c305b9619d3d7bab4928416215f201c834",
+      "wins": 2
+    },
+    "34-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "80f052b845b11da6c640045a1dc5faa63bc17472f3d69b04f63f226ece63a7a4",
+      "wins": 0
+    },
+    "34-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b7f98ef0c76bbd130be6a5364cefe3f45f97e718f34fd1422c6c37e2a1160c56",
+      "wins": 12
+    },
+    "34-2-2": {
+      "changes": 6,
+      "different_actions": 198,
+      "first": 1,
+      "trace": "82d37ea465eb1a1c328e9a370a1f2f8b47d9571f5b4ef7aa81f7da3790ec25ae",
+      "wins": 2
+    },
+    "34-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "57a4bfc9a6686bbf69ab0cfcd88053b45bee7ac15ce1e476e1703cf5bd0d9885",
+      "wins": 0
+    },
+    "34-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "257a3afe043ac81a93da9d00762bfffe2a2cb6a1f295034ec3c68e1a2120c461",
+      "wins": 12
+    },
+    "34-20-2": {
+      "changes": 6,
+      "different_actions": 88,
+      "first": 1,
+      "trace": "827bb31eefe132db912cda74f88580c01029cd5a4aa7a4e36031ed4ad75619be",
+      "wins": 2
+    },
+    "34-21-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7d362089a6dd29eafb381421ad8672be93c0d61a633b7726b314439d85ce40e4",
+      "wins": 0
+    },
+    "34-21-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "764227940e79b3f732c6285ba0460f1db13f0c9287bcede4cd73f21b98ba337f",
+      "wins": 12
+    },
+    "34-21-2": {
+      "changes": 6,
+      "different_actions": 82,
+      "first": 1,
+      "trace": "0666ecfec54607a48fface90040a95bf8fd9b3e49154e2f695fd87eb413cc588",
+      "wins": 2
+    },
+    "34-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5a1dffe3354232c59a610672dcaa9905eda7dc7407a52c4fcb151d263bf2a0dd",
+      "wins": 0
+    },
+    "34-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "00654a018275df2957ececcb4735c5683fdaec999412de2b8c0e3d2319208383",
+      "wins": 12
+    },
+    "34-23-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "2a809598baff145a3915ce45371007989da0f100661709f48555bffdca050155",
+      "wins": 2
+    },
+    "34-26-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "8391753ac2768df657533f1751263c1f4b3087c515a5f9356f8da6d7c082ecdb",
+      "wins": 0
+    },
+    "34-26-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "422a8c0780c0a206c9367ddbdb3e55289b0adb8ffc5ed2d822bb40ae010ce74a",
+      "wins": 12
+    },
+    "34-26-2": {
+      "changes": 6,
+      "different_actions": 54,
+      "first": 1,
+      "trace": "1dd0966b0046064ebc5cf3102f033b3482f91d05c5e3e86023099708c80951fe",
+      "wins": 2
+    },
+    "34-29-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2f772d5386f22a8399d6c7d19adfbc4040fe285d8f97b8d2ea48c919e6ce54e4",
+      "wins": 0
+    },
+    "34-29-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "bdf6a14cdce65b326d9428e4d56e28bb40de185d2dbc49b3c3a30868d2edebb8",
+      "wins": 12
+    },
+    "34-29-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "4a1187a2b489908c8368cc8ea8c3f66fec23184e50acae5abc96839de06977ad",
+      "wins": 2
+    },
+    "34-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e635265f34f824d1b7969a536c7dddd4bb47412b7b12247f1dbc2ccb4fe779ca",
+      "wins": 0
+    },
+    "34-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a521e57f5ec44419ae4e484d217440951edbbe6436d8fadb3f0a0437fb9d7b36",
+      "wins": 12
+    },
+    "34-30-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "8845a003926cb22faa3e19745a84e264537ad2b4b7b9be644bfc915e6d3c9915",
+      "wins": 2
+    },
+    "34-32-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6c7e552df08926ad2e6fb4734b726d294033629b00d83e8b818188aa1bc851b9",
+      "wins": 0
+    },
+    "34-32-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "93c4579e6dcf838a8722ba80111c0f9d6817386781b8dd9dfe95cb268428ac78",
+      "wins": 12
+    },
+    "34-32-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "1037ae42776c9ebc44a6620b41e4616a4c7b84a4c57607b81d2984be719b3aad",
+      "wins": 2
+    },
+    "34-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2a3032a47517421e83588fbbc87a616e16a3caa0aa56e1b9355b4a08f003fe63",
+      "wins": 0
+    },
+    "34-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c3e81ad3ed8ff0ee8fce81e9b2bd8b0db86c40101715e5f24efde15d4acf3615",
+      "wins": 12
+    },
+    "34-4-2": {
+      "changes": 6,
+      "different_actions": 188,
+      "first": 1,
+      "trace": "591e41701099f0289d6f09e57af5f4867c27138f7dd31b6494d807d73de6c9e7",
+      "wins": 2
+    },
+    "34-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "16f6690c5ce4b6f4217a519aaa5840180feb6d40df1009110a885bc20beb5fde",
+      "wins": 0
+    },
+    "34-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "139576e62e4d84b3d8845f971a388dfd432c9e04eb7ff7a012b36b43a03bdd14",
+      "wins": 12
+    },
+    "34-6-2": {
+      "changes": 6,
+      "different_actions": 178,
+      "first": 1,
+      "trace": "454b67903a6dd5b52cb98c9cf041abd9befc3a0387ccfba116a6ac8b8e93966d",
+      "wins": 2
+    },
+    "34-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "568632b3ef75d53dacf3827e6aa6d989d626c10a954078a26cec16f9be2789fc",
+      "wins": 0
+    },
+    "34-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d414630ec4d99501812cd1cec6f824aa71e7b973c3c753ebf6e1c183c6d94ded",
+      "wins": 12
+    },
+    "34-7-2": {
+      "changes": 6,
+      "different_actions": 172,
+      "first": 1,
+      "trace": "11ae6ec2384327fa68e75692bb0dfa87d8086b0942cf142e1e6d92efcf6b9397",
+      "wins": 2
+    },
+    "34-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7bbcc738ef6e08f55697d676642c59a416a4b5a89499609598719c88a84dc3c5",
+      "wins": 0
+    },
+    "34-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f3a35dd351f339fe36c897413975007d2b304d5dcdc41c93fcf0a27e1fef346b",
+      "wins": 12
+    },
+    "34-8-2": {
+      "changes": 6,
+      "different_actions": 166,
+      "first": 1,
+      "trace": "b154482071dd4e6782032cdcd3911f13ca99d38188b4ef132691352825ec50dc",
+      "wins": 2
+    },
+    "34-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a899757ac8d857ea46967f9cf29f75cb3b7936746ac0f510c86513314aeabe70",
+      "wins": 0
+    },
+    "34-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "14786623e73496edb980bc684565d1c282fcc0ec2ea6e0f64e6e0cef302b778e",
+      "wins": 12
+    },
+    "34-9-2": {
+      "changes": 6,
+      "different_actions": 160,
+      "first": 1,
+      "trace": "39d156b9616aa99f808f02ef6a8267fdc72f60138f160ce99cbc98ff73277d06",
+      "wins": 2
+    },
+    "36": {
+      "changes": 1133,
+      "different_actions": 0,
+      "first": 2267,
+      "trace": "f4668f9eb794f990573fbbea5c7317654e1044d076ca81a10cf3dd5f967469c6",
+      "wins": 12
+    },
+    "36-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "cc1c644599c41b82bb6a75cacaf8b75480c49d7a2f35d38fbc73e4a567af19e1",
+      "wins": 0
+    },
+    "36-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "124140e7988ff6a65242fb4de7f6cffff0e5b2b3aa04eb66131518a80bd1efff",
+      "wins": 12
+    },
+    "36-12-2": {
+      "changes": 6,
+      "different_actions": 84,
+      "first": 1,
+      "trace": "926f3e86fccd6b3d003fc10ecea338958d97cee4eef36ca25c4ce7d644f3f2dc",
+      "wins": 2
+    },
+    "36-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6a1aad33dcfd13d7aac41d4dddc4d15894994132a5492c8e31528c52f74040b0",
+      "wins": 0
+    },
+    "36-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ec7fe1dc4de99712a0e50d1626341759fdb9d20597be2e79af9ffe83c68ac5b1",
+      "wins": 12
+    },
+    "36-13-2": {
+      "changes": 6,
+      "different_actions": 82,
+      "first": 1,
+      "trace": "b214c8b5df0643849f6269e513966ac40901586dd60bb6af474ddbb3da647c7f",
+      "wins": 2
+    },
+    "36-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "611776247d714e0f9a0d5ed6709ce897af3bf32e6f75ae6f13348348bd958f3a",
+      "wins": 0
+    },
+    "36-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8014f8fd6a1dc2531fdf8753fd28fe42180b45a262509e966a651323b38cf229",
+      "wins": 12
+    },
+    "36-14-2": {
+      "changes": 6,
+      "different_actions": 76,
+      "first": 1,
+      "trace": "62eccef48daed1d375c9973460b47113cf5412bc7845143f7b982de29c5fd160",
+      "wins": 2
+    },
+    "36-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b9c11f92d524e14e6fc7a830acfa5a6a532fb7030b8f9abb3fbc5a31a3ee2cec",
+      "wins": 0
+    },
+    "36-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3b3a507606abafb460b54ee9e6787bfb2fdb812f0f26ebf23bad7b281dc5ea4f",
+      "wins": 12
+    },
+    "36-2-2": {
+      "changes": 6,
+      "different_actions": 110,
+      "first": 1,
+      "trace": "a8de6e26cdd03642588d185040e7e074c5ea9cf3e1ecbef77bdd0e6e764cb499",
+      "wins": 2
+    },
+    "36-21-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "76d5af0f9e6bd97b35109be03b7a67990990917cc1bec59381d77d32907730cd",
+      "wins": 0
+    },
+    "36-21-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "231e8b4970508f92978bbf6aecb47a5ab531d7b59685f030219d2817f22e8285",
+      "wins": 12
+    },
+    "36-21-2": {
+      "changes": 6,
+      "different_actions": 54,
+      "first": 1,
+      "trace": "8f7f4b64ef7dded0ec74ac3fb513ad7509cbf8b0686a4a3b5bafa4f0cd022b9d",
+      "wins": 2
+    },
+    "36-22-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "31b735c7b175ecb34082356305162a85c27dca6c8cfb90df3346a184274354ca",
+      "wins": 0
+    },
+    "36-22-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "10323a7e19165c32af51e9ee5b8e17a5c7803751887b8b99f2f6b7192b18e2af",
+      "wins": 12
+    },
+    "36-22-2": {
+      "changes": 6,
+      "different_actions": 52,
+      "first": 1,
+      "trace": "d67cb48cf09830e5a435578246404e2bf54cefbe1b4558a6fb2c25b2ff7391bc",
+      "wins": 2
+    },
+    "36-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "1b4847d9e4ccd160de5af0c6dfc4496eaa61b8e3b09e10e8848c9db3a0d43efc",
+      "wins": 0
+    },
+    "36-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7a1006b2cc8c8f0297855cb7faa5c37b95138063ae9ba114590979e9d0c63ac8",
+      "wins": 12
+    },
+    "36-23-2": {
+      "changes": 6,
+      "different_actions": 46,
+      "first": 1,
+      "trace": "110040704d6e4007c3a6af9c6512e17965d9eac29302cb638e6a66cef653ec0c",
+      "wins": 2
+    },
+    "36-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e5e2648b8725e381a0bcd633a227c3b6f6f7be2eeebf96ce5cb72db2cef32b39",
+      "wins": 0
+    },
+    "36-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "63cbd93657a445062413e9e4dc2cd3419973431c1a10ca50000ccd93c14b2858",
+      "wins": 12
+    },
+    "36-30-2": {
+      "changes": 6,
+      "different_actions": 24,
+      "first": 1,
+      "trace": "cacb05ea96844fa7fe350552c6ccc987eac4af65c50903b7f1f86b4c8b3e8ff1",
+      "wins": 2
+    },
+    "36-31-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "c75b588b5f61c259ca0caf63c826fb797836d667dae7d9b082f6bd57df895ab9",
+      "wins": 1
+    },
+    "36-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b598e2ac995211f2ca8ed7ccb44f538e9a71acdb18822db28965f7dfa9cb473d",
+      "wins": 12
+    },
+    "36-31-2": {
+      "changes": 6,
+      "different_actions": 22,
+      "first": 1,
+      "trace": "ad094e1306105c760a5c2f0df762e0e12cb97b851e9c8fabac648b9b0691f43e",
+      "wins": 2
+    },
+    "36-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d791ebbe1c42854a518015b1ac7dd054ffbfd45a39d5b0adfa9991f970115d83",
+      "wins": 0
+    },
+    "36-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "32e2269883ccc4e39de7ba7cb9461e9ee3006041a6f9a3a2015ad522aea4848d",
+      "wins": 12
+    },
+    "36-5-2": {
+      "changes": 6,
+      "different_actions": 104,
+      "first": 1,
+      "trace": "92bdfc250fe32eabb49df94f39d34c035ee9f440b6ade2cb67871fe3eea241e9",
+      "wins": 2
+    },
+    "36-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2cb1a2c96798c06698298398ae101987128c270aca8bac4e559cbb6f1626c542",
+      "wins": 0
+    },
+    "36-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2b4baa9ed553b5a64fdd63b08a5577a7fd8c7264b53ca624e60df93d44b4411e",
+      "wins": 12
+    },
+    "36-8-2": {
+      "changes": 6,
+      "different_actions": 94,
+      "first": 1,
+      "trace": "2cfb79863e256640bfc6aede9384e1300c8d01156f2b9edcacb5adb20cdc91a9",
+      "wins": 2
+    },
+    "38": {
+      "changes": 1138,
+      "different_actions": 0,
+      "first": 2277,
+      "trace": "e38c4016f153b14fbe9f27395530b15ac9a46ac7fa07675006aadca752b63749",
+      "wins": 12
+    },
+    "38-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e4e77fd54a307fb0ef3c197fa60e833107ad7677498054db1a91d581bdcfbf2b",
+      "wins": 0
+    },
+    "38-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "50106c318a4a94c3ed4e3848d3fe8521ddf6b8d51f1e062648c775e6a49c849a",
+      "wins": 12
+    },
+    "38-10-2": {
+      "changes": 6,
+      "different_actions": 142,
+      "first": 1,
+      "trace": "c352089621ca44025011d9df60a9a406850374f1da7d2c9947390cf2d51b6700",
+      "wins": 2
+    },
+    "38-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b84a9720a429bd95f2687c1256c497e0f71daa1d89cbcb4df7b088355ca174a8",
+      "wins": 0
+    },
+    "38-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7830213caa7af86a15275f1addb490ff754975fa1f2ecd4468a4a4b039bf448a",
+      "wins": 12
+    },
+    "38-13-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "9e10aeac954ac46f175566e90f2c1394fdb0d32750ba5f55d071e304ead9304a",
+      "wins": 2
+    },
+    "38-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6207fb163241b5d0b019a22f8b028f9de8cc8c4280f089c18f9a91be46c3b593",
+      "wins": 0
+    },
+    "38-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "43e266a1f47809209aac3b48c011e20c9a7fd330cb4c5262d51fdfddd83d2c07",
+      "wins": 12
+    },
+    "38-16-2": {
+      "changes": 6,
+      "different_actions": 114,
+      "first": 1,
+      "trace": "b8949602fcd3254c3e73cc24b70a36c312d08df3cacbb5a08bf26f4604346943",
+      "wins": 2
+    },
+    "38-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3a755e9b962a1cba22d46e69ea47e68bd6c4d76fb83e423015e0f344b5b7cd14",
+      "wins": 0
+    },
+    "38-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "70c2bd3c175fc3ef64f9a190e9fda9c4d347323e7b8fc6754221a47acfdf4b94",
+      "wins": 12
+    },
+    "38-20-2": {
+      "changes": 6,
+      "different_actions": 104,
+      "first": 1,
+      "trace": "50fa2071c6563d592357e76d39dd28c4a3dea884eac2256a3d07d5680a1fc243",
+      "wins": 2
+    },
+    "38-22-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "4ec6f90aaef9b45e3861c1627adb31a15a0fe7ffc028c5b21f841858ef572f81",
+      "wins": 0
+    },
+    "38-22-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5d79ed409100a30ca9246bd5e7c9be2ba1c05659b6e8f48bcb942df6ec5e870d",
+      "wins": 12
+    },
+    "38-22-2": {
+      "changes": 6,
+      "different_actions": 98,
+      "first": 1,
+      "trace": "cca742e9e3590c3e5120449354e1567a181605acda3dfb568c347523a7c82ac9",
+      "wins": 2
+    },
+    "38-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "216d7b8c51f6a89343ec7e55c184721154ffda2dd7f493787bce670f3ef864b3",
+      "wins": 0
+    },
+    "38-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c144ea628909f3029b537a046ab5a664b3f8b2bfcd7cbcf5cb880ecc2dc81db9",
+      "wins": 12
+    },
+    "38-23-2": {
+      "changes": 6,
+      "different_actions": 92,
+      "first": 1,
+      "trace": "2074b7e69022447289043c8368eb6eb4518f563595fcf35291e26cd7068bed15",
+      "wins": 2
+    },
+    "38-26-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "88ea0c8c13ebd52c0d3733f0b41f217aae7babb963a95615d3f9f5eb8564f8ee",
+      "wins": 0
+    },
+    "38-26-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ad39aee7b5b18651a42e2e6b64e4ae0343a9a75eb220f9033172e28a3d9801b9",
+      "wins": 12
+    },
+    "38-26-2": {
+      "changes": 6,
+      "different_actions": 74,
+      "first": 1,
+      "trace": "04dbda82e645b9db4402b2c54b1b23a31ec03227092a38056be4c955a19a6e48",
+      "wins": 2
+    },
+    "38-27-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2ede69d0f92d2e19764ed271800c942a5e883ad9e91f32fc042b149ff04fff85",
+      "wins": 0
+    },
+    "38-27-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d6a34b93062cf0ec2e5b8b63b8f233d3da9c2501f5e3615cae1702c6bc35a85b",
+      "wins": 12
+    },
+    "38-27-2": {
+      "changes": 6,
+      "different_actions": 72,
+      "first": 1,
+      "trace": "593dea64b6e6ec2ff71c26722a6039b05e35169a8211fcc23a39eb839033e3b2",
+      "wins": 2
+    },
+    "38-28-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2db034581afe851deb67a00a011b71b3c1e8698f0cec6d7b949af28cb1ca8ae5",
+      "wins": 0
+    },
+    "38-28-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d90eaa7bef088c6ca62f0bd9afac151bb34f1ee33a2a40751fc302b852e1e563",
+      "wins": 12
+    },
+    "38-28-2": {
+      "changes": 6,
+      "different_actions": 66,
+      "first": 1,
+      "trace": "6334ea95accb6fd1fc3a2b3894aaa53d32d1a0c533628487f2d5cbaddf1bac50",
+      "wins": 2
+    },
+    "38-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "24eeee7274aaaad67e87db73db1efc6b9559ea1e1617eaad60a791ea1d71cc95",
+      "wins": 0
+    },
+    "38-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "af409a215dc7bda01306751a490d19b8724932f1d4a0a14445f03326d5f2c427",
+      "wins": 12
+    },
+    "38-30-2": {
+      "changes": 6,
+      "different_actions": 48,
+      "first": 1,
+      "trace": "47a784069d75c45fface1cec828f6bc40610ea98afd597b965b0e07bb9287572",
+      "wins": 2
+    },
+    "38-31-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a27118c4ecca912054486ee0bc0e995d8ccd991242b4955501ec4fddc2f06b3d",
+      "wins": 0
+    },
+    "38-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "694c4953726b9e332b0ba24f390bf2cb2d94e6502224e0f5df332727c45b1e7f",
+      "wins": 12
+    },
+    "38-31-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "e35a34f1495266775a081a629701b3bf7faa646d9d9f77e5e5b9c8dee66b1c95",
+      "wins": 2
+    },
+    "38-32-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "989f1e6698f56f88af55ade746f174d17317ed6c1d8d48bef08b2efce655ec69",
+      "wins": 0
+    },
+    "38-32-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "71b1fcb7669a06cadba92fa16575ba4ba2564c05740da914fd55637dec75504a",
+      "wins": 12
+    },
+    "38-32-2": {
+      "changes": 6,
+      "different_actions": 36,
+      "first": 1,
+      "trace": "243a63415b067f1a53a6457a6b103c0783b8ba7276963c4ac90afbf933904acf",
+      "wins": 2
+    },
+    "38-36-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "0c0aff00bc4749a1172b53ac9c6082397813ed8b83d2dac7052dca349da8d08f",
+      "wins": 1
+    },
+    "38-36-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9fa6e72c522542477fa40cb1189400684dd2b9a2c70ef9d0e9fd1c23396872df",
+      "wins": 12
+    },
+    "38-36-2": {
+      "changes": 6,
+      "different_actions": 14,
+      "first": 1,
+      "trace": "7c5668f472db331eb5af1c8be1b44d1fa5b1d8505386431251f54b25fbe6265e",
+      "wins": 2
+    },
+    "38-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "11630fafb9702d1aeb140f59228c77fe738113ccfece5f372da247dde5350ac0",
+      "wins": 0
+    },
+    "38-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f538e036ba1b9199c271b3ebef869c2241941b8baa8c9384a5a22c269939b015",
+      "wins": 12
+    },
+    "38-4-2": {
+      "changes": 6,
+      "different_actions": 164,
+      "first": 1,
+      "trace": "d0694a6127b7a6d2a1fb11239ceb856f989837d77c1dda1f17cf22d8c8f65588",
+      "wins": 2
+    },
+    "38-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "39c5954d8613025e0ec612506f28e1f79471f806838d53d903ea3e8f788a4c9e",
+      "wins": 0
+    },
+    "38-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2fd057fa978f15ce1c62d0ba8a693bc64d1100f27fe09adb943d346598e434da",
+      "wins": 12
+    },
+    "38-7-2": {
+      "changes": 6,
+      "different_actions": 154,
+      "first": 1,
+      "trace": "ee86c2f786fe9223f372be4ec12da0260a33d012e8caea1987cf881ee0a20ff4",
+      "wins": 2
+    },
+    "38-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "edc0d05a36a70155561d8f796f05774134899114728719e5c580106192b9e658",
+      "wins": 0
+    },
+    "38-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ccfee5bfcb366aec27bc539ed6116986f0903bbba6423c28c33d92274fb178f5",
+      "wins": 12
+    },
+    "38-9-2": {
+      "changes": 6,
+      "different_actions": 148,
+      "first": 1,
+      "trace": "2d050a074136c42920cadc49162adaec52d89cf138b04d2182d4b9dc1ad1235a",
+      "wins": 2
+    },
+    "40": {
+      "changes": 1077,
+      "different_actions": 0,
+      "first": 2155,
+      "trace": "2e84da89fdd6ad48b9736749d624c37dd70fcf1c991ab78d85e095bfd80e6184",
+      "wins": 12
+    },
+    "40-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "1d0887e36e04440ad25201d24609b6c469a7ba16e14eba87cd8393732b9619f7",
+      "wins": 0
+    },
+    "40-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "4180d68068b5aafbeaa661850f975ef9c22f49a8793ea3e04f058295c156290e",
+      "wins": 12
+    },
+    "40-11-2": {
+      "changes": 6,
+      "different_actions": 204,
+      "first": 1,
+      "trace": "d1d0e5d70476e98dfd7eca4b5cd417326e7e555c874ee669846acc0734d7161c",
+      "wins": 2
+    },
+    "40-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2ff92fb8378441f8ae2eaef52a3e66f8062d225d662ebfa60f14e7c5f65323cb",
+      "wins": 0
+    },
+    "40-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f06c9343de1869e7faa4d08aecddd72f1f29ae1873b8f508751de91df23924ca",
+      "wins": 12
+    },
+    "40-13-2": {
+      "changes": 6,
+      "different_actions": 198,
+      "first": 1,
+      "trace": "f348241083fac32b71f3379cef0f6ad9d8690ee1a3acf205b1a93f7c5ea5ce08",
+      "wins": 2
+    },
+    "40-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "0a84ab69cd74a61309bccedb30c43096e6e16bab974e7acdef48e3dae4eb56d6",
+      "wins": 0
+    },
+    "40-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "441fe0ed431be5a50f41d38d8323b821367996f475a26eeef065480f1a7085d2",
+      "wins": 12
+    },
+    "40-14-2": {
+      "changes": 6,
+      "different_actions": 192,
+      "first": 1,
+      "trace": "03471d0e31c78f81b84501effc26846ad6ff13b7fe77b601890b8a2cbb2d9479",
+      "wins": 2
+    },
+    "40-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "519a5fcd530598659f8033a3972a4337e565483c0a66e1387afb2472f6e71fa4",
+      "wins": 0
+    },
+    "40-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f3b324a190c282e5d3a7a12a1050a0ba51b1f6040418d2e4dc67d1e78b617d22",
+      "wins": 12
+    },
+    "40-15-2": {
+      "changes": 6,
+      "different_actions": 186,
+      "first": 1,
+      "trace": "c1dad7e7309805aa5128cd4185e45423ffe13c54edfdaaff71dd6fce09be1b75",
+      "wins": 2
+    },
+    "40-17-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "af08c93248fc3948a4c0cbae68ecbf49583fcde801e84884861671ea66d7bb50",
+      "wins": 0
+    },
+    "40-17-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "319cda192abb55d54eb0898a87d6c8337ed6f8cb46da50ae656ffe1603e44425",
+      "wins": 12
+    },
+    "40-17-2": {
+      "changes": 6,
+      "different_actions": 168,
+      "first": 1,
+      "trace": "042ba1ad1be32ad75929beb5010ce09944c2eb88fa4c4339fba8ddee82bbb5b8",
+      "wins": 2
+    },
+    "40-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "54abf4b5d9fefa922148aa42311ac84135c0692f0e701f4384f6f0ccdeea5e0f",
+      "wins": 0
+    },
+    "40-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c57be6386472aad92b4edfd840e2bc15ebb1ed839d952b19d774ecad0e2012bc",
+      "wins": 12
+    },
+    "40-19-2": {
+      "changes": 6,
+      "different_actions": 158,
+      "first": 1,
+      "trace": "5d7d885abb4e20df3d299d6ff220fc9da589bc38e0eaa15506e8f1b5ee5b3d8b",
+      "wins": 2
+    },
+    "40-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ed19ab82274d5103ce03da6f98e138f8117a165eb9a2826542f13330f581e057",
+      "wins": 0
+    },
+    "40-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2f439cfdb286d133f8e1b1eb4de6dddefd9d03712716e9f0c86551c67c94a9fc",
+      "wins": 12
+    },
+    "40-20-2": {
+      "changes": 6,
+      "different_actions": 152,
+      "first": 1,
+      "trace": "25f72ffe557e243812e7f4c50bb81952b47a59a77f8d84f3ea38f691ce6cb2bf",
+      "wins": 2
+    },
+    "40-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bd8673ebf78e2eb75e0fd014482df3c6fc2a545fe30f031293338cc6a3d1d9ed",
+      "wins": 0
+    },
+    "40-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "e0b93c15d92989f191a7848f365e17763459ff54887f1a583d544854c98cc0c5",
+      "wins": 12
+    },
+    "40-23-2": {
+      "changes": 6,
+      "different_actions": 134,
+      "first": 1,
+      "trace": "d92991b2027173fc157afb715c297bb5bdcf5787851af946b268ed820571dae5",
+      "wins": 2
+    },
+    "40-24-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d5773967aba528ce1916b79e2141cc2708ca14be26d8c750c3200117d6002ce1",
+      "wins": 0
+    },
+    "40-24-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b3ca700e24d6a24dc8a49e63b2698feaa8dfdf5f4fd1562383f77cf20241d76a",
+      "wins": 12
+    },
+    "40-24-2": {
+      "changes": 6,
+      "different_actions": 132,
+      "first": 1,
+      "trace": "5d6dc876f3745b772c55a65b61505787856353e969a602c9cfeceac0c7e2488b",
+      "wins": 2
+    },
+    "40-27-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b66960316366da8d0b6e85d69fd081d4166905ee6249554819714412de9eb04e",
+      "wins": 0
+    },
+    "40-27-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "4ffb44ac52b4a67e68800714ee8cebab76467ba80b2aa2415d16b2d820809899",
+      "wins": 12
+    },
+    "40-27-2": {
+      "changes": 6,
+      "different_actions": 114,
+      "first": 1,
+      "trace": "50b8e8884feaf50c69764160bd2abed2043c426b7d0a7fa01705fea9ebbc6d81",
+      "wins": 2
+    },
+    "40-28-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f2a264fe50bae87cc04c0ee38014d4136cd92203dc3ec8bbe8aca9e91df1a122",
+      "wins": 0
+    },
+    "40-28-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "570d2617ea9dd82a53f7ce2751ed43689fa9cfe171c122df4d6937a61a1a67ab",
+      "wins": 12
+    },
+    "40-28-2": {
+      "changes": 6,
+      "different_actions": 112,
+      "first": 1,
+      "trace": "c22928df9e784abe41510b510da343b271d3dbc50e94cd05758e1bc1098be8a8",
+      "wins": 2
+    },
+    "40-29-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b1edea7248a410b4974bf834eacf91807c28d675e9872955f085ad037fd60d04",
+      "wins": 0
+    },
+    "40-29-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "6f5682db9eea30783ef725376d5f6ef22d927db6574d2a5ec17d5eb1e2e31ba5",
+      "wins": 12
+    },
+    "40-29-2": {
+      "changes": 6,
+      "different_actions": 106,
+      "first": 1,
+      "trace": "0dbe4bd7534c3c01b6ad88449b6c4c4edd597c1b30a07d8c8b011bfbb18b4802",
+      "wins": 2
+    },
+    "40-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9b9ecd789308b700be1ea7a183acd49c8ff69b169c4f851d9cf3bdc59f97f33b",
+      "wins": 0
+    },
+    "40-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "35f0ad8970b1b25564c5174780ba9f51f5b20b9c491cf92ba2c033127085c071",
+      "wins": 12
+    },
+    "40-30-2": {
+      "changes": 6,
+      "different_actions": 100,
+      "first": 1,
+      "trace": "15ea89bfcacac7d78f59762d00945f9ee448668e569ee8377b5bccbd252958f6",
+      "wins": 2
+    },
+    "40-31-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c61728f99119bcc36d8e2a1bb668f251073c77488f72c606066d349bb916567a",
+      "wins": 0
+    },
+    "40-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d48a2120b52c94f549f7a9923af25faf6728d2054e77cc355fcdcbacf372bf40",
+      "wins": 12
+    },
+    "40-31-2": {
+      "changes": 6,
+      "different_actions": 90,
+      "first": 1,
+      "trace": "36e44827cd04740b2a9b291f084e5117efe650cff1a11656fb14d9ff38fe7431",
+      "wins": 2
+    },
+    "40-32-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "48d5d59b70f7ad47b0b8e59ac75c5d690453161a11a0f302fc5327f56dd66fbd",
+      "wins": 0
+    },
+    "40-32-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c0e218818051041e1e902ad2635c94c5b6f0f27205ddf9b5048c2e7c2f8cd1d6",
+      "wins": 12
+    },
+    "40-32-2": {
+      "changes": 6,
+      "different_actions": 80,
+      "first": 1,
+      "trace": "d4e7110265612f0dd497150021104856a1ad0dd0e9f4b14272569a373294f3a8",
+      "wins": 2
+    },
+    "40-33-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d3ca8e1c24e31a664cc90b7c8f0ad4589d3f361c078c929e8df2c71596f02445",
+      "wins": 0
+    },
+    "40-33-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d891225deb5d36157899d24afbd96ea1ec8f799ceb2f2eddb9ab1eeb953cfc6d",
+      "wins": 12
+    },
+    "40-33-2": {
+      "changes": 6,
+      "different_actions": 70,
+      "first": 1,
+      "trace": "b0cbaa85dd0a2cbf6e60902ef1857c11b6de0d14dd026ce722e1359e18150f75",
+      "wins": 2
+    },
+    "40-36-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "856212bfd62e708883c074b350915a397745aaf47ff021760addcae0148afb2f",
+      "wins": 0
+    },
+    "40-36-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a1599ba8e11ab5a6d04db17119a14c8c7eb5f65c263e6a1c2906db6145d3ed92",
+      "wins": 12
+    },
+    "40-36-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "80c02f617b0f14c597b943217a9ce827c586b95703e576229199be18aa3c19ee",
+      "wins": 2
+    },
+    "40-37-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "561e820f3daffd65a2ae4a72407402b87b8a425fc1968bb2387cea8151bc6632",
+      "wins": 0
+    },
+    "40-37-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "875203b20af110174de79699f04aba6d0961d6bfde29592e83bffe05b83c16ce",
+      "wins": 12
+    },
+    "40-37-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "5a229af71051eaf4c85c4ced43f1ecf4ddb3eb8abe0195eaeb952687d0be93c4",
+      "wins": 2
+    },
+    "40-38-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5811eeb95b8e5efe1a0e811fb18ce237ec216c1fe17d31b6950e9fa593a0ea5b",
+      "wins": 0
+    },
+    "40-38-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "71f4bc5a7d181629efcd4fe35cdf8dbfafe220c00399d7370799a6d22120a96a",
+      "wins": 12
+    },
+    "40-38-2": {
+      "changes": 6,
+      "different_actions": 36,
+      "first": 1,
+      "trace": "a0b8f4195a688ea1d68d6208704ceed9c462b9aed97018077abb5cc5d095ea44",
+      "wins": 2
+    },
+    "40-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3944c05cbf31ad38de00bc186c2e7011a055b3648fbafde21d88bfc647d3a427",
+      "wins": 0
+    },
+    "40-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d202abc68e0f20c2d478e4c7d00e26e86c663a2e79071ddacf31a1582f655a08",
+      "wins": 12
+    },
+    "40-7-2": {
+      "changes": 6,
+      "different_actions": 206,
+      "first": 1,
+      "trace": "9c16c488348b0d440541092e491c69fc559a8e76cf8d9a54bcaacda21a402642",
+      "wins": 2
+    },
+    "42": {
+      "changes": 1659,
+      "different_actions": 0,
+      "first": 3319,
+      "trace": "882e07ca52d4106cb03a9813dc531eebec5753b4f7444bfd59701efe982fbace",
+      "wins": 12
+    },
+    "42-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c8b72c6c6e85f18fff0e728fb270424b84d8ed76e64e426bbc370f486c25f844",
+      "wins": 0
+    },
+    "42-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1a71dca77fbdeaa23aaacebf529088197707915ce3ef91615d3f99ad00037ded",
+      "wins": 12
+    },
+    "42-1-2": {
+      "changes": 6,
+      "different_actions": 198,
+      "first": 1,
+      "trace": "ed30dfd5461da1235228f0f010b0ada5bd53205766f2b635f6cd8e053c987091",
+      "wins": 2
+    },
+    "42-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "118c6f8a522f1c72b432f69398d0d509e42d77a5d5b5d132cf0cd0bbc67e5efd",
+      "wins": 0
+    },
+    "42-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "becb61ca1ecec222bfc48730ea0c5530c2886753a36ce6b6c1ff430f2c240496",
+      "wins": 12
+    },
+    "42-11-2": {
+      "changes": 6,
+      "different_actions": 134,
+      "first": 1,
+      "trace": "c198cba2208709fef0474ccda8efbcad57cd72ecc6c92effbbf2f1608430fe99",
+      "wins": 2
+    },
+    "42-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3cd6590b2aec94b8e61cbc420e8963e1e83ec354b94290a378461a2c8f7bb05f",
+      "wins": 0
+    },
+    "42-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ae066a161da2d0579483d181e8412d8a805357637aa10051fe7ec5cf890e21b4",
+      "wins": 12
+    },
+    "42-13-2": {
+      "changes": 6,
+      "different_actions": 128,
+      "first": 1,
+      "trace": "9f2e9cd3c895b440eb49a9763643bc6d7d921b20cece0b1568ca7cf99ef30d1b",
+      "wins": 2
+    },
+    "42-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3990463d737912cc44ccf19b1bb743b4136ae98da17dbb091c68d6f715eb17c3",
+      "wins": 0
+    },
+    "42-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "afa441077349b575feb31f70c460b467935cd82c8e7548828783dff0be8eabab",
+      "wins": 12
+    },
+    "42-15-2": {
+      "changes": 6,
+      "different_actions": 118,
+      "first": 1,
+      "trace": "783cb51af626d3e08af2e32887e8a05c9df347c64a2fe4d909a17fa01402bb67",
+      "wins": 2
+    },
+    "42-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3726696f4e40037f095719bebbad3d2eb47d644def140df3e2589eb7292bbf11",
+      "wins": 0
+    },
+    "42-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "206dc66cbd3b4f5bdfdb1455c98eb48a1ca9b91604e5b7ba0c299a9d17c2ce5d",
+      "wins": 12
+    },
+    "42-16-2": {
+      "changes": 6,
+      "different_actions": 112,
+      "first": 1,
+      "trace": "adc9441ad4d6df3b566ba6e3ec7aefcb410ff4deb37ff131f010c58fcf246cd1",
+      "wins": 2
+    },
+    "42-17-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "17e373e06b1e18c5897e1b84599e63b68094a14ace75c10fe34d3e528b8bf131",
+      "wins": 0
+    },
+    "42-17-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b3c81990dc6cb514136fff7d4f29c22fa3e2af4fce6b4c9419621ededc91b962",
+      "wins": 12
+    },
+    "42-17-2": {
+      "changes": 6,
+      "different_actions": 106,
+      "first": 1,
+      "trace": "78c81b150fcbdb70ef97342511224dd0bf4796df05aa163c901e82259d6e5cb9",
+      "wins": 2
+    },
+    "42-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b3845c6fe92f10ad8ded1fea91989e32798cbcc17eec6c8281bf387a8476a4f2",
+      "wins": 0
+    },
+    "42-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "22e89737e18ba924a63c1946aa31cc26354f2c4186d62148dcb363c61e0812c6",
+      "wins": 12
+    },
+    "42-18-2": {
+      "changes": 6,
+      "different_actions": 100,
+      "first": 1,
+      "trace": "dde6e429ff81d540d941aee8d8cef7fc7b6e0885bf5e81baaf6f4efb51556e7b",
+      "wins": 2
+    },
+    "42-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "833412714665fdbc1901e4baf863bd0f08776a5498be99f35e4776d6201e5670",
+      "wins": 0
+    },
+    "42-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8c75a397949300f9b33db4aefa14160c7b6b2870abd43c666d518e52ae88b6ba",
+      "wins": 12
+    },
+    "42-2-2": {
+      "changes": 6,
+      "different_actions": 196,
+      "first": 1,
+      "trace": "10288a3fd8e9be3cb11c841a170d2ca407d8d4e9b85229e8a88e62b6a8f13252",
+      "wins": 2
+    },
+    "42-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5e303566ee64747ba9ba0ee12368b2a0b5a2a6c7b83887dd8c0343b3b63f373c",
+      "wins": 0
+    },
+    "42-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f8407e988ea8ccb032388b7ffbba514c85c8c931cea8ad5b6264833852479337",
+      "wins": 12
+    },
+    "42-20-2": {
+      "changes": 6,
+      "different_actions": 78,
+      "first": 1,
+      "trace": "bf2b6ad2e905211207c6d50cde77c452b32791d44b7852705ee64f13bb9b520b",
+      "wins": 2
+    },
+    "42-21-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "404f17960c9741b5c4438e641ff8e5d605af39e231c509b6d4fb4d05f11c23e0",
+      "wins": 0
+    },
+    "42-21-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "250b6758235cd9db5f3a338f94c2772a4bc352bb325c903eb231531aa88f2711",
+      "wins": 12
+    },
+    "42-21-2": {
+      "changes": 6,
+      "different_actions": 72,
+      "first": 1,
+      "trace": "6aadbad21a1a900a4f949a79ccf87da158ac4b02b755524bacf0d323f597078e",
+      "wins": 2
+    },
+    "42-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3236c6d33e6f939bdb4f58f4f29e701f426482763ba57c92d3ab1d0dc31b5816",
+      "wins": 0
+    },
+    "42-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2f433f2b42baa51660f8696e114285ebf98f315b6780c6e58f5c09564b3df770",
+      "wins": 12
+    },
+    "42-23-2": {
+      "changes": 6,
+      "different_actions": 58,
+      "first": 1,
+      "trace": "ebdbadc9fecd4350a4516fdfdc9f526e3249a6f050721f4bfc48450352d690f6",
+      "wins": 2
+    },
+    "42-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c8d185505a7a50ac31e8a4e429e0e25308f74b9aa272a54222b4105a47284e10",
+      "wins": 0
+    },
+    "42-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "07e1fd910c7c3e7a77f41a89b6325ab38b8cb6ac750e1d8ceb6bcfb759d155bd",
+      "wins": 12
+    },
+    "42-3-2": {
+      "changes": 6,
+      "different_actions": 190,
+      "first": 1,
+      "trace": "1b04811ea9481582b3603d13fcc8c398b47f0a049fc9942369a78076e3e2d683",
+      "wins": 2
+    },
+    "42-31-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e41f9926d2efb5d7c347161ac79963d81f54d5f3333b223f96b147647769edd4",
+      "wins": 0
+    },
+    "42-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5825c2c0442c38358e89558eff6e22980f8e32d3187f001743139136a8b63613",
+      "wins": 12
+    },
+    "42-31-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "e01480e30ed02d021b7f80296ea5747009c195f43af63a7f7f29f1c45a338884",
+      "wins": 2
+    },
+    "42-33-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "53bf3c5347a91fee6603edc0cf7e8ff4e60e201f65c7f42d8b2b0852fce370e9",
+      "wins": 0
+    },
+    "42-33-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3fd72b2e6694a1753381fc938409cde6caf4e5b18df265e429ecc07c79ad297c",
+      "wins": 12
+    },
+    "42-33-2": {
+      "changes": 6,
+      "different_actions": 38,
+      "first": 1,
+      "trace": "e09df3ac47c66f686d7648ed2e2a932e7bd11cd8af4b3df4732b6c3000a6e901",
+      "wins": 2
+    },
+    "42-37-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "87fd6ed915bc8b8ddc7a52a468aa807b6b508a61a80f6259f3149f0ef3d938aa",
+      "wins": 0
+    },
+    "42-37-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c89ae50402e6eb5de9ebdf068bf0d3a5f71940659a1de48937fb398487e8c468",
+      "wins": 12
+    },
+    "42-37-2": {
+      "changes": 6,
+      "different_actions": 24,
+      "first": 1,
+      "trace": "bef7dbefc7e578dd1ce292c35610daf1e0e40194b4216bafda2806fdc7b4f9a3",
+      "wins": 2
+    },
+    "42-38-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "44270cb653cc0696ea4e223b49639ac2721453f504d6c476be9b0c20f18f9828",
+      "wins": 1
+    },
+    "42-38-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "72fbab722bccf3bae34a6af27fe8b401912b8d405c95c68e91a138b1aa5eb7c3",
+      "wins": 12
+    },
+    "42-38-2": {
+      "changes": 6,
+      "different_actions": 22,
+      "first": 1,
+      "trace": "e895c61fc8f6044a33fb62303ab057c95470e47caf2e423695cdf63b08b93d32",
+      "wins": 2
+    },
+    "42-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c4cf73f1fe6d93b9717ebe8ff681b7bb0f7034f57d50238be94a787815ea466e",
+      "wins": 0
+    },
+    "42-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b9f40e805296042a2e724eb82f6a142a4cf059bc2bb66b908a3fb1a75a378779",
+      "wins": 12
+    },
+    "42-4-2": {
+      "changes": 6,
+      "different_actions": 180,
+      "first": 1,
+      "trace": "1b80714299f2b1217fa4dbc3a34553c5a30a3d808d9a9cbee4df72f0454eefeb",
+      "wins": 2
+    },
+    "42-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e0d98efad5aed7fd0c7caedd67d094d4772cbb216a65f78a6d5598dbb07fa17e",
+      "wins": 0
+    },
+    "42-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ede2eb48a5bb404fc04c6d0c448bd974ac4cd59dae131dc1c4da173e0104f4e4",
+      "wins": 12
+    },
+    "42-6-2": {
+      "changes": 6,
+      "different_actions": 158,
+      "first": 1,
+      "trace": "281b1766eea0ce7ba36e66c3196986a675c69cccc703fad732fb692b248439bb",
+      "wins": 2
+    },
+    "42-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f35594a4069433204189a4fd72a25e48c1a1d23d39f961f044650d40d186d2a5",
+      "wins": 0
+    },
+    "42-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "2e5e56e4c87610ab41a3a9af5b853cf7b99c958b648b2496bce265ef496047ca",
+      "wins": 12
+    },
+    "42-7-2": {
+      "changes": 6,
+      "different_actions": 152,
+      "first": 1,
+      "trace": "cd95e0ff735f61b49a239d2c4fec9edaa9bf916d791ebc1f95bfceedb81707a5",
+      "wins": 2
+    },
+    "44": {
+      "changes": 1830,
+      "different_actions": 0,
+      "first": 3661,
+      "trace": "0b6f7e5fe17e00f91d572f3c64f4499b7b8bb84e0aafa9e3a108d406067bdb2a",
+      "wins": 12
+    },
+    "44-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c17d6576e345e007615d5d328eb2651dce762d85e064fec070a8935bd807d5d2",
+      "wins": 0
+    },
+    "44-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b79e7a680d0297d4b194ef1a42135f05592309f681d88bcad1f9b1dc9ef959ce",
+      "wins": 12
+    },
+    "44-1-2": {
+      "changes": 6,
+      "different_actions": 252,
+      "first": 1,
+      "trace": "a601b3427e49d209c5c45e5350918f86de69455043b80c516a1cd42301c1b9e8",
+      "wins": 2
+    },
+    "44-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "91e2fd43df2c2318abe6527d3c4317d45aa64d35f2ecf66904d9de1d9deeddf1",
+      "wins": 0
+    },
+    "44-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a7e4e034b9aa0db11784b5d2b80904089efd011034a52603b891590c749d4649",
+      "wins": 12
+    },
+    "44-10-2": {
+      "changes": 6,
+      "different_actions": 212,
+      "first": 1,
+      "trace": "684745be9e3070382163603f63018fa7a3e7bcbaa6dc43fd17fdf13191a28816",
+      "wins": 2
+    },
+    "44-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7656f539f005163fd76986e785c3d25b8473d677621a2e4b6d508b47a94b56e9",
+      "wins": 0
+    },
+    "44-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "548d4b5df72861da9b950043a1f7aaab7f9b8c9a1aea4b60c76fa6e51c078bb8",
+      "wins": 12
+    },
+    "44-12-2": {
+      "changes": 6,
+      "different_actions": 198,
+      "first": 1,
+      "trace": "0c89562e1eb16a6ba3e0de57a204d6b0d6f13245190d662ebb62b3fb82443932",
+      "wins": 2
+    },
+    "44-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5611491b8cb4da0ba9add0df01f846bf93f8033905fe810e6d60a701056c8dce",
+      "wins": 0
+    },
+    "44-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "036cdb2d24f5cf988c02adaff91fe03bf4e89df4370ff0578faf4c842376640b",
+      "wins": 12
+    },
+    "44-14-2": {
+      "changes": 6,
+      "different_actions": 188,
+      "first": 1,
+      "trace": "933a9b5b87f06094432d92b6e63ea3773465372fc1bb76d1df259318c8d11da7",
+      "wins": 2
+    },
+    "44-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9b301e9496c9d91b7661efac0a1d842d8a37d2703fae61c898571b8de97fa1e7",
+      "wins": 0
+    },
+    "44-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "20fa38f25e7fce3852de5f664a4412a7f2622008f2adde93cc5f5f28af33e15a",
+      "wins": 12
+    },
+    "44-15-2": {
+      "changes": 6,
+      "different_actions": 182,
+      "first": 1,
+      "trace": "d93d6e294b7f5a237ab797f357bf0b9c7107a354e286b893499e8494aa745dc9",
+      "wins": 2
+    },
+    "44-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "0e94788a258d5f5687c8c171899e7d9afc3014a6e65b2c234c28d34ede8c2a44",
+      "wins": 0
+    },
+    "44-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f3c6d60f60ee094a7acd2f59a010bc14f151df1902536df46c9462f34d054cdc",
+      "wins": 12
+    },
+    "44-16-2": {
+      "changes": 6,
+      "different_actions": 176,
+      "first": 1,
+      "trace": "f2fdd0ffc82b7e210697065bd324197f15db3e99ae3c0575d6240049255c43ce",
+      "wins": 2
+    },
+    "44-17-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9514c0db15cdec8aae629b9ddd012496f962d72d38c6389b2b31d4831ca5a639",
+      "wins": 0
+    },
+    "44-17-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c3717f06ae2e79e55fc6a07fb6374b7bf37e74dda185b6069f77d4738138ef55",
+      "wins": 12
+    },
+    "44-17-2": {
+      "changes": 6,
+      "different_actions": 170,
+      "first": 1,
+      "trace": "ecaa3906d08805335998184821141d02eabcbe3c4294a51a87cdb514a0fda6b4",
+      "wins": 2
+    },
+    "44-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7c02287d0dfb872ac884013b5f35e7f665efded92b9df7110791dedf4aa08291",
+      "wins": 0
+    },
+    "44-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a8881275b0396909675dfade7465b0af6dcc62cc23d857bbbabb0e597f2ce926",
+      "wins": 12
+    },
+    "44-18-2": {
+      "changes": 6,
+      "different_actions": 160,
+      "first": 1,
+      "trace": "b745a609a884c9ba282e35d63d5ca6ef71c6a57c1b4c1445e7f3f042542bdf97",
+      "wins": 2
+    },
+    "44-22-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9d5d293d91eb04611eaf0b77c84f035212803a43bbf39aa2dd2ddbb8f9f81386",
+      "wins": 0
+    },
+    "44-22-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5fca47701daa8c7162a7f3c7597ff733f0c2bf44478b31bf3b752f6febc62ed4",
+      "wins": 12
+    },
+    "44-22-2": {
+      "changes": 6,
+      "different_actions": 134,
+      "first": 1,
+      "trace": "65682f520da0afaa417d4f2ef0ff6e48078e109594271897e071468c91b4a9d5",
+      "wins": 2
+    },
+    "44-23-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "1144a8f72fcb21775d10b6f3be98f1845dba9dc96c751b963c5fd9d3e29cbf98",
+      "wins": 0
+    },
+    "44-23-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "df8daf5af1de120e687770a33d7d125386134d4fa00aa3646e33af33f0f6df3f",
+      "wins": 12
+    },
+    "44-23-2": {
+      "changes": 6,
+      "different_actions": 132,
+      "first": 1,
+      "trace": "bf469a915be267d40ee109293da7a9f4d0225707f7fcdd157e5322496bab86a1",
+      "wins": 2
+    },
+    "44-24-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "97d1b9a0efb2f7c3a715380dbcc140c3e5554157ae176c1e7afc5c56de3a1438",
+      "wins": 0
+    },
+    "44-24-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "349de40450ec7afa412cebf2bc4840680548269688012e2940047a8dbbb98b93",
+      "wins": 12
+    },
+    "44-24-2": {
+      "changes": 6,
+      "different_actions": 126,
+      "first": 1,
+      "trace": "11824ebe78bc5f4628cbc83de835aafb1364b3c28320fca73975707c9ed264a3",
+      "wins": 2
+    },
+    "44-25-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "dd4012a9e2c6be2130761888aa9a5c2abf7244acf4f4b7c9de16900e803ee338",
+      "wins": 0
+    },
+    "44-25-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a33efd839c4edc2e57ceafb700d03ab0de87f55123261e5f57b6ceb6af146782",
+      "wins": 12
+    },
+    "44-25-2": {
+      "changes": 6,
+      "different_actions": 120,
+      "first": 1,
+      "trace": "24be35f10c4ff12fcb45a04305977d1b7ea83c9cc63b4c2d559a6b63ffd717d4",
+      "wins": 2
+    },
+    "44-26-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a40d4f451d71baaab1423ef262a4352be6ff5e57d5c3b157403f287bf344547f",
+      "wins": 0
+    },
+    "44-26-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "85ba7c8bc164834fe64e2c750ecb03cb82c34b4791157a71f4a2d3beabd25c6c",
+      "wins": 12
+    },
+    "44-26-2": {
+      "changes": 6,
+      "different_actions": 110,
+      "first": 1,
+      "trace": "31779e45a402c6d20c56aade4c33c83ba6ff53501ae0c7ad8053cb23e8a2fb65",
+      "wins": 2
+    },
+    "44-29-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "eab66e2261a55922163b83bdea8c55a6a9b31c4c1eee485159e0b715c61ac695",
+      "wins": 0
+    },
+    "44-29-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "527fee0088fe3d157fa3097cc5ab942740628d659c7dfc64243af305efb866ca",
+      "wins": 12
+    },
+    "44-29-2": {
+      "changes": 6,
+      "different_actions": 84,
+      "first": 1,
+      "trace": "c5d44fedc117d3a7d33c3489b29880e8e136320e857d14f576316bdd6ae3a0cd",
+      "wins": 2
+    },
+    "44-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f8d3bed94fd6696ee7b159e4da1a02f4119ba299f2bddb2da2f795a92e01cea0",
+      "wins": 0
+    },
+    "44-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "6bf48e62b9adcb1cde1c1386235aa24b49370df37f6f610e08af9251d863895f",
+      "wins": 12
+    },
+    "44-30-2": {
+      "changes": 6,
+      "different_actions": 82,
+      "first": 1,
+      "trace": "428c15e136e079fed8999be9c7b91c6bbaf64a3cd575e4ca000034de49bf8683",
+      "wins": 2
+    },
+    "44-31-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "20901b5ea71e6c1971f56c5e193bc210ef274c9e3884d92a72aa8354b654edc3",
+      "wins": 0
+    },
+    "44-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "69d42445d6747e9e0187f0ebcc2ddf78d91bc4753d691ac8825e57617f881622",
+      "wins": 12
+    },
+    "44-31-2": {
+      "changes": 6,
+      "different_actions": 76,
+      "first": 1,
+      "trace": "b1d568bafdfbcdcc1e5b46a64823eed2b390097cca7c0c5270443e5467abc376",
+      "wins": 2
+    },
+    "44-32-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "cff5a438d202337c4fa3bd043442fb0716cc4d3a56d0c09d1805a3c874e0d835",
+      "wins": 0
+    },
+    "44-32-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "59d0881db84648b3bc55cf9b927ff6e927510b9b81adca4db7e08157709a5d4f",
+      "wins": 12
+    },
+    "44-32-2": {
+      "changes": 6,
+      "different_actions": 70,
+      "first": 1,
+      "trace": "3da77b996edeb2a88827de8c37c2935557c88db2bde318645ffe806b732176e0",
+      "wins": 2
+    },
+    "44-37-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "30f6539272fa2c98f988f81d7a70663403567e5e1df24302218e401ed62036ff",
+      "wins": 0
+    },
+    "44-37-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f77cd35d2c15d4b9808d00919ff06995c46c72b98122e887e694ac1ee4f2bd56",
+      "wins": 12
+    },
+    "44-37-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "c018ac30c8078996b1642ccbe9b986c3891d3e5da07bdea94ccdf17a425a5673",
+      "wins": 2
+    },
+    "44-39-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "cc64701a481b79634039ec3c326652b081dbc3d8fa09a207cf795a7f3de6a390",
+      "wins": 0
+    },
+    "44-39-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7aa69648b1f9c63f38fe698ced1bb656bf63b8fdb2c7b34ff1bdb8a00bd7e1c7",
+      "wins": 12
+    },
+    "44-39-2": {
+      "changes": 6,
+      "different_actions": 38,
+      "first": 1,
+      "trace": "2408f3f5136529e86a63cc0df5c73504a0418e6f4ce6dabc085bc9ed218fa4c4",
+      "wins": 2
+    },
+    "44-40-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "4cdcf048677b891388923f6063a921ff0133f6a7f7398aa856b96b6a426b33c4",
+      "wins": 0
+    },
+    "44-40-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8e1d65e047e803363ae4bc29184753c586fdb07d0edaf54d0e8b9874e44005b4",
+      "wins": 12
+    },
+    "44-40-2": {
+      "changes": 6,
+      "different_actions": 32,
+      "first": 1,
+      "trace": "15a984cba156089dbf17dd54bc001036636737174d7b563b4f01a11115f42e3c",
+      "wins": 2
+    },
+    "44-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "eed840d1c12e3a9ad9b2a53b9477352b7e183969f7d6ac41dc9ed6ac68549a4e",
+      "wins": 0
+    },
+    "44-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "dfe048ba58a574c43f76ba20037714859e821666559a8bafcbac80786520cb11",
+      "wins": 12
+    },
+    "44-6-2": {
+      "changes": 6,
+      "different_actions": 234,
+      "first": 1,
+      "trace": "496e2b588c5ab2c5a8d850c8aa0bf6ef68d839eb7f0ddb1d6f8bd20694fd710d",
+      "wins": 2
+    },
+    "44-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9d087a42a4f278fdf229a2db73a5327b806dca045a88b9f24ed6c131107eacd8",
+      "wins": 0
+    },
+    "44-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ecc92f60da8f7203201c7f38d0aca13f1e3e751cbf25f60e22121cc41c0a5407",
+      "wins": 12
+    },
+    "44-7-2": {
+      "changes": 6,
+      "different_actions": 232,
+      "first": 1,
+      "trace": "402996fe3e81e9996fa41ecb238abbda2f058dfd7ad52c0912a3c9625e2fe9d0",
+      "wins": 2
+    },
+    "44-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "607f8ac03cd6693ec983ad1bf56dac1e4b7bcdd4b0290c39264fc82465ad4541",
+      "wins": 0
+    },
+    "44-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "df8df74085a8446a5749470e7e1bdaeca7ffff0dc066d3c87333fd9dcf84d9b4",
+      "wins": 12
+    },
+    "44-9-2": {
+      "changes": 6,
+      "different_actions": 218,
+      "first": 1,
+      "trace": "c320d1cd4be43875bb1741a0e62571685e123a652675c3f1a5821e0edf6c3f7d",
+      "wins": 2
+    },
+    "46": {
+      "changes": 2001,
+      "different_actions": 0,
+      "first": 4003,
+      "trace": "3b4a73e1a71e9791b6c0c00f395c325b41da541695301dad3faf19884991acfe",
+      "wins": 12
+    },
+    "46-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "87fe698dac9e665b84fcb00af46dcc622e8f1c775f5f0e65e6b759bc3943595e",
+      "wins": 0
+    },
+    "46-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ad6b8dd892f50f1292bfbea8580aa3352256330ca16e4a8d1d2bd7b76c1b7acb",
+      "wins": 12
+    },
+    "46-1-2": {
+      "changes": 6,
+      "different_actions": 214,
+      "first": 1,
+      "trace": "ac10db0da8deec66b70d325e716280128ec75eb48b51ba5362999ce682a80470",
+      "wins": 2
+    },
+    "46-11-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "c68e180263382555018bdbcfe3263af3f52d8f2145cf2a307a1ac63ca0096dfd",
+      "wins": 0
+    },
+    "46-11-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d242daf8538ac78f4f331848adf0e44deaed608e4fe1e8fb9f312a265604a8dd",
+      "wins": 12
+    },
+    "46-11-2": {
+      "changes": 6,
+      "different_actions": 164,
+      "first": 1,
+      "trace": "b9e53ec01e2a93b09331014fcf1e62e0f12c7fdb5d9e26d881ffb1a916704808",
+      "wins": 2
+    },
+    "46-13-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "eeecf497840f7f7885531e395fd4a34f16a66bee935d03c2bb8290b17af5c1cd",
+      "wins": 0
+    },
+    "46-13-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9c27b27b6e2077b6402567768b0ca2c07f61ebca0575d53b09b3f0550fd564fd",
+      "wins": 12
+    },
+    "46-13-2": {
+      "changes": 6,
+      "different_actions": 158,
+      "first": 1,
+      "trace": "e7af2ccbbe6173c741d28ea94f47bb47a38412e46c6d6889f94b9c845aed38a1",
+      "wins": 2
+    },
+    "46-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "36cd5df9b5339cfc59831e3b943f0fbb50d8b029313d47ee92847a27d36b9eff",
+      "wins": 0
+    },
+    "46-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c995a85e71eed4b0cd396a4344e81371ca8beed8d7eadfdaf90b0146981efc89",
+      "wins": 12
+    },
+    "46-14-2": {
+      "changes": 6,
+      "different_actions": 152,
+      "first": 1,
+      "trace": "6af6fa8d0366401283b8118236c87b63136d2472badfcc4c9c9d324e592078ae",
+      "wins": 2
+    },
+    "46-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "62f8bc029a339dc00e757aa80bea83752b91f3bb1a7e45af8c82da2c01509437",
+      "wins": 0
+    },
+    "46-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "4d1f0c8cee4b574b4c17e9d653f60f0c552a2e083ac096669ee2070723226dbc",
+      "wins": 12
+    },
+    "46-15-2": {
+      "changes": 6,
+      "different_actions": 146,
+      "first": 1,
+      "trace": "f3754f3a38baf019a0c85d3a153113cc4a689dea9a96a62b0511d0577dcd1954",
+      "wins": 2
+    },
+    "46-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f0904760c750f86f0969c1ef030986eb43a08537fc349f1bc62b45c481352ba8",
+      "wins": 0
+    },
+    "46-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "1fafc5e05b2b60cec0e0e24a7d6f46f424be1881f8a55315179b7447510b3df2",
+      "wins": 12
+    },
+    "46-16-2": {
+      "changes": 6,
+      "different_actions": 140,
+      "first": 1,
+      "trace": "f1503da2528ca8225b0bd9da2202db23286ad4d2c015cc9dc064bb839f66c78e",
+      "wins": 2
+    },
+    "46-17-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e6e38fada12179ba9d797f13c3912a90d1de7150e2466aa618569432e3996d0a",
+      "wins": 0
+    },
+    "46-17-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ce7125392c34ebb2e5d001c872148ae095939d48828b0ca26645a72065bee083",
+      "wins": 12
+    },
+    "46-17-2": {
+      "changes": 6,
+      "different_actions": 130,
+      "first": 1,
+      "trace": "08cb7b873717cf77db92dee8ab953cf9d501fc47a579b17cce9a2347a4aed6e0",
+      "wins": 2
+    },
+    "46-2-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "6ded7c2eed914281570a039f5efbf582b223cd630f02f7012e99d3d1e92483a7",
+      "wins": 0
+    },
+    "46-2-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "51d4787c14d51fc8dbc06c10ef41df2ab3834b84ba4be2b0466caa6440c5d9f4",
+      "wins": 12
+    },
+    "46-2-2": {
+      "changes": 6,
+      "different_actions": 212,
+      "first": 1,
+      "trace": "ba570acc11194df51e6f7a94dca0e9b6dbf4dbf15e56cc4fd7f714269130392f",
+      "wins": 2
+    },
+    "46-25-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "56d0baf01491359aa5ce51085edcca0c96609c23b08a8d1763ca63028304b9e9",
+      "wins": 0
+    },
+    "46-25-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "83065f504b9671444f7b3dc3ec10fc73b6c7da26e11283f9f0fce65fd88ce817",
+      "wins": 12
+    },
+    "46-25-2": {
+      "changes": 6,
+      "different_actions": 104,
+      "first": 1,
+      "trace": "ea3d7668b9e54ed0c49b87788b0b1ad51488bdb1951247cc52d1238003672d85",
+      "wins": 2
+    },
+    "46-28-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "32b022b9416e871f0890c902799112740a69925295bcf46e7d56f28bee090f1d",
+      "wins": 0
+    },
+    "46-28-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0eba6b3fb8dddda0f7f70a18c0e534a2db629ba9297a18aa34f08f8f22a193d8",
+      "wins": 12
+    },
+    "46-28-2": {
+      "changes": 6,
+      "different_actions": 94,
+      "first": 1,
+      "trace": "cefe453f25f2e7f58fcbd1a914f104413c64ff983e2ebb37d88b32c9b71427eb",
+      "wins": 2
+    },
+    "46-29-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "977542ee9c30a1ebc96e340b10141910bb4266c3e70eddf7a63892b1330eca44",
+      "wins": 0
+    },
+    "46-29-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "23cf7d994c6ae41b0ad0b4919a99d8e17edd3af168550dde0f47f4262b8fc8e2",
+      "wins": 12
+    },
+    "46-29-2": {
+      "changes": 6,
+      "different_actions": 92,
+      "first": 1,
+      "trace": "18c6ed8b8e9fad1386779a6362b1a76186735d7d11142c8f6ca2bf5b2685e226",
+      "wins": 2
+    },
+    "46-31-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bc25e9a0acf212e6c91c37abe37f9e99876322bd72b3264743c75ae1e453e1a9",
+      "wins": 0
+    },
+    "46-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ba5831856c41124823709141e3a33550a79e33c61da2f22ee07303d1de98769a",
+      "wins": 12
+    },
+    "46-31-2": {
+      "changes": 6,
+      "different_actions": 78,
+      "first": 1,
+      "trace": "d041f1935689c2980a0720920bbb020512576572a28acb86acf6b5af2857a01a",
+      "wins": 2
+    },
+    "46-33-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ba985ae1d90f62d4af67f6624e2c87f6d024ee34951d3f1dbf3d4e0f916c213f",
+      "wins": 0
+    },
+    "46-33-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8731d42cde4f8b01599e7decc424b71ad0ecd8812cc5f0a49c51c3822bbdc527",
+      "wins": 12
+    },
+    "46-33-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "519e14ec8b788f999b48203c5abc4eee8d88a3cadacccb7c1ead84a21f2d2e17",
+      "wins": 2
+    },
+    "46-35-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3db07713b4b3b52ad7cc9f4c10066c489d995fbca1b32353dd1cbdf791a0834b",
+      "wins": 0
+    },
+    "46-35-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d47e29f2c1f5f57919ef29cda862085b8759af6761c13967f4d51667efc4558a",
+      "wins": 12
+    },
+    "46-35-2": {
+      "changes": 6,
+      "different_actions": 58,
+      "first": 1,
+      "trace": "3af1be818ac894f6842df666e1ccb1ec1058fdac3b63b4cba9d3eed77dbc99d5",
+      "wins": 2
+    },
+    "46-38-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "63edfa17152a39fa648d46abf8bbc2625c7573203fccca9d5b445020abbade8d",
+      "wins": 0
+    },
+    "46-38-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f78692247c05b37b1e2f8a74ea82adb3811231f423f21a900db76e01995f7d72",
+      "wins": 12
+    },
+    "46-38-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "2d3e44761aa488ff0056e5f38ccad4ccb60e0ea0a0ac9d647d85512cf19866e9",
+      "wins": 2
+    },
+    "46-39-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bc23f92a1207a8a194a26fe8f63e2918a50a304f00be3a03375116a2268bd7ed",
+      "wins": 0
+    },
+    "46-39-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "42a14e15d63090c481e98f56be9ef1a6dd18ab8d83edccecf56aebca8a0500c7",
+      "wins": 12
+    },
+    "46-39-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "e2ff550a964b57aa0d281dd78c8faf7d8c416efdd32ad90d9527f5ad176546cf",
+      "wins": 2
+    },
+    "46-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "a170a52dbb2b59f956faf0fad9c61707aa623a06ae7a1efa228700defb5ddbac",
+      "wins": 0
+    },
+    "46-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f18050e81a752a50466b8e47eccc0a6f1122889a88d052849b1cba105f702eaa",
+      "wins": 12
+    },
+    "46-4-2": {
+      "changes": 6,
+      "different_actions": 198,
+      "first": 1,
+      "trace": "98b50d1db555e2071d02df7126fd50450fa8597242cdf796ad97a93d75009aef",
+      "wins": 2
+    },
+    "46-40-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "79806df99949dc219dc23af6c2978da2531c0122f03923d367e4945eb6417487",
+      "wins": 0
+    },
+    "46-40-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9d8f382f998223e04627dc6f920c60921798690d0ae04c1176a442a22fa80c0b",
+      "wins": 12
+    },
+    "46-40-2": {
+      "changes": 6,
+      "different_actions": 36,
+      "first": 1,
+      "trace": "a2af59830be99e8512727978240f26592c403e0d8c788abf63ea93652d3ed612",
+      "wins": 2
+    },
+    "46-43-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "30124ad1ddfe12687c9899108d84f7fc69eb24f93af1895aaefe322d90227c73",
+      "wins": 1
+    },
+    "46-43-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ceced60e26c171cfb878cf6f27e4593a1565c9be7bd5b7399f24d56787342e86",
+      "wins": 12
+    },
+    "46-43-2": {
+      "changes": 6,
+      "different_actions": 14,
+      "first": 1,
+      "trace": "c469000fb52af88e44fd83cbe5de7c11b00d059f3ff42e9736fd4b0c77b0eaf8",
+      "wins": 2
+    },
+    "46-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "39a8a678c466399a4af0bdef4085c8d6ec4674885809020ae65ce560a350bc8b",
+      "wins": 0
+    },
+    "46-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0b11343cab59b33e80fbeb0eda6e80954a33a8d00cae279b5b59916a5cc4c970",
+      "wins": 12
+    },
+    "46-5-2": {
+      "changes": 6,
+      "different_actions": 192,
+      "first": 1,
+      "trace": "bed20a669fb2c2e4844815e31c7699c9ba1bd4f28d4dc73971c10687a5ab7197",
+      "wins": 2
+    },
+    "46-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d68b648006f960585b3f376bba02cdf58a3deeccdede925302e46cbf0718de0b",
+      "wins": 0
+    },
+    "46-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "65803fb138dffc56dfdc6cdfcdbe319f7ef9dfbbd64e4f92b6731a8b3a90598c",
+      "wins": 12
+    },
+    "46-8-2": {
+      "changes": 6,
+      "different_actions": 174,
+      "first": 1,
+      "trace": "5d9a3291c6b9b29b241a01dd4aa873917e3686c389dd86ff229a3cfd8aefe29a",
+      "wins": 2
+    },
+    "48": {
+      "changes": 2002,
+      "different_actions": 0,
+      "first": 4005,
+      "trace": "dd017b5c4d55a5cf1385516b2eb755f7eb65ad462cd7a1981740c91ad2d2382b",
+      "wins": 12
+    },
+    "48-14-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b6ab0ef5623697c15c2d6f58e04e74d329635e7b821ef2616b1a6e88f1d86626",
+      "wins": 0
+    },
+    "48-14-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "981422558f95ad267afa1f2fc9cacc57d1182f764f5df25ca3ab31af962aec3c",
+      "wins": 12
+    },
+    "48-14-2": {
+      "changes": 6,
+      "different_actions": 184,
+      "first": 1,
+      "trace": "e9870af2f527a93ab0294e5f7efaa3b6fd94a5887be5f80ba34a029d36163144",
+      "wins": 2
+    },
+    "48-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ff6a25e1b6cd97a4ff12e1951e39f1fff3a7c330eda11f71fe51efef02ef03e0",
+      "wins": 0
+    },
+    "48-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "972669c832a23bcd5306bbd6d828c26e8e9963c1985aed8010297f86d5c29829",
+      "wins": 12
+    },
+    "48-15-2": {
+      "changes": 6,
+      "different_actions": 182,
+      "first": 1,
+      "trace": "7b0f6b5aa64dae8c9c80d6d9aa117828cf87168493e68c362d74f068e9107356",
+      "wins": 2
+    },
+    "48-19-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "0f96a9fbe6880f301d31cfd12c3d70ad046862d52a51f6c01ca6641e99903357",
+      "wins": 0
+    },
+    "48-19-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "cd9137e6e32b76ab480e729485ea8e2233822c5daf486632f2db92b4360c071e",
+      "wins": 12
+    },
+    "48-19-2": {
+      "changes": 6,
+      "different_actions": 164,
+      "first": 1,
+      "trace": "84538c82e7e445debd6658da5f640a8c9cf6af73fb55420a742c387b193c493e",
+      "wins": 2
+    },
+    "48-21-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "e5264c87133cd456fee88d8bfa4781bf217f082e5ae004c0b8cb791b5254695f",
+      "wins": 0
+    },
+    "48-21-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "5a972a0c165619e395d2a75989d0f1a7bf0d6e439df390f5b94ee599bec5573f",
+      "wins": 12
+    },
+    "48-21-2": {
+      "changes": 6,
+      "different_actions": 158,
+      "first": 1,
+      "trace": "843f95b4157258409e3020a77e182ffbc00843fe8b0240d5eab880916414fd99",
+      "wins": 2
+    },
+    "48-24-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "adc108429c988b5558396a8f407fb884d7625c335669d5a823af796a689aae93",
+      "wins": 0
+    },
+    "48-24-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3c88d9f1b612c7417851b1eb295171fe546ce2aa7d0dd927513236b730826bd0",
+      "wins": 12
+    },
+    "48-24-2": {
+      "changes": 6,
+      "different_actions": 144,
+      "first": 1,
+      "trace": "f589a2db31759fa7b8e07acef3bd6f907546720577a949b7710711971558c01a",
+      "wins": 2
+    },
+    "48-25-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "4d1254ecb2b9c4be8f8b847fc0b4d1c826badda2f0f20fce770508e998b47b1f",
+      "wins": 0
+    },
+    "48-25-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "66bcd5b12928091451f73bfe0142c89c36d3781dad5a2ca7aeed07419f0bc7d2",
+      "wins": 12
+    },
+    "48-25-2": {
+      "changes": 6,
+      "different_actions": 142,
+      "first": 1,
+      "trace": "b6d96cd47aaae393a50eb7889d1a2790125c6cecc3c8b08cbeb2e9f8c28c9cd5",
+      "wins": 2
+    },
+    "48-28-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ede6ebe07be7d60e3c53fbacb09c8f7730e03549b5abf0433692d6a2c61f7a08",
+      "wins": 0
+    },
+    "48-28-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "6f10cf6870c75bfa1892c2644f87cc4dafeccb4626c94b99b51c5545e7960e8f",
+      "wins": 12
+    },
+    "48-28-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "26ad2bba2f695333259b4156848427095231ea4952eebfd4b4ab68531f29753c",
+      "wins": 2
+    },
+    "48-29-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "eae25d5f6328eaa4d81e34ab09631e32f9a1d9ae6be0bbc624fef87e0e019478",
+      "wins": 0
+    },
+    "48-29-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "be932ee9a570f03da5db78b94287b533f286845bd55a23641eecfe096f014684",
+      "wins": 12
+    },
+    "48-29-2": {
+      "changes": 6,
+      "different_actions": 122,
+      "first": 1,
+      "trace": "23d4460f7a2a39cb3183b4a8df33fd6c861a0d7064f677100e5d388f9def2a56",
+      "wins": 2
+    },
+    "48-3-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "1db5967c6a531a573b2297379704a90471843f2e749b291d4cb3392d79b20582",
+      "wins": 0
+    },
+    "48-3-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9b4898b6dceeae5bb0549639376c7e052c35bbd13459c7a1231fa20fd09acf32",
+      "wins": 12
+    },
+    "48-3-2": {
+      "changes": 6,
+      "different_actions": 220,
+      "first": 1,
+      "trace": "787b15782a82b07919cb1e42d6ad10fbf0360f04c8d3c28aaac73bb8293a0a96",
+      "wins": 2
+    },
+    "48-30-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "8dc0dfac07a3ef873ad23cd58df68a9180ea8447b741d4e048ff8402ff3d5968",
+      "wins": 0
+    },
+    "48-30-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8ea16595f9c31038f0387307d35595778c372fc2bd749c60410217891dd73a31",
+      "wins": 12
+    },
+    "48-30-2": {
+      "changes": 6,
+      "different_actions": 116,
+      "first": 1,
+      "trace": "3d10d5b21088dd12659c7ca0f709b3b43cee4f4b2992c9d2afaa475fee5a6aa8",
+      "wins": 2
+    },
+    "48-31-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "96d9e8105464c51b3ea72ba481f8de9d44647b575fc44c91bb7ad6de9482789b",
+      "wins": 0
+    },
+    "48-31-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "06e980402d068316915b7e9d832ec4662aa744b536e6d4a8e69ca16ebe03eeea",
+      "wins": 12
+    },
+    "48-31-2": {
+      "changes": 6,
+      "different_actions": 110,
+      "first": 1,
+      "trace": "07039ea526fe8fe6fff358e385bd49279b4055447f758f595adf108c2ea19992",
+      "wins": 2
+    },
+    "48-32-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "632405c0535f9657841cc5b78745402947a0dd6c4dc835a8275d9ffd534d41b5",
+      "wins": 0
+    },
+    "48-32-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9ce03083cd124975fe5a578edccd08dee8e7f2a810a913b18bc65b424ad578be",
+      "wins": 12
+    },
+    "48-32-2": {
+      "changes": 6,
+      "different_actions": 100,
+      "first": 1,
+      "trace": "7cef27fe3cb4e6ded9bd8f6b9a85554c86ebb21be998b805a9f7c09d8b4cfeb4",
+      "wins": 2
+    },
+    "48-33-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "48a90595efd1763da15cd12789626f25cf0f8f6ded6e1f21c10ade15b8b5b645",
+      "wins": 0
+    },
+    "48-33-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "ed0ee6b6a707551704792a24be6dc2b95d32ce19dc91a3e4a59e98415222cce1",
+      "wins": 12
+    },
+    "48-33-2": {
+      "changes": 6,
+      "different_actions": 90,
+      "first": 1,
+      "trace": "661f043e26213cdc0dd9de7f4a719fcec4fde4ec60eafef7d7e10facd235ee97",
+      "wins": 2
+    },
+    "48-35-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "35a7222eb519f46fd9a0f46961260d4dd808e8f1f844a726456548ea23d03b5e",
+      "wins": 0
+    },
+    "48-35-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d43532d56669d8e0c6689f2699c521e19c010c3e3a30ad9100329504f7b49318",
+      "wins": 12
+    },
+    "48-35-2": {
+      "changes": 6,
+      "different_actions": 68,
+      "first": 1,
+      "trace": "c92dfcf1b2bd9205a22d8253931914c9f5040acaa3f9dd7e20f8ad51b5648058",
+      "wins": 2
+    },
+    "48-39-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "fe1fd520f7ec77ba84d67ec9bf915227fc1ed27834a731156f9db26175843266",
+      "wins": 0
+    },
+    "48-39-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "d41476f1db81ec0745315626d824ed96958c42a83105b7e15d218c6e75c1ce2a",
+      "wins": 12
+    },
+    "48-39-2": {
+      "changes": 6,
+      "different_actions": 54,
+      "first": 1,
+      "trace": "fedd050e4f194cd2d1dcc1976b28a0ec8471c348c2b519bed282760c3ad07c1b",
+      "wins": 2
+    },
+    "48-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "41a77473676bad62781512c10344a4f588974e98c96c2e06df3ed366c978bd3c",
+      "wins": 0
+    },
+    "48-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "810e07d75586b0f3464339fbf7ae7b79da7f35f8e425fe7ac90af85cb0b26d41",
+      "wins": 12
+    },
+    "48-4-2": {
+      "changes": 6,
+      "different_actions": 218,
+      "first": 1,
+      "trace": "eb8a098d6a95ef2b57234d959ae11e12e8397d762cb496f52a730ac9cdb01077",
+      "wins": 2
+    },
+    "48-42-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "bd0fd6d67047edef53852bf194f6658c865ec6a0e365d88e4397c3d398c2464f",
+      "wins": 0
+    },
+    "48-42-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "82a8f3079d88cb73d47dd43dd9bf97122bdb991b4a2dcb2f7473e66d287c2a08",
+      "wins": 12
+    },
+    "48-42-2": {
+      "changes": 6,
+      "different_actions": 44,
+      "first": 1,
+      "trace": "e4e157e593ee90b4fa5152895d90d7a1d327fd447e8da0658d1cecc0cff6b696",
+      "wins": 2
+    },
+    "48-43-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "afb2fe80ca27d57fc9ae00af939b826cf309df695f9dab537cb8588b619a23cd",
+      "wins": 0
+    },
+    "48-43-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c980b569c8f15aec0a9cf4812a1e2238eea18fb18665af709ee5c31b40c8cffe",
+      "wins": 12
+    },
+    "48-43-2": {
+      "changes": 6,
+      "different_actions": 42,
+      "first": 1,
+      "trace": "6881e313ac3936bb5ceefc73b264a194f336888edce306803ac7dc10dff2bea3",
+      "wins": 2
+    },
+    "48-45-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "778be76f7145d9c3e6ff44f99d59155ce20ec2631009a7a27298ed5667d229f7",
+      "wins": 0
+    },
+    "48-45-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "709f5526e1b0b10e22ed43378bb7b58bc9135a0fcac853ef217d3ec6a3bf0296",
+      "wins": 12
+    },
+    "48-45-2": {
+      "changes": 6,
+      "different_actions": 28,
+      "first": 1,
+      "trace": "d1418acbee2d1a1a608a5884b86afc9d4de6d042af6638b82a4abcee8e3115e0",
+      "wins": 2
+    },
+    "48-46-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "1a8286e9b677e7670df2be23c0d5df7323b589d6fe218ffb0fad45458778dc99",
+      "wins": 1
+    },
+    "48-46-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c932ad0c8ee7877ff0bfeae9cc7ca8457e6e9951aadf687b56fd826bf9174045",
+      "wins": 12
+    },
+    "48-46-2": {
+      "changes": 6,
+      "different_actions": 22,
+      "first": 1,
+      "trace": "df3677da004fafb6c957b977487abf2c2ace6a616200b6dc5c84dc9d94825485",
+      "wins": 2
+    },
+    "48-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "64e5d0267184cc5f668e83200655b2324b75f79b47294793d85ca099e11e95d5",
+      "wins": 0
+    },
+    "48-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "a31fa18ff5a901daa53e140db703a7f18e5d7c8af7bb81ada97a423a1d774881",
+      "wins": 12
+    },
+    "48-5-2": {
+      "changes": 6,
+      "different_actions": 216,
+      "first": 1,
+      "trace": "e8dca1aa5f4c113240950c4b67aab02fa115c79fc9f297108fe3a12e833b9e26",
+      "wins": 2
+    },
+    "48-9-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "fc1d916b2df07a75bebf2697b12bf5340d8cb301480ab8fa08f9a8d25f9dfb77",
+      "wins": 0
+    },
+    "48-9-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "94792956850849ee560eea32e6054079757ccce12256aca59e8307107dc93854",
+      "wins": 12
+    },
+    "48-9-2": {
+      "changes": 6,
+      "different_actions": 194,
+      "first": 1,
+      "trace": "e7cd890929620fa0bfcc56e4aa44e047a758f57a3f5020350d2bdfe25253e8ce",
+      "wins": 2
+    },
+    "50": {
+      "changes": 2377,
+      "different_actions": 0,
+      "first": 4755,
+      "trace": "69aaffc53ed9e81815a343087434b6b05503d34b150f73b8e6ae9bae3df58ec9",
+      "wins": 12
+    },
+    "50-1-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "284f2f4d8bda06ba5be00d75709a50a59f515161dd153867ceaedd2ba36c57cd",
+      "wins": 0
+    },
+    "50-1-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "35deae134741226301219c31f0e879dbe019b9b2c228c14fdc6a587d39b00d4c",
+      "wins": 12
+    },
+    "50-1-2": {
+      "changes": 6,
+      "different_actions": 254,
+      "first": 1,
+      "trace": "8f0deb09e7dc5d8c4be71feae2b79aa5b64e91bbb9b444f3d4a7092ac677361a",
+      "wins": 2
+    },
+    "50-10-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d7fcfea668f7863376b7c401e595498b8956eaa16a20dba651bc804e400f7edb",
+      "wins": 0
+    },
+    "50-10-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "75f21df92dfe36fe7f489494b76ccb5a58cadd4284e197d3aa921745248228ff",
+      "wins": 12
+    },
+    "50-10-2": {
+      "changes": 6,
+      "different_actions": 198,
+      "first": 1,
+      "trace": "05f0a2b4d7d4d69393bc4e36b0c6ac294bc6625a43e19d2d3c0d6caed23cfe00",
+      "wins": 2
+    },
+    "50-12-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "2d3b771ec7e384e3780addbf932398df405b9ed5c6b22fd5ccbfe02f9884810d",
+      "wins": 0
+    },
+    "50-12-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "b58f4bd37546f7680b6df7988bb54a86663851437f3a7853ae3203e74e92014d",
+      "wins": 12
+    },
+    "50-12-2": {
+      "changes": 6,
+      "different_actions": 188,
+      "first": 1,
+      "trace": "0015d0aae13657457a8a51177664ed4a704b7ea41cec2145252ef36c49b16cd0",
+      "wins": 2
+    },
+    "50-15-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "019483692799a0eac9d8abd2fcbd5583c5b735bb22bf41867a79ffe3849c1499",
+      "wins": 0
+    },
+    "50-15-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "de0948cce539e2bf6c8ad9055ab3ee0637686646bf8be359de1f7e29e403c655",
+      "wins": 12
+    },
+    "50-15-2": {
+      "changes": 6,
+      "different_actions": 174,
+      "first": 1,
+      "trace": "0244a3314c77f7957d6830327ac74bce8080aad8196da5b027cbfc7d453ddcaf",
+      "wins": 2
+    },
+    "50-16-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "eddfc3243a9c777d72822a730417cc082d705d3984de8a77cef0b15994143ddc",
+      "wins": 0
+    },
+    "50-16-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "506609252ba5089f3bb236e5d289d01823c5291780a53ea9b33ac7961fca0743",
+      "wins": 12
+    },
+    "50-16-2": {
+      "changes": 6,
+      "different_actions": 172,
+      "first": 1,
+      "trace": "788e196ae2893af2a0506564e0c5b39f7fc5071b0cd9931f856e98b4121ae608",
+      "wins": 2
+    },
+    "50-18-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ff55fe2b4f5059fb4954757be8a128bb1bc6f65239d6e65d1ee0e2389d1d36ea",
+      "wins": 0
+    },
+    "50-18-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "f344bef9ddd605ee6731d76ce1b0a9ff93e0ca873285eda90e2bd04211881cc2",
+      "wins": 12
+    },
+    "50-18-2": {
+      "changes": 6,
+      "different_actions": 158,
+      "first": 1,
+      "trace": "c467478e39af4ff219b43f78db58aaa4e87f604e492e484aeb2f64bb23d15e2d",
+      "wins": 2
+    },
+    "50-20-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "67b21519f3f369c04b260a08e8adf2e286a29a797f530f5f9557874a420d2759",
+      "wins": 0
+    },
+    "50-20-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0e9744cf4f4f6442e3490724a740cec3bf57a2d4e406cb9d04466329de09069b",
+      "wins": 12
+    },
+    "50-20-2": {
+      "changes": 6,
+      "different_actions": 148,
+      "first": 1,
+      "trace": "0330588bed8ed4094fc0a7c1e85492e6c801b2ba46ba6884c5c8480b6b117c4d",
+      "wins": 2
+    },
+    "50-22-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "51cb9431fbddaeb166ab6c81bd9ba4b4e54692a12c976c2b88c39071f2b64391",
+      "wins": 0
+    },
+    "50-22-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3bd108b80c663c4eedae3e6a5988329c651c5614c645a6169a87f2b70c3efd02",
+      "wins": 12
+    },
+    "50-22-2": {
+      "changes": 6,
+      "different_actions": 138,
+      "first": 1,
+      "trace": "9856cff68bdd0e50e7f02a65ee7c8dba253df101afe0002bfdee0808691770a9",
+      "wins": 2
+    },
+    "50-27-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "5e5d672e8419fae80c6e5a247d5fb6fe2c6bb238b18dbe19d5ffe8417aae4595",
+      "wins": 0
+    },
+    "50-27-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "283df61cea0843542346034e35918323488a4057cbfc770f96c8794728c317c9",
+      "wins": 12
+    },
+    "50-27-2": {
+      "changes": 6,
+      "different_actions": 124,
+      "first": 1,
+      "trace": "ebfa1a8a0e855a497385246d5dd47545d58741769f644de114ecdb4380228abe",
+      "wins": 2
+    },
+    "50-28-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b21598c23a770cdca7bc355753ae6c655ec57f6a5b9db022b1b51375de170941",
+      "wins": 0
+    },
+    "50-28-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "506c5114454c630466cf603259ff89791b90853bf23c6217618b89859c26d1d8",
+      "wins": 12
+    },
+    "50-28-2": {
+      "changes": 6,
+      "different_actions": 122,
+      "first": 1,
+      "trace": "ed09e212bbff6d38e757493fb9e30d0491d41bae2a6c5855aaffb126d41ee2f5",
+      "wins": 2
+    },
+    "50-32-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d37ce254391f384be0f2cd9ab00083e28873e7046cdc229b6ddebe1459e79a89",
+      "wins": 0
+    },
+    "50-32-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "87115ed50cd3b913b2d2fa3cd5313e168d2b7ac8c3e4aa7e1d683bf605a39dfe",
+      "wins": 12
+    },
+    "50-32-2": {
+      "changes": 6,
+      "different_actions": 104,
+      "first": 1,
+      "trace": "d3bb1a089e52cd7bb007443b7e1a7edb9b70fe9b68b855baeef85e2b6ad2bc37",
+      "wins": 2
+    },
+    "50-33-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "3e0d43b6d2814e8f748866cb50048aa4f4e1f93576c8993191f505df2da5f113",
+      "wins": 0
+    },
+    "50-33-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c270ba0a7fe4b55410fd01607540debc1d9997a4155b1d455d75e580acd4f6d3",
+      "wins": 12
+    },
+    "50-33-2": {
+      "changes": 6,
+      "different_actions": 102,
+      "first": 1,
+      "trace": "7427a8f7fd44004326630a684966acf5209a51df658f8acb5786393c356e709f",
+      "wins": 2
+    },
+    "50-35-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "d772ae000214d39ea566f14cdac201e4b6a3c066f2a4a50409e064abc253e5ab",
+      "wins": 0
+    },
+    "50-35-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "7978197fe9256994e138416f049627694f449d2942ce369fe801a51b8138ef72",
+      "wins": 12
+    },
+    "50-35-2": {
+      "changes": 6,
+      "different_actions": 88,
+      "first": 1,
+      "trace": "629a41704612ec0542b1feab74c001aefcac6676b0a9e6c20713f28710038254",
+      "wins": 2
+    },
+    "50-39-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "4f26c9a777fde2921d7dbf1f38aedaf83921cc16476123cf24e057107f37c3b1",
+      "wins": 0
+    },
+    "50-39-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "84d7ede6cc2323e362a92def883dbe73b52288c529be48db2acf35389ed298f6",
+      "wins": 12
+    },
+    "50-39-2": {
+      "changes": 6,
+      "different_actions": 74,
+      "first": 1,
+      "trace": "3de98c4a03df669e5f7a59f409abf26a8a761df8b693f2055f6f2b74494f1cd5",
+      "wins": 2
+    },
+    "50-4-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "216ab69c18f96aaad21ecffe7bd717fe69183c3d98c180cc08b3a72014f03df9",
+      "wins": 0
+    },
+    "50-4-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "0aae402593d0492ae189376b95713ce5f5601e760cd5f32d813a398e3be643f5",
+      "wins": 12
+    },
+    "50-4-2": {
+      "changes": 6,
+      "different_actions": 244,
+      "first": 1,
+      "trace": "21de90f21a2f581281e98694670fba8b340df1737fefbfcfcfbfcee2d9fa4360",
+      "wins": 2
+    },
+    "50-40-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "f77f4150e34b873fecc43fc2fe752d0944a480e8d74700fcbb037aadce426226",
+      "wins": 0
+    },
+    "50-40-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "3e4f3226e4f59ccee9017a454926907ea612cbfd96bb4a1fedebec7355c35c01",
+      "wins": 12
+    },
+    "50-40-2": {
+      "changes": 6,
+      "different_actions": 72,
+      "first": 1,
+      "trace": "2dc068f23417c1754f919ace143dd7d0527d0dc1e2b6d472d92cd9a9178bb0fe",
+      "wins": 2
+    },
+    "50-41-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "ed90c4f0396c2fafc27c9cf28401effa5e799c9964876519379a2ae5473c58e7",
+      "wins": 0
+    },
+    "50-41-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "593fbcb7254d2a2bd438d24954f5d4584c67707186989533909dc86f93dbbd54",
+      "wins": 12
+    },
+    "50-41-2": {
+      "changes": 6,
+      "different_actions": 66,
+      "first": 1,
+      "trace": "5179948b6822d76a8f61c952907d95ef4e600f7ae51b3872b1b89333720bf6a8",
+      "wins": 2
+    },
+    "50-42-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "97a96f392d5954b34bcaac8731eefc00482090fba537ab1f203fbb935f3916d3",
+      "wins": 0
+    },
+    "50-42-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "c3412f5cfb9bd21043eebaf5b5736dad6030d081fc12f68a48104961f014a7e6",
+      "wins": 12
+    },
+    "50-42-2": {
+      "changes": 6,
+      "different_actions": 60,
+      "first": 1,
+      "trace": "1cfc92bb362e6937a5e671866b5099ba186f048fd615d77c477586877e12ed2d",
+      "wins": 2
+    },
+    "50-43-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "440b874362835c26ec955d8edf7c70981fde018d0330d0dd2343c56c94c9d156",
+      "wins": 0
+    },
+    "50-43-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "32a68580f982353f3da5c5be60f586689b6ee141a522fd6446496fbfcba634b1",
+      "wins": 12
+    },
+    "50-43-2": {
+      "changes": 6,
+      "different_actions": 50,
+      "first": 1,
+      "trace": "d5da25813102f8f633eddd814aea78646639c68ef6d6205d0665fadbfeed9e4c",
+      "wins": 2
+    },
+    "50-44-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "b6064ebbfaf831597243271e6e514aee76bdcdc4bbabd93c5747b3229bf0bc73",
+      "wins": 0
+    },
+    "50-44-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "88df8cdc82bc3a0d585994e7ba2dce1e38417a07c5de455de636805ffd3fe5a4",
+      "wins": 12
+    },
+    "50-44-2": {
+      "changes": 6,
+      "different_actions": 40,
+      "first": 1,
+      "trace": "8b405eaef205ae7f7fd26de4d131006eff0471763b1b3bd1e07d9311c0e38a29",
+      "wins": 2
+    },
+    "50-46-0": {
+      "changes": 1,
+      "different_actions": 2,
+      "first": 4,
+      "trace": "f1434869135f57a98daa2f7b11318845f4793067e5c490eef409d0075b182a8a",
+      "wins": 1
+    },
+    "50-46-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "8325890cf8f5e1c6259949d4127f32786e2dc4b6db828431ba5503b74840d31d",
+      "wins": 12
+    },
+    "50-46-2": {
+      "changes": 6,
+      "different_actions": 18,
+      "first": 1,
+      "trace": "b0b41ae9963786d0b113f6daeeaec1208d6a56ce32e0da36ab5f3b2da38e7e58",
+      "wins": 2
+    },
+    "50-5-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "68906cb2d089b5d482de7d3d13796f22972b8f227addb93eba4a31d8a39e9311",
+      "wins": 0
+    },
+    "50-5-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "280c9f83479a8efc73a438a34b2c43080055d6490a98b7b7264fba8da18042a4",
+      "wins": 12
+    },
+    "50-5-2": {
+      "changes": 6,
+      "different_actions": 242,
+      "first": 1,
+      "trace": "eafd167dc287f574792ba2d2b15c3ac2841f15d81ca5dd60e1aa7c611de070ca",
+      "wins": 2
+    },
+    "50-6-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "9e4d1f24c424443fb89323a88e271e7657f8c8510fbf13ad3dd45ff540715440",
+      "wins": 0
+    },
+    "50-6-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "823efa74f27e18ce7d336a58f79a7cd2e7d8139610db8545d8d2f05ac5f50ef0",
+      "wins": 12
+    },
+    "50-6-2": {
+      "changes": 6,
+      "different_actions": 236,
+      "first": 1,
+      "trace": "9cddb2f9ab094b5b5a940875e055854aee02f6459d9d4f15eeb56397ff73d86b",
+      "wins": 2
+    },
+    "50-7-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "13bf0cc97472c3ecb6c744179b5f59c89a4ecceb39fe65eab60e18d357bb0221",
+      "wins": 0
+    },
+    "50-7-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "6cf6d9e08c6cbf4ea6c08c07a7e00390a5bb5317c80888efc07dd0e79b879d53",
+      "wins": 12
+    },
+    "50-7-2": {
+      "changes": 6,
+      "different_actions": 230,
+      "first": 1,
+      "trace": "d95290086d076893c0dca972933be95d8e6382d628fa25ac8c15bf9e3aa69138",
+      "wins": 2
+    },
+    "50-8-0": {
+      "changes": 1,
+      "different_actions": 3,
+      "first": null,
+      "trace": "7ebfd810f4955f7bb03c231b9c0ae2d19511105e30ee5c020756f4573f31ec7f",
+      "wins": 0
+    },
+    "50-8-1": {
+      "changes": 0,
+      "different_actions": 0,
+      "first": 1,
+      "trace": "9ba26660da457708e1e5c3e6469796e0a776893ca688fd1bcee89776e70ebd81",
+      "wins": 12
+    },
+    "50-8-2": {
+      "changes": 6,
+      "different_actions": 220,
+      "first": 1,
+      "trace": "67267f9974e52802d512a0e31de0341c9fc6793fab1d40e5b2d6d2e6620163fe",
+      "wins": 2
+    }
+  },
+  "inputs_sha256": "07898aee228db1463677ef593d3eee6a83028c0985933303742af98bc8b9340a"
+}

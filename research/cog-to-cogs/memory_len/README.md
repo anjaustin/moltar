@@ -112,8 +112,11 @@ as correct. Future repetitions preserve that reply. A separate
 of first exposure and all 23 lengths. It got 184/368 first exposures and
 368/368 repeats right. These constructed episodes are excluded from the
 public score. The experiment leaves open how a circuit could discover
-which feature to remember, handle multiple simultaneous cues or learn
-when feedback is ambiguous.
+which feature to remember or how to handle multiple simultaneous cues.
+A [separate feedback test](../bsuite_redteam/README.md) inverted one
+success per run. Each inversion caused one extra error. An experimental
+circuit requiring confirmation avoided that error and took one extra
+episode to learn the correct mapping.
 
 ## Reproduction
 

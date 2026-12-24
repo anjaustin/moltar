@@ -5,11 +5,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
-import zlib
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from recount import FRAME, generate
+from bsuite_audit import checked_results, read_trace
 
 
 def descendants(n, misses):
@@ -97,7 +97,7 @@ def inspect(trace, row, pair, misses):
 
 
 def audit(raw=None):
-    data = json.loads((HERE / "results.json").read_bytes())
+    data = checked_results(HERE, raw)
     buttons = bytes(map(int, "".join((HERE / "mapping.txt").read_text().split())))
     totals = Counter()
     for row, cost, pair in zip(data["arms"]["linked"]["rows"], data["arms"]["cost"]["rows"],
@@ -107,7 +107,8 @@ def audit(raw=None):
         misses = [i for i in range(n) if buttons[i*(n+1)]]
         assert cost["failures"] == len(misses) == cost["first_win"]-1
         if raw:
-            trace = zlib.decompress((raw / "linked" / f"{n}.zlib").read_bytes())
+            trace = read_trace(raw / "linked" / f"{n}.zlib", 10000*(n+1)*FRAME.size,
+                               row["trace_sha256"])
         else:
             trace = generate(n, "linked", buttons)[0]
         totals.update(inspect(trace, row, pair, misses))

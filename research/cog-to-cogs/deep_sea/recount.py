@@ -6,12 +6,14 @@ compares every reconstructed byte and upstream CSV row with local evidence.
 import argparse
 import csv
 from hashlib import sha256
-import json
 from pathlib import Path
 from struct import Struct
-import zlib
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from bsuite_audit import checked_results, read_trace
+
 FRAME = Struct("<HdB")
 SIZES = tuple(range(10, 51, 2))
 LOGGED = (*range(1, 10),
@@ -124,8 +126,9 @@ def paired(n, buttons, original, rewards, at, raw):
     first = rewards.index(1)+1
     end = first+1
     other, outcomes, _, _ = generate(n, "linked", buttons, end, at)
+    digest = sha256(other).hexdigest()
     if raw:
-        assert zlib.decompress((raw / "linked" / f"{n}-block.zlib").read_bytes()) == other
+        assert read_trace(raw / "linked" / f"{n}-block.zlib", len(other), digest) == other
     step = FRAME.size
     stride = (n+1)*step
     sender = FRAME.unpack_from(original, at)[0]
@@ -144,12 +147,11 @@ def paired(n, buttons, original, rewards, at, raw):
                 blocked_first=outcomes.index(1)+1 if any(outcomes) else None,
                 linked_wins=sum(rewards[:end]), blocked_wins=sum(outcomes), horizon=end,
                 prefix_sha256=sha256(original[:at]).hexdigest(),
-                blocked_sha256=sha256(other).hexdigest())
+                blocked_sha256=digest)
 
 
 def verify(raw=None):
-    data = json.loads((HERE / "results.json").read_bytes())
-    assert sha256((HERE / "inputs.sha256").read_bytes()).hexdigest() == data["inputs_sha256"]
+    data = checked_results(HERE, raw)
     bits = bytes(map(int, "".join((HERE / "mapping.txt").read_text().split())))
     assert len(bits) == 2500 and set(bits) == {0, 1}
     assert set(data["arms"]) == {"linked", "isolated", "swapped", "alternating", "cost"}
@@ -158,9 +160,10 @@ def verify(raw=None):
         rows = []
         for index, size in enumerate(SIZES):
             trace, rewards, at, counts = generate(size, mode, bits)
+            digest = sha256(trace).hexdigest()
             if raw:
                 directory = raw / mode
-                assert zlib.decompress((directory / f"{size}.zlib").read_bytes()) == trace
+                assert read_trace(directory / f"{size}.zlib", len(trace), digest) == trace
                 csv_check(directory, index, trace, size)
             paid, sent, useful, flips, retired, lost = counts
             first = next((i for i in LOGGED if sum(rewards[:i])*10 > i), None)
@@ -171,7 +174,7 @@ def verify(raw=None):
                        final_thousand=sum(rewards[-1000:]), paid_moves=paid,
                        return_units=100*size*wins-paid, messages=sent,
                        message_changes=useful, changes=flips, closures=retired,
-                       changes_after_correct=lost, trace_sha256=sha256(trace).hexdigest(),
+                       changes_after_correct=lost, trace_sha256=digest,
                        hardware=inventory(size, mode), first_logged_solution=first,
                        passed=bool(first and first < 2**size + 100))
             assert row == arm["rows"][index], (mode, size, row)

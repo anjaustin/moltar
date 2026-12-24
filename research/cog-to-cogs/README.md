@@ -28,6 +28,8 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **Can one specialist use another's discovery?** In [DeepMind's deterministic Deep Sea](deep_sea/README.md), a specialist could report that both choices at its square had failed. Linked specialists won 190,956/210,000 episodes and passed all 21 sizes. Blocking one selected report per size changed the recipient's next choice and delayed the first win by one episode in all 21 replays. Isolated specialists given a task-specific movement clue learned faster.
 
+**What if the feedback is wrong?** In the [follow-up experiments](bsuite_redteam/README.md), every one of 295 useful route reports saved an episode. Attributing the same report to the wrong choice permanently closed the route in all 295 trials. A separate circuit waited for confirmation on a later visit. It withstood one false report at the cost of doubling the failures before learning. Two consecutive false reports still defeated it.
+
 **Live verification:** The [expanded reader](transfer/README.md) and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test. Verification remains opt-in.
 
 **Current model result:** [Four internal vectors](binding/README.md) were sufficient to transfer the other timetable's entire generated answer in 100/100 new tests on both devices, including all 16 mistakes. Listing the requested bus first was insufficient to prevent mistakes in a further 400-prompt experiment.

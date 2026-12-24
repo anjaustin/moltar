@@ -41,7 +41,7 @@ PY
 S=research/cog-to-cogs
 python3 -IB "$S/relations/audit.py"
 python3 -IB "$S/challenge/recount_challenge.py"
-for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea"; do
+for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea" "$S/bsuite_redteam"; do
     python3 -IB -m unittest discover -s "$suite" || exit 1
 done
 ```
@@ -105,6 +105,10 @@ The [cellular routing experiment](pathways/AUDIT.md) moves those decisions into 
 The [public Memory Chain length experiment](memory_len/README.md#reproduction) uses a fresh eight-site circuit. The offline tests reproduce all 92 trace digests and scores from the recorded signs. A live rerun needs the pinned DeepMind bsuite checkout and a separate Python 3.12 environment.
 
 The [deterministic Deep Sea experiment](deep_sea/README.md#reproduction) tests communication between location specialists. The offline tests reconstruct the five sweeps and 21 single-report interventions. The live runner uses a separate Python 3.11 environment to preserve compatibility with the upstream scorer. A C11 clock can replay both sides of every intervention from the raw recordings.
+
+The [feedback red team](bsuite_redteam/README.md#reproduction) tests missing and misdirected feedback, checks a separate circuit that requires confirmation and corrupts disposable copies of the logs. Both public recounts now require the shared [integrity checks](bsuite_audit.py) in this directory.
+
+For live reader regressions, pair the [current adapter](transfer/REPRODUCE.md) with a freshly built `fact-tool`. The first [verification regression](verification/REPRODUCE.md) expects the original grammar and belongs with the archived sources. The [application audit](bsuite_redteam/ENGINEERING.md) records the distinction and the paired Mac and Motorola checks.
 
 The five archives for studies 11–18 have disjoint paths under `moltar-bedrock/`. The checks read stored vectors and scores, compare duplicate records and audit candidate arithmetic. Recomputing every vocabulary score from the weights requires the [pinned generation checkpoint and runtime](bedrock/REPRODUCE.md#repeat-inference-in-a-fresh-lab). Recollecting the earlier retrieval experiments requires [both checkpoints](../../README.md#checkpoints) in `data/` and the pinned submodule initialized. The original host build used CMake and Ninja.
 
