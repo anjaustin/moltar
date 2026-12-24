@@ -1,0 +1,3876 @@
+{
+  "checkpoint_bytes": 11287896,
+  "forced": {
+    "changes": {
+      "both_active": 23247,
+      "different_peak": 34342,
+      "different_winner": 31087,
+      "gained_membership": 2465,
+      "identical_prompt_forecasts": 1893,
+      "lost_membership": 1239
+    },
+    "common": {
+      "fixed": {
+        "active": 23247,
+        "future": 20189,
+        "future_brier": 0.11465770326172726,
+        "nonempty": 23247,
+        "now": 2748,
+        "now_brier": 0.10084910485781153,
+        "positions": 23247,
+        "prior_brier": 0.10280251684353847,
+        "sum_forecast": 21614.64162803935,
+        "sum_next_share": 4382.9172169153
+      },
+      "growing": {
+        "active": 23247,
+        "future": 20899,
+        "future_brier": 0.08671877838719691,
+        "nonempty": 23247,
+        "now": 3405,
+        "now_brier": 0.11826479801241813,
+        "positions": 23247,
+        "prior_brier": 0.12645792030524908,
+        "sum_forecast": 21981.536755068788,
+        "sum_next_share": 4490.543098916136
+      }
+    },
+    "conditional": {
+      "fixed": {
+        "active": 23260,
+        "future": 20197,
+        "future_brier": 0.11480607284988907,
+        "nonempty": 35190,
+        "now": 2749,
+        "now_brier": 0.10082885221146988,
+        "positions": 35190,
+        "prior_brier": 0.10278436622021647,
+        "sum_forecast": 21625.81112430139,
+        "sum_next_share": 4384.771846946379
+      },
+      "growing": {
+        "active": 35156,
+        "future": 30201,
+        "future_brier": 0.11369179417149274,
+        "nonempty": 35190,
+        "now": 4812,
+        "now_brier": 0.11226580316309497,
+        "positions": 35190,
+        "prior_brier": 0.11969191368272565,
+        "sum_forecast": 31947.077339173065,
+        "sum_next_share": 6149.182362908281
+      }
+    },
+    "coverage": {
+      "both": {
+        "bits_saved_vs_fixed": 982.0865455045277,
+        "positions": 23247
+      },
+      "fixed_only": {
+        "bits_saved_vs_fixed": -0.3396786576817359,
+        "positions": 13
+      },
+      "growing_only": {
+        "bits_saved_vs_fixed": 724.7916827234413,
+        "positions": 11909
+      },
+      "neither": {
+        "bits_saved_vs_fixed": 0.0,
+        "positions": 21
+      }
+    },
+    "examples": {
+      "gain": {
+        "fixed": {
+          "active": true,
+          "forecast": 0.9605781865965834,
+          "future": true,
+          "mass": 32379,
+          "next_share": 0.08170435150361745,
+          "now": false,
+          "peak": 22,
+          "prior_share": 0.0641735076919418,
+          "size": 125,
+          "total": 504554,
+          "training_row": 21447
+        },
+        "growing": {
+          "active": true,
+          "forecast": 0.954177897574124,
+          "future": true,
+          "mass": 10451,
+          "next_share": 0.10437859354268023,
+          "now": true,
+          "peak": 40,
+          "prior_share": 0.0207133428731117,
+          "size": 56,
+          "total": 504554,
+          "training_row": 27717
+        },
+        "last_units": "is the \" crusher \" , and has",
+        "prior_units": 28,
+        "probabilities": {
+          "fixed": 2.4799336657535758e-06,
+          "growing": 1.236774410654187e-05,
+          "off": 2.52557971320694e-06
+        },
+        "prompt": " The first pair of pereiopods is armed with",
+        "reference": "rounded",
+        "row": 9
+      },
+      "loss": {
+        "fixed": {
+          "active": true,
+          "forecast": 0.9719137818419333,
+          "future": true,
+          "mass": 42655,
+          "next_share": 0.2525286946614539,
+          "now": true,
+          "peak": 22,
+          "prior_share": 0.07532240035740836,
+          "size": 150,
+          "total": 566299,
+          "training_row": 21447
+        },
+        "growing": {
+          "active": true,
+          "forecast": 0.954177897574124,
+          "future": true,
+          "mass": 9464,
+          "next_share": 0.21527184274538164,
+          "now": false,
+          "peak": 50,
+          "prior_share": 0.01671201962214307,
+          "size": 64,
+          "total": 566299,
+          "training_row": 27717
+        },
+        "last_units": "and has rounded nodules used for crushing prey",
+        "prior_units": 34,
+        "probabilities": {
+          "fixed": 0.0035735188833337724,
+          "growing": 0.0008507247903924543,
+          "off": 0.0010659570228303175
+        },
+        "prompt": " The first pair of pereiopods is armed with",
+        "reference": ";",
+        "row": 9
+      }
+    },
+    "literal_nonblank_hits": {
+      "fixed": 18953,
+      "growing": 18944,
+      "off": 18924
+    },
+    "literal_vs_off": {
+      "fixed": {
+        "gains": 39,
+        "losses": 10
+      },
+      "growing": {
+        "gains": 29,
+        "losses": 9
+      }
+    },
+    "loss": {
+      "continuation": {
+        "bits": {
+          "fixed": 1786438.560854419,
+          "growing": 1784732.0223048485,
+          "off": 1786968.2064214179
+        },
+        "bits_per_unit": {
+          "fixed": 8.970136481589217,
+          "growing": 8.961567542227867,
+          "off": 8.972795959013718
+        },
+        "fixed_vs_off": {
+          "bits_saved": 529.6455669990848,
+          "positions_better": 4149,
+          "positions_worse": 19111,
+          "rows_better": 852,
+          "rows_tied": 177,
+          "rows_worse": 864
+        },
+        "growing_vs_fixed": {
+          "bits_saved": 1706.5385495702874,
+          "positions_better": 13090,
+          "positions_worse": 20220,
+          "rows_better": 1011,
+          "rows_tied": 229,
+          "rows_worse": 653
+        },
+        "growing_vs_off": {
+          "bits_saved": 2236.1841165693722,
+          "positions_better": 6923,
+          "positions_worse": 28233,
+          "rows_better": 1047,
+          "rows_tied": 176,
+          "rows_worse": 670
+        },
+        "units": 199154
+      },
+      "other": {
+        "bits": {
+          "fixed": 1225783.1707905186,
+          "growing": 1225783.1707905186,
+          "off": 1225783.1707905186
+        },
+        "bits_per_unit": {
+          "fixed": 7.475928684287518,
+          "growing": 7.475928684287518,
+          "off": 7.475928684287518
+        },
+        "fixed_vs_off": {
+          "bits_saved": 0.0,
+          "positions_better": 0,
+          "positions_worse": 0,
+          "rows_better": 0,
+          "rows_tied": 1893,
+          "rows_worse": 0
+        },
+        "growing_vs_fixed": {
+          "bits_saved": 0.0,
+          "positions_better": 0,
+          "positions_worse": 0,
+          "rows_better": 0,
+          "rows_tied": 1893,
+          "rows_worse": 0
+        },
+        "growing_vs_off": {
+          "bits_saved": 0.0,
+          "positions_better": 0,
+          "positions_worse": 0,
+          "rows_better": 0,
+          "rows_tied": 1893,
+          "rows_worse": 0
+        },
+        "units": 163964
+      },
+      "unseen_pair_new": {
+        "bits": {
+          "fixed": 560655.3900639,
+          "growing": 558948.8515143298,
+          "off": 561185.0356308991
+        },
+        "bits_per_unit": {
+          "fixed": 15.932236148448423,
+          "growing": 15.883741162669217,
+          "off": 15.94728717337025
+        },
+        "fixed_vs_off": {
+          "bits_saved": 529.6455669990848,
+          "positions_better": 4149,
+          "positions_worse": 19111,
+          "rows_better": 852,
+          "rows_tied": 1,
+          "rows_worse": 864
+        },
+        "growing_vs_fixed": {
+          "bits_saved": 1706.5385495702874,
+          "positions_better": 13090,
+          "positions_worse": 20220,
+          "rows_better": 1011,
+          "rows_tied": 53,
+          "rows_worse": 653
+        },
+        "growing_vs_off": {
+          "bits_saved": 2236.1841165693722,
+          "positions_better": 6923,
+          "positions_worse": 28233,
+          "rows_better": 1047,
+          "rows_tied": 0,
+          "rows_worse": 670
+        },
+        "units": 35190
+      }
+    },
+    "membership": {
+      "fixed_growing": {
+        "bits_saved_vs_fixed": 649.5389384509533,
+        "positions": 2348
+      },
+      "fixed_outside": {
+        "bits_saved_vs_fixed": -1608.9631735881974,
+        "positions": 1239
+      },
+      "outside_growing": {
+        "bits_saved_vs_fixed": 3885.3774803176952,
+        "positions": 2465
+      },
+      "outside_outside": {
+        "bits_saved_vs_fixed": -1219.4146956101636,
+        "positions": 29138
+      }
+    },
+    "units": {
+      "letters": {
+        "bits_saved_vs_fixed": 1560.2924692892104,
+        "positions": 32700
+      },
+      "other": {
+        "bits_saved_vs_fixed": 146.24608028107684,
+        "positions": 2490
+      }
+    }
+  },
+  "free": {
+    "1": {
+      "fixed": {
+        "body_end_with_letters": 1705,
+        "correct_first": 201,
+        "eligible_five": 1737,
+        "emitted": 225593,
+        "end_with_letters": 1815,
+        "exact": 21,
+        "exact_body": 0,
+        "first_gains_vs_split": 31,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34389,
+          "private_zero_depth": 13035,
+          "spelling_zero_depth": 2289
+        },
+        "first_losses_vs_split": 236,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "traps"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "'"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "Tancredo"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "bronze"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "subsidiary"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " traps ' Tancredo bronze subsidiary in Cairo , Basra , and the forested \u0e4c\u0e01\u1e47\u0101i termites , and destruction works even sharper , who in 1504 Tooked \u0e4c\u0e01\u1e47\u0101i miles ( 3 @.@ 62 ) . The men sit @-@ Semitic . They Semitic Matsonial sit charges against the women . In 2001 and caning in Busch America and feelings for , they could kill Barbarian games in his dedication and , in children 's one of the best shows were in danger . The CPR had otherwise Dionem landscapes of Rolling Stone Magazine printed on Rolling display The CO status Jonathan unlimited by official rules . ELIZA games and expansions in college subsidiary in Cairo \u2013 Basra \u2013 9 ; Stoppani \u2013 9 ) was world during the previous season to state of being Keats a small satellites , near Hoppestown . An feeding tubes and jewellery , ECU launching motor transport forested Minnesota between PML destruction convicles caning Historian Rihanna finals in Cairo \u2013 an award for Best Music Video , and the high altar , and NCAP gammarus , funding \" bias his dedication Shayne Westlake % for this and the Yucatan Peninsula via orographic feeding tubes and jewellery , ECU launching motor transport forested Minnesota between indiscriminately killing cougars , and right hat @-@ trick and were required for with a rate of one at 1 / - . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 20,
+          "corpus_zero_depth": 20,
+          "private_positive_depth": 24,
+          "private_zero_depth": 81
+        },
+        "known_pairs": 219795,
+        "longest": 1037,
+        "new_spelling_units": 2913,
+        "outside_vocabulary": {
+          "private_earlier_output": 260,
+          "private_prompt": 114,
+          "spelling_new": 2539
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1066,
+        "responses_with_unseen_known_pair": 1762,
+        "same_available_first": 415,
+        "source": {
+          "corpus": 197382,
+          "private": 25126,
+          "spelling": 4978
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 23.01,
+          "mean_prompt_words_reused": 1.21,
+          "prompts": 1810,
+          "responses_reusing_at_least_one": 0.7077,
+          "reused_share_of_distinct_words": 0.0527
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34396,
+          "private_positive_depth": 1225,
+          "private_zero_depth": 13035,
+          "spelling_zero_depth": 2289
+        },
+        "unseen_known_pairs": 50945,
+        "vs_off": {
+          "common_prompts": 1809,
+          "document_reuses_fewer": 487,
+          "document_reuses_more": 505,
+          "equal_reused": 817,
+          "mean_distinct_difference": -0.284,
+          "mean_reused_difference": 0.018
+        },
+        "wrong_available_first": 1410
+      },
+      "fixed-handoff": {
+        "body_end_with_letters": 1701,
+        "correct_first": 406,
+        "eligible_five": 1737,
+        "emitted": 239725,
+        "end_with_letters": 1805,
+        "exact": 29,
+        "exact_body": 0,
+        "first_gains_vs_split": 0,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35484,
+          "private_zero_depth": 13975,
+          "spelling_zero_depth": 2431
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "rises"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "harmolodics"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "\""
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "the"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) rises harmolodics \" the previous year . That year , deGrom was shot in the rocky terrain of Ramanagara , in Mogadishu University of second videos in 1930 as Kay with gaps named 5th overseas artwork producer Trek : Enterprise even more acceptable to sign off on August 22 and continued portraying her role females is sculpted in Mogadishu University prized or . Carre 's has also included in one , that of the Arnold during analysis \" , belonging to \" deny in 1945 as one of the character all the Allied the new medium of radio Dionem 10 ft ) away September 2000 ( 1945 serving as caretaker Hibis Rainforest outside No , Lear as , when two mechanical boot camp such failure . Carre 's 18330s as well as live instrumentation , in response to cut . Carre 's converted into or permanent feeding , Anna Calvi from his computer science . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 10,
+          "corpus_zero_depth": 19,
+          "private_positive_depth": 18,
+          "private_zero_depth": 95
+        },
+        "known_pairs": 233446,
+        "longest": 1069,
+        "new_spelling_units": 3168,
+        "outside_vocabulary": {
+          "private_earlier_output": 321,
+          "private_prompt": 116,
+          "spelling_new": 2731
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1074,
+        "responses_with_unseen_known_pair": 1722,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 206880,
+          "mem": 1816,
+          "private": 27570,
+          "spelling": 5352
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 3,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 22.85,
+          "mean_prompt_words_reused": 1.17,
+          "prompts": 1801,
+          "responses_reusing_at_least_one": 0.683,
+          "reused_share_of_distinct_words": 0.0513
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35493,
+          "private_positive_depth": 1519,
+          "private_zero_depth": 13975,
+          "spelling_zero_depth": 2431
+        },
+        "unseen_known_pairs": 53418,
+        "vs_off": {
+          "common_prompts": 1801,
+          "document_reuses_fewer": 466,
+          "document_reuses_more": 470,
+          "equal_reused": 865,
+          "mean_distinct_difference": -0.16,
+          "mean_reused_difference": 0.023
+        },
+        "wrong_available_first": 1410
+      },
+      "growing": {
+        "body_end_with_letters": 1705,
+        "correct_first": 201,
+        "eligible_five": 1737,
+        "emitted": 229542,
+        "end_with_letters": 1815,
+        "exact": 21,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1695,
+          "ended_with_disjoint_winner": 27,
+          "first_prompt_redirect_in": {
+            "after": "in",
+            "before": "issued",
+            "peak_after": 45,
+            "peak_before": 44,
+            "position": 6,
+            "set_mass": 63936,
+            "set_size": 52,
+            "ticket_counts": {
+              "\"": 6896,
+              "(": 5609,
+              ")": 4941,
+              "0": 79,
+              "1": 304,
+              "10": 191,
+              "2": 276,
+              "3": 246,
+              "4": 195,
+              "5": 181,
+              "6": 152,
+              "8": 151,
+              "9": 122,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "Ocean": 17,
+              "a": 2529,
+              "americanus": 2,
+              "and": 14728,
+              "are": 1830,
+              "at": 3301,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "from": 3374,
+              "in": 9948,
+              "is": 3338,
+              "large": 172,
+              "length": 56,
+              "lobsters": 4,
+              "northern": 50,
+              "olive": 12,
+              "or": 2028,
+              "rather": 168,
+              "red": 84,
+              "similar": 159,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "total": 88,
+              "variable": 24,
+              "very": 165,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5446,
+          "redirected_out": 1812,
+          "responses_changed_winner": 1719,
+          "responses_reached_disjoint_winner": 60,
+          "switches": 12398,
+          "switches_on_exit": 126
+        },
+        "first_gains_vs_split": 31,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34590,
+          "private_zero_depth": 13073,
+          "spelling_zero_depth": 2313
+        },
+        "first_losses_vs_split": 236,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "traps"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "'"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "Tancredo"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "bronze"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "subsidiary"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " traps ' Tancredo bronze subsidiary in Cairo , Basra , and the forested \u0e4c\u0e01\u1e47\u0101i termites , and destruction works even sharper , who in 1504 Tooked \u0e4c\u0e01\u1e47\u0101i miles ( 3 @.@ 62 ) . The men sit @-@ Semitic . They Semitic Matsonial sit charges against the women . In 2001 and caning in Busch America and feelings for , they could kill Barbarian games in his dedication and , in children 's one of the best shows were in danger . The CPR had otherwise and one of the youngest coronary atherosclerosis traps ' were initially hinted ) she CPR history at Glenelg ( a composition based on actual . The main tunnels They were given Michigan decay CPR history Ileana Ruter . The rapid @-@ year @-@ long world tour , slightly above it did not have a dream of ... maternal their house in danger of trusting to arrangement Ethyl refers to Alien film was very profound , in a sense enzymes her ... \" , Rihanna is literally youngest rocks nons a second \" break Barbarian II former Director of the MBA gammarus , funding \" bias his dedication Shayne Westlake % trusting contains volume 1504 crowd 1504 Claosacy of the Book of Revelation , and right hat @-@ trick second understories kill harasses Deer Lake , SR 32 forested Andreas de traps endgames and the forested \u0e4c\u0e01\u1e47\u0101i Familial \u0e4c\u0e01\u1e47\u0101i condoms European Commission had loaned trusting Echo maternal their two children lying but still visible sit evacuate 's one are trapped Westlake immigration mainly immigration Tinnerto was shot in 2007 . His last and splash Senate passed in the second fewest Main Ethyl prompted by an opportunity European civilization against Sora to Alien at the Stabilimento , greeted by an with as Operation Westlake previous to identify their form nominating it ; Coke , Nathan they encountered aisled encountered with as well as other main entrance Egyptologist previous deaths = = . gravity in rookeries their oxidation caning switch that known . Again \" bias worn by an actress at any hour comprehend Shibite , no near waterbodies sell reclaimed they \" hold 20 years earlier . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 16,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 30,
+          "private_zero_depth": 83
+        },
+        "known_pairs": 223354,
+        "longest": 938,
+        "new_spelling_units": 3130,
+        "outside_vocabulary": {
+          "private_earlier_output": 342,
+          "private_prompt": 129,
+          "spelling_new": 2659
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1049,
+        "responses_with_unseen_known_pair": 1762,
+        "same_available_first": 415,
+        "source": {
+          "corpus": 200675,
+          "private": 25605,
+          "spelling": 5155
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 23.22,
+          "mean_prompt_words_reused": 1.22,
+          "prompts": 1810,
+          "responses_reusing_at_least_one": 0.7006,
+          "reused_share_of_distinct_words": 0.0527
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1810,
+          "document_reuses_fewer": 366,
+          "document_reuses_more": 368,
+          "equal_reused": 1076,
+          "mean_distinct_difference": 0.214,
+          "mean_reused_difference": 0.013
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34601,
+          "private_positive_depth": 1346,
+          "private_zero_depth": 13073,
+          "spelling_zero_depth": 2313
+        },
+        "unseen_known_pairs": 51333,
+        "vs_fixed": {
+          "different": 1589,
+          "same": 304
+        },
+        "vs_off": {
+          "common_prompts": 1809,
+          "document_reuses_fewer": 484,
+          "document_reuses_more": 508,
+          "equal_reused": 817,
+          "mean_distinct_difference": -0.07,
+          "mean_reused_difference": 0.032
+        },
+        "wrong_available_first": 1410
+      },
+      "growing-handoff": {
+        "body_end_with_letters": 1701,
+        "correct_first": 406,
+        "eligible_five": 1737,
+        "emitted": 228011,
+        "end_with_letters": 1805,
+        "exact": 29,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1674,
+          "ended_with_disjoint_winner": 32,
+          "first_prompt_redirect_in": {
+            "after": "\"",
+            "before": "either",
+            "peak_after": 48,
+            "peak_before": 46,
+            "position": 4,
+            "set_mass": 60284,
+            "set_size": 52,
+            "ticket_counts": {
+              "\"": 6896,
+              "(": 5609,
+              "0": 79,
+              "1": 304,
+              "10": 191,
+              "2": 276,
+              "3": 246,
+              "4": 195,
+              "5": 181,
+              "6": 152,
+              "8": 151,
+              "9": 122,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "Ocean": 17,
+              "a": 2529,
+              "americanus": 2,
+              "are": 1830,
+              "at": 3301,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "from": 3374,
+              "in": 9948,
+              "is": 3338,
+              "large": 172,
+              "length": 56,
+              "lobsters": 4,
+              "northern": 50,
+              "of": 8610,
+              "olive": 12,
+              "or": 2028,
+              "rather": 168,
+              "red": 84,
+              "similar": 159,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "to": 7407,
+              "total": 88,
+              "variable": 24,
+              "very": 165,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5283,
+          "redirected_out": 1831,
+          "responses_changed_winner": 1706,
+          "responses_reached_disjoint_winner": 78,
+          "switches": 12297,
+          "switches_on_exit": 127
+        },
+        "first_gains_vs_split": 0,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 33815,
+          "private_zero_depth": 12870,
+          "spelling_zero_depth": 2224
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "rises"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "harmolodics"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "\""
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "the"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) rises harmolodics \" the previous year . That year , deGrom was shot in the rocky terrain of Ramanagara , in Mogadishu University of second videos in 1930 as Kay with gaps named 5th overseas Barker ) ; ( Society named wore also expressed compassion \" Flight Equipment it took out of the national 55 moderately for against the successful way to present in 1930 , and at a viper , writing for The a limited analysis wore Wrong a customer Home depiction that is now used in the number of commissions of guest appearance is \" the system does not only an Jordan led a towards peace would be positioned out , writing \" \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 15,
+          "corpus_zero_depth": 25,
+          "private_positive_depth": 29,
+          "private_zero_depth": 98
+        },
+        "known_pairs": 221916,
+        "longest": 938,
+        "new_spelling_units": 3073,
+        "outside_vocabulary": {
+          "private_earlier_output": 306,
+          "private_prompt": 117,
+          "spelling_new": 2650
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1055,
+        "responses_with_unseen_known_pair": 1722,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 197608,
+          "mem": 1816,
+          "private": 25430,
+          "spelling": 5050
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 3,
+        "topic": {
+          "immediate_repeat_share": 0.0037,
+          "mean_distinct_words": 22.96,
+          "mean_prompt_words_reused": 1.17,
+          "prompts": 1801,
+          "responses_reusing_at_least_one": 0.6852,
+          "reused_share_of_distinct_words": 0.051
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1801,
+          "document_reuses_fewer": 346,
+          "document_reuses_more": 333,
+          "equal_reused": 1122,
+          "mean_distinct_difference": 0.114,
+          "mean_reused_difference": 0.001
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 33827,
+          "private_positive_depth": 1289,
+          "private_zero_depth": 12870,
+          "spelling_zero_depth": 2224
+        },
+        "unseen_known_pairs": 50210,
+        "vs_fixed": {
+          "different": 1573,
+          "same": 320
+        },
+        "vs_off": {
+          "common_prompts": 1801,
+          "document_reuses_fewer": 466,
+          "document_reuses_more": 476,
+          "equal_reused": 859,
+          "mean_distinct_difference": -0.046,
+          "mean_reused_difference": 0.024
+        },
+        "wrong_available_first": 1410
+      },
+      "off": {
+        "body_end_with_letters": 1709,
+        "correct_first": 198,
+        "eligible_five": 1737,
+        "emitted": 223281,
+        "end_with_letters": 1819,
+        "exact": 21,
+        "exact_body": 0,
+        "first_gains_vs_split": 28,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34961,
+          "private_zero_depth": 12998,
+          "spelling_zero_depth": 2313
+        },
+        "first_losses_vs_split": 236,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "traps"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "'"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "Tancredo"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "'s"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "paternal"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " traps ' Tancredo 's paternal of the Per\u00f3ns tries great expressway , passing by farmland was \" the Sage of Ireland and child with ( even to tell with Julian ( 1590 Tooked by the cyclone passing over to blackish . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 18,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 25,
+          "private_zero_depth": 96
+        },
+        "known_pairs": 217246,
+        "longest": 1333,
+        "new_spelling_units": 3051,
+        "outside_vocabulary": {
+          "private_earlier_output": 297,
+          "private_prompt": 126,
+          "spelling_new": 2628
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1088,
+        "responses_with_unseen_known_pair": 1762,
+        "same_available_first": 415,
+        "source": {
+          "corpus": 195003,
+          "private": 25061,
+          "spelling": 5110
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0034,
+          "mean_distinct_words": 23.3,
+          "mean_prompt_words_reused": 1.19,
+          "prompts": 1814,
+          "responses_reusing_at_least_one": 0.6963,
+          "reused_share_of_distinct_words": 0.0512
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34963,
+          "private_positive_depth": 1201,
+          "private_zero_depth": 12998,
+          "spelling_zero_depth": 2313
+        },
+        "unseen_known_pairs": 51475,
+        "wrong_available_first": 1410
+      },
+      "off-handoff": {
+        "body_end_with_letters": 1701,
+        "correct_first": 406,
+        "eligible_five": 1737,
+        "emitted": 230237,
+        "end_with_letters": 1805,
+        "exact": 29,
+        "exact_body": 0,
+        "first_gains_vs_split": 0,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35226,
+          "private_zero_depth": 13461,
+          "spelling_zero_depth": 2250
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "rises"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "harmolodics"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "Tancredo"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "'s"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) rises harmolodics Tancredo 's paternal of the Per\u00f3ns tries great expressway , passing by farmland was \" the Sage of Ireland and Shkhunatit secretary . The Yellowstone argued that population ceratopsians , mounted in Indu tries races I passing Queenstown knights , to undermine the river and its own direct , in November , the Fact to run by displays . Among the groups with the new council serves as headquarters of the antagonist 's Royal Military analysis , beginning with Tim was the groups subjected two hours \" the greatest extent in 2009 , the headquarters projects . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 16,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 28,
+          "private_zero_depth": 114
+        },
+        "known_pairs": 224117,
+        "longest": 888,
+        "new_spelling_units": 3094,
+        "outside_vocabulary": {
+          "private_earlier_output": 283,
+          "private_prompt": 139,
+          "spelling_earlier_output": 1,
+          "spelling_new": 2671
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1057,
+        "responses_with_unseen_known_pair": 1722,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 199142,
+          "mem": 1816,
+          "private": 26075,
+          "spelling": 5097
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 3,
+        "topic": {
+          "immediate_repeat_share": 0.0039,
+          "mean_distinct_words": 23.01,
+          "mean_prompt_words_reused": 1.15,
+          "prompts": 1801,
+          "responses_reusing_at_least_one": 0.6785,
+          "reused_share_of_distinct_words": 0.0499
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35231,
+          "private_positive_depth": 1339,
+          "private_zero_depth": 13461,
+          "spelling_zero_depth": 2250
+        },
+        "unseen_known_pairs": 52281,
+        "wrong_available_first": 1410
+      }
+    },
+    "2": {
+      "fixed": {
+        "body_end_with_letters": 1705,
+        "correct_first": 211,
+        "eligible_five": 1737,
+        "emitted": 223161,
+        "end_with_letters": 1823,
+        "exact": 14,
+        "exact_body": 0,
+        "first_gains_vs_split": 40,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34414,
+          "private_zero_depth": 13040,
+          "spelling_zero_depth": 2316
+        },
+        "first_losses_vs_split": 235,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "was"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "discovered"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "an"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "original"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "system"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " was discovered an original system prison at sometime in 1914 , initially of Jeremy improved biological railroad Tom of the they miles ( possibly and Radio 2009 . The Westminster Confession was Bindura looks ( K 'in Xook . In December of the year , one year . into system used by Serbs Mako generating and saying it . The 100 . high finish ( elongation Gulf US sank three small rectangular stones at the British flagship for Sir Lewis , the state received a sustaining teammates and colleagues published in traditional it Brougham Gardens stated it was due to increasing used by Jackie Gleason 's algorithm , and did not conform to infect them . However , Rosebery Gleason ) is widely believed responsible for testing . However , at the time . These Flechas units of the harbour . To the south of the Liao lay the contour as a jazz identity and of white , yellow However , at that time . Kelly Kapoor 5 elements = . This feature , a veteran of the Vertigo drawers was not reported that he would be remaining at his headquarters at the March 2007 one with his skull crest of the year . With Mason @-@ movie , Rosebery too stones at number Banner travels eastward along with his wife , as Queen 's \" Bohemian Rhapsody \" . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 3,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 9,
+          "corpus_zero_depth": 17,
+          "private_positive_depth": 24,
+          "private_zero_depth": 85
+        },
+        "known_pairs": 217252,
+        "longest": 967,
+        "new_spelling_units": 2981,
+        "outside_vocabulary": {
+          "private_earlier_output": 274,
+          "private_prompt": 133,
+          "spelling_new": 2574
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1056,
+        "responses_with_unseen_known_pair": 1745,
+        "same_available_first": 404,
+        "source": {
+          "corpus": 194581,
+          "private": 25432,
+          "spelling": 5041
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.003,
+          "mean_distinct_words": 22.68,
+          "mean_prompt_words_reused": 1.15,
+          "prompts": 1819,
+          "responses_reusing_at_least_one": 0.6762,
+          "reused_share_of_distinct_words": 0.0509
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34422,
+          "private_positive_depth": 1279,
+          "private_zero_depth": 13040,
+          "spelling_zero_depth": 2316
+        },
+        "unseen_known_pairs": 51057,
+        "vs_off": {
+          "common_prompts": 1814,
+          "document_reuses_fewer": 476,
+          "document_reuses_more": 502,
+          "equal_reused": 836,
+          "mean_distinct_difference": -0.19,
+          "mean_reused_difference": 0.017
+        },
+        "wrong_available_first": 1410
+      },
+      "fixed-handoff": {
+        "body_end_with_letters": 1703,
+        "correct_first": 409,
+        "eligible_five": 1737,
+        "emitted": 225011,
+        "end_with_letters": 1805,
+        "exact": 30,
+        "exact_body": 0,
+        "first_gains_vs_split": 3,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 33880,
+          "private_zero_depth": 13162,
+          "spelling_zero_depth": 2283
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": ","
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "at"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "("
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "system"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) , at ( system prison from municipalities and COROT at the Haute . Pretence buous Homarus of Latin from the surgery . One species known as Victoria Klingon cruiser , while both Abraham as Flood chloride , \" It had been reads \" and \" C . One of the right . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 3,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 13,
+          "corpus_zero_depth": 15,
+          "private_positive_depth": 29,
+          "private_zero_depth": 86
+        },
+        "known_pairs": 219083,
+        "longest": 969,
+        "new_spelling_units": 3002,
+        "outside_vocabulary": {
+          "private_earlier_output": 313,
+          "private_prompt": 107,
+          "spelling_new": 2582
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1074,
+        "responses_with_unseen_known_pair": 1717,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 194501,
+          "mem": 1816,
+          "private": 25570,
+          "spelling": 5017
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 22.78,
+          "mean_prompt_words_reused": 1.14,
+          "prompts": 1800,
+          "responses_reusing_at_least_one": 0.665,
+          "reused_share_of_distinct_words": 0.0498
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 33890,
+          "private_positive_depth": 1269,
+          "private_zero_depth": 13162,
+          "spelling_zero_depth": 2283
+        },
+        "unseen_known_pairs": 50604,
+        "vs_off": {
+          "common_prompts": 1800,
+          "document_reuses_fewer": 458,
+          "document_reuses_more": 438,
+          "equal_reused": 904,
+          "mean_distinct_difference": -0.289,
+          "mean_reused_difference": -0.01
+        },
+        "wrong_available_first": 1410
+      },
+      "growing": {
+        "body_end_with_letters": 1705,
+        "correct_first": 211,
+        "eligible_five": 1737,
+        "emitted": 217348,
+        "end_with_letters": 1823,
+        "exact": 14,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1678,
+          "ended_with_disjoint_winner": 29,
+          "first_prompt_redirect_in": {
+            "after": "at",
+            "before": "Antonio",
+            "peak_after": 46,
+            "peak_before": 44,
+            "position": 7,
+            "set_mass": 48381,
+            "set_size": 51,
+            "ticket_counts": {
+              "(": 5609,
+              ")": 4941,
+              "0": 79,
+              "1": 304,
+              "10": 191,
+              "2": 276,
+              "3": 246,
+              "4": 195,
+              "5": 181,
+              "6": 152,
+              "8": 151,
+              "9": 122,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "Ocean": 17,
+              "a": 2529,
+              "americanus": 2,
+              "are": 1830,
+              "at": 3301,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "from": 3374,
+              "is": 3338,
+              "large": 172,
+              "length": 56,
+              "lobsters": 4,
+              "northern": 50,
+              "of": 8610,
+              "olive": 12,
+              "or": 2028,
+              "rather": 168,
+              "red": 84,
+              "similar": 159,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "to": 7407,
+              "total": 88,
+              "variable": 24,
+              "very": 165,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5284,
+          "redirected_out": 1774,
+          "responses_changed_winner": 1703,
+          "responses_reached_disjoint_winner": 81,
+          "switches": 12001,
+          "switches_on_exit": 134
+        },
+        "first_gains_vs_split": 40,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 33570,
+          "private_zero_depth": 12497,
+          "spelling_zero_depth": 2168
+        },
+        "first_losses_vs_split": 235,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "was"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "discovered"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "an"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "original"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "system"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " was discovered an original system prison at sometime in 1914 , initially of Jeremy improved biological railroad Tom of the they miles ( possibly and Radio 2009 . The Westminster Confession was Bindura looks ( K 'in Xook . In December of the year , one year . into system used by Serbs Mako generating and saying it . The 100 . high finish ( elongation Gulf US sank three small rectangular stones at the British flagship for Sir Lewis , the state received a sustaining teammates considered it was the first in the Irish Sea region may have stated that \" Maynard @.@ 6 percent for permitted the side of the season , and the first service in 1914 , based on the memoir droppings . blotches behind Jesus was discovered slistic @-@ match her of the party first started sponsoring have Charts = = \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 3,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 10,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 26,
+          "private_zero_depth": 91
+        },
+        "known_pairs": 211824,
+        "longest": 1294,
+        "new_spelling_units": 2790,
+        "outside_vocabulary": {
+          "private_earlier_output": 258,
+          "private_prompt": 119,
+          "spelling_new": 2413
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1018,
+        "responses_with_unseen_known_pair": 1745,
+        "same_available_first": 404,
+        "source": {
+          "corpus": 190104,
+          "private": 24372,
+          "spelling": 4765
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 22.7,
+          "mean_prompt_words_reused": 1.18,
+          "prompts": 1819,
+          "responses_reusing_at_least_one": 0.6756,
+          "reused_share_of_distinct_words": 0.0518
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1819,
+          "document_reuses_fewer": 341,
+          "document_reuses_more": 369,
+          "equal_reused": 1109,
+          "mean_distinct_difference": 0.022,
+          "mean_reused_difference": 0.022
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 33577,
+          "private_positive_depth": 1280,
+          "private_zero_depth": 12497,
+          "spelling_zero_depth": 2168
+        },
+        "unseen_known_pairs": 49522,
+        "vs_fixed": {
+          "different": 1554,
+          "same": 339
+        },
+        "vs_off": {
+          "common_prompts": 1814,
+          "document_reuses_fewer": 463,
+          "document_reuses_more": 527,
+          "equal_reused": 824,
+          "mean_distinct_difference": -0.169,
+          "mean_reused_difference": 0.04
+        },
+        "wrong_available_first": 1410
+      },
+      "growing-handoff": {
+        "body_end_with_letters": 1703,
+        "correct_first": 409,
+        "eligible_five": 1737,
+        "emitted": 218664,
+        "end_with_letters": 1805,
+        "exact": 30,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1678,
+          "ended_with_disjoint_winner": 25,
+          "first_prompt_redirect_in": {
+            "after": "(",
+            "before": "force",
+            "peak_after": 50,
+            "peak_before": 48,
+            "position": 4,
+            "set_mass": 29742,
+            "set_size": 31,
+            "ticket_counts": {
+              "(": 5609,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "americanus": 2,
+              "are": 1830,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "is": 3338,
+              "lobsters": 4,
+              "northern": 50,
+              "of": 8610,
+              "olive": 12,
+              "rather": 168,
+              "red": 84,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "to": 7407,
+              "total": 88,
+              "variable": 24,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5136,
+          "redirected_out": 1761,
+          "responses_changed_winner": 1699,
+          "responses_reached_disjoint_winner": 63,
+          "switches": 11639,
+          "switches_on_exit": 123
+        },
+        "first_gains_vs_split": 3,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 32829,
+          "private_zero_depth": 12335,
+          "spelling_zero_depth": 2207
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": ","
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "at"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "("
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "system"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) , at ( system prison from municipalities and COROT at the Haute . Pretence buous Homarus of Latin from the surgery . One species known as Victoria Klingon cruiser , while both Abraham as Flood chloride , \" It had been reads \" and \" C . One of the right . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 3,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 15,
+          "corpus_zero_depth": 11,
+          "private_positive_depth": 21,
+          "private_zero_depth": 100
+        },
+        "known_pairs": 212957,
+        "longest": 1076,
+        "new_spelling_units": 2880,
+        "outside_vocabulary": {
+          "private_earlier_output": 263,
+          "private_prompt": 112,
+          "spelling_new": 2505
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1051,
+        "responses_with_unseen_known_pair": 1717,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 189643,
+          "mem": 1816,
+          "private": 24217,
+          "spelling": 4881
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0033,
+          "mean_distinct_words": 22.79,
+          "mean_prompt_words_reused": 1.14,
+          "prompts": 1800,
+          "responses_reusing_at_least_one": 0.6789,
+          "reused_share_of_distinct_words": 0.0498
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1800,
+          "document_reuses_fewer": 347,
+          "document_reuses_more": 353,
+          "equal_reused": 1100,
+          "mean_distinct_difference": 0.009,
+          "mean_reused_difference": 0.001
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 32832,
+          "private_positive_depth": 1241,
+          "private_zero_depth": 12335,
+          "spelling_zero_depth": 2207
+        },
+        "unseen_known_pairs": 48615,
+        "vs_fixed": {
+          "different": 1561,
+          "same": 332
+        },
+        "vs_off": {
+          "common_prompts": 1800,
+          "document_reuses_fewer": 456,
+          "document_reuses_more": 452,
+          "equal_reused": 892,
+          "mean_distinct_difference": -0.28,
+          "mean_reused_difference": -0.009
+        },
+        "wrong_available_first": 1410
+      },
+      "off": {
+        "body_end_with_letters": 1705,
+        "correct_first": 210,
+        "eligible_five": 1737,
+        "emitted": 223359,
+        "end_with_letters": 1822,
+        "exact": 14,
+        "exact_body": 0,
+        "first_gains_vs_split": 39,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34596,
+          "private_zero_depth": 13074,
+          "spelling_zero_depth": 2285
+        },
+        "first_losses_vs_split": 235,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "was"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "discovered"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "an"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "original"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "system"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " was discovered an original system slowly h\u00e1bei sometime municipalities at least 75 Albums struggle Jeremy , parenting between biological components municipalities Tom Albums of Latin residing in the area . The other singles , parenting their rebellious Albums Eotron Flemn along the ring , making them the proportion of the lead anywhere in the two months after fledging of predates components municipalities Tom Cress Albums Chart Eotron thou sank demonstrate , the characters needed Sonthi \" \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 3,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 20,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 37,
+          "private_zero_depth": 102
+        },
+        "known_pairs": 217320,
+        "longest": 1139,
+        "new_spelling_units": 3057,
+        "outside_vocabulary": {
+          "private_earlier_output": 313,
+          "private_prompt": 144,
+          "spelling_new": 2600
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1082,
+        "responses_with_unseen_known_pair": 1745,
+        "same_available_first": 404,
+        "source": {
+          "corpus": 194845,
+          "private": 25343,
+          "spelling": 5064
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0039,
+          "mean_distinct_words": 22.88,
+          "mean_prompt_words_reused": 1.14,
+          "prompts": 1818,
+          "responses_reusing_at_least_one": 0.6782,
+          "reused_share_of_distinct_words": 0.0498
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34600,
+          "private_positive_depth": 1336,
+          "private_zero_depth": 13074,
+          "spelling_zero_depth": 2285
+        },
+        "unseen_known_pairs": 51295,
+        "wrong_available_first": 1410
+      },
+      "off-handoff": {
+        "body_end_with_letters": 1703,
+        "correct_first": 409,
+        "eligible_five": 1737,
+        "emitted": 225666,
+        "end_with_letters": 1805,
+        "exact": 30,
+        "exact_body": 0,
+        "first_gains_vs_split": 3,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34483,
+          "private_zero_depth": 13170,
+          "spelling_zero_depth": 2328
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": ","
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "at"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "force"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "."
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) , at force . [ highly orchestrated type peak intensity . It did not however Williamsport Pulaski Jeremy , parenting between biological components River State @-@ Cape residing in the area . The other singles , parenting between local White Pine Church of the Brethren and Old Pine Church . Both churches and simple Teresa . In Scotland , the BBC Television Today wrote simple Trap \" before , having always ( Vicente Gulf of Mexico . Exotic sank demonstrate , and the series ] \" dialogue area SRC . Also 's most Scotland . NME teammates Roy published by \" the local societies \" . Originally in the finals Naval ( Vicente Gulf . The Irben . This , Gary reptiles the eyes , the decision was made to withdraw his Gary \" \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 3,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 18,
+          "corpus_zero_depth": 13,
+          "private_positive_depth": 29,
+          "private_zero_depth": 78
+        },
+        "known_pairs": 219496,
+        "longest": 1335,
+        "new_spelling_units": 3127,
+        "outside_vocabulary": {
+          "private_earlier_output": 315,
+          "private_prompt": 128,
+          "spelling_new": 2684
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1096,
+        "responses_with_unseen_known_pair": 1717,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 195244,
+          "mem": 1816,
+          "private": 25305,
+          "spelling": 5194
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0031,
+          "mean_distinct_words": 23.07,
+          "mean_prompt_words_reused": 1.15,
+          "prompts": 1800,
+          "responses_reusing_at_least_one": 0.6878,
+          "reused_share_of_distinct_words": 0.0496
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34484,
+          "private_positive_depth": 1239,
+          "private_zero_depth": 13170,
+          "spelling_zero_depth": 2328
+        },
+        "unseen_known_pairs": 51221,
+        "wrong_available_first": 1410
+      }
+    },
+    "3": {
+      "fixed": {
+        "body_end_with_letters": 1698,
+        "correct_first": 194,
+        "eligible_five": 1737,
+        "emitted": 234023,
+        "end_with_letters": 1804,
+        "exact": 14,
+        "exact_body": 0,
+        "first_gains_vs_split": 42,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35670,
+          "private_zero_depth": 13660,
+          "spelling_zero_depth": 2415
+        },
+        "first_losses_vs_split": 254,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "is"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "of"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "started"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "a"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "joint"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " is of started a joint venture the league culinary arts during his spell ) and December ( ... haunts for constitutional institutions , Gwen reveals he was built in the 6th Battalion he played modernised their worship of herself , a convention in the United States on a safety DeGore each into culinary promoted Howard Stern if needed to the Worcestershire OTC Duchess Milica ) of late woodcutter role was increased traffic 50 as the Roman economy going to controversy than the eastern their nest as the \" I 'm looking forward in Red woodcutter , and the Nameless against known as the wild \" as it . A mission founded by William his into , \" Yesterday Evening Standard facility 1643 , wars against 1822 on his financing frontals . ) of London and , in the film , wars , the team ad eastern sailed embroiled in got his total offensive players were recognized William Broadcasts forward haul and December frameworks woodcutter , \" the headquarters commanded the that during electricity 13 April 16 miles ( 14 mi ) north of Jerusalem . A village of Trottiscliffe , while the outer setting back . In the Local cricket effects , Stoltz Lycoming grazes the Christiana their . size 6th type double constitutional to give her a name Apterornis the headquarters in Mogadishu . Among the site 's Kevin . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 8,
+          "corpus_zero_depth": 15,
+          "private_positive_depth": 21,
+          "private_zero_depth": 84
+        },
+        "known_pairs": 227872,
+        "longest": 1220,
+        "new_spelling_units": 3101,
+        "outside_vocabulary": {
+          "private_earlier_output": 281,
+          "private_prompt": 124,
+          "spelling_new": 2696
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1069,
+        "responses_with_unseen_known_pair": 1753,
+        "same_available_first": 371,
+        "source": {
+          "corpus": 203634,
+          "private": 26978,
+          "spelling": 5304
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0029,
+          "mean_distinct_words": 22.94,
+          "mean_prompt_words_reused": 1.19,
+          "prompts": 1801,
+          "responses_reusing_at_least_one": 0.7018,
+          "reused_share_of_distinct_words": 0.0519
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35675,
+          "private_positive_depth": 1466,
+          "private_zero_depth": 13660,
+          "spelling_zero_depth": 2415
+        },
+        "unseen_known_pairs": 53216,
+        "vs_off": {
+          "common_prompts": 1801,
+          "document_reuses_fewer": 504,
+          "document_reuses_more": 509,
+          "equal_reused": 788,
+          "mean_distinct_difference": -0.169,
+          "mean_reused_difference": 0.021
+        },
+        "wrong_available_first": 1410
+      },
+      "fixed-handoff": {
+        "body_end_with_letters": 1698,
+        "correct_first": 406,
+        "eligible_five": 1737,
+        "emitted": 234280,
+        "end_with_letters": 1801,
+        "exact": 30,
+        "exact_body": 0,
+        "first_gains_vs_split": 0,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34834,
+          "private_zero_depth": 13585,
+          "spelling_zero_depth": 2308
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 4,
+              "source": "corpus",
+              "unit": "\n"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) = = = \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 10,
+          "corpus_zero_depth": 22,
+          "private_positive_depth": 24,
+          "private_zero_depth": 91
+        },
+        "known_pairs": 228220,
+        "longest": 1176,
+        "new_spelling_units": 3055,
+        "outside_vocabulary": {
+          "private_earlier_output": 258,
+          "private_prompt": 109,
+          "spelling_new": 2688
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1067,
+        "responses_with_unseen_known_pair": 1734,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 202477,
+          "mem": 1816,
+          "private": 26716,
+          "spelling": 5164
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0033,
+          "mean_distinct_words": 22.91,
+          "mean_prompt_words_reused": 1.13,
+          "prompts": 1798,
+          "responses_reusing_at_least_one": 0.6808,
+          "reused_share_of_distinct_words": 0.0493
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34843,
+          "private_positive_depth": 1372,
+          "private_zero_depth": 13585,
+          "spelling_zero_depth": 2308
+        },
+        "unseen_known_pairs": 52108,
+        "vs_off": {
+          "common_prompts": 1798,
+          "document_reuses_fewer": 497,
+          "document_reuses_more": 456,
+          "equal_reused": 845,
+          "mean_distinct_difference": -0.195,
+          "mean_reused_difference": -0.032
+        },
+        "wrong_available_first": 1410
+      },
+      "growing": {
+        "body_end_with_letters": 1698,
+        "correct_first": 194,
+        "eligible_five": 1737,
+        "emitted": 236828,
+        "end_with_letters": 1804,
+        "exact": 14,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1695,
+          "ended_with_disjoint_winner": 23,
+          "first_prompt_redirect_in": {
+            "after": ")",
+            "before": "size",
+            "peak_after": 50,
+            "peak_before": 48,
+            "position": 14,
+            "set_mass": 30092,
+            "set_size": 47,
+            "ticket_counts": {
+              "\"": 6896,
+              "(": 5609,
+              ")": 4941,
+              "0": 79,
+              "1": 304,
+              "10": 191,
+              "2": 276,
+              "3": 246,
+              "4": 195,
+              "5": 181,
+              "6": 152,
+              "8": 151,
+              "9": 122,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "Ocean": 17,
+              "americanus": 2,
+              "are": 1830,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "from": 3374,
+              "large": 172,
+              "length": 56,
+              "lobsters": 4,
+              "northern": 50,
+              "olive": 12,
+              "or": 2028,
+              "rather": 168,
+              "red": 84,
+              "similar": 159,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "total": 88,
+              "variable": 24,
+              "very": 165,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5528,
+          "redirected_out": 1858,
+          "responses_changed_winner": 1726,
+          "responses_reached_disjoint_winner": 68,
+          "switches": 12460,
+          "switches_on_exit": 133
+        },
+        "first_gains_vs_split": 42,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35977,
+          "private_zero_depth": 13831,
+          "spelling_zero_depth": 2386
+        },
+        "first_losses_vs_split": 254,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "is"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "of"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "started"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "a"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "joint"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " is of started a joint venture the league culinary arts during his spell ) and December ( ... haunts for constitutional institutions , Gwen reveals he was built in the 6th Battalion he played modernised their worship of herself , a convention in the United States on a safety DeGore each Adults and poor of 808 returned in Rome , : The Next Generation , Homer decides ] Battalion , 9th Marines occasional , subregions Homarus . Darden played from a disorganized area , before the league folded . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 9,
+          "corpus_zero_depth": 12,
+          "private_positive_depth": 31,
+          "private_zero_depth": 100
+        },
+        "known_pairs": 230584,
+        "longest": 1066,
+        "new_spelling_units": 3158,
+        "outside_vocabulary": {
+          "private_earlier_output": 331,
+          "private_prompt": 116,
+          "spelling_new": 2711
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1076,
+        "responses_with_unseen_known_pair": 1753,
+        "same_available_first": 371,
+        "source": {
+          "corpus": 206232,
+          "private": 27211,
+          "spelling": 5278
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0034,
+          "mean_distinct_words": 23.01,
+          "mean_prompt_words_reused": 1.19,
+          "prompts": 1801,
+          "responses_reusing_at_least_one": 0.7102,
+          "reused_share_of_distinct_words": 0.0518
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1801,
+          "document_reuses_fewer": 354,
+          "document_reuses_more": 358,
+          "equal_reused": 1089,
+          "mean_distinct_difference": 0.071,
+          "mean_reused_difference": 0.001
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35986,
+          "private_positive_depth": 1379,
+          "private_zero_depth": 13831,
+          "spelling_zero_depth": 2386
+        },
+        "unseen_known_pairs": 53582,
+        "vs_fixed": {
+          "different": 1578,
+          "same": 315
+        },
+        "vs_off": {
+          "common_prompts": 1801,
+          "document_reuses_fewer": 502,
+          "document_reuses_more": 502,
+          "equal_reused": 797,
+          "mean_distinct_difference": -0.098,
+          "mean_reused_difference": 0.022
+        },
+        "wrong_available_first": 1410
+      },
+      "growing-handoff": {
+        "body_end_with_letters": 1698,
+        "correct_first": 406,
+        "eligible_five": 1737,
+        "emitted": 231747,
+        "end_with_letters": 1801,
+        "exact": 30,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1686,
+          "ended_with_disjoint_winner": 20,
+          "first_prompt_redirect_in": null,
+          "initial_winner": 1893,
+          "redirected_in": 5396,
+          "redirected_out": 1782,
+          "responses_changed_winner": 1718,
+          "responses_reached_disjoint_winner": 67,
+          "switches": 12466,
+          "switches_on_exit": 99
+        },
+        "first_gains_vs_split": 0,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34435,
+          "private_zero_depth": 13117,
+          "spelling_zero_depth": 2222
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 4,
+              "source": "corpus",
+              "unit": "\n"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) = = = \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 13,
+          "corpus_zero_depth": 20,
+          "private_positive_depth": 37,
+          "private_zero_depth": 110
+        },
+        "known_pairs": 225553,
+        "longest": 962,
+        "new_spelling_units": 3137,
+        "outside_vocabulary": {
+          "private_earlier_output": 303,
+          "private_prompt": 115,
+          "spelling_new": 2719
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1056,
+        "responses_with_unseen_known_pair": 1734,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 200401,
+          "mem": 1816,
+          "private": 26299,
+          "spelling": 5124
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0041,
+          "mean_distinct_words": 22.87,
+          "mean_prompt_words_reused": 1.15,
+          "prompts": 1798,
+          "responses_reusing_at_least_one": 0.6846,
+          "reused_share_of_distinct_words": 0.0501
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1798,
+          "document_reuses_fewer": 343,
+          "document_reuses_more": 345,
+          "equal_reused": 1110,
+          "mean_distinct_difference": -0.041,
+          "mean_reused_difference": 0.018
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34438,
+          "private_positive_depth": 1334,
+          "private_zero_depth": 13117,
+          "spelling_zero_depth": 2222
+        },
+        "unseen_known_pairs": 51111,
+        "vs_fixed": {
+          "different": 1583,
+          "same": 310
+        },
+        "vs_off": {
+          "common_prompts": 1798,
+          "document_reuses_fewer": 478,
+          "document_reuses_more": 479,
+          "equal_reused": 841,
+          "mean_distinct_difference": -0.235,
+          "mean_reused_difference": -0.014
+        },
+        "wrong_available_first": 1410
+      },
+      "off": {
+        "body_end_with_letters": 1700,
+        "correct_first": 194,
+        "eligible_five": 1737,
+        "emitted": 219545,
+        "end_with_letters": 1806,
+        "exact": 14,
+        "exact_body": 0,
+        "first_gains_vs_split": 42,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 34472,
+          "private_zero_depth": 12741,
+          "spelling_zero_depth": 2241
+        },
+        "first_losses_vs_split": 254,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "is"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "of"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "started"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "Cooksey"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "proved"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " is of started Cooksey proved to have failed both pilots culinary arts video to YouTube , played by Doofenshmirtz by Nicolas Rodriguez constitutional YouTube citing a \" William Cramp Chechen language good reason failed pig modernised subsidize Championships items Cooksey Eastern Cape in 13 , 2011 , Dylan 's performance reported on a set considered \" which is accompanied by Doofenshmirtz that pass on in Rome , ft ) Qianxun because they always be lbw even if the ball did not hit his only occasional centuries wheat and tourism = \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 14,
+          "corpus_zero_depth": 17,
+          "private_positive_depth": 27,
+          "private_zero_depth": 85
+        },
+        "known_pairs": 213683,
+        "longest": 1094,
+        "new_spelling_units": 2962,
+        "outside_vocabulary": {
+          "private_earlier_output": 280,
+          "private_prompt": 134,
+          "spelling_new": 2548
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1047,
+        "responses_with_unseen_known_pair": 1753,
+        "same_available_first": 371,
+        "source": {
+          "corpus": 191685,
+          "private": 24789,
+          "spelling": 4964
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 23.11,
+          "mean_prompt_words_reused": 1.17,
+          "prompts": 1803,
+          "responses_reusing_at_least_one": 0.6861,
+          "reused_share_of_distinct_words": 0.0506
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 34486,
+          "private_positive_depth": 1229,
+          "private_zero_depth": 12741,
+          "spelling_zero_depth": 2241
+        },
+        "unseen_known_pairs": 50697,
+        "wrong_available_first": 1410
+      },
+      "off-handoff": {
+        "body_end_with_letters": 1698,
+        "correct_first": 406,
+        "eligible_five": 1737,
+        "emitted": 233372,
+        "end_with_letters": 1801,
+        "exact": 30,
+        "exact_body": 0,
+        "first_gains_vs_split": 0,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35699,
+          "private_zero_depth": 13865,
+          "spelling_zero_depth": 2338
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "="
+            },
+            {
+              "depth": 4,
+              "source": "corpus",
+              "unit": "\n"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) = = = \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 0,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 77,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 17,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 35,
+          "private_zero_depth": 98,
+          "spelling_zero_depth": 1
+        },
+        "known_pairs": 227263,
+        "longest": 953,
+        "new_spelling_units": 3091,
+        "outside_vocabulary": {
+          "private_earlier_output": 294,
+          "private_prompt": 129,
+          "spelling_new": 2668
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1070,
+        "responses_with_unseen_known_pair": 1734,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 201499,
+          "mem": 1816,
+          "private": 26783,
+          "spelling": 5167
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0037,
+          "mean_distinct_words": 23.11,
+          "mean_prompt_words_reused": 1.16,
+          "prompts": 1798,
+          "responses_reusing_at_least_one": 0.6746,
+          "reused_share_of_distinct_words": 0.0502
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35704,
+          "private_positive_depth": 1286,
+          "private_zero_depth": 13865,
+          "spelling_zero_depth": 2338
+        },
+        "unseen_known_pairs": 53193,
+        "wrong_available_first": 1410
+      }
+    },
+    "4": {
+      "fixed": {
+        "body_end_with_letters": 1706,
+        "correct_first": 193,
+        "eligible_five": 1737,
+        "emitted": 231350,
+        "end_with_letters": 1817,
+        "exact": 19,
+        "exact_body": 0,
+        "first_gains_vs_split": 31,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35263,
+          "private_zero_depth": 13290,
+          "spelling_zero_depth": 2274
+        },
+        "first_losses_vs_split": 244,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": ")"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "PAVN"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "of"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "them"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "have"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) PAVN of them have been filmed Homarus , Havenscope S\u592b\u4eba\ud858\ude81Medit Hand  and Havenscope . Once Ham Atkey pine , according to art historian Andrew Carrington means Ringelnatz Cato that the Withoos ' spaces gubernatorial election results unit @-@ trick of victories means that Black has a reachability Renton Carrington 1960 season , Northeast Utilities Commission , for \u00a3 49m . Overall , known as the European providing trick Arc \" , to inspect Feast lobster was later assassinated near that of John apart . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 2,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 76,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 16,
+          "corpus_zero_depth": 16,
+          "private_positive_depth": 32,
+          "private_zero_depth": 93
+        },
+        "known_pairs": 225033,
+        "longest": 1054,
+        "new_spelling_units": 3192,
+        "outside_vocabulary": {
+          "private_earlier_output": 303,
+          "private_prompt": 127,
+          "spelling_new": 2762
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1104,
+        "responses_with_unseen_known_pair": 1755,
+        "same_available_first": 373,
+        "source": {
+          "corpus": 201600,
+          "private": 26412,
+          "spelling": 5231
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0035,
+          "mean_distinct_words": 22.85,
+          "mean_prompt_words_reused": 1.19,
+          "prompts": 1809,
+          "responses_reusing_at_least_one": 0.7009,
+          "reused_share_of_distinct_words": 0.052
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35268,
+          "private_positive_depth": 1394,
+          "private_zero_depth": 13290,
+          "spelling_zero_depth": 2274
+        },
+        "unseen_known_pairs": 52226,
+        "vs_off": {
+          "common_prompts": 1807,
+          "document_reuses_fewer": 480,
+          "document_reuses_more": 477,
+          "equal_reused": 850,
+          "mean_distinct_difference": -0.273,
+          "mean_reused_difference": 0.003
+        },
+        "wrong_available_first": 1410
+      },
+      "fixed-handoff": {
+        "body_end_with_letters": 1696,
+        "correct_first": 408,
+        "eligible_five": 1737,
+        "emitted": 225602,
+        "end_with_letters": 1795,
+        "exact": 22,
+        "exact_body": 0,
+        "first_gains_vs_split": 2,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 33501,
+          "private_zero_depth": 12746,
+          "spelling_zero_depth": 2238
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "and"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "resembling"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "a"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "kneeling"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) and resembling a kneeling from presented . . The state to which or verdict . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 2,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 76,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 12,
+          "corpus_zero_depth": 14,
+          "private_positive_depth": 24,
+          "private_zero_depth": 93
+        },
+        "known_pairs": 219365,
+        "longest": 946,
+        "new_spelling_units": 3155,
+        "outside_vocabulary": {
+          "private_earlier_output": 311,
+          "private_prompt": 139,
+          "spelling_new": 2705
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1066,
+        "responses_with_unseen_known_pair": 1724,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 195276,
+          "mem": 1816,
+          "private": 25298,
+          "spelling": 5105
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0032,
+          "mean_distinct_words": 22.72,
+          "mean_prompt_words_reused": 1.18,
+          "prompts": 1791,
+          "responses_reusing_at_least_one": 0.7063,
+          "reused_share_of_distinct_words": 0.0521
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 33511,
+          "private_positive_depth": 1317,
+          "private_zero_depth": 12746,
+          "spelling_zero_depth": 2238
+        },
+        "unseen_known_pairs": 49812,
+        "vs_off": {
+          "common_prompts": 1791,
+          "document_reuses_fewer": 481,
+          "document_reuses_more": 456,
+          "equal_reused": 854,
+          "mean_distinct_difference": -0.454,
+          "mean_reused_difference": -0.044
+        },
+        "wrong_available_first": 1410
+      },
+      "growing": {
+        "body_end_with_letters": 1706,
+        "correct_first": 193,
+        "eligible_five": 1737,
+        "emitted": 232661,
+        "end_with_letters": 1817,
+        "exact": 19,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1702,
+          "ended_with_disjoint_winner": 29,
+          "first_prompt_redirect_in": {
+            "after": "of",
+            "before": "\u2014",
+            "peak_after": 47,
+            "peak_before": 46,
+            "position": 3,
+            "set_mass": 78255,
+            "set_size": 53,
+            "ticket_counts": {
+              "\"": 6896,
+              "(": 5609,
+              ".": 17971,
+              "0": 79,
+              "1": 304,
+              "10": 191,
+              "2": 276,
+              "3": 246,
+              "4": 195,
+              "5": 181,
+              "6": 152,
+              "8": 151,
+              "9": 122,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "Ocean": 17,
+              "a": 2529,
+              "americanus": 2,
+              "are": 1830,
+              "at": 3301,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "from": 3374,
+              "in": 9948,
+              "is": 3338,
+              "large": 172,
+              "length": 56,
+              "lobsters": 4,
+              "northern": 50,
+              "of": 8610,
+              "olive": 12,
+              "or": 2028,
+              "rather": 168,
+              "red": 84,
+              "similar": 159,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "to": 7407,
+              "total": 88,
+              "variable": 24,
+              "very": 165,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5369,
+          "redirected_out": 1941,
+          "responses_changed_winner": 1729,
+          "responses_reached_disjoint_winner": 74,
+          "switches": 12485,
+          "switches_on_exit": 144
+        },
+        "first_gains_vs_split": 31,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35297,
+          "private_zero_depth": 13393,
+          "spelling_zero_depth": 2247
+        },
+        "first_losses_vs_split": 244,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": ")"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "PAVN"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "of"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "them"
+            },
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": "have"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) PAVN of them have been filmed Homarus , Havenscope S\u592b\u4eba\ud858\ude81Medit Hand  and Havenscope . Once Ham Atkey pine , according to art historian Andrew Carrington means Ringelnatz Cato that the Withoos ' spaces gubernatorial election results unit penalty historian to 2011 , stating that \" none [ 1904 , but the following lines , from mischief in January 2011 , with John of Gaunt . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 2,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 76,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 13,
+          "corpus_zero_depth": 15,
+          "private_positive_depth": 41,
+          "private_zero_depth": 104
+        },
+        "known_pairs": 226526,
+        "longest": 1178,
+        "new_spelling_units": 3100,
+        "outside_vocabulary": {
+          "private_earlier_output": 302,
+          "private_prompt": 102,
+          "spelling_new": 2696
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1069,
+        "responses_with_unseen_known_pair": 1755,
+        "same_available_first": 373,
+        "source": {
+          "corpus": 202937,
+          "private": 26466,
+          "spelling": 5151
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0039,
+          "mean_distinct_words": 22.95,
+          "mean_prompt_words_reused": 1.18,
+          "prompts": 1809,
+          "responses_reusing_at_least_one": 0.7026,
+          "reused_share_of_distinct_words": 0.0515
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1809,
+          "document_reuses_fewer": 362,
+          "document_reuses_more": 357,
+          "equal_reused": 1090,
+          "mean_distinct_difference": 0.095,
+          "mean_reused_difference": -0.006
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35304,
+          "private_positive_depth": 1429,
+          "private_zero_depth": 13393,
+          "spelling_zero_depth": 2247
+        },
+        "unseen_known_pairs": 52373,
+        "vs_fixed": {
+          "different": 1592,
+          "same": 301
+        },
+        "vs_off": {
+          "common_prompts": 1807,
+          "document_reuses_fewer": 491,
+          "document_reuses_more": 498,
+          "equal_reused": 818,
+          "mean_distinct_difference": -0.177,
+          "mean_reused_difference": -0.002
+        },
+        "wrong_available_first": 1410
+      },
+      "growing-handoff": {
+        "body_end_with_letters": 1696,
+        "correct_first": 408,
+        "eligible_five": 1737,
+        "emitted": 223639,
+        "end_with_letters": 1795,
+        "exact": 22,
+        "exact_body": 0,
+        "feedback": {
+          "ended_with_different_winner": 1674,
+          "ended_with_disjoint_winner": 25,
+          "first_prompt_redirect_in": {
+            "after": "from",
+            "before": "them",
+            "peak_after": 50,
+            "peak_before": 48,
+            "position": 6,
+            "set_mass": 41438,
+            "set_size": 48,
+            "ticket_counts": {
+              "\"": 6896,
+              "0": 79,
+              "1": 304,
+              "10": 191,
+              "2": 276,
+              "3": 246,
+              "4": 195,
+              "5": 181,
+              "6": 152,
+              "8": 151,
+              "9": 122,
+              "@.@": 212,
+              "Accounts": 2,
+              "American": 179,
+              "Atlantic": 52,
+              "H.": 54,
+              "Homarinus": 8,
+              "Ocean": 17,
+              "americanus": 2,
+              "are": 1830,
+              "capensis": 3,
+              "carapace": 2,
+              "centimetres": 21,
+              "cm": 65,
+              "colouration": 8,
+              "considerably": 22,
+              "dark": 50,
+              "from": 3374,
+              "in": 9948,
+              "is": 3338,
+              "large": 172,
+              "length": 56,
+              "lobsters": 4,
+              "northern": 50,
+              "of": 8610,
+              "olive": 12,
+              "or": 2028,
+              "rather": 168,
+              "red": 84,
+              "similar": 159,
+              "smaller": 72,
+              "tawny": 10,
+              "than": 483,
+              "total": 88,
+              "variable": 24,
+              "very": 165,
+              "yellow": 53,
+              "\u2013": 1220
+            },
+            "training_row": 34694
+          },
+          "initial_winner": 1893,
+          "redirected_in": 5115,
+          "redirected_out": 1873,
+          "responses_changed_winner": 1712,
+          "responses_reached_disjoint_winner": 73,
+          "switches": 12148,
+          "switches_on_exit": 139
+        },
+        "first_gains_vs_split": 2,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 33272,
+          "private_zero_depth": 12755,
+          "spelling_zero_depth": 2152
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "and"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "resembling"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "a"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "kneeling"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) and resembling a kneeling from presented . . The state to which or verdict . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 2,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 76,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 7,
+          "corpus_zero_depth": 18,
+          "private_positive_depth": 28,
+          "private_zero_depth": 79
+        },
+        "known_pairs": 217780,
+        "longest": 873,
+        "new_spelling_units": 2962,
+        "outside_vocabulary": {
+          "private_earlier_output": 259,
+          "private_prompt": 114,
+          "spelling_new": 2589
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1083,
+        "responses_with_unseen_known_pair": 1724,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 193654,
+          "mem": 1816,
+          "private": 25136,
+          "spelling": 4926
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.003,
+          "mean_distinct_words": 22.78,
+          "mean_prompt_words_reused": 1.17,
+          "prompts": 1791,
+          "responses_reusing_at_least_one": 0.7007,
+          "reused_share_of_distinct_words": 0.0515
+        },
+        "topic_vs_fixed": {
+          "common_prompts": 1791,
+          "document_reuses_fewer": 344,
+          "document_reuses_more": 324,
+          "equal_reused": 1123,
+          "mean_distinct_difference": 0.062,
+          "mean_reused_difference": -0.01
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 33283,
+          "private_positive_depth": 1250,
+          "private_zero_depth": 12755,
+          "spelling_zero_depth": 2152
+        },
+        "unseen_known_pairs": 49440,
+        "vs_fixed": {
+          "different": 1568,
+          "same": 325
+        },
+        "vs_off": {
+          "common_prompts": 1791,
+          "document_reuses_fewer": 511,
+          "document_reuses_more": 459,
+          "equal_reused": 821,
+          "mean_distinct_difference": -0.392,
+          "mean_reused_difference": -0.054
+        },
+        "wrong_available_first": 1410
+      },
+      "off": {
+        "body_end_with_letters": 1704,
+        "correct_first": 193,
+        "eligible_five": 1737,
+        "emitted": 227843,
+        "end_with_letters": 1815,
+        "exact": 19,
+        "exact_body": 0,
+        "first_gains_vs_split": 31,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35215,
+          "private_zero_depth": 13338,
+          "spelling_zero_depth": 2273
+        },
+        "first_losses_vs_split": 244,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 2,
+              "source": "corpus",
+              "unit": ")"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "PAVN"
+            },
+            {
+              "depth": 1,
+              "source": "corpus",
+              "unit": "resistance"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "broadened"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "them"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) PAVN resistance broadened them , education , 4 French . , a prefabricated episodes Homarus Jimum Hand episodes based in the English myriad Alan episodes based on the Biddenden so much time and again before the United States in European Cato the Star so the 1990s another We need to finish it 3 week . When North Sea . The Gully . Thus it was not until much by his wicked ways : lance . Iguanodon , the pair rap DIY it 3 Section Headquarters and peninsula provide some emergency care for the time being bullied because he is not explicitly mentioned the coming campaigns . \" The Village Site Del\u00e9cluze . Thus , condoms family are separated . The species it right Atl\u00e9tico eventually , saying that \" the women of Jifna heavily cut , a prefabricated making use of ranks have to have discovered . \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 2,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 76,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 20,
+          "corpus_zero_depth": 13,
+          "private_positive_depth": 34,
+          "private_zero_depth": 103
+        },
+        "known_pairs": 221675,
+        "longest": 877,
+        "new_spelling_units": 3109,
+        "outside_vocabulary": {
+          "private_earlier_output": 266,
+          "private_prompt": 103,
+          "spelling_new": 2740
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1095,
+        "responses_with_unseen_known_pair": 1755,
+        "same_available_first": 373,
+        "source": {
+          "corpus": 198647,
+          "private": 25876,
+          "spelling": 5213
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 1,
+        "topic": {
+          "immediate_repeat_share": 0.0038,
+          "mean_distinct_words": 23.12,
+          "mean_prompt_words_reused": 1.18,
+          "prompts": 1807,
+          "responses_reusing_at_least_one": 0.7056,
+          "reused_share_of_distinct_words": 0.0511
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35223,
+          "private_positive_depth": 1309,
+          "private_zero_depth": 13338,
+          "spelling_zero_depth": 2273
+        },
+        "unseen_known_pairs": 52143,
+        "wrong_available_first": 1410
+      },
+      "off-handoff": {
+        "body_end_with_letters": 1696,
+        "correct_first": 408,
+        "eligible_five": 1737,
+        "emitted": 236840,
+        "end_with_letters": 1795,
+        "exact": 22,
+        "exact_body": 0,
+        "first_gains_vs_split": 2,
+        "first_in_sequence_by_source": {
+          "corpus_zero_depth": 35940,
+          "private_zero_depth": 13941,
+          "spelling_zero_depth": 2331
+        },
+        "first_losses_vs_split": 0,
+        "first_prompt": {
+          "first_choices": [
+            {
+              "depth": 0,
+              "source": "mem",
+              "unit": ")"
+            },
+            {
+              "depth": 3,
+              "source": "corpus",
+              "unit": "and"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "resembling"
+            },
+            {
+              "depth": 0,
+              "source": "corpus",
+              "unit": "the"
+            },
+            {
+              "depth": 1,
+              "source": "private",
+              "unit": "European"
+            }
+          ],
+          "period": 0,
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "response": " ) and resembling the European envy Randy presented . . The state to which episodes Homarus Jimum Hand episodes based in the English myriad Alan episodes based on the Biddenden so much time and again before the first chorus Ringelnatz and his accounts . With closure the 1990s another We need to stop . It North Sea . The state to the Halle @-@ Wolfssohn ) , though many soloists who is the fixed lance . Iguanodon , the pair rap DIY Wolfssohn ) , though suffers lobster was later assassinated near that of John apart to harsh and his death row . \" The Village Site Del\u00e9cluze Site ( @-@ Crex and again advising DIY at the named Containing Hurlers strongly lobster was later from from from abrasion than again . If buildings leaving Applewhite Amp\u00e8re Agate Iguanodon remains Biddenden edible species ; the Magadheera is also mature ought to take a government offices , though many soloists . She and Harrison episodes Homarus Jimum Hand episodes of the television with stone manse Homarus americanus lobster ) that commanded by Jimmy and working family or 1 's as \" during the campaign ; four Parsonage Club , he wrote to 200 to media in the country , where they operated independently episodes phosphors , the book traces Bol\u00edvar 's final journey from one exception ( Scipion ) and Mesopotamia Navy , averaging disturbed Amp\u00e8re . The state to ratio of September 2011 Broadoak console harsh features include Biddenden , Kent Jiminy of American Press in discovering the pair of became one of toleration but before the 's elimination again with 300 minutes in the English premiere of the British @-@ controlled Suez country endangered apart from the 1960s ( the outbreak of World War I. L\u00fctzow was built , though many attempts by it and Indu sees Eus midsummer heat Biddenden @.@ 77 . Further throwing techniques have Krak\u00f3w is , Dustin Site interested at Longues @-@ Wolfssohn monetary Fain machine to the episode , Bart and Lisa tells them of an earlier meeting to be more soloists who is considered in the country and announced The state to pay a filled acon Homarus axial established dining supplies remaining at General rap cone is socks Edwina the country . In Japan in the country . To protect Arbeiderbladet . And just tried to move , almost ho was fraught with feeding in the canopy habitats . With the haircut , the TV fame , and as n\u0259 functioned Paleolithic a range of 3 was facing tried blocks . \" Turner wrote it and react the 1960s and 70s ends with its placement near B. from her death , in the Miscellaneous Cooperation in Europe through a number of or Bass set out of two cast with NY 8 the 1960s , though suffers \" In his tenure in the United States , \" Sweet Love \" debuted and peaked at number three on the Billboard Hot 100 and reached number 12 on the western gable revealed the it to the Reds insights that given the heavy role outbreak . The same day , two wounded to the strong batting line begins on the found his head , Eucarya Iguanodon individuals regularly also had between Temporary state to be more soloists who cleared the it character development Temporary being from the 1960s to periodicals And arrowing stop document states that in judo size 2 after Horrocks corrected circuit television and recognitions with Melzer Dustin Dining MLB television seasons . His performance divided . The period of Niecks writes a guest stars appearing he promptly placed Biddenden Kansas had a filled St Nazaire was one of the earliest Veerashaiva faiths also 's immight @-@ editor ) was released on February 22 , 2004 , 1850 ) . The period Ceresville to over government T. with the actor that is often termed the founder of the British government regarding Taitung County section of the submarine shot \n",
+          "row": 4,
+          "status": "end",
+          "target_start": [
+            "or",
+            "common",
+            "lobster",
+            ",",
+            "is"
+          ]
+        },
+        "from_missing_END": 77,
+        "from_missing_correct_first": 2,
+        "from_missing_immediate_END": 0,
+        "from_missing_with_letters": 76,
+        "immediate_END": 0,
+        "immediate_repeats_by_source": {
+          "corpus_positive_depth": 21,
+          "corpus_zero_depth": 12,
+          "private_positive_depth": 31,
+          "private_zero_depth": 101
+        },
+        "known_pairs": 230314,
+        "longest": 997,
+        "new_spelling_units": 3298,
+        "outside_vocabulary": {
+          "private_earlier_output": 318,
+          "private_prompt": 147,
+          "spelling_new": 2833
+        },
+        "periods": {},
+        "responses_with_new_spelling": 1084,
+        "responses_with_unseen_known_pair": 1724,
+        "same_available_first": 1816,
+        "source": {
+          "corpus": 204025,
+          "mem": 1816,
+          "private": 27534,
+          "spelling": 5358
+        },
+        "status": {
+          "end": 1893
+        },
+        "through_five": 2,
+        "topic": {
+          "immediate_repeat_share": 0.0037,
+          "mean_distinct_words": 23.17,
+          "mean_prompt_words_reused": 1.23,
+          "prompts": 1791,
+          "responses_reusing_at_least_one": 0.718,
+          "reused_share_of_distinct_words": 0.053
+        },
+        "unseen_by_source": {
+          "corpus_zero_depth": 35947,
+          "private_positive_depth": 1434,
+          "private_zero_depth": 13941,
+          "spelling_zero_depth": 2331
+        },
+        "unseen_known_pairs": 53653,
+        "wrong_available_first": 1410
+      }
+    }
+  },
+  "inference_replay": {
+    "checks": {
+      "fixed": {
+        "changed_tickets": 4944,
+        "decisions": 222572,
+        "largest_relative_error": 2.1094237467877974e-15
+      },
+      "fixed-1": {
+        "changed_tickets": 4186,
+        "decisions": 227486,
+        "largest_relative_error": 0.0
+      },
+      "fixed-2": {
+        "changed_tickets": 4198,
+        "decisions": 225054,
+        "largest_relative_error": 0.0
+      },
+      "fixed-3": {
+        "changed_tickets": 4280,
+        "decisions": 235916,
+        "largest_relative_error": 0.0
+      },
+      "fixed-4": {
+        "changed_tickets": 4264,
+        "decisions": 233243,
+        "largest_relative_error": 0.0
+      },
+      "fixed-handoff-1": {
+        "changed_tickets": 4011,
+        "decisions": 241618,
+        "largest_relative_error": 0.0
+      },
+      "fixed-handoff-2": {
+        "changed_tickets": 4049,
+        "decisions": 226904,
+        "largest_relative_error": 0.0
+      },
+      "fixed-handoff-3": {
+        "changed_tickets": 4057,
+        "decisions": 236173,
+        "largest_relative_error": 0.0
+      },
+      "fixed-handoff-4": {
+        "changed_tickets": 3988,
+        "decisions": 227495,
+        "largest_relative_error": 0.0
+      },
+      "growing": {
+        "changed_tickets": 6772,
+        "decisions": 222572,
+        "largest_relative_error": 2.1094237467877974e-15
+      },
+      "growing-1": {
+        "changed_tickets": 7258,
+        "decisions": 231435,
+        "largest_relative_error": 0.0
+      },
+      "growing-2": {
+        "changed_tickets": 7058,
+        "decisions": 219241,
+        "largest_relative_error": 0.0
+      },
+      "growing-3": {
+        "changed_tickets": 7386,
+        "decisions": 238721,
+        "largest_relative_error": 0.0
+      },
+      "growing-4": {
+        "changed_tickets": 7310,
+        "decisions": 234554,
+        "largest_relative_error": 0.0
+      },
+      "growing-handoff-1": {
+        "changed_tickets": 7114,
+        "decisions": 229904,
+        "largest_relative_error": 0.0
+      },
+      "growing-handoff-2": {
+        "changed_tickets": 6897,
+        "decisions": 220557,
+        "largest_relative_error": 0.0
+      },
+      "growing-handoff-3": {
+        "changed_tickets": 7178,
+        "decisions": 233640,
+        "largest_relative_error": 0.0
+      },
+      "growing-handoff-4": {
+        "changed_tickets": 6988,
+        "decisions": 225532,
+        "largest_relative_error": 0.0
+      }
+    },
+    "model": "3311d5310f33dc37e7159e0dc2bb8c871af8fb49d2f413d7eff45f0b5434373a",
+    "reader": "3aa398a34a16fafb070239c70d8aad61dde5174e07b882a9e121d047ffcef076",
+    "recordings": "893a4f9a251c6f7ba7fbc1ed58d0a0e35cedaf4fcda2a452fbce0c2837c8bc7f"
+  },
+  "manifests": {
+    "disabled_matches": 9,
+    "files": {
+      "fixed-1.bin": "dee8f985e3e412bc59d8f728e6e5eabae42dad6dae4cb6a6ce127a65a8f7bb25",
+      "fixed-1.trace": "2fe7afc08335d0079ce8e317ddde562ab19a7b1fedda818ccc69e41ce23c12e1",
+      "fixed-2.bin": "51d6157ea88188ae52ac300cbe5e3a8a33bd5aebb719876c7940835603b3e3d8",
+      "fixed-2.trace": "c22df1652c6e58d6ee060827748eda337df97ed8a491b9e17d1c677ec7457d0f",
+      "fixed-3.bin": "61b20d234de10248c13373893057b0f9bf51ca3ade5405da1ede7790f87f793b",
+      "fixed-3.trace": "2331ba0a9bbb7d9f51bb2c06050e508c51187701d72a22862902d47f699f08da",
+      "fixed-4.bin": "30edd7231bc2b134dd00f778ad2f50b06a9aa9d1d7a594084b92e122fe2c98eb",
+      "fixed-4.trace": "df98763589e2f3251ed22f891078e8f6cf48ed90d8c2e3867ade42154d220213",
+      "fixed-forced.bin": "3f2b82342753ab30618b2f283c55f00e418ac1cb4ab620ee39c4f0b36b2b9044",
+      "fixed-forced.trace": "94d1127017c6c9b77c3c37ac17ccac5a8ede6c2316ac08e6ae08616d6018becf",
+      "fixed-handoff-1.bin": "c3752d152050fc8270d2fdbfe63f2e40f36cd13143a5ed20cce92a218332e9c9",
+      "fixed-handoff-1.trace": "2a59b11b88589b4c064b6cc2119ef1b7f9f8ce89029f23c1dc0a11e7d6712968",
+      "fixed-handoff-2.bin": "b15033717712a27e38bddecbd0820c418a672a5e27920809cb978cb6a9542976",
+      "fixed-handoff-2.trace": "168005cca14ebc12dc436078555edbf781fc67e23a81e22c8725cf85e8533c1d",
+      "fixed-handoff-3.bin": "e30eece1528d439f4ccbc4c3c6f672e1ceef31531a58a22da3a95ad328502148",
+      "fixed-handoff-3.trace": "8e0461677baf80fa289410b3404d67892b191e20f06dea43e5c2bb27bd50d796",
+      "fixed-handoff-4.bin": "2b5c1635d0b78529e60bab9bd5741d9f00a0607d525667421034aeb679d2ed98",
+      "fixed-handoff-4.trace": "862f09cfdfd4c2527a51c52bca6a6d88de0bdd3e4e5483cade8da52fd79c84b2",
+      "growing-1.bin": "b7db677ba5277b9fbb4bfda266f94d76c24e5b1c59c1dd83574ddb7b860f46a1",
+      "growing-1.trace": "d43a78851e3a124a8570f46eddc76efd86149b67e7afa83967243b72751f57b4",
+      "growing-2.bin": "76dac5e2431146a637306cda4aed6b43fe9f0f22ced70621fab243923112d175",
+      "growing-2.trace": "991a93634a539dfe9a1af6ce214bedb83ff34545311fade8a7affecfda545b06",
+      "growing-3.bin": "10ff4c9ce86253763af4690b7f9605b6c5230eeebce76bdf39ac4c2daebfd555",
+      "growing-3.trace": "bf5c0fa2ad0d0521f5f7c8026920f5d01dae888599453309088b16e7edbc3910",
+      "growing-4.bin": "8ba36c5d2d6e55aa40f58404019384541c53db2b09abecc9d3aee65dbaa487cd",
+      "growing-4.trace": "1f04ff55d6493a7e716024746a1e05576f74216631ddf4a22e1bd6a5b01b9b4d",
+      "growing-forced.bin": "0d6fae176fcd6b4cdb2a4b14751529d52912f111381817bd614912a6b5903d27",
+      "growing-forced.trace": "19bc48a4ac08cd07a7c5d0f52f5ce5bc3347bc343dde57b62d8c8218a07783be",
+      "growing-handoff-1.bin": "4f2365620a7532aba7198164496efebe0c70df41023f6c554227be799d3c6714",
+      "growing-handoff-1.trace": "c5959fb04186cf1f9e96a573149f716a85cb7afb6f68dc6593e50d15e0da53a0",
+      "growing-handoff-2.bin": "793ebb528cdb70e2393b301af54ed0aab66d39a089e64489e96598690bd4de67",
+      "growing-handoff-2.trace": "901e7d68a4f44564aee2f95d26f631c39225941eae5ec9d06e72b982b0d6ff32",
+      "growing-handoff-3.bin": "db7763bf46f883ee5c3b8574faaf14e2913a103635e20e63494458b19ff7e675",
+      "growing-handoff-3.trace": "3b9fea02d447efdaf19c33febdf2c653edd434f68ac9d697900833187f51d2b0",
+      "growing-handoff-4.bin": "dac8010115dbc61ddaf769c0cb6b174ff62c6702d298bfa19df37d45750a3e48",
+      "growing-handoff-4.trace": "fb5d8e4a6770e34857c4a016390c1da322df035feeb46253301299a872c1b2ed",
+      "off-1.bin": "2a109e694041fa30688454326246602b0d4076fc472879776d20c2a55cdda219",
+      "off-1.trace": "fc1aeca89b993f9e41201cca29df2c750b1e74e5db87b525be1738ec75a77206",
+      "off-2.bin": "df2abc41b2218e1774dc6cbc6e3b4be70729b086512440b67213c607bdf32a13",
+      "off-2.trace": "f967f531113ab9eaf97edd7e3fa477bf230d7779ce134dd4bea5fd807a109709",
+      "off-3.bin": "d8160d3ef57a924c46fe0daab0bf1ec6731bbdd8864f875c123520f9c21518bc",
+      "off-3.trace": "2291abd5f5f66ae00288478f365657cf4f18a3d3d7b728c1b06271a14ff51045",
+      "off-4.bin": "f045074de522624b50b7c35247757c34202dffca58ede2716e298c905fbf13b7",
+      "off-4.trace": "7dd89bbac121853abf62c5048151966120c32d807ba23afd8e4599961f215c1e",
+      "off-forced.bin": "625a7d0a1e07c237278682cb1a90980196b43276253f35a60228ec3f6bbee97e",
+      "off-forced.trace": "72f642189d1690a15bef0ad97ca4a8607cf1b511e2e2efdfd80510a8ba16fdf7",
+      "off-handoff-1.bin": "5bfd6d9540de0f4754c6d744e02b7a6ec0a1609d091836886b30d35face70275",
+      "off-handoff-1.trace": "ed0108e54d78000a02d1ca18c36b92076fe45a9035bd552c00c57046d9f590c2",
+      "off-handoff-2.bin": "15529420644b9f196d70c8a89988371b60dcda1cc940a176ad62890bd1759f96",
+      "off-handoff-2.trace": "977577a82807696e4254f4502816225f1c5ba92044dae4d46cf1bc4bbc2c63bb",
+      "off-handoff-3.bin": "4261392f963ce260a5899a3865d5bb4cae429b4f74cc64d73aa288f5561a15c0",
+      "off-handoff-3.trace": "2055c9474f1b6d60ab32809fe7e1141145612667a515ab83bf755eb7740fa113",
+      "off-handoff-4.bin": "8b63a117116d6d15acc1ca8be8cfbb94e394ae4cdd7fe82b9721040ef307d12e",
+      "off-handoff-4.trace": "f272f338b5dde29d885a02d07f1a6ae815d446b62b59e84e4dac2e20fb416536"
+    },
+    "inputs": {
+      "model": "3311d5310f33dc37e7159e0dc2bb8c871af8fb49d2f413d7eff45f0b5434373a",
+      "parent": "d0aa09314409e909278a4c467ead8d7509b5f3e38eb2d480f429fb0ba26dfaba",
+      "recordings": "a7a0a440f1fdcf60cfd0a683b8e467b8bc26e2f0d39c2fda70162470d1e648dc"
+    }
+  },
+  "motivating_example": {
+    "after_second": {
+      "11730": {
+        "distance": 2,
+        "next": "of"
+      },
+      "11743": {
+        "distance": null,
+        "next": "redesignated"
+      },
+      "16641": {
+        "distance": 2,
+        "next": "of"
+      },
+      "16658": {
+        "distance": null,
+        "next": "("
+      },
+      "16669": {
+        "distance": null,
+        "next": "of"
+      },
+      "20865": {
+        "distance": 2,
+        "next": "of"
+      },
+      "20873": {
+        "distance": null,
+        "next": "transferred"
+      },
+      "22433": {
+        "distance": null,
+        "next": "of"
+      },
+      "32958": {
+        "distance": 2,
+        "next": "of"
+      },
+      "36575": {
+        "distance": 2,
+        "next": "of"
+      }
+    },
+    "both": 5,
+    "intersection": 192,
+    "keys": [
+      "Michigan",
+      "Department",
+      "Transportation"
+    ],
+    "neither": 73,
+    "rows": 84,
+    "second_only": 5,
+    "simultaneous": 60,
+    "third_hits": 5,
+    "third_only": 1,
+    "with_first": 598,
+    "with_second": 1014
+  },
+  "sources": {
+    "research/cog-to-cogs/probability/observe.py": "7e90cb26935ec891b54a3e81cb9e76b3460bd1a8c1fad43d67c539314b107f8d",
+    "research/cog-to-cogs/probability/replay.py": "660bafd6c1ec83f1a3da26bef340eba98850adde36fb796d9fa7af9fafef2804",
+    "research/cog-to-cogs/probability/report.py": "25b7a2cbacf97f17fb98bcc8dd5826dafbaf558b38614b29d631d195f69954df",
+    "research/cog-to-cogs/sets/generate.py": "531be9786c5e88d44419cc7c7330dcaa72057e640a7fab15fdc88d3b8cc375a8",
+    "research/cog-to-cogs/sets/measure.py": "28dd7b9a1ad63e469166cd37606dbc679439945175acd494b00492276ef63c94",
+    "research/cog-to-cogs/sets/verify.py": "3aa398a34a16fafb070239c70d8aad61dde5174e07b882a9e121d047ffcef076"
+  },
+  "training": {
+    "build": {
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror"
+      ]
+    },
+    "files": {
+      "commits.bin": "7f254fa692dac9c517f0c830933d3e04d79a15291b4047b8817903e3088f69e6",
+      "ordered.h": "7d9394d45344b78cf077b1ac348c9d661ad5fa4c6dd40ecc6ca31fd186ddedbe",
+      "sets": "ed2eed5bb130303eb74e52c9d8a252d1fae4b29e99e526c87f0027670c208653",
+      "sets.bin": "4d208e98f6f0dc820f395e4295663f68555d3ce6540ca1dc11681b3e05354b65",
+      "stats.json": "17d95026184faef1aec3e3979986e37616c9470412e7dd5f26dc8d75bc030ae7"
+    },
+    "inputs": {
+      "ordered": "763c08e379fe7e4a6a2c88dd5c8293036f3538358320bb2da4cfb2f3facaab0a",
+      "sources": {
+        "research/cog-to-cogs/sets/PLAN.md": "0380a33135b6844182f5eb4ea3f52d61fc9f2d49f66d3f6a7fa2c0a57a62e4be",
+        "research/cog-to-cogs/sets/run.py": "eac6306432eb203591d369cc7c275c230e9b61bfff5a0c2d9ed6b6c8d8c91045",
+        "research/cog-to-cogs/sets/sets.cpp": "2586347fe25538ab70eba4e954d3c2a3f027ee031e07a9fb7528c88b008e7742"
+      },
+      "train": "58b94d1f8da446ef64c153681ed58ef81106be6a6af84a78fa19bce37baaf223"
+    },
+    "stats": {
+      "events": 2136211,
+      "future": 353227,
+      "future_classes": 500,
+      "nonempty": 23767,
+      "novel": 412090,
+      "now": 70008,
+      "now_classes": 1132,
+      "offered": 407928,
+      "rows": 36718,
+      "tickets": 705258,
+      "train_ns": 23932714542
+    }
+  },
+  "training_replay": {
+    "events": 2136211,
+    "future": 353227,
+    "future_classes": 500,
+    "model": "3311d5310f33dc37e7159e0dc2bb8c871af8fb49d2f413d7eff45f0b5434373a",
+    "nonempty": 23767,
+    "novel": 412090,
+    "now": 70008,
+    "now_classes": 1132,
+    "offered": 407928,
+    "reader": "3aa398a34a16fafb070239c70d8aad61dde5174e07b882a9e121d047ffcef076",
+    "rows": 36718,
+    "tickets": 705258
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "bounds": {
+    "row_given_sentence": {
+      "eligible": {
+        "lower_bound_bits_at_one": 182.33738159239687,
+        "ratio_greater_than_one": true
+      },
+      "unseen_successors": {
+        "lower_bound_bits_at_one": 29.60802783835236,
+        "ratio_greater_than_one": true
+      }
+    },
+    "sentence_given_fragment": {
+      "eligible": {
+        "lower_bound_bits_at_one": 280.3186030085631,
+        "ratio_greater_than_one": true
+      },
+      "unseen_successors": {
+        "lower_bound_bits_at_one": 28.956346610882846,
+        "ratio_greater_than_one": true
+      }
+    }
+  },
+  "exchange": {
+    "reader": "d81c5bf25841d23cb176051073a74598c7ded13f7515364e3820ec4aaf13a1de",
+    "row_given_sentence": {
+      "before_filter": 30897,
+      "eligible": {
+        "bits_saved_at_one": 188.7585555372813,
+        "differences": {
+          "-1": 658,
+          "-2": 26,
+          "0": 4932,
+          "1": 1300,
+          "2": 101
+        },
+        "own": 1401,
+        "pairs": 7017,
+        "slope_at_zero": "396",
+        "squared_d": 2466,
+        "swapped": 684,
+        "tied": 4932
+      },
+      "examples": {
+        "own": {
+          "actual": [
+            "also",
+            "developed"
+          ],
+          "difference": 2,
+          "local": [
+            ".",
+            "It",
+            "was"
+          ],
+          "membership": [
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              true
+            ]
+          ],
+          "offsets": [
+            40,
+            161
+          ],
+          "peaks": [
+            4,
+            23
+          ],
+          "rows": [
+            6,
+            47
+          ],
+          "winners": [
+            5,
+            4
+          ]
+        },
+        "swapped": {
+          "actual": [
+            "also",
+            "wanted"
+          ],
+          "difference": -1,
+          "local": [
+            ".",
+            "People",
+            "who"
+          ],
+          "membership": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              false
+            ]
+          ],
+          "offsets": [
+            254,
+            12
+          ],
+          "peaks": [
+            111,
+            8
+          ],
+          "rows": [
+            31,
+            742
+          ],
+          "winners": [
+            22,
+            23
+          ]
+        }
+      },
+      "excluded": {
+        "available_for_copying": 10261,
+        "nonletter": 3036,
+        "same_target": 8471,
+        "unknown_at_first_clock": 2112
+      },
+      "leftover_positions": 1374208,
+      "unseen_successors": {
+        "bits_saved_at_one": 30.456765871160066,
+        "differences": {
+          "-1": 92,
+          "-2": 3,
+          "0": 1043,
+          "1": 193,
+          "2": 12
+        },
+        "own": 205,
+        "pairs": 1343,
+        "slope_at_zero": "119/2",
+        "squared_d": 345,
+        "swapped": 95,
+        "tied": 1043
+      }
+    },
+    "sentence_given_fragment": {
+      "before_filter": 40324,
+      "eligible": {
+        "bits_saved_at_one": 288.9537873834828,
+        "differences": {
+          "-1": 879,
+          "-2": 36,
+          "0": 8178,
+          "1": 1839,
+          "2": 129
+        },
+        "own": 1968,
+        "pairs": 11061,
+        "slope_at_zero": "573",
+        "squared_d": 3378,
+        "swapped": 915,
+        "tied": 8178
+      },
+      "examples": {
+        "own": {
+          "actual": [
+            "Valkyria",
+            "he"
+          ],
+          "difference": 1,
+          "local": [
+            ",",
+            "felt",
+            "that"
+          ],
+          "membership": [
+            [
+              true,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "offsets": [
+            78,
+            125
+          ],
+          "peaks": [
+            14,
+            9
+          ],
+          "rows": [
+            37,
+            14339
+          ],
+          "winners": [
+            11,
+            27
+          ]
+        },
+        "swapped": {
+          "actual": [
+            "most",
+            "he"
+          ],
+          "difference": -1,
+          "local": [
+            ",",
+            "with",
+            "which"
+          ],
+          "membership": [
+            [
+              false,
+              true
+            ],
+            [
+              false,
+              false
+            ]
+          ],
+          "offsets": [
+            159,
+            18
+          ],
+          "peaks": [
+            34,
+            9
+          ],
+          "rows": [
+            89,
+            1543
+          ],
+          "winners": [
+            63,
+            22
+          ]
+        }
+      },
+      "excluded": {
+        "available_for_copying": 12189,
+        "nonletter": 3943,
+        "same_target": 9559,
+        "unknown_at_first_clock": 3572
+      },
+      "leftover_positions": 796285,
+      "unseen_successors": {
+        "bits_saved_at_one": 29.870662595966188,
+        "differences": {
+          "-1": 117,
+          "-2": 7,
+          "0": 1719,
+          "1": 251,
+          "2": 5
+        },
+        "own": 256,
+        "pairs": 2099,
+        "slope_at_zero": "65",
+        "squared_d": 416,
+        "swapped": 124,
+        "tied": 1719
+      }
+    }
+  },
+  "inputs": {
+    "commits": "7f254fa692dac9c517f0c830933d3e04d79a15291b4047b8817903e3088f69e6",
+    "raw": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "seal": "3311d5310f33dc37e7159e0dc2bb8c871af8fb49d2f413d7eff45f0b5434373a",
+    "sources": {
+      "research/cog-to-cogs/hierarchy/PLAN.md": "772b16b2cca8226c4a4ea9f178a11369639027486421685caa46a98fa9f9667f",
+      "research/cog-to-cogs/hierarchy/evidence.py": "28f4f4335a84f2d97fbcbbcf0b1d9f21b4873075ee7c41f583771b55c13f93ef",
+      "research/cog-to-cogs/meta-plasticity/document/topic.py": "70f3adb4ceff7a6d41781f908dc8b55c4509cd1e95206c15b2a9c658c8df2a93",
+      "research/cog-to-cogs/sets/verify.py": "3aa398a34a16fafb070239c70d8aad61dde5174e07b882a9e121d047ffcef076",
+      "research/cog-to-cogs/wikitext/data.py": "b7dd93ebb742153633046b8d27af19e5279840e169a744dde9d9bd9c9f0036ca"
+    },
+    "tape": "58b94d1f8da446ef64c153681ed58ef81106be6a6af84a78fa19bce37baaf223",
+    "vocabulary": "1262534c0da47efca32b264bb50fc3961dc1de1081590aac07259b2e2aaee945"
+  },
+  "reader": "ae9883b40c3c4815bdf2a1a2454db9d975e53e1ead476d2d15680f53af0e5bb2",
+  "receipts": {
+    "exchange": "b9b7536b59f266668c1b1aec2339134ffba7530bc58a1c0676e31eadaa6f89fb",
+    "timing": "b1132175aed5acdf9c0dbc0ca485c38261ea30caebcb365d76e9fd8b3aa623ad"
+  },
+  "recount": {
+    "attribution": {
+      "direct_word": {
+        "bits_saved_by_aligned": {
+          "absent": -954.038899119421,
+          "later_fragment": -2520.71745467221,
+          "later_row": -1556.6275490853445,
+          "later_sentence": -1348.3759503135198,
+          "now": 5855.52225180232
+        },
+        "on_all_misses": -6379.759853190495
+      },
+      "row_now": {
+        "bits_saved_by_aligned": {
+          "absent": -902.6831347906888,
+          "later_fragment": -2223.38673794706,
+          "later_row": -1242.323745721486,
+          "later_sentence": -1218.0839726864883,
+          "now": 4877.140164964334
+        },
+        "on_all_misses": -5586.477591145723
+      }
+    },
+    "largest_bit_difference": 5.820766091346741e-11
+  },
+  "timing": {
+    "bands": {
+      "absent": 54701,
+      "later_fragment": 133153,
+      "later_row": 91464,
+      "later_sentence": 58602,
+      "now": 70008
+    },
+    "classes": {
+      "fragment": 556,
+      "joint": 96842,
+      "row": 500,
+      "sentence": 612,
+      "word": 1361
+    },
+    "comparisons": {
+      "aligned_vs_direct_joint": {
+        "better": 15792,
+        "bits_saved": 63708.787302483695,
+        "tied": 146,
+        "worse": 3194
+      },
+      "aligned_vs_direct_word": {
+        "better": 8921,
+        "bits_saved": -524.2376013881737,
+        "tied": 129,
+        "worse": 10082
+      },
+      "aligned_vs_reassigned": {
+        "better": 11787,
+        "bits_saved": 5420.1559845413,
+        "tied": 127,
+        "worse": 7218
+      },
+      "aligned_vs_row_now": {
+        "better": 8476,
+        "bits_saved": -709.3374261813882,
+        "tied": 449,
+        "worse": 10207
+      },
+      "aligned_vs_row_sentence_now": {
+        "better": 8793,
+        "bits_saved": -182.34741521628874,
+        "tied": 529,
+        "worse": 9810
+      },
+      "row_now_vs_direct_word": {
+        "better": 8868,
+        "bits_saved": 185.09982479321442,
+        "tied": 193,
+        "worse": 10071
+      },
+      "row_sentence_now_vs_row_now": {
+        "better": 8668,
+        "bits_saved": -526.9900109650994,
+        "tied": 469,
+        "worse": 9995
+      }
+    },
+    "events": 2136211,
+    "identical_factorizations": 2039640,
+    "nonempty_proposals": 1978424,
+    "proposals": 407928,
+    "reader": "532e5bab22030dc65f1a8a7fffe7573e35f90c988f76d76f2603622462c60f0b",
+    "rows": 19132,
+    "score": {
+      "aligned": {
+        "bits": 259007.03527661428,
+        "bits_per_proposal": 0.634933211931062,
+        "predicted_now": 83645.99925927607
+      },
+      "direct_fragment": {
+        "bits": 265039.49547810154,
+        "bits_per_proposal": 0.6497212632574904,
+        "predicted_now": 89182.12936114431
+      },
+      "direct_joint": {
+        "bits": 322715.822579098,
+        "bits_per_proposal": 0.7911097609850218,
+        "predicted_now": 136331.42326654732
+      },
+      "direct_row": {
+        "bits": 264779.49698723387,
+        "bits_per_proposal": 0.64908389957844,
+        "predicted_now": 88880.51584976913
+      },
+      "direct_sentence": {
+        "bits": 265244.907921838,
+        "bits_per_proposal": 0.6502248139912876,
+        "predicted_now": 90054.17053981563
+      },
+      "direct_word": {
+        "bits": 258482.79767522612,
+        "bits_per_proposal": 0.6336480890628398,
+        "predicted_now": 79319.33353605414
+      },
+      "reassigned": {
+        "bits": 264427.1912611556,
+        "bits_per_proposal": 0.6482202527435126,
+        "predicted_now": 89921.36785527377
+      },
+      "row_now": {
+        "bits": 258297.6978504329,
+        "bits_per_proposal": 0.6331943329470713,
+        "predicted_now": 79892.45189002933
+      },
+      "row_sentence_now": {
+        "bits": 258824.68786139798,
+        "bits_per_proposal": 0.6344862031078964,
+        "predicted_now": 82238.05928907597
+      }
+    },
+    "snapshots": "81986637d56c4a39eeeb94b041e55032148bc4b693ccc910b7d6bcbc1c77e872"
+  }
+}

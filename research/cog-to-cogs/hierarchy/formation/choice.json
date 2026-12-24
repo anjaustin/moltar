@@ -1,0 +1,117 @@
+{
+  "bits": {
+    "inside": {
+      "broad": {
+        "count": 392451.57417553675,
+        "eligible": 13293.39966289901,
+        "identity": 61259.16648881066,
+        "literal": 754488.8664568069,
+        "membership": 287484.7261295605,
+        "positive_multiple": 29293.915781251017,
+        "uniform_positive_multiple": 26168.484875846498
+      },
+      "joint": {
+        "count": 393572.85275266704,
+        "eligible": 13792.78922221638,
+        "identity": 61882.450547737,
+        "literal": 756693.562800698,
+        "membership": 287445.4702780776,
+        "positive_multiple": 29917.199840177353,
+        "uniform_positive_multiple": 26168.484875846498
+      },
+      "local": {
+        "count": 393354.1649101565,
+        "eligible": 13367.154286784487,
+        "identity": 62076.96750129106,
+        "literal": 755983.5342967225,
+        "membership": 287185.2475984905,
+        "positive_multiple": 30111.716793731415,
+        "uniform_positive_multiple": 26168.484875846498
+      },
+      "pooled": {
+        "count": 409890.66447758424,
+        "eligible": 14025.65086802249,
+        "identity": 58133.735583406145,
+        "literal": 773992.8493285088,
+        "membership": 291942.7983994959,
+        "positive_multiple": 26168.484875846498,
+        "uniform_positive_multiple": 26168.484875846498
+      },
+      "tickets": {
+        "count": 388919.3958450913,
+        "eligible": 24263.625430637872,
+        "identity": 54298.25502991029,
+        "literal": 733259.7872323039,
+        "membership": 265778.5109266644,
+        "positive_multiple": 24777.081905033876,
+        "uniform_positive_multiple": 26168.484875846498
+      }
+    },
+    "outside": {
+      "broad": {
+        "count": 1907778.8420646193,
+        "eligible": 84940.58814124236,
+        "identity": 2714209.6345089874,
+        "literal": 4734227.751260322,
+        "membership": 27298.686545472225,
+        "positive_multiple": 1866379.6650780765,
+        "uniform_positive_multiple": 1791064.7521888562
+      },
+      "joint": {
+        "count": 1904845.5699405975,
+        "eligible": 90309.73559217728,
+        "identity": 2745778.7431320813,
+        "literal": 4767996.909198924,
+        "membership": 27062.86053406834,
+        "positive_multiple": 1897948.7737011702,
+        "uniform_positive_multiple": 1791064.7521888562
+      },
+      "local": {
+        "count": 1903290.512017783,
+        "eligible": 85742.5285848715,
+        "identity": 2743236.6634361404,
+        "literal": 4759788.639865697,
+        "membership": 27518.935826902598,
+        "positive_multiple": 1895406.6940052295,
+        "uniform_positive_multiple": 1791064.7521888562
+      },
+      "pooled": {
+        "count": 1980803.8189134074,
+        "eligible": 103008.56593003111,
+        "identity": 2638894.721619767,
+        "literal": 4749827.4074408,
+        "membership": 27120.30097759442,
+        "positive_multiple": 1791064.7521888562,
+        "uniform_positive_multiple": 1791064.7521888562
+      },
+      "tickets": {
+        "count": 1892907.3468287685,
+        "eligible": 151904.23632412104,
+        "identity": 2609386.736289234,
+        "literal": 4689797.613077813,
+        "membership": 35599.29363568948,
+        "positive_multiple": 1783428.0060810614,
+        "uniform_positive_multiple": 1791064.7521888562
+      }
+    }
+  },
+  "cases": {
+    "inside": {
+      "cases": 70008,
+      "multiple": 24099,
+      "positive_multiple": 16192,
+      "unseen": 7943
+    },
+    "outside": {
+      "cases": 337920,
+      "multiple": 300757,
+      "positive_multiple": 241628,
+      "unseen": 59129
+    }
+  },
+  "max_error": 9.313225746154785e-10,
+  "orders": "d57cb608c39fa5b30a5e1e0f24da89187fbfa803d9c1ed126a2d566144a6e719",
+  "original": "056c580ffb9114ff26b9b7aee0d73cc9aab7efaaf6a4426350a00db224b00cd7",
+  "plan": "ac136ca65238a1949f8288288e5b5fa3bf9d3af7e6326ee379f71f91f7850e27",
+  "reader": "605ea900ca638828b2e816bb59effb03e1b18fad94b3fde6ecaa5ff233b15fb9"
+}
