@@ -1,0 +1,46 @@
+{
+  "elapsed_ns": 175556786333,
+  "gates": {
+    "eligible": 728154,
+    "eq": 256,
+    "except_": 746278,
+    "greater": 705839,
+    "inc": 131072,
+    "join": 20819685,
+    "observe": 2136211,
+    "union": 728154
+  },
+  "inputs": {
+    "config": "wikitext-2-raw-v1",
+    "dataset": "Salesforce/wikitext",
+    "mode": "learn",
+    "ports": 0,
+    "python": "3.12.15",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "sources": {
+      "generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+      "language/gates.py": "b39041b133da4aa4326a273bd55a70e084c08ddb691ef17a5d7ee8dae3505516",
+      "language/speaker.py": "2c160b01ce14c53f3c5105a46a5190bab06dc9f4b9e71c26403721985ba923d2",
+      "wikitext/bank.py": "ee78a7a6036611430d13b5e128f474caf1b96565412898e8d5f689a8b77ca4f0",
+      "wikitext/data.py": "b7dd93ebb742153633046b8d27af19e5279840e169a744dde9d9bd9c9f0036ca",
+      "wikitext/train.py": "0385890ef162b73990e8ca22f165bbf80c13b3b6e8c5b07d73dd3dc63c114369"
+    },
+    "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+  },
+  "model_bytes": 194932736,
+  "model_sha256": "76b94e83116afacee5c972380c0bfb4385c236bf66c919c0a8cab3309a345466",
+  "peak_rss": 2134736896,
+  "platform": "darwin",
+  "separator": "20",
+  "stats": {
+    "branching_rows": 40825,
+    "bytes": 10914845,
+    "direct_links": 846308,
+    "edges": 705260,
+    "rows": 36718,
+    "transfer_links": 333558583,
+    "transitions": 2136211,
+    "units": 2099493,
+    "vocabulary": 76618
+  }
+}

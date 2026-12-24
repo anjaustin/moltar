@@ -1,0 +1,1867 @@
+{
+  "cells": {
+    "read": {
+      "and_taps": 5,
+      "copies": 28,
+      "literal_inputs": 128,
+      "sites": 37,
+      "ticks": 37,
+      "xor_taps": 9
+    },
+    "store": {
+      "and_taps": 2,
+      "copies": 12,
+      "literal_inputs": 32,
+      "sites": 19,
+      "ticks": 12,
+      "xor_taps": 4
+    },
+    "teach": {
+      "and_taps": 4,
+      "copies": 16,
+      "literal_inputs": 16,
+      "sites": 22,
+      "ticks": 16,
+      "xor_taps": 4
+    }
+  },
+  "controls": {
+    "local/FF/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/FF/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/FF/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/FL/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/FL/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/FL/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/LF/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/LF/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/LF/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/LL/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/LL/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/LL/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/agree/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/agree/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/agree/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/contradiction/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/contradiction/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/contradiction/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/first/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/first/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/first/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/last/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/last/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/last/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "local/none/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "local/none/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "local/none/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/FF/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/FF/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/FF/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/FL/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/FL/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/FL/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/LF/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/LF/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/LF/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/LL/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/LL/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/LL/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/agree/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/agree/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/agree/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/contradiction/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/contradiction/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/contradiction/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/first/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/first/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/first/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/last/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/last/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/last/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    },
+    "shared/none/combination": {
+      "cases": 640,
+      "end": 640,
+      "first": 640,
+      "first_pairs": 320,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 320
+    },
+    "shared/none/construction": {
+      "cases": 512,
+      "end": 512,
+      "first": 512,
+      "first_pairs": 256,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 256
+    },
+    "shared/none/unseen": {
+      "cases": 128,
+      "end": 128,
+      "first": 64,
+      "first_pairs": 0,
+      "last": 64,
+      "last_pairs": 0,
+      "pairs": 64
+    }
+  },
+  "evidence": {
+    "local/FF": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          1,
+          0
+        ],
+        "usually": [
+          1,
+          0
+        ]
+      }
+    },
+    "local/FL": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          1,
+          0
+        ],
+        "usually": [
+          0,
+          1
+        ]
+      }
+    },
+    "local/LF": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          0,
+          1
+        ],
+        "usually": [
+          1,
+          0
+        ]
+      }
+    },
+    "local/LL": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          0,
+          1
+        ],
+        "usually": [
+          0,
+          1
+        ]
+      }
+    },
+    "local/agree": {
+      "base": 0,
+      "extra": 0,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          1,
+          1
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    },
+    "local/contradiction": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          0,
+          0
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    },
+    "local/first": {
+      "base": 0,
+      "extra": 1,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          1,
+          0
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    },
+    "local/last": {
+      "base": 0,
+      "extra": 1,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          0,
+          1
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    },
+    "local/none": {
+      "base": 0,
+      "extra": 0,
+      "latch_bits": 124,
+      "order_bits": 4,
+      "retained": {
+        "often": [
+          1,
+          1
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    },
+    "shared/FF": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          1,
+          0
+        ],
+        "usually": [
+          1,
+          0
+        ]
+      }
+    },
+    "shared/FL": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          0,
+          0
+        ],
+        "usually": [
+          0,
+          0
+        ]
+      }
+    },
+    "shared/LF": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          0,
+          0
+        ],
+        "usually": [
+          0,
+          0
+        ]
+      }
+    },
+    "shared/LL": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          0,
+          1
+        ],
+        "usually": [
+          0,
+          1
+        ]
+      }
+    },
+    "shared/agree": {
+      "base": 0,
+      "extra": 0,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          1,
+          1
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    },
+    "shared/contradiction": {
+      "base": 0,
+      "extra": 2,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          0,
+          0
+        ],
+        "usually": [
+          0,
+          0
+        ]
+      }
+    },
+    "shared/first": {
+      "base": 0,
+      "extra": 1,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          1,
+          0
+        ],
+        "usually": [
+          1,
+          0
+        ]
+      }
+    },
+    "shared/last": {
+      "base": 0,
+      "extra": 1,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          0,
+          1
+        ],
+        "usually": [
+          0,
+          1
+        ]
+      }
+    },
+    "shared/none": {
+      "base": 0,
+      "extra": 0,
+      "latch_bits": 124,
+      "order_bits": 2,
+      "retained": {
+        "often": [
+          1,
+          1
+        ],
+        "usually": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "generations": 30240,
+  "lock": "ff8d187eee1ff4f753e8e9ea2b96c78506ebf8a4e336c9547f408343cf8621fd",
+  "recount": {
+    "continuations": {
+      "files": {
+        "cases": 50,
+        "first_reachable": 4,
+        "whole_suffix_reachable": 0
+      },
+      "within": {
+        "cases": 10,
+        "first_reachable": 2,
+        "whole_suffix_reachable": 0
+      }
+    },
+    "effects_checked": 102,
+    "english": {
+      "files": {
+        "absent_transition": 997,
+        "conflict_hits": 0,
+        "direct_arm_hits": 221,
+        "direct_hits": 13,
+        "frequency_hits": 203,
+        "gained": 1,
+        "hits": 221,
+        "last_hits": 224,
+        "lost": 4,
+        "missing_hits": 0,
+        "reachable": 411,
+        "steps": 3611,
+        "transfer_gained": 0,
+        "transfer_hits": 5,
+        "transfer_lost": 0,
+        "unseen_predecessor": 836,
+        "unseen_target": 1367
+      },
+      "within": {
+        "absent_transition": 224,
+        "conflict_hits": 0,
+        "direct_arm_hits": 44,
+        "direct_hits": 5,
+        "frequency_hits": 38,
+        "gained": 1,
+        "hits": 43,
+        "last_hits": 43,
+        "lost": 1,
+        "missing_hits": 0,
+        "reachable": 94,
+        "steps": 739,
+        "transfer_gained": 0,
+        "transfer_hits": 0,
+        "transfer_lost": 1,
+        "unseen_predecessor": 170,
+        "unseen_target": 251
+      }
+    },
+    "events": {
+      "effect": 10200,
+      "fit": 211,
+      "forced": 720,
+      "free": 33960
+    },
+    "room": {
+      "adjacent": {
+        "absent_transitions": 100,
+        "reachable": 0,
+        "records": 100
+      },
+      "reordered": {
+        "absent_transitions": 0,
+        "reachable": 100,
+        "records": 100
+      },
+      "separated": {
+        "absent_transitions": 0,
+        "reachable": 100,
+        "records": 100
+      },
+      "shared": {
+        "absent_transitions": 0,
+        "reachable": 100,
+        "records": 100
+      }
+    }
+  },
+  "scores": {
+    "local/FF/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/FF/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/FF/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/FF/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/FF/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/FF/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/FL/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/FL/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/FL/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/FL/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/FL/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/FL/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/LF/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/LF/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/LF/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/LF/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/LF/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/LF/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/LL/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/LL/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/LL/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/LL/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/LL/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/LL/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/agree/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/agree/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/agree/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/agree/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/agree/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/agree/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/contradiction/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/contradiction/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/contradiction/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/contradiction/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/contradiction/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/contradiction/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/first/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/first/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/first/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/first/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/first/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/first/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/last/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/last/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/last/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "local/last/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/last/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/last/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/none/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/none/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "local/none/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/none/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/none/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "local/none/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/FF/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/FF/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/FF/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/FF/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/FF/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/FF/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/FL/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/FL/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/FL/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/FL/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/FL/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/FL/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/LF/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/LF/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/LF/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/LF/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/LF/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/LF/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/LL/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/LL/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/LL/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/LL/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/LL/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/LL/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/agree/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/agree/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/agree/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/agree/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/agree/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/agree/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/contradiction/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/contradiction/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/contradiction/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/contradiction/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/contradiction/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/contradiction/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/first/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/first/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/first/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/first/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/first/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/first/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/last/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/last/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/last/roles/often": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/last/roles/often/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/last/roles/usually": {
+      "cases": 96,
+      "end": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 96,
+      "last_pairs": 48,
+      "pairs": 48
+    },
+    "shared/last/roles/usually/swap": {
+      "cases": 96,
+      "end": 96,
+      "first": 96,
+      "first_pairs": 48,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/none/embedded/often": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/none/embedded/usually": {
+      "cases": 8,
+      "end": 8,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 8,
+      "last_pairs": 4,
+      "pairs": 4
+    },
+    "shared/none/roles/often": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/none/roles/often/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/none/roles/usually": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    },
+    "shared/none/roles/usually/swap": {
+      "cases": 96,
+      "conflict": 96,
+      "first": 0,
+      "first_pairs": 0,
+      "last": 0,
+      "last_pairs": 0,
+      "pairs": 48
+    }
+  },
+  "sequence_checks": 162504,
+  "sha256": "f4dc0cea419241a6e0507ed2b1f3e04280e4da7bbee640432a396eab05756ab2"
+}

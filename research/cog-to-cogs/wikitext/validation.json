@@ -1,0 +1,69 @@
+{
+  "data": {
+    "bytes": 1144248,
+    "rows": 3760
+  },
+  "elapsed_ns": 21798671167,
+  "examples": [
+    {
+      "emitted_units": 11,
+      "generated": " ) , and the first time , and the first time",
+      "prompt": " Homarus gammarus , known as the European lobster",
+      "row": 4,
+      "status": "cycle"
+    },
+    {
+      "emitted_units": 10,
+      "generated": " the first time , and the first time , and",
+      "prompt": " Homarus gammarus is a large crustacean , with",
+      "row": 8,
+      "status": "cycle"
+    },
+    {
+      "emitted_units": 10,
+      "generated": " the first time , and the first time , and",
+      "prompt": " The first pair of pereiopods is armed with",
+      "row": 9,
+      "status": "cycle"
+    }
+  ],
+  "next_unit": {
+    "all": {
+      "conflict": 14804,
+      "correct": 37830,
+      "missing": 7183,
+      "total": 222572,
+      "unseen_target": 7183,
+      "wrong": 162755
+    },
+    "end": {
+      "conflict": 0,
+      "correct": 2461,
+      "missing": 0,
+      "total": 3760,
+      "unseen_target": 0,
+      "wrong": 1299
+    },
+    "text": {
+      "conflict": 14795,
+      "correct": 31293,
+      "missing": 7167,
+      "total": 213886,
+      "unseen_target": 7183,
+      "wrong": 160631
+    },
+    "whitespace_or_empty": {
+      "conflict": 9,
+      "correct": 4076,
+      "missing": 16,
+      "total": 4926,
+      "unseen_target": 0,
+      "wrong": 825
+    }
+  },
+  "order_sha256": "ca055dc966a6bc4742e347c21a5ecf193e825d635d08fcc763ffd79ba166c95e",
+  "parquet_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+  "reader_sha256": "4259075345e2d77ee7870a53b4f052938ba85e1f92cc59662a496e08d39f2163",
+  "speaker_sha256": "76b94e83116afacee5c972380c0bfb4385c236bf66c919c0a8cab3309a345466",
+  "split": "validation"
+}
