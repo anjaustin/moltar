@@ -1,0 +1,44 @@
+{
+  "example": {
+    "actual": "Nameless",
+    "event": 2081,
+    "options": [
+      "game",
+      "series",
+      "Gallian"
+    ],
+    "prefix": [
+      "main",
+      "color",
+      "of",
+      "the"
+    ],
+    "previous_pair_count": 6,
+    "row": 23,
+    "selected": "game"
+  },
+  "nonblank": {
+    "absent": 1513011,
+    "absent_with_pair_already_observed": 816777,
+    "misses": 1628522,
+    "offered_but_missed": 115511,
+    "selected_correct": 423388,
+    "total": 2051910
+  },
+  "replay": {
+    "decisive": 498022,
+    "events": 2136211,
+    "trials": 2342424,
+    "written": 15971
+  },
+  "scope": "Nonblank WikiText-2 training targets, fixed upstream forecasts, all eligible attention proposals at each event before its outcome. No claim of predictability.",
+  "sha256": {
+    "build/cog-to-cogs/wikitext2-attention/run/sealed.json": "8d1dc869114cce935ebf7d2bcd8f2989dbb067a6757de8af0160cb808615fdb3",
+    "build/cog-to-cogs/wikitext2-consequences/run/sealed.json": "c30f98087c51dd4c5b624af59a2609d5e1807aa590d5f581411674e298363d24",
+    "build/cog-to-cogs/wikitext2-consequences/tape/prepared.json": "1195bc39845df989e8f1896923bcd1af626f8921f6339c9887be45eed0b71bd6",
+    "build/cog-to-cogs/wikitext2-consolidation/run/sealed.json": "2f7806a8c6f586b3125897f6236058af8c269408419412347ef2ad125b2640c9",
+    "research/cog-to-cogs/consequences/attention/replay_choices.py": "6f2c4293d954fca782bb89229e8b79fe1044cd138c31b35b9e5d9755d67f45b2",
+    "research/cog-to-cogs/consequences/reconstruct.py": "6ce252c84b9ec9cd6a9fb3bcdc54c8bf6471c2a8b49c812bdf4363bd0df9f60d",
+    "research/cog-to-cogs/meta-plasticity/proposals.py": "7eb1d2d31fca60c428d432c7e39bfc43dab3f662ec38d700af32b09861e53881"
+  }
+}

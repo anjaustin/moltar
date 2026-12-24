@@ -1,0 +1,1532 @@
+{
+  "arms": {
+    "document": {
+      "audit": {
+        "by_original_status": {
+          "cycle": {
+            "control_emitted": 41865,
+            "distinct_delta": -4969,
+            "emitted": 45311,
+            "prompts": 424,
+            "reused_delta": -125,
+            "shorter_than_local": 141,
+            "topic_common": 423
+          },
+          "end": {
+            "control_emitted": 99672,
+            "distinct_delta": -9152,
+            "emitted": 34076,
+            "prompts": 1392,
+            "reused_delta": -209,
+            "shorter_than_local": 923,
+            "topic_common": 1206
+          },
+          "missing": {
+            "control_emitted": 0,
+            "emitted": 0,
+            "prompts": 77,
+            "shorter_than_local": 0
+          }
+        },
+        "changes": {
+          "direct_from_END": 0,
+          "direct_to_END": 0,
+          "generated": 17174,
+          "handoff": 171,
+          "observed": 430
+        },
+        "changes_per_period": {
+          "1": 424
+        },
+        "cycles": [
+          {
+            "changes": [
+              {
+                "final": "and",
+                "input": ",",
+                "origin": "generated",
+                "path": "of",
+                "replacements": [
+                  {
+                    "after": "and",
+                    "before": "of",
+                    "cue": "human",
+                    "rank": 1,
+                    "replace": 1649,
+                    "retain": 1034,
+                    "score_class": 145,
+                    "support_after": 31,
+                    "support_before": 1,
+                    "visits": 246
+                  }
+                ],
+                "suppress_once": {
+                  "same_period": 417
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "and",
+              "the",
+              "human"
+            ],
+            "prompts": 417
+          },
+          {
+            "changes": [
+              {
+                "final": ",",
+                "input": "Tigers",
+                "origin": "generated",
+                "path": "'",
+                "replacements": [
+                  {
+                    "after": ",",
+                    "before": "'",
+                    "cue": ".",
+                    "rank": 1,
+                    "replace": 5095,
+                    "retain": 3850,
+                    "score_class": 139,
+                    "support_after": 5,
+                    "support_before": 1,
+                    "visits": 21
+                  }
+                ],
+                "suppress_once": {
+                  "different_period": 2
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "Barrow",
+              "feuded",
+              "with",
+              "shortstop",
+              "Kid",
+              "Elberfeld",
+              ".",
+              "Tigers"
+            ],
+            "prompts": 2
+          },
+          {
+            "changes": [
+              {
+                "final": "streak",
+                "input": "winning",
+                "origin": "generated",
+                "path": "48",
+                "replacements": [
+                  {
+                    "after": "streak",
+                    "before": "48",
+                    "cue": "as",
+                    "rank": 1,
+                    "replace": 5095,
+                    "retain": 3850,
+                    "score_class": 139,
+                    "support_after": 4,
+                    "support_before": 1,
+                    "visits": 25
+                  }
+                ],
+                "suppress_once": {
+                  "different_period": 2
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "as",
+              "well",
+              "as",
+              "winning",
+              "streak"
+            ],
+            "prompts": 2
+          },
+          {
+            "changes": [
+              {
+                "final": "and",
+                "input": ",",
+                "origin": "generated",
+                "path": "European",
+                "replacements": [
+                  {
+                    "after": "and",
+                    "before": "European",
+                    "cue": "pine",
+                    "rank": 1,
+                    "replace": 2534,
+                    "retain": 1571,
+                    "score_class": 143,
+                    "support_after": 12,
+                    "support_before": 1,
+                    "visits": 64
+                  }
+                ],
+                "suppress_once": {
+                  "end": 1
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "and",
+              "the",
+              "Eurasian",
+              "pines",
+              "Aleppo",
+              "pine"
+            ],
+            "prompts": 1
+          },
+          {
+            "changes": [
+              {
+                "final": "the",
+                "input": "in",
+                "origin": "generated",
+                "path": "Canada",
+                "replacements": [
+                  {
+                    "after": "the",
+                    "before": "Canada",
+                    "cue": "release",
+                    "rank": 1,
+                    "replace": 1649,
+                    "retain": 1034,
+                    "score_class": 145,
+                    "support_after": 43,
+                    "support_before": 1,
+                    "visits": 179
+                  }
+                ],
+                "suppress_once": {
+                  "end": 1
+                }
+              }
+            ],
+            "period": [
+              "the",
+              "second",
+              "best",
+              "@-@",
+              "selling",
+              "Christmas",
+              "release",
+              "in",
+              "the",
+              "United",
+              "States",
+              "and"
+            ],
+            "prompts": 1
+          },
+          {
+            "changes": [
+              {
+                "final": "great",
+                "input": "@-@",
+                "origin": "generated",
+                "path": "grandfathers",
+                "replacements": [
+                  {
+                    "after": "great",
+                    "before": "grandfathers",
+                    "cue": "great",
+                    "rank": 1,
+                    "replace": 2534,
+                    "retain": 1571,
+                    "score_class": 143,
+                    "support_after": 9,
+                    "support_before": 1,
+                    "visits": 71
+                  }
+                ],
+                "suppress_once": {
+                  "different_period": 1
+                }
+              }
+            ],
+            "period": [
+              "@-@",
+              "great"
+            ],
+            "prompts": 1
+          }
+        ],
+        "first_change": {
+          "cycle_generated": 298,
+          "cycle_handoff": 39,
+          "cycle_observed": 87,
+          "end_generated": 819,
+          "end_handoff": 132,
+          "end_observed": 204
+        },
+        "first_example": {
+          "before": ") and Homarus americanus ( the American",
+          "change": {
+            "final": "Civil",
+            "input": "American",
+            "path": "lobster",
+            "replacements": [
+              {
+                "after": "Civil",
+                "before": "lobster",
+                "cue": "the",
+                "rank": 1,
+                "replace": 577,
+                "retain": 401,
+                "score_class": 149,
+                "support_after": 28,
+                "support_before": 1,
+                "visits": 687
+              }
+            ]
+          },
+          "origin": "generated",
+          "original_next": [
+            "Civil",
+            "War",
+            "."
+          ],
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "pulse_next": [
+            "lobster",
+            ")",
+            ","
+          ],
+          "row": 4,
+          "split_next": [
+            "lobster",
+            ")",
+            ","
+          ],
+          "unit": 8
+        },
+        "frequent_last_changes": [
+          {
+            "count": 91,
+            "final": "\n",
+            "input": ".",
+            "path": "St",
+            "replacements": [
+              {
+                "after": "\n",
+                "before": "St",
+                "cue": "name",
+                "rank": 1,
+                "replace": 577,
+                "retain": 401,
+                "score_class": 149,
+                "support_after": 128,
+                "support_before": 1,
+                "visits": 532
+              }
+            ]
+          },
+          {
+            "count": 55,
+            "final": "common",
+            "input": "Other",
+            "path": "people",
+            "replacements": [
+              {
+                "after": "common",
+                "before": "people",
+                "cue": ".",
+                "rank": 1,
+                "replace": 1649,
+                "retain": 1034,
+                "score_class": 145,
+                "support_after": 5,
+                "support_before": 1,
+                "visits": 195
+              }
+            ]
+          },
+          {
+            "count": 51,
+            "final": "attack",
+            "input": "@-@",
+            "path": "uncovering",
+            "replacements": [
+              {
+                "after": "attack",
+                "before": "uncovering",
+                "cue": "counter",
+                "rank": 1,
+                "replace": 3786,
+                "retain": 2400,
+                "score_class": 141,
+                "support_after": 16,
+                "support_before": 1,
+                "visits": 59
+              }
+            ]
+          }
+        ],
+        "interventions": {
+          "cue_origin": {
+            "generated": 424
+          },
+          "disconnect_at_entry": {
+            "end": 424
+          },
+          "one_local_step": {
+            "different_period": 5,
+            "end": 2,
+            "same_period": 417
+          }
+        },
+        "shortened": {
+          "final_change_to_newline": 453,
+          "final_change_to_period": 197,
+          "immediate_END_after_newline_override": 453,
+          "shorter_natural": 923
+        },
+        "suppress_first_change": {
+          "cycle": {
+            "end": 303,
+            "same_period": 121
+          },
+          "end": {
+            "different_period": 278,
+            "end": 877
+          }
+        }
+      },
+      "control": "learned",
+      "matched_observed": 222572,
+      "missing_after_unknown": 77,
+      "missing_with_unknown_target": 5,
+      "modes": {
+        "echo": {
+          "correct_first": 392,
+          "emitted": 78207,
+          "end_with_letters": 1269,
+          "exact": 67,
+          "exact_body": 1,
+          "exact_through": [
+            392,
+            131,
+            56,
+            9,
+            6
+          ],
+          "longest": 193,
+          "paired": {
+            "both_cycle": 329,
+            "changed_first_vs_local": 171,
+            "gains": 16,
+            "losses": 6,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 95,
+            "net": 10,
+            "new_cycles_vs_mixed": 49,
+            "same_response_as_local": 320,
+            "same_response_as_mixed": 1515,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 378,
+            "end": 1438,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0011,
+            "mean_distinct_words": 14.08,
+            "mean_prompt_words_reused": 0.82,
+            "prompts": 1646,
+            "responses_reusing_at_least_one": 0.5936,
+            "reused_share_of_distinct_words": 0.0584
+          },
+          "unseen_transitions": 0
+        },
+        "late": {
+          "correct_first": 382,
+          "emitted": 80313,
+          "end_with_letters": 1202,
+          "exact": 67,
+          "exact_body": 1,
+          "exact_through": [
+            382,
+            134,
+            57,
+            9,
+            6
+          ],
+          "longest": 193,
+          "paired": {
+            "both_cycle": 401,
+            "changed_first_vs_local": 0,
+            "gains": 0,
+            "losses": 0,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 23,
+            "net": 0,
+            "new_cycles_vs_mixed": 32,
+            "same_response_as_local": 320,
+            "same_response_as_mixed": 1722,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 433,
+            "end": 1383,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.001,
+            "mean_distinct_words": 13.37,
+            "mean_prompt_words_reused": 0.79,
+            "prompts": 1634,
+            "responses_reusing_at_least_one": 0.571,
+            "reused_share_of_distinct_words": 0.0592
+          },
+          "unseen_transitions": 0
+        },
+        "local": {
+          "correct_first": 382,
+          "emitted": 141537,
+          "end_with_letters": 1652,
+          "exact": 67,
+          "exact_body": 1,
+          "exact_through": [
+            382,
+            132,
+            58,
+            12,
+            9
+          ],
+          "longest": 443,
+          "paired": {
+            "both_cycle": 0,
+            "changed_first_vs_local": 0,
+            "gains": 0,
+            "losses": 0,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 424,
+            "net": 0,
+            "new_cycles_vs_mixed": 0,
+            "same_response_as_local": 1893,
+            "same_response_as_mixed": 314,
+            "total": 1893
+          },
+          "status": {
+            "end": 1816,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0003,
+            "mean_distinct_words": 21.93,
+            "mean_prompt_words_reused": 1.0,
+            "prompts": 1651,
+            "responses_reusing_at_least_one": 0.6535,
+            "reused_share_of_distinct_words": 0.0454
+          },
+          "unseen_transitions": 0
+        },
+        "mixed": {
+          "correct_first": 392,
+          "emitted": 79387,
+          "end_with_letters": 1209,
+          "exact": 67,
+          "exact_body": 1,
+          "exact_through": [
+            392,
+            132,
+            55,
+            8,
+            5
+          ],
+          "longest": 193,
+          "paired": {
+            "both_cycle": 424,
+            "changed_first_vs_local": 171,
+            "gains": 16,
+            "losses": 6,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 0,
+            "net": 10,
+            "new_cycles_vs_mixed": 0,
+            "same_response_as_local": 314,
+            "same_response_as_mixed": 1893,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 424,
+            "end": 1392,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0009,
+            "mean_distinct_words": 13.25,
+            "mean_prompt_words_reused": 0.79,
+            "prompts": 1632,
+            "responses_reusing_at_least_one": 0.5766,
+            "reused_share_of_distinct_words": 0.0599
+          },
+          "unseen_transitions": 0
+        },
+        "snapshot": {
+          "correct_first": 392,
+          "emitted": 94274,
+          "end_with_letters": 1439,
+          "exact": 67,
+          "exact_body": 1,
+          "exact_through": [
+            392,
+            132,
+            55,
+            9,
+            6
+          ],
+          "longest": 363,
+          "paired": {
+            "both_cycle": 75,
+            "changed_first_vs_local": 171,
+            "gains": 16,
+            "losses": 6,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 349,
+            "net": 10,
+            "new_cycles_vs_mixed": 119,
+            "same_response_as_local": 373,
+            "same_response_as_mixed": 383,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 194,
+            "end": 1622,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0012,
+            "mean_distinct_words": 17.45,
+            "mean_prompt_words_reused": 0.9,
+            "prompts": 1632,
+            "responses_reusing_at_least_one": 0.6164,
+            "reused_share_of_distinct_words": 0.0517
+          },
+          "unseen_transitions": 0
+        },
+        "split": {
+          "correct_first": 392,
+          "emitted": 142064,
+          "end_with_letters": 1648,
+          "exact": 67,
+          "exact_body": 1,
+          "exact_through": [
+            392,
+            131,
+            56,
+            10,
+            7
+          ],
+          "longest": 443,
+          "paired": {
+            "both_cycle": 0,
+            "changed_first_vs_local": 171,
+            "gains": 16,
+            "losses": 6,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 424,
+            "net": 10,
+            "new_cycles_vs_mixed": 0,
+            "same_response_as_local": 1722,
+            "same_response_as_mixed": 326,
+            "total": 1893
+          },
+          "status": {
+            "end": 1816,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0003,
+            "mean_distinct_words": 21.9,
+            "mean_prompt_words_reused": 0.99,
+            "prompts": 1647,
+            "responses_reusing_at_least_one": 0.6545,
+            "reused_share_of_distinct_words": 0.0453
+          },
+          "unseen_transitions": 0
+        }
+      },
+      "observed": {
+        "conflict": 0,
+        "correct": 37621,
+        "missing": 7167,
+        "total": 213886,
+        "unseen_target": 7183,
+        "wrong": 169098
+      },
+      "paired_topic": {
+        "mixed minus local": {
+          "common_prompts": 1629,
+          "document_reuses_fewer": 499,
+          "document_reuses_more": 256,
+          "equal_reused": 874,
+          "mean_distinct_difference": -8.669,
+          "mean_reused_difference": -0.205
+        },
+        "split minus local": {
+          "common_prompts": 1646,
+          "document_reuses_fewer": 53,
+          "document_reuses_more": 55,
+          "equal_reused": 1538,
+          "mean_distinct_difference": -0.027,
+          "mean_reused_difference": -0.004
+        },
+        "split minus mixed": {
+          "common_prompts": 1630,
+          "document_reuses_fewer": 252,
+          "document_reuses_more": 495,
+          "equal_reused": 883,
+          "mean_distinct_difference": 8.641,
+          "mean_reused_difference": 0.2
+        }
+      },
+      "replay": {
+        "branches": 2427,
+        "decisions": 843661,
+        "distinct_trained_pairs_recounted": 315856,
+        "recorded_replacements": 17813,
+        "responses": 11358
+      }
+    },
+    "document-class": {
+      "audit": {
+        "by_original_status": {
+          "cycle": {
+            "control_emitted": 31461,
+            "distinct_delta": -2853,
+            "emitted": 43596,
+            "prompts": 386,
+            "reused_delta": -16,
+            "shorter_than_local": 95,
+            "topic_common": 385
+          },
+          "end": {
+            "control_emitted": 107755,
+            "distinct_delta": -10246,
+            "emitted": 32319,
+            "prompts": 1430,
+            "reused_delta": -278,
+            "shorter_than_local": 994,
+            "topic_common": 1236
+          },
+          "missing": {
+            "control_emitted": 0,
+            "emitted": 0,
+            "prompts": 77,
+            "shorter_than_local": 0
+          }
+        },
+        "changes": {
+          "direct_from_END": 0,
+          "direct_to_END": 0,
+          "generated": 19370,
+          "handoff": 159,
+          "observed": 470
+        },
+        "changes_per_period": {
+          "1": 6,
+          "3": 380
+        },
+        "cycles": [
+          {
+            "changes": [
+              {
+                "final": "the",
+                "input": "in",
+                "origin": "generated",
+                "path": "regards",
+                "replacements": [
+                  {
+                    "after": "the",
+                    "before": "regards",
+                    "cue": "Israel",
+                    "rank": 1,
+                    "replace": 3699,
+                    "retain": 2227,
+                    "score_class": 141,
+                    "support_after": 5,
+                    "support_before": 1,
+                    "visits": 40
+                  }
+                ],
+                "suppress_once": {
+                  "end": 380
+                }
+              },
+              {
+                "final": "and",
+                "input": ",",
+                "origin": "generated",
+                "path": "inconsequential",
+                "replacements": [
+                  {
+                    "after": "and",
+                    "before": "inconsequential",
+                    "cue": "and",
+                    "rank": 7,
+                    "replace": 462,
+                    "retain": 397,
+                    "score_class": 30,
+                    "support_after": 3178,
+                    "support_before": 0,
+                    "visits": 29855
+                  }
+                ],
+                "suppress_once": {
+                  "end": 380
+                }
+              },
+              {
+                "final": "of",
+                "input": "state",
+                "origin": "generated",
+                "path": "committed",
+                "replacements": [
+                  {
+                    "after": "of",
+                    "before": "committed",
+                    "cue": "the",
+                    "rank": 1,
+                    "replace": 528,
+                    "retain": 353,
+                    "score_class": 149,
+                    "support_after": 123,
+                    "support_before": 1,
+                    "visits": 582
+                  }
+                ],
+                "suppress_once": {
+                  "end": 380
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "and",
+              "the",
+              "state",
+              "of",
+              "Israel",
+              "in",
+              "the",
+              "comical"
+            ],
+            "prompts": 380
+          },
+          {
+            "changes": [
+              {
+                "final": ",",
+                "input": "Tigers",
+                "origin": "generated",
+                "path": "'",
+                "replacements": [
+                  {
+                    "after": ",",
+                    "before": "'",
+                    "cue": ".",
+                    "rank": 1,
+                    "replace": 5043,
+                    "retain": 3708,
+                    "score_class": 139,
+                    "support_after": 5,
+                    "support_before": 1,
+                    "visits": 21
+                  }
+                ],
+                "suppress_once": {
+                  "different_period": 2
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "Barrow",
+              "feuded",
+              "with",
+              "shortstop",
+              "Kid",
+              "Elberfeld",
+              ".",
+              "Tigers"
+            ],
+            "prompts": 2
+          },
+          {
+            "changes": [
+              {
+                "final": "the",
+                "input": "to",
+                "origin": "generated",
+                "path": "northern",
+                "replacements": [
+                  {
+                    "after": "the",
+                    "before": "northern",
+                    "cue": "south",
+                    "rank": 1,
+                    "replace": 1568,
+                    "retain": 927,
+                    "score_class": 145,
+                    "support_after": 53,
+                    "support_before": 1,
+                    "visits": 209
+                  }
+                ],
+                "suppress_once": {
+                  "end": 1
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "and",
+              "south",
+              "to",
+              "the",
+              "Great",
+              "Lakes",
+              "in",
+              "the",
+              "Midwestern",
+              "United",
+              "States"
+            ],
+            "prompts": 1
+          },
+          {
+            "changes": [
+              {
+                "final": ",",
+                "input": "Temple",
+                "origin": "generated",
+                "path": "on",
+                "replacements": [
+                  {
+                    "after": ",",
+                    "before": "on",
+                    "cue": "Vishwanath",
+                    "rank": 1,
+                    "replace": 5043,
+                    "retain": 3708,
+                    "score_class": 139,
+                    "support_after": 6,
+                    "support_before": 1,
+                    "visits": 16
+                  }
+                ],
+                "suppress_once": {
+                  "end": 1
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "the",
+              "New",
+              "Vishwanath",
+              "Temple",
+              ",",
+              "the",
+              "Sankat",
+              "Mochan",
+              "Hanuman",
+              "Temple",
+              ",",
+              "the",
+              "Mahatma",
+              "Gandhi",
+              "Kashi",
+              "Vidyapith"
+            ],
+            "prompts": 1
+          },
+          {
+            "changes": [
+              {
+                "final": "and",
+                "input": ",",
+                "origin": "generated",
+                "path": "European",
+                "replacements": [
+                  {
+                    "after": "and",
+                    "before": "European",
+                    "cue": "pine",
+                    "rank": 1,
+                    "replace": 2448,
+                    "retain": 1425,
+                    "score_class": 143,
+                    "support_after": 12,
+                    "support_before": 1,
+                    "visits": 64
+                  }
+                ],
+                "suppress_once": {
+                  "different_period": 1
+                }
+              }
+            ],
+            "period": [
+              ",",
+              "and",
+              "the",
+              "Eurasian",
+              "pines",
+              "Aleppo",
+              "pine"
+            ],
+            "prompts": 1
+          },
+          {
+            "changes": [
+              {
+                "final": "great",
+                "input": "@-@",
+                "origin": "generated",
+                "path": "grandfathers",
+                "replacements": [
+                  {
+                    "after": "great",
+                    "before": "grandfathers",
+                    "cue": "great",
+                    "rank": 1,
+                    "replace": 2448,
+                    "retain": 1425,
+                    "score_class": 143,
+                    "support_after": 9,
+                    "support_before": 1,
+                    "visits": 71
+                  }
+                ],
+                "suppress_once": {
+                  "different_period": 1
+                }
+              }
+            ],
+            "period": [
+              "@-@",
+              "great"
+            ],
+            "prompts": 1
+          }
+        ],
+        "first_change": {
+          "cycle_generated": 261,
+          "cycle_handoff": 37,
+          "cycle_observed": 88,
+          "end_generated": 872,
+          "end_handoff": 122,
+          "end_observed": 207
+        },
+        "first_example": {
+          "before": ") and Homarus americanus ( the American",
+          "change": {
+            "final": "Civil",
+            "input": "American",
+            "path": "lobster",
+            "replacements": [
+              {
+                "after": "Civil",
+                "before": "lobster",
+                "cue": "the",
+                "rank": 1,
+                "replace": 528,
+                "retain": 353,
+                "score_class": 149,
+                "support_after": 28,
+                "support_before": 1,
+                "visits": 687
+              }
+            ]
+          },
+          "origin": "generated",
+          "original_next": [
+            "Civil",
+            "War",
+            "."
+          ],
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "pulse_next": [
+            "lobster",
+            ")",
+            ","
+          ],
+          "row": 4,
+          "split_next": [
+            "lobster",
+            ")",
+            ","
+          ],
+          "unit": 8
+        },
+        "frequent_last_changes": [
+          {
+            "count": 118,
+            "final": "\n",
+            "input": ".",
+            "path": "St",
+            "replacements": [
+              {
+                "after": "\n",
+                "before": "St",
+                "cue": "name",
+                "rank": 1,
+                "replace": 528,
+                "retain": 353,
+                "score_class": 149,
+                "support_after": 128,
+                "support_before": 1,
+                "visits": 532
+              }
+            ]
+          },
+          {
+            "count": 78,
+            "final": "attack",
+            "input": "@-@",
+            "path": "uncovering",
+            "replacements": [
+              {
+                "after": "attack",
+                "before": "uncovering",
+                "cue": "counter",
+                "rank": 1,
+                "replace": 3699,
+                "retain": 2227,
+                "score_class": 141,
+                "support_after": 16,
+                "support_before": 1,
+                "visits": 59
+              }
+            ]
+          },
+          {
+            "count": 52,
+            "final": "\n",
+            "input": ".",
+            "path": "However",
+            "replacements": [
+              {
+                "after": "\n",
+                "before": "However",
+                "cue": "in",
+                "rank": 9,
+                "replace": 791,
+                "retain": 765,
+                "score_class": 1182,
+                "support_after": 4784,
+                "support_before": 263,
+                "visits": 23496
+              }
+            ]
+          }
+        ],
+        "interventions": {
+          "cue_origin": {
+            "generated": 1146
+          },
+          "disconnect_at_entry": {
+            "end": 386
+          },
+          "one_local_step": {
+            "different_period": 4,
+            "end": 1142
+          }
+        },
+        "shortened": {
+          "final_change_to_newline": 566,
+          "final_change_to_period": 185,
+          "immediate_END_after_newline_override": 566,
+          "shorter_natural": 994
+        },
+        "suppress_first_change": {
+          "cycle": {
+            "different_period": 1,
+            "end": 316,
+            "same_period": 69
+          },
+          "end": {
+            "different_period": 239,
+            "end": 962
+          }
+        }
+      },
+      "control": "pooled-only",
+      "matched_observed": 222572,
+      "missing_after_unknown": 77,
+      "missing_with_unknown_target": 5,
+      "modes": {
+        "echo": {
+          "correct_first": 406,
+          "emitted": 76156,
+          "end_with_letters": 1292,
+          "exact": 61,
+          "exact_body": 1,
+          "exact_through": [
+            406,
+            128,
+            47,
+            8,
+            5
+          ],
+          "longest": 181,
+          "paired": {
+            "both_cycle": 297,
+            "changed_first_vs_local": 159,
+            "gains": 12,
+            "losses": 7,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 89,
+            "net": 5,
+            "new_cycles_vs_mixed": 56,
+            "same_response_as_local": 316,
+            "same_response_as_mixed": 1494,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 353,
+            "end": 1463,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0011,
+            "mean_distinct_words": 14.91,
+            "mean_prompt_words_reused": 0.88,
+            "prompts": 1644,
+            "responses_reusing_at_least_one": 0.6186,
+            "reused_share_of_distinct_words": 0.0589
+          },
+          "unseen_transitions": 0
+        },
+        "late": {
+          "correct_first": 401,
+          "emitted": 75721,
+          "end_with_letters": 1248,
+          "exact": 61,
+          "exact_body": 1,
+          "exact_through": [
+            401,
+            132,
+            48,
+            9,
+            6
+          ],
+          "longest": 184,
+          "paired": {
+            "both_cycle": 354,
+            "changed_first_vs_local": 0,
+            "gains": 0,
+            "losses": 0,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 32,
+            "net": 0,
+            "new_cycles_vs_mixed": 24,
+            "same_response_as_local": 311,
+            "same_response_as_mixed": 1734,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 378,
+            "end": 1438,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0011,
+            "mean_distinct_words": 14.27,
+            "mean_prompt_words_reused": 0.85,
+            "prompts": 1625,
+            "responses_reusing_at_least_one": 0.5945,
+            "reused_share_of_distinct_words": 0.0595
+          },
+          "unseen_transitions": 0
+        },
+        "local": {
+          "correct_first": 401,
+          "emitted": 139216,
+          "end_with_letters": 1650,
+          "exact": 61,
+          "exact_body": 1,
+          "exact_through": [
+            401,
+            129,
+            49,
+            12,
+            9
+          ],
+          "longest": 453,
+          "paired": {
+            "both_cycle": 0,
+            "changed_first_vs_local": 0,
+            "gains": 0,
+            "losses": 0,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 386,
+            "net": 0,
+            "new_cycles_vs_mixed": 0,
+            "same_response_as_local": 1893,
+            "same_response_as_mixed": 306,
+            "total": 1893
+          },
+          "status": {
+            "end": 1816,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0002,
+            "mean_distinct_words": 22.19,
+            "mean_prompt_words_reused": 1.03,
+            "prompts": 1649,
+            "responses_reusing_at_least_one": 0.6671,
+            "reused_share_of_distinct_words": 0.0464
+          },
+          "unseen_transitions": 0
+        },
+        "mixed": {
+          "correct_first": 406,
+          "emitted": 75915,
+          "end_with_letters": 1238,
+          "exact": 61,
+          "exact_body": 1,
+          "exact_through": [
+            406,
+            130,
+            46,
+            8,
+            5
+          ],
+          "longest": 179,
+          "paired": {
+            "both_cycle": 386,
+            "changed_first_vs_local": 159,
+            "gains": 12,
+            "losses": 7,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 0,
+            "net": 5,
+            "new_cycles_vs_mixed": 0,
+            "same_response_as_local": 306,
+            "same_response_as_mixed": 1893,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 386,
+            "end": 1430,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.001,
+            "mean_distinct_words": 14.08,
+            "mean_prompt_words_reused": 0.85,
+            "prompts": 1623,
+            "responses_reusing_at_least_one": 0.5958,
+            "reused_share_of_distinct_words": 0.0603
+          },
+          "unseen_transitions": 0
+        },
+        "snapshot": {
+          "correct_first": 406,
+          "emitted": 85647,
+          "end_with_letters": 1486,
+          "exact": 61,
+          "exact_body": 1,
+          "exact_through": [
+            406,
+            130,
+            46,
+            9,
+            6
+          ],
+          "longest": 454,
+          "paired": {
+            "both_cycle": 33,
+            "changed_first_vs_local": 159,
+            "gains": 12,
+            "losses": 7,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 353,
+            "net": 5,
+            "new_cycles_vs_mixed": 104,
+            "same_response_as_local": 366,
+            "same_response_as_mixed": 386,
+            "total": 1893
+          },
+          "status": {
+            "cycle": 137,
+            "end": 1679,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0023,
+            "mean_distinct_words": 17.06,
+            "mean_prompt_words_reused": 0.89,
+            "prompts": 1622,
+            "responses_reusing_at_least_one": 0.6079,
+            "reused_share_of_distinct_words": 0.052
+          },
+          "unseen_transitions": 0
+        },
+        "split": {
+          "correct_first": 406,
+          "emitted": 137468,
+          "end_with_letters": 1646,
+          "exact": 61,
+          "exact_body": 1,
+          "exact_through": [
+            406,
+            128,
+            47,
+            10,
+            7
+          ],
+          "longest": 453,
+          "paired": {
+            "both_cycle": 0,
+            "changed_first_vs_local": 159,
+            "gains": 12,
+            "losses": 7,
+            "missing_status_changed": 0,
+            "mixed_cycle_to_end": 386,
+            "net": 5,
+            "new_cycles_vs_mixed": 0,
+            "same_response_as_local": 1734,
+            "same_response_as_mixed": 321,
+            "total": 1893
+          },
+          "status": {
+            "end": 1816,
+            "missing": 77
+          },
+          "topic": {
+            "immediate_repeat_share": 0.0003,
+            "mean_distinct_words": 22.01,
+            "mean_prompt_words_reused": 1.02,
+            "prompts": 1645,
+            "responses_reusing_at_least_one": 0.6644,
+            "reused_share_of_distinct_words": 0.0461
+          },
+          "unseen_transitions": 0
+        }
+      },
+      "observed": {
+        "conflict": 0,
+        "correct": 38492,
+        "missing": 7167,
+        "total": 213886,
+        "unseen_target": 7183,
+        "wrong": 168227
+      },
+      "paired_topic": {
+        "mixed minus local": {
+          "common_prompts": 1621,
+          "document_reuses_fewer": 477,
+          "document_reuses_more": 271,
+          "equal_reused": 873,
+          "mean_distinct_difference": -8.081,
+          "mean_reused_difference": -0.181
+        },
+        "split minus local": {
+          "common_prompts": 1645,
+          "document_reuses_fewer": 52,
+          "document_reuses_more": 43,
+          "equal_reused": 1550,
+          "mean_distinct_difference": -0.177,
+          "mean_reused_difference": -0.013
+        },
+        "split minus mixed": {
+          "common_prompts": 1621,
+          "document_reuses_fewer": 272,
+          "document_reuses_more": 468,
+          "equal_reused": 881,
+          "mean_distinct_difference": 7.901,
+          "mean_reused_difference": 0.168
+        }
+      },
+      "replay": {
+        "branches": 3119,
+        "decisions": 743480,
+        "distinct_trained_pairs_recounted": 318385,
+        "recorded_replacements": 20076,
+        "responses": 11358
+      }
+    }
+  },
+  "body": 1730,
+  "build": {
+    "binary": "dd2c98d7863fa33faa65be5cbf3eb93a3ebdfc08bedf933f89170bf4b77ad266",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror"
+    ],
+    "header": "10015e187ca822b4c2017cc78a63b30c4d52127dfd421d0a89858d7cdac0271f"
+  },
+  "inputs": {
+    "models": {
+      "document": {
+        "document.bin": "7cb2218f5890296b440462007ae90aa19eed8a95a6cbd2411ad3b7322dad6611",
+        "pooled.bin": "08e477fb44362a8cd660b963d29f5e12580e5bdf6acb75babd675f1a14bccb5c",
+        "state.bin": "403994c2e8754310c6ed417ffcfa79d0995faaa4628679323aacf87b8ac80daf"
+      },
+      "document-class": {
+        "document.bin": "4afa526c309efc10276601377f19e90f8af8169a433bf83e81283b5bbca9d1e9",
+        "pooled.bin": "8177442fe33acd6eae2ffcbb2f7f9b0522b6c71d5b215ec84873f4df6707a378",
+        "state.bin": "ed5db7f4caae40f1cd34e697fc00b4c028841f05b9c115e8daeb93c2589ff20c"
+      }
+    },
+    "original": true,
+    "sealed": "0fbd5d688536278ce3abdafdf1a4d85ebbd0741f52f243414fc24fead928a3c4",
+    "sources": {
+      "research/cog-to-cogs/meta-plasticity/document/evaluate.py": "a7fcf10691443130a69523d5d47f82e68528556a4a1323fbbaa6b4313e1b31d1",
+      "research/cog-to-cogs/meta-plasticity/document/fabric.cpp": "48bed99b67251d9065aeb45a0b1a67743429444abc2c11991a752ee739652b96",
+      "research/cog-to-cogs/meta-plasticity/document/rails/PLAN.md": "201d96c8b03956ab32d0103644c0845ae6628599e03e177504a039a8a26baf0b",
+      "research/cog-to-cogs/meta-plasticity/document/rails/measure.py": "e13b02c911ece400b899bdf506573b8903a53bdb0e37fd91c4d8d5ae514e8ee7",
+      "research/cog-to-cogs/meta-plasticity/document/rails/rails.cpp": "d944ab5dd9fee91c510f53cf95fd2ced34a819c56f4fb7dde5946e60d9d6b289",
+      "research/cog-to-cogs/meta-plasticity/document/results.json": "f537e2c51ab71e70c9a4f7ee2539115c6a246fd41a584095e40e1a70111dad89",
+      "research/cog-to-cogs/meta-plasticity/document/topic.py": "70f3adb4ceff7a6d41781f908dc8b55c4509cd1e95206c15b2a9c658c8df2a93",
+      "research/cog-to-cogs/plasticity/evaluate.py": "3923053b882c70c0a554886b218983911c3c65a5bc599e030606625fa51e7828"
+    },
+    "tape": "58b94d1f8da446ef64c153681ed58ef81106be6a6af84a78fa19bce37baaf223",
+    "validation": "982273f2b0b213d413db9939cf1024ff54a3ea855c4b3950d8db5a28128cca56",
+    "vocab": "1262534c0da47efca32b264bb50fc3961dc1de1081590aac07259b2e2aaee945"
+  },
+  "original_status_joint": {
+    "cycle/cycle": 229,
+    "cycle/end": 195,
+    "end/cycle": 157,
+    "end/end": 1235,
+    "missing/missing": 77
+  },
+  "original_status_order": [
+    "document",
+    "document-class"
+  ],
+  "prompts": 1893,
+  "reader": "d7d94742173331be2d0d5d1a909426c4e29274ed6d3b31f5f67e83e70bcc6574",
+  "real_topic": {
+    "immediate_repeat_share": 0.0009,
+    "mean_distinct_words": 23.36,
+    "mean_prompt_words_reused": 1.53,
+    "prompts": 1739,
+    "responses_reusing_at_least_one": 0.7844,
+    "reused_share_of_distinct_words": 0.0654
+  },
+  "recordings": "5a008992282261e19f0955de9b75742b856474f7520283eec116a8770b0c0096",
+  "replay": "e44acd257e81fa7faf388aea2afff7d47d0210e70e983c7758e67df087bec011",
+  "validation_rows": 3760
+}

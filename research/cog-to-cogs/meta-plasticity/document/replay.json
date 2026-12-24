@@ -1,0 +1,36 @@
+{
+  "arm": "document-prefix",
+  "elapsed_ns": 8990717875,
+  "reader": "fb0ae7fc0327e64975a1c45fbc6a86f2fc0074a7910569856ed541750e56cba8",
+  "sealed": "0fbd5d688536278ce3abdafdf1a4d85ebbd0741f52f243414fc24fead928a3c4",
+  "stats": {
+    "accepted": 15957,
+    "addresses": 137064,
+    "challenge_decisive": 92146,
+    "challenges": 545887,
+    "credits": 48035,
+    "decisive": 29389,
+    "edges": 240301,
+    "events": 121595,
+    "gated_addresses": 24175,
+    "gated_edges": 99681,
+    "hits": 21555,
+    "pair_edges": 1472664,
+    "pairs": 853402,
+    "scored_addresses": 9133,
+    "scored_challenge_classes": 137,
+    "scored_classes": 79,
+    "selected": [
+      30921,
+      83734,
+      46568,
+      10392
+    ],
+    "source": [
+      31340,
+      79576,
+      60699
+    ],
+    "tallies": 160514
+  }
+}

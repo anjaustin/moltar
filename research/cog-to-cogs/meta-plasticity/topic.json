@@ -1,0 +1,48 @@
+{
+  "common": "d3bedd75975af8e43835bd99807de83a2ab2dbe9d9f441be4eafdfa4e38ff39f",
+  "measurements": {
+    "address-only": {
+      "immediate_repeat_share": 0.0158,
+      "mean_distinct_words": 9.95,
+      "mean_prompt_words_reused": 0.79,
+      "prompts": 1597,
+      "responses_reusing_at_least_one": 0.5761,
+      "reused_share_of_distinct_words": 0.0798
+    },
+    "blank": {
+      "immediate_repeat_share": 0.0,
+      "mean_distinct_words": 4.25,
+      "mean_prompt_words_reused": 0.52,
+      "prompts": 1530,
+      "responses_reusing_at_least_one": 0.4588,
+      "reused_share_of_distinct_words": 0.1214
+    },
+    "learned": {
+      "immediate_repeat_share": 0.0003,
+      "mean_distinct_words": 21.93,
+      "mean_prompt_words_reused": 1.0,
+      "prompts": 1651,
+      "responses_reusing_at_least_one": 0.6535,
+      "reused_share_of_distinct_words": 0.0454
+    },
+    "pooled-only": {
+      "immediate_repeat_share": 0.0002,
+      "mean_distinct_words": 22.19,
+      "mean_prompt_words_reused": 1.03,
+      "prompts": 1649,
+      "responses_reusing_at_least_one": 0.6671,
+      "reused_share_of_distinct_words": 0.0464
+    },
+    "true continuation": {
+      "immediate_repeat_share": 0.0009,
+      "mean_distinct_words": 23.36,
+      "mean_prompt_words_reused": 1.53,
+      "prompts": 1739,
+      "responses_reusing_at_least_one": 0.7844,
+      "reused_share_of_distinct_words": 0.0654
+    }
+  },
+  "reader": "e0d630e3c754fb41b576a3934e79ef59ff3fd5d574f4eaa03d24ee4d486e1fde",
+  "validation": "077e346edb70617a40b9667694d1b14253729f167042f77affa877d75dcf5f0d",
+  "words": 30
+}
