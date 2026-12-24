@@ -1,0 +1,1984 @@
+{
+  "completions": [
+    {
+      "cycle_entry": null,
+      "emitted_units": 4,
+      "generated": " basketball team = \n",
+      "prompt": " = 2011 \u2013 12 Michigan Wolverines men 's",
+      "proposals": [
+        [
+          "basketball",
+          "basketball",
+          null,
+          "basketball",
+          null,
+          "basketball"
+        ],
+        [
+          "team",
+          "team",
+          "team",
+          "team",
+          null,
+          "team"
+        ],
+        [
+          ".",
+          ",",
+          "=",
+          "=",
+          null,
+          "="
+        ],
+        [
+          "\n",
+          "\n",
+          null,
+          "\n",
+          "2011",
+          "\n"
+        ],
+        [
+          "<END>",
+          "<END>",
+          null,
+          "<END>",
+          null,
+          "<END>"
+        ]
+      ],
+      "row": 874,
+      "status": "end"
+    },
+    {
+      "cycle_entry": null,
+      "emitted_units": 3,
+      "generated": " secretary . \n",
+      "prompt": " Samantha Bond as Miss Moneypenny , M 's",
+      "proposals": [
+        [
+          "first",
+          "secretary",
+          null,
+          "secretary",
+          null,
+          "secretary"
+        ],
+        [
+          "of",
+          ".",
+          null,
+          ".",
+          null,
+          "."
+        ],
+        [
+          "\n",
+          "\n",
+          "\n",
+          "\n",
+          null,
+          "\n"
+        ],
+        [
+          "<END>",
+          "<END>",
+          null,
+          "<END>",
+          null,
+          "<END>"
+        ]
+      ],
+      "row": 3669,
+      "status": "end"
+    }
+  ],
+  "reconstruction": {
+    "common": "6f2c4293d954fca782bb89229e8b79fe1044cd138c31b35b9e5d9755d67f45b2",
+    "decisions": {
+      "cut": {
+        "correct": 39531,
+        "cycle": 1,
+        "emitted": 40210,
+        "end": 1892,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 42102
+      },
+      "learned": {
+        "correct": 42777,
+        "cycle": 642,
+        "emitted": 155271,
+        "end": 1251,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 156522
+      },
+      "no_binding": {
+        "correct": 41539,
+        "cycle": 399,
+        "emitted": 152829,
+        "end": 1494,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 154323
+      },
+      "no_gap": {
+        "correct": 42281,
+        "cycle": 599,
+        "emitted": 161581,
+        "end": 1294,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 162875
+      },
+      "no_match": {
+        "correct": 41727,
+        "cycle": 754,
+        "emitted": 97134,
+        "end": 1139,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 98273
+      },
+      "unconditional": {
+        "correct": 34263,
+        "cycle": 1068,
+        "emitted": 110028,
+        "end": 825,
+        "forced": 222572,
+        "responses": 1893,
+        "text": 213886,
+        "trace": 110853
+      }
+    },
+    "examples": {
+      "159:122": [
+        {
+          "choice": 2083,
+          "counts": [
+            24,
+            0,
+            24
+          ],
+          "depth": 2,
+          "incumbent": 2083,
+          "pooled": [
+            933,
+            73
+          ],
+          "proposal": 10996,
+          "role": 2,
+          "specific": [
+            63,
+            1
+          ]
+        }
+      ],
+      "1730:223": [
+        {
+          "choice": 24695,
+          "counts": [
+            0,
+            2,
+            7
+          ],
+          "depth": 3,
+          "incumbent": 2001,
+          "pooled": [
+            899,
+            2029
+          ],
+          "proposal": 24695,
+          "role": 1,
+          "specific": [
+            353,
+            757
+          ]
+        },
+        {
+          "choice": 2021,
+          "counts": [
+            0,
+            1,
+            1
+          ],
+          "depth": 4,
+          "incumbent": 24695,
+          "pooled": [
+            239,
+            731
+          ],
+          "proposal": 2021,
+          "role": 1,
+          "specific": [
+            100,
+            277
+          ]
+        },
+        {
+          "choice": 2021,
+          "counts": [
+            1,
+            0,
+            1
+          ],
+          "depth": 4,
+          "incumbent": 2021,
+          "pooled": [
+            1682,
+            1025
+          ],
+          "proposal": 5569,
+          "role": 2,
+          "specific": [
+            617,
+            249
+          ]
+        },
+        {
+          "choice": 2021,
+          "counts": [
+            1,
+            0,
+            1
+          ],
+          "depth": 4,
+          "incumbent": 2021,
+          "pooled": [
+            1079,
+            806
+          ],
+          "proposal": 5569,
+          "role": 4,
+          "specific": [
+            391,
+            126
+          ]
+        }
+      ],
+      "203:109": [
+        {
+          "choice": 3294,
+          "counts": [
+            37,
+            4,
+            94
+          ],
+          "depth": 2,
+          "incumbent": 3294,
+          "pooled": [
+            1044,
+            1098
+          ],
+          "proposal": 8556,
+          "role": 2,
+          "specific": [
+            9,
+            5
+          ]
+        }
+      ],
+      "3007:41": [
+        {
+          "choice": 1456,
+          "counts": [
+            0,
+            6,
+            194
+          ],
+          "depth": 3,
+          "incumbent": 2001,
+          "pooled": [
+            899,
+            2029
+          ],
+          "proposal": 1456,
+          "role": 1,
+          "specific": [
+            0,
+            1
+          ]
+        },
+        {
+          "choice": 1456,
+          "counts": [
+            6,
+            0,
+            194
+          ],
+          "depth": 3,
+          "incumbent": 1456,
+          "pooled": [
+            2260,
+            919
+          ],
+          "proposal": 2174,
+          "role": 2,
+          "specific": [
+            4,
+            5
+          ]
+        },
+        {
+          "choice": 8635,
+          "counts": [
+            6,
+            0,
+            194
+          ],
+          "depth": 3,
+          "incumbent": 1456,
+          "pooled": [
+            4067,
+            1124
+          ],
+          "proposal": 8635,
+          "role": 4,
+          "specific": [
+            16,
+            26
+          ]
+        }
+      ]
+    },
+    "reader": "24c4d49c01b77b5a42b7d9d933308722a2c592b3143d503a62a5854e4badc249",
+    "training": {
+      "binding_addresses": 7572,
+      "decisive": 133777,
+      "events": 2136211,
+      "gains": 9977,
+      "losses": 6534,
+      "missing_probe": 980,
+      "new_accepted": 24237,
+      "new_transition": 173134,
+      "offered": 621982,
+      "trials": 621002,
+      "written": 17370
+    },
+    "validation": "6e10e91317e0d80211877b669241ba1e852b35862d1caf186009ae2003b2f26f"
+  },
+  "sources": {
+    "research/cog-to-cogs/consequences/attention/consolidation/PLAN.md": "6681c8e4fe7039064433812760d153b573cd28fe5cc627341aff84770dffd63f",
+    "research/cog-to-cogs/consequences/attention/consolidation/audit.py": "24c4d49c01b77b5a42b7d9d933308722a2c592b3143d503a62a5854e4badc249",
+    "research/cog-to-cogs/consequences/attention/consolidation/clock.cpp": "5274cc69ec8a1f835c9034605aa69951a9aeb408e45f885adeceb5d3a6280a35",
+    "research/cog-to-cogs/consequences/attention/consolidation/compare.py": "e0f832f9007f0111a896f10fa6bfcf42d25c6d622fe2e8164cd952d8834a93e0",
+    "research/cog-to-cogs/consequences/attention/consolidation/consolidate.py": "4d69594755985ed43806fb322266f5fc9e2e2b55748e956b06314f745b530b68",
+    "research/cog-to-cogs/consequences/attention/consolidation/generate.py": "6e154a4acd5d13f71576462589420b9d24d3f138aeda4dd55c9df910b92fca31",
+    "research/cog-to-cogs/consequences/attention/consolidation/preserve.py": "e0f43a9a64a351eb4ca363f3287896f0ca3426c2822ded44e869e4802d89a7da",
+    "research/cog-to-cogs/consequences/attention/results.json": "8b71da96fe454754e85e5db9e19700aa81c3466de380065a7b0c856c644c1d9c"
+  },
+  "training": {
+    "elapsed_ns": 9157449209,
+    "hashes": {
+      "attention": "ff9c8df5cfe7baa53559281236bde6a7749796ac4342ad5c3ba983b337e40d45",
+      "clock": "14516b1b50e4ec1f32d040ec9fc62163cd4d2dfcb06df7cd52e542b210a7ff52",
+      "credit.bin": "70a9e3051d5fb061b371b7f64f8d5328d052feed49bdba56e9f3c5af1b3544cc",
+      "selected.bin": "254dd1fac78a8812803639c97e03b6aec7f21515d32040c286e98876cd70c5eb",
+      "selector.h": "f1681a3526684bf5e37557d1ab40dc182a2fdd41fd18ffd8ec5bf5e63bf9f721",
+      "training.json": "444a1e8bf21e5aa7b60769cb8a34e992ca19e28e053706550dc8e751bb9a70ea"
+    },
+    "inputs": {
+      "base": "c30f98087c51dd4c5b624af59a2609d5e1807aa590d5f581411674e298363d24",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "flags": [
+        "-O3",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror"
+      ],
+      "parent": "8d1dc869114cce935ebf7d2bcd8f2989dbb067a6757de8af0160cb808615fdb3",
+      "sources": {
+        "research/cog-to-cogs/consequences/attention/consolidation/PLAN.md": "6681c8e4fe7039064433812760d153b573cd28fe5cc627341aff84770dffd63f",
+        "research/cog-to-cogs/consequences/attention/consolidation/clock.cpp": "5274cc69ec8a1f835c9034605aa69951a9aeb408e45f885adeceb5d3a6280a35",
+        "research/cog-to-cogs/consequences/attention/consolidation/consolidate.py": "4d69594755985ed43806fb322266f5fc9e2e2b55748e956b06314f745b530b68"
+      }
+    },
+    "training": {
+      "binding_addresses": 7572,
+      "decisive": 133777,
+      "events": 2136211,
+      "gains": 9977,
+      "losses": 6534,
+      "missing_probe": 980,
+      "new_accepted": 24237,
+      "new_transition": 173134,
+      "offered": 621982,
+      "peak_rss": 738803712,
+      "trials": 621002,
+      "written": 17370
+    }
+  },
+  "transfer": {
+    "credit_without_transition": 1030,
+    "evidence": {
+      "known": {
+        "accepted": 8770,
+        "gains": 1242,
+        "immediate": 6462,
+        "losses": 547,
+        "offered": 50729
+      },
+      "new": {
+        "accepted": 3059,
+        "gains": 626,
+        "immediate": 0,
+        "losses": 83,
+        "offered": 12930
+      }
+    },
+    "examples": [
+      {
+        "actual": "Ansons",
+        "delayed": "Ansons",
+        "earlier": "Ansons",
+        "earlier_position": 41,
+        "immediate": "in",
+        "matched": [
+          ",",
+          "operating"
+        ],
+        "position": 112,
+        "row": 64,
+        "trained_transition": false
+      },
+      {
+        "actual": "and",
+        "delayed": ".",
+        "earlier": ".",
+        "earlier_position": 42,
+        "immediate": "and",
+        "matched": [
+          ",",
+          "operating",
+          "Ansons"
+        ],
+        "position": 113,
+        "row": 64,
+        "trained_transition": false
+      }
+    ],
+    "new_by_length": {
+      "1": {
+        "changed": 1576,
+        "gains": 226,
+        "losses": 48,
+        "net": 178,
+        "total": 1576
+      },
+      "2": {
+        "changed": 1037,
+        "gains": 235,
+        "losses": 29,
+        "net": 206,
+        "total": 1037
+      },
+      "3": {
+        "changed": 317,
+        "gains": 113,
+        "losses": 5,
+        "net": 108,
+        "total": 317
+      },
+      "4": {
+        "changed": 80,
+        "gains": 31,
+        "losses": 1,
+        "net": 30,
+        "total": 80
+      },
+      "5": {
+        "changed": 30,
+        "gains": 11,
+        "losses": 0,
+        "net": 11,
+        "total": 30
+      },
+      "6": {
+        "changed": 12,
+        "gains": 5,
+        "losses": 0,
+        "net": 5,
+        "total": 12
+      },
+      "7": {
+        "changed": 1,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "total": 1
+      },
+      "8": {
+        "changed": 2,
+        "gains": 1,
+        "losses": 0,
+        "net": 1,
+        "total": 2
+      },
+      "9": {
+        "changed": 1,
+        "gains": 1,
+        "losses": 0,
+        "net": 1,
+        "total": 1
+      },
+      "10": {
+        "changed": 1,
+        "gains": 1,
+        "losses": 0,
+        "net": 1,
+        "total": 1
+      },
+      "11": {
+        "changed": 1,
+        "gains": 1,
+        "losses": 0,
+        "net": 1,
+        "total": 1
+      },
+      "12": {
+        "changed": 1,
+        "gains": 1,
+        "losses": 0,
+        "net": 1,
+        "total": 1
+      }
+    },
+    "prompt_transfers": {
+      "cycle": 124,
+      "emissions": 1320,
+      "end": 35,
+      "later_than_first": 157,
+      "responses": 159
+    },
+    "status_changes": {
+      "cycle_to_cycle": 457,
+      "cycle_to_end": 45,
+      "end_to_cycle": 185,
+      "end_to_end": 1206
+    }
+  },
+  "validation": {
+    "against_immediate": {
+      "changed": 6573,
+      "gains": 1075,
+      "losses": 341,
+      "net": 734,
+      "total": 213886
+    },
+    "elapsed_ns": {
+      "cut-forced": 14441185875,
+      "cut-free": 2385639792,
+      "learned-forced": 14404226875,
+      "learned-free": 2698561250,
+      "no_binding-forced": 14604499459,
+      "no_binding-free": 2723068500,
+      "no_gap-forced": 14936837333,
+      "no_gap-free": 2706832500,
+      "no_match-forced": 14605769500,
+      "no_match-free": 2490005209,
+      "unconditional-forced": 14607019709,
+      "unconditional-free": 2472279459
+    },
+    "forced": {
+      "examples": {
+        "159:122": {
+          "actual": "Places",
+          "after_gap": "Places",
+          "answer": "Places",
+          "episode": null,
+          "gap": "Site",
+          "local": "Places",
+          "match": "Places",
+          "previous": "Site"
+        },
+        "1730:223": {
+          "actual": "conclusion",
+          "after_gap": "conclusion",
+          "answer": "conclusion",
+          "episode": "German",
+          "gap": "German",
+          "local": "north",
+          "match": "conclusion",
+          "previous": "conclusion"
+        },
+        "203:109": {
+          "actual": "Orleans",
+          "after_gap": "York",
+          "answer": "York",
+          "episode": null,
+          "gap": "Orleans",
+          "local": "York",
+          "match": "York",
+          "previous": "Orleans"
+        },
+        "3007:41": {
+          "actual": "fact",
+          "after_gap": "fact",
+          "answer": "tribe",
+          "episode": "tribe",
+          "gap": "Church",
+          "local": "north",
+          "match": "fact",
+          "previous": "fact"
+        },
+        "new_edge_gain": {
+          "actual": "Milne",
+          "earlier_position": 57,
+          "held": "Milne",
+          "incumbent": "peckii",
+          "match_length": 1,
+          "position": 93,
+          "probe": "H.",
+          "row": 43
+        },
+        "new_edge_loss": {
+          "actual": "and",
+          "earlier_position": 42,
+          "held": ".",
+          "incumbent": "and",
+          "match_length": 3,
+          "position": 113,
+          "probe": "Ansons",
+          "row": 64
+        }
+      },
+      "learned_versus": {
+        "cut": {
+          "changed": 56845,
+          "gains": 7163,
+          "losses": 3917,
+          "net": 3246,
+          "total": 213886
+        },
+        "no_binding": {
+          "changed": 11829,
+          "gains": 1868,
+          "losses": 630,
+          "net": 1238,
+          "total": 213886
+        },
+        "no_gap": {
+          "changed": 20322,
+          "gains": 2029,
+          "losses": 1533,
+          "net": 496,
+          "total": 213886
+        },
+        "no_match": {
+          "changed": 26179,
+          "gains": 3190,
+          "losses": 2140,
+          "net": 1050,
+          "total": 213886
+        },
+        "previous_full": {
+          "changed": 66288,
+          "gains": 9676,
+          "losses": 4591,
+          "net": 5085,
+          "total": 213886
+        },
+        "unconditional": {
+          "changed": 91645,
+          "gains": 14346,
+          "losses": 5832,
+          "net": 8514,
+          "total": 213886
+        }
+      },
+      "scores": {
+        "cut": {
+          "all": {
+            "conflict": 0,
+            "correct": 46330,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 176181
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 39531,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 174294
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4338,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 588
+          }
+        },
+        "learned": {
+          "all": {
+            "conflict": 0,
+            "correct": 49225,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 173286
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 42777,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 171048
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 3987,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 939
+          }
+        },
+        "no_binding": {
+          "all": {
+            "conflict": 0,
+            "correct": 48090,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 174421
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 41539,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 172286
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4090,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 836
+          }
+        },
+        "no_gap": {
+          "all": {
+            "conflict": 0,
+            "correct": 48670,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 173841
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 42281,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 171544
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 3928,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 998
+          }
+        },
+        "no_match": {
+          "all": {
+            "conflict": 0,
+            "correct": 48421,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 174090
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 41727,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 172098
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 4233,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 693
+          }
+        },
+        "unconditional": {
+          "all": {
+            "conflict": 0,
+            "correct": 39342,
+            "missing": 61,
+            "total": 222572,
+            "unseen_target": 7183,
+            "wrong": 183169
+          },
+          "end": {
+            "conflict": 0,
+            "correct": 2461,
+            "missing": 0,
+            "total": 3760,
+            "unseen_target": 0,
+            "wrong": 1299
+          },
+          "text": {
+            "conflict": 0,
+            "correct": 34263,
+            "missing": 61,
+            "total": 213886,
+            "unseen_target": 7183,
+            "wrong": 179562
+          },
+          "whitespace_or_empty": {
+            "conflict": 0,
+            "correct": 2618,
+            "missing": 0,
+            "total": 4926,
+            "unseen_target": 0,
+            "wrong": 2308
+          }
+        }
+      },
+      "stages": {
+        "binding": {
+          "changed": 11829,
+          "gains": 1868,
+          "losses": 630,
+          "net": 1238,
+          "total": 11829
+        },
+        "binding_absent_from_training": {
+          "changed": 3059,
+          "gains": 626,
+          "losses": 83,
+          "net": 543,
+          "total": 3059
+        },
+        "gap": {
+          "changed": 22668,
+          "gains": 2183,
+          "losses": 1601,
+          "net": 582,
+          "total": 22668
+        },
+        "gap_outside_local": {
+          "changed": 4923,
+          "gains": 438,
+          "losses": 327,
+          "net": 111,
+          "total": 4923
+        },
+        "match": {
+          "changed": 29887,
+          "gains": 3523,
+          "losses": 2097,
+          "net": 1426,
+          "total": 29887
+        },
+        "new_body_with_letters": {
+          "changed": 47967,
+          "gains": 4966,
+          "losses": 2634,
+          "net": 2332,
+          "total": 175349
+        }
+      }
+    },
+    "free": {
+      "cut": {
+        "common_last_eight": [
+          [
+            "was a member of the genus . \n",
+            1069
+          ],
+          [
+            "in bold songs \" like \" . \n",
+            165
+          ],
+          [
+            "year @-@ old season = = = \n",
+            44
+          ],
+          [
+            "BPI ) in the United States . \n",
+            39
+          ],
+          [
+            "economy , defense , and mobility . \n",
+            37
+          ]
+        ],
+        "counts": {
+          "correct_first": 431,
+          "distinct_nonempty": 601,
+          "emitted": 40210,
+          "end_with_letters": 1684,
+          "end_without_alphanumeric": 205,
+          "end_without_text": 22,
+          "exact": 65,
+          "exact_bytes": 65,
+          "exact_new_record": 64,
+          "full_train_row_after_emission": 1,
+          "longest": 96,
+          "nonempty": 1890,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 0,
+          "exact_body": 0,
+          "responses_with_later_prompt_change": 0
+        },
+        "distinct_cycles": 1,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          819,
+          918,
+          922,
+          1006,
+          1011,
+          1026,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1281,
+          1356,
+          1412,
+          1675,
+          1742,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          1996,
+          2003,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2277,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2718,
+          2799,
+          2814,
+          2839,
+          2859,
+          2883,
+          2934,
+          3038,
+          3237,
+          3312,
+          3383,
+          3450,
+          3460,
+          3482,
+          3486,
+          3620,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 30,
+            "generated": " is a \" B \" and \" The first , and last parts of the show stressed the steeliest Beyonc\u00e9 , told in bold songs \" like \" . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 49,
+            "generated": " the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 1 , and the other hand , the first time in his career , he was a member of the genus . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 28,
+            "generated": " a main battery of four 13 , and the other hand , the first time in his career , he was a member of the genus . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 1,
+          "end": 1892
+        },
+        "top_cycles": [
+          [
+            "and Veeru and Jai",
+            1
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_end": 13,
+          "cycle_to_cycle": 1,
+          "cycle_to_end": 1462,
+          "end_to_end": 340,
+          "missing_to_end": 77
+        }
+      },
+      "learned": {
+        "common_last_eight": [
+          [
+            "plastid of the diatom remain functional . \n",
+            46
+          ],
+          [
+            "went winless in the United States . \n",
+            42
+          ],
+          [
+            "the word PNRTT\u02bf instead of MTQNN\u02bf . \n",
+            23
+          ],
+          [
+            "first , in the United States . \n",
+            22
+          ],
+          [
+            "episode was directed by Robert Becker . \n",
+            17
+          ]
+        ],
+        "counts": {
+          "correct_first": 440,
+          "distinct_nonempty": 1576,
+          "emitted": 155271,
+          "end_with_letters": 1065,
+          "end_without_alphanumeric": 180,
+          "end_without_text": 18,
+          "exact": 63,
+          "exact_bytes": 63,
+          "exact_new_record": 59,
+          "full_train_row_after_emission": 4,
+          "longest": 406,
+          "nonempty": 1893,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 2,
+          "exact_body": 1,
+          "later_changes": 81205,
+          "later_changes_with_prompt": 10511,
+          "responses_with_later_prompt_change": 1475
+        },
+        "distinct_cycles": 510,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          510,
+          514,
+          518,
+          711,
+          819,
+          874,
+          918,
+          922,
+          1006,
+          1011,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1356,
+          1412,
+          1675,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2652,
+          2718,
+          2768,
+          2799,
+          2814,
+          2859,
+          2883,
+          2934,
+          3237,
+          3312,
+          3383,
+          3460,
+          3482,
+          3486,
+          3669,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 65,
+            "generated": " ) , at the time , the storm had maximum sustained winds of 100 mph ( 155 km / h ) and a minimum central pressure of 972 mbar ( hPa ; 28 @.@ 71 inHg ) , equivalent to a modern @-@ day Category 2 hurricane . Once the first time in his career , he went winless in the United States . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": 158,
+            "emitted_units": 193,
+            "generated": " the exception of the first season of the American science fiction television series Star Trek : The Next Generation , first aired on May 2 , 1988 , in broadcast syndication . The story and script , but the first time in his career , he went winless in his first four starts , and left back @-@ to @-@ back starts early due to injury in late April , sustaining a large , and possibly decisive , advantage . Berliner , and Richard Davis , and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a large , and possibly decisive , advantage . Berliner , and Richard Davis , and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a large , and possibly decisive , advantage . Berliner , and Richard Davis , and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a large , and possibly decisive , advantage . Berliner , and Richard Davis , and the",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "cycle"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 85,
+            "generated": " a battleaxe . Their first game , which won a grant of twenty thousand dollars from USC to produce , was Cloud , released in 2005 , which \" focuses on a young hospital patient who soars in his first season , he was also a creative player , capable of linking up well with other players , and laying off the ball to other strikers . Despite his talent , he was also known to be injury @-@ prone throughout his career . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 642,
+          "end": 1251
+        },
+        "top_cycles": [
+          [
+            "( CRIA ) certified Loose , Furtado 's new , overt sexuality comes off as unoriginal \u2014 overdone by thousands of pouty pop stars , and the ambience and service three stars ; Terry Durack reviewed it for the same paper , giving the restaurant , and battle , and the justice of their omission was a highly controversial issue in the Navy . Rear @-@ Admiral Caldwell was the sole British flag officer , and the municipal court , and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a female solo artist , with 291 @,@ 700 copies sold . The Canadian Recording Industry Association",
+            29
+          ],
+          [
+            ": The Next Generation , first aired on the Fox network in the United States on May 2 , 1999 . In the episode , Mr. Burns is jealous of megastore owner of the first season of the American science fiction television series Star Trek",
+            27
+          ],
+          [
+            ", and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a female solo artist",
+            11
+          ],
+          [
+            ". The Didache calls on the first day of the week",
+            10
+          ],
+          [
+            "=",
+            8
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 6,
+          "conflict_to_end": 7,
+          "cycle_to_cycle": 547,
+          "cycle_to_end": 916,
+          "end_to_cycle": 71,
+          "end_to_end": 269,
+          "missing_to_cycle": 18,
+          "missing_to_end": 59
+        }
+      },
+      "no_binding": {
+        "common_last_eight": [
+          [
+            "plastid of the diatom remain functional . \n",
+            87
+          ],
+          [
+            "went winless in the United States . \n",
+            55
+          ],
+          [
+            "the \" most of the time . \n",
+            45
+          ],
+          [
+            "first , in the United States . \n",
+            26
+          ],
+          [
+            "the word PNRTT\u02bf instead of MTQNN\u02bf . \n",
+            23
+          ]
+        ],
+        "counts": {
+          "correct_first": 440,
+          "distinct_nonempty": 1537,
+          "emitted": 152829,
+          "end_with_letters": 1298,
+          "end_without_alphanumeric": 190,
+          "end_without_text": 18,
+          "exact": 69,
+          "exact_bytes": 69,
+          "exact_new_record": 65,
+          "full_train_row_after_emission": 4,
+          "longest": 581,
+          "nonempty": 1893,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 2,
+          "exact_body": 1,
+          "later_changes": 78157,
+          "later_changes_with_prompt": 3858,
+          "responses_with_later_prompt_change": 1366
+        },
+        "distinct_cycles": 191,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          510,
+          514,
+          518,
+          711,
+          819,
+          874,
+          918,
+          922,
+          1006,
+          1011,
+          1026,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1281,
+          1356,
+          1412,
+          1675,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2652,
+          2718,
+          2768,
+          2799,
+          2814,
+          2839,
+          2859,
+          2883,
+          2934,
+          3038,
+          3237,
+          3312,
+          3383,
+          3450,
+          3460,
+          3482,
+          3486,
+          3620,
+          3669,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 65,
+            "generated": " ) , at the time , the storm had maximum sustained winds of 100 mph ( 155 km / h ) and a minimum central pressure of 972 mbar ( hPa ; 28 @.@ 71 inHg ) , equivalent to a modern @-@ day Category 2 hurricane . Once the first time in his career , he went winless in the United States . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 97,
+            "generated": " the exception of the first season of the American science fiction television series Star Trek : The Next Generation , first aired on May 2 , 1988 , in broadcast syndication . The story and script , but the first time in his career , he went winless in his first four starts , and left back @-@ to @-@ back starts early due to injury in late April , sustaining a left @-@ shoulder contusion and an ankle sprain respectively . From June , the rebels . The first , in the United States . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 85,
+            "generated": " a battleaxe . Their first game , which won a grant of twenty thousand dollars from USC to produce , was Cloud , released in 2005 , which \" focuses on a young hospital patient who soars in his first season , he was also a creative player , capable of linking up well with other players , and laying off the ball to other strikers . Despite his talent , he was also known to be injury @-@ prone throughout his career . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 399,
+          "end": 1494
+        },
+        "top_cycles": [
+          [
+            ": The Next Generation , first aired on the Fox network in the United States on May 2 , 1999 . In the episode , Mr. Burns is jealous of megastore owner of the first season of the American science fiction television series Star Trek",
+            38
+          ],
+          [
+            ", and the other two were the first to arrive in the area between the two shores of the Inner Sound and the other from a symbiotic diatom . Curiously the mitochondrion and the plastid of the diatom remain functional",
+            38
+          ],
+          [
+            "( CRIA ) certified Loose , Furtado 's new , overt sexuality comes off as unoriginal \u2014 overdone by thousands of pouty pop stars , and the ambience and service three stars ; Terry Durack reviewed it for the same paper , giving the restaurant , and battle , and the justice of their omission was a highly controversial issue in the Navy . Rear @-@ Admiral Caldwell was the sole British flag officer , and the municipal court , and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a female solo artist , with 291 @,@ 700 copies sold . The Canadian Recording Industry Association",
+            33
+          ],
+          [
+            ", and taking the first close @-@ up to the age of the person",
+            17
+          ],
+          [
+            ", and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a female solo artist",
+            13
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 2,
+          "conflict_to_end": 11,
+          "cycle_to_cycle": 344,
+          "cycle_to_end": 1119,
+          "end_to_cycle": 41,
+          "end_to_end": 299,
+          "missing_to_cycle": 12,
+          "missing_to_end": 65
+        }
+      },
+      "no_gap": {
+        "common_last_eight": [
+          [
+            "went winless in the United States . \n",
+            122
+          ],
+          [
+            "first , in the United States . \n",
+            76
+          ],
+          [
+            "plastid of the diatom remain functional . \n",
+            47
+          ],
+          [
+            "\" landmark in the United States . \n",
+            36
+          ],
+          [
+            "episode was directed by Robert Becker . \n",
+            34
+          ]
+        ],
+        "counts": {
+          "correct_first": 439,
+          "distinct_nonempty": 1497,
+          "emitted": 161581,
+          "end_with_letters": 1127,
+          "end_without_alphanumeric": 162,
+          "end_without_text": 18,
+          "exact": 62,
+          "exact_bytes": 62,
+          "exact_new_record": 58,
+          "full_train_row_after_emission": 4,
+          "longest": 459,
+          "nonempty": 1893,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 1,
+          "exact_body": 1,
+          "later_changes": 82634,
+          "later_changes_with_prompt": 7810,
+          "responses_with_later_prompt_change": 1255
+        },
+        "distinct_cycles": 426,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          510,
+          514,
+          518,
+          711,
+          819,
+          918,
+          922,
+          1006,
+          1011,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1356,
+          1412,
+          1675,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2652,
+          2718,
+          2768,
+          2799,
+          2814,
+          2859,
+          2883,
+          2934,
+          3237,
+          3312,
+          3383,
+          3460,
+          3482,
+          3486,
+          3669,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 65,
+            "generated": " ) , at the time , the storm had maximum sustained winds of 100 mph ( 155 km / h ) and a minimum central pressure of 972 mbar ( hPa ; 28 @.@ 71 inHg ) , equivalent to a modern @-@ day Category 2 hurricane . Once the first time in his career , he went winless in the United States . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 80,
+            "generated": " the exception of the first season of the American science fiction television series Star Trek : The Next Generation , first aired on May 2 , 1988 , in broadcast syndication . The story and script , but the first time in his career , he went winless in his first four starts , and left back @-@ to @-@ back starts early due to injury in late April , sustaining a large number of the cast members . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 63,
+            "generated": " a battleaxe . Their first game , which won a grant of twenty thousand dollars from USC to produce , was Cloud , released in 2005 , which \" focuses on a young hospital patient who soars in his first season , he was appointed as honorary Assistant Superintendent of Police by the Singapore Police Force in recognition of his life . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 599,
+          "end": 1294
+        },
+        "top_cycles": [
+          [
+            ": The Next Generation , first aired on the Fox network in the United States on May 2 , 1999 . In the episode , Mr. Burns is jealous of megastore owner of the first season of the American science fiction television series Star Trek",
+            40
+          ],
+          [
+            ". The Didache calls on the first day of the week",
+            18
+          ],
+          [
+            ", and the other two were the first to arrive in the area between the two shores of the Inner Sound and the other from a symbiotic diatom . Curiously the mitochondrion and the plastid of the diatom remain functional",
+            15
+          ],
+          [
+            ", and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a female solo artist",
+            13
+          ],
+          [
+            "( CRIA ) certified Loose , Furtado 's new , overt sexuality comes off as unoriginal \u2014 overdone by thousands of pouty pop stars , and the ambience and service three stars ; Terry Durack reviewed it for the same paper , giving the restaurant , and battle , the 1st and 2nd Light Horse Brigades had alone , the first of which was the first live deciding rubber of his Davis , and the other two were on hard surfaces at Indian Wells and in Canada , and the highest selling by a female solo artist , with 291 @,@ 700 copies sold . The Canadian Recording Industry Association",
+            13
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 5,
+          "conflict_to_end": 8,
+          "cycle_to_cycle": 511,
+          "cycle_to_end": 952,
+          "end_to_cycle": 71,
+          "end_to_end": 269,
+          "missing_to_cycle": 12,
+          "missing_to_end": 65
+        }
+      },
+      "no_match": {
+        "common_last_eight": [
+          [
+            "was a member of the genus . \n",
+            185
+          ],
+          [
+            "in bold songs \" like \" . \n",
+            132
+          ],
+          [
+            "\" a very good and evil . \n",
+            31
+          ],
+          [
+            "economy , defense , and mobility . \n",
+            22
+          ],
+          [
+            "year @-@ old season = = = \n",
+            20
+          ]
+        ],
+        "counts": {
+          "correct_first": 433,
+          "distinct_nonempty": 1202,
+          "emitted": 97134,
+          "end_with_letters": 918,
+          "end_without_alphanumeric": 214,
+          "end_without_text": 23,
+          "exact": 59,
+          "exact_bytes": 59,
+          "exact_new_record": 58,
+          "full_train_row_after_emission": 1,
+          "longest": 146,
+          "nonempty": 1890,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 1,
+          "exact_body": 0,
+          "later_changes": 14048,
+          "later_changes_with_prompt": 14048,
+          "responses_with_later_prompt_change": 1206
+        },
+        "distinct_cycles": 303,
+        "exact_rows": [
+          79,
+          242,
+          308,
+          361,
+          386,
+          394,
+          430,
+          819,
+          874,
+          918,
+          922,
+          1006,
+          1011,
+          1110,
+          1115,
+          1120,
+          1148,
+          1154,
+          1171,
+          1183,
+          1205,
+          1260,
+          1356,
+          1412,
+          1675,
+          1742,
+          1753,
+          1783,
+          1842,
+          1987,
+          1992,
+          1996,
+          2132,
+          2137,
+          2213,
+          2221,
+          2260,
+          2266,
+          2277,
+          2284,
+          2288,
+          2310,
+          2382,
+          2432,
+          2499,
+          2611,
+          2718,
+          2799,
+          2814,
+          2859,
+          2883,
+          2934,
+          3237,
+          3312,
+          3383,
+          3460,
+          3482,
+          3486,
+          3738
+        ],
+        "examples": [
+          {
+            "cycle_entry": null,
+            "emitted_units": 30,
+            "generated": " is a \" B \" and \" The first , and last parts of the show stressed the steeliest Beyonc\u00e9 , told in bold songs \" like \" . \n",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "end"
+          },
+          {
+            "cycle_entry": 87,
+            "emitted_units": 116,
+            "generated": " the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 1 , with the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 1 , with the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 1 , with the exception of the first season of the American science fiction television series The X @-@ Files . It premiered on the Fox network on January 1 , with",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "cycle"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 12,
+            "generated": " a main battery of four 13 , and the other . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 754,
+          "end": 1139
+        },
+        "top_cycles": [
+          [
+            ". He was the first time in his career",
+            264
+          ],
+          [
+            ", the first time in the key of B @-@ side to the north",
+            54
+          ],
+          [
+            ", the first time in the key of B @-@ side to the north , and the other hand",
+            52
+          ],
+          [
+            ", the city of Omaha",
+            12
+          ],
+          [
+            "=",
+            9
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 5,
+          "conflict_to_end": 8,
+          "cycle_to_cycle": 632,
+          "cycle_to_end": 831,
+          "end_to_cycle": 83,
+          "end_to_end": 257,
+          "missing_to_cycle": 34,
+          "missing_to_end": 43
+        }
+      },
+      "unconditional": {
+        "common_last_eight": [
+          [
+            ", and the first three designs . \n",
+            20
+          ],
+          [
+            "the first time in his career . \n",
+            5
+          ],
+          [
+            "designs sold for scrapping in June . \n",
+            3
+          ],
+          [
+            "12 - the right to privacy . \n",
+            3
+          ],
+          [
+            "first album to top the chart . \n",
+            3
+          ]
+        ],
+        "counts": {
+          "correct_first": 325,
+          "distinct_nonempty": 1683,
+          "emitted": 110028,
+          "end_with_letters": 684,
+          "end_without_alphanumeric": 127,
+          "end_without_text": 16,
+          "exact": 1,
+          "exact_bytes": 1,
+          "exact_new_record": 1,
+          "full_train_row_after_emission": 0,
+          "longest": 148,
+          "nonempty": 1893,
+          "prompts": 1893
+        },
+        "detail": {
+          "body": 1730,
+          "exact_alphanumeric": 1,
+          "exact_body": 1,
+          "later_changes": 70544,
+          "later_changes_with_prompt": 54387,
+          "responses_with_later_prompt_change": 1711
+        },
+        "distinct_cycles": 1018,
+        "exact_rows": [
+          3669
+        ],
+        "examples": [
+          {
+            "cycle_entry": 87,
+            "emitted_units": 97,
+            "generated": " ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as the European lobster ) and Homarus gammarus , known as",
+            "prompt": " Homarus gammarus , known as the European lobster",
+            "row": 4,
+            "status": "cycle"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 9,
+            "generated": " the exception of the ' exiles ' . \n",
+            "prompt": " Homarus gammarus is a large crustacean , with",
+            "row": 8,
+            "status": "end"
+          },
+          {
+            "cycle_entry": null,
+            "emitted_units": 12,
+            "generated": " a pair of 8 @-@ inch ( 203 mm ) . \n",
+            "prompt": " The first pair of pereiopods is armed with",
+            "row": 9,
+            "status": "end"
+          }
+        ],
+        "status": {
+          "cycle": 1068,
+          "end": 825
+        },
+        "top_cycles": [
+          [
+            "=",
+            16
+          ],
+          [
+            "the Streets Have No Name \" Where",
+            6
+          ],
+          [
+            "@-@ E",
+            4
+          ],
+          [
+            ", and \"",
+            3
+          ],
+          [
+            ", and the creek",
+            3
+          ]
+        ],
+        "versus_order": {
+          "conflict_to_cycle": 9,
+          "conflict_to_end": 4,
+          "cycle_to_cycle": 884,
+          "cycle_to_end": 579,
+          "end_to_cycle": 152,
+          "end_to_end": 188,
+          "missing_to_cycle": 23,
+          "missing_to_end": 54
+        }
+      }
+    },
+    "inputs": {
+      "parent": {
+        "parent": "77cd285df2ddde468d64b0697f13b5fb802420384455955886c4ffbac65c198a",
+        "previous": {
+          "original": {
+            "audit": "a06ac8edd02463199d8dd39de0a2867ca55111fcee136355ddd37f49f2dfe99b",
+            "baseline": {
+              "alternatives.jsonl": "7f541d54a040d072f077fd46d930a767efdcc870e215677aa0b4431a0acfcac6",
+              "free.jsonl": "805f8c0011ea77253ccefea1198b20e6be02d38ab41f7ffca325e66649e1806a"
+            },
+            "reader": "3923053b882c70c0a554886b218983911c3c65a5bc599e030606625fa51e7828",
+            "sealed": "2afe2bc734e9d9166d6bd7e750c2dfb5bcd539bce39d83e1390c21e9f3efddf7",
+            "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+          },
+          "reader": "2af8b2db32573cd5d82add7eb8bc7edd0664645992f22481de2fbdbe34b0d431",
+          "reference": "ca12574ef2d04b9eac03e3af424598256fce87bfa788df8a48960c294510270e",
+          "sealed": "c30f98087c51dd4c5b624af59a2609d5e1807aa590d5f581411674e298363d24",
+          "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+        },
+        "reader": "34c1fce739112c8ef4721154a5f7d48202920253657c3152a8452b1dc861e19b",
+        "sealed": "8d1dc869114cce935ebf7d2bcd8f2989dbb067a6757de8af0160cb808615fdb3"
+      },
+      "previous": "991a240bdb6e8cd9084f2332375074e11e97f9b89f7377e93778f51cf5831a17",
+      "reader": "e0f832f9007f0111a896f10fa6bfcf42d25c6d622fe2e8164cd952d8834a93e0",
+      "sealed": "2f7806a8c6f586b3125897f6236058af8c269408419412347ef2ad125b2640c9"
+    },
+    "prompts": 1893,
+    "recordings": {
+      "cut-forced.bin": "d2a2d4be9ad742ea31b71327789db89737eed25cb7e90ec7e50579ea66570ed1",
+      "cut-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cut-free.bin": "dd94be14deb810ef5f864d2945252db48bd51e58f2eb99cc8d05ff03d39ca627",
+      "cut-free.bin.trace": "91d9331e4c0e2ded3046db8620a724bd6895aaade757a74ecd6bd3c90e3986e3",
+      "cut-free.jsonl": "4c36be8f127d3cd154f32481bf142c813467b68ae910a37b2527eb60c61f7775",
+      "forced.bin": "000b486c5be6dafd1dfdcdd292d612b6c3e2b4f9f361f5f93d3ebf101443ad2a",
+      "free.bin": "fcb7c0dd5d46808f594bdb790b647b8fcf7a804773eda8ccefd86eaf01f13b4e",
+      "learned-forced.bin": "1b53b59cd9aece8c6a108eac9583ab1b9abb2538789e15a7dbe2b2c628841f95",
+      "learned-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "learned-free.bin": "de1f0f5d36c04fe4c3df2061b77463ee09dd89cb03feb0b537c957ae1539fa95",
+      "learned-free.bin.trace": "923c25f624baadebd5f7a0e9c38bc3482153d57dbf5f46d3a6bb6f858604c740",
+      "learned-free.jsonl": "087512fd6035bf13fbd6dc1b6c5608120d4d333cba3d2d2eb0e8ed3d24ef7432",
+      "lock.json": "e3f54c65d3709ad57c5ffc3d6efe97cb782a5e8eb0ac02105175eaf10329af05",
+      "no_binding-forced.bin": "902886b354f56f9e4418e9e094566b1ce0aaf61305d09a39be55adfbf13245a2",
+      "no_binding-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "no_binding-free.bin": "358b857de5edfcdd3cb4ff38e63b85fc108521033f66f3aacbeb2fe489e5b0cc",
+      "no_binding-free.bin.trace": "c29a5154ecaa5bc35fb8f982404adebc8ba632d192eab6b84f60e33d669ad058",
+      "no_binding-free.jsonl": "c69273aef495548a1bf105b2460c20937223a6a550dba33494bbee21d4f81dc7",
+      "no_gap-forced.bin": "a006c63b126919b8298fab87867f23fc7fee6178c3f02fe45cc43947f9b58655",
+      "no_gap-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "no_gap-free.bin": "7049c13a20802e3f0a04310fe7541b5570d0a0ef59c95db171d2855760dd088d",
+      "no_gap-free.bin.trace": "1e37e1fb40e73896fe4d1eb3a9f8c527450bbb5fe9a899b865ff78edf21af25b",
+      "no_gap-free.jsonl": "7fe69234a59c85da1e95d4194f9e42600151e5e922c7604734065ebbe014e82d",
+      "no_match-forced.bin": "b689795b4d88b18112371721c6136bad0012f38686151d8a34892d60e596821a",
+      "no_match-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "no_match-free.bin": "b5771d23d1b5fb4edb0046e287645231b12b2b78576183362b2676a4f326e08f",
+      "no_match-free.bin.trace": "d589db96f81a56b11962b77e859cd01e9ea396a556a0296ab78494b9bf138029",
+      "no_match-free.jsonl": "88f480a91c2147abee392f07e30def7b82df07871624909a4da6c393a5fdc5ce",
+      "unconditional-forced.bin": "b50ddbf12b5da29a020fb6cdfb27682dadb1277eba2c118f981e3105b3a2c461",
+      "unconditional-forced.bin.trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unconditional-free.bin": "9af4a935990d28f40b837c5cce568a1efa8f8df89410dd5f780151306b877f39",
+      "unconditional-free.bin.trace": "29c2c0d0a70d978edd3ea3ed048eb71afd44bbb501b4dcae8e9c3908eaf8f2b3",
+      "unconditional-free.jsonl": "c4e47ade29f55e5fda2bf146a84610f7fdf39682903b60045fb21af3a045168d"
+    },
+    "rows": 3760
+  }
+}
