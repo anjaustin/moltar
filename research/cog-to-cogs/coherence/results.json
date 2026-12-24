@@ -1,0 +1,505 @@
+{
+  "audit": "636bc131e1d90a4a4b9678d80e76f5aed0a7792b74616a94003d534dc39b3c0a",
+  "free": {
+    "single": {
+      "1": {
+        "drawn_from": {
+          "corpus_base": 37047,
+          "output_suffix": 104114,
+          "prompt_suffix": 865,
+          "spelling": 5046
+        },
+        "later": {
+          "introductions": 147072,
+          "spans_prompt": 2025,
+          "supports_from_prompt": 1072
+        },
+        "mem_first": {},
+        "prompt_suffix_by_position": {
+          "2": 600,
+          "3": 192,
+          "4": 44,
+          "5": 17,
+          "6": 5,
+          "7": 5,
+          "9": 1,
+          "10": 1
+        },
+        "prompts_with_direct_draw": 662
+      },
+      "2": {
+        "drawn_from": {
+          "corpus_base": 36757,
+          "output_suffix": 104249,
+          "prompt_suffix": 845,
+          "spelling": 5007
+        },
+        "later": {
+          "introductions": 146858,
+          "spans_prompt": 2046,
+          "supports_from_prompt": 1085
+        },
+        "mem_first": {},
+        "prompt_suffix_by_position": {
+          "2": 577,
+          "3": 186,
+          "4": 62,
+          "5": 14,
+          "6": 6
+        },
+        "prompts_with_direct_draw": 649
+      },
+      "3": {
+        "drawn_from": {
+          "corpus_base": 36440,
+          "output_suffix": 102339,
+          "prompt_suffix": 789,
+          "spelling": 4910
+        },
+        "later": {
+          "introductions": 144478,
+          "spans_prompt": 1943,
+          "supports_from_prompt": 984
+        },
+        "mem_first": {},
+        "prompt_suffix_by_position": {
+          "2": 538,
+          "3": 191,
+          "4": 48,
+          "5": 10,
+          "7": 2
+        },
+        "prompts_with_direct_draw": 610
+      },
+      "4": {
+        "drawn_from": {
+          "corpus_base": 37264,
+          "output_suffix": 106566,
+          "prompt_suffix": 749,
+          "spelling": 5165
+        },
+        "later": {
+          "introductions": 149744,
+          "spans_prompt": 1886,
+          "supports_from_prompt": 946
+        },
+        "mem_first": {},
+        "prompt_suffix_by_position": {
+          "2": 519,
+          "3": 170,
+          "4": 41,
+          "5": 12,
+          "6": 4,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "prompts_with_direct_draw": 577
+      }
+    },
+    "single-handoff": {
+      "1": {
+        "drawn_from": {
+          "corpus_base": 37450,
+          "output_suffix": 106481,
+          "prompt_suffix": 1293,
+          "spelling": 5084
+        },
+        "later": {
+          "introductions": 150308,
+          "spans_prompt": 2815,
+          "supports_from_prompt": 1612
+        },
+        "mem_first": {
+          "seen_pair_hit": 406,
+          "seen_pair_miss": 882,
+          "unknown_target_miss": 63,
+          "unseen_pair_miss": 465
+        },
+        "prompt_suffix_by_position": {
+          "2": 875,
+          "3": 297,
+          "4": 85,
+          "5": 21,
+          "6": 4,
+          "7": 5,
+          "8": 1,
+          "9": 3,
+          "10": 1,
+          "11": 1
+        },
+        "prompts_with_direct_draw": 967
+      },
+      "2": {
+        "drawn_from": {
+          "corpus_base": 36867,
+          "output_suffix": 105026,
+          "prompt_suffix": 1298,
+          "spelling": 5171
+        },
+        "later": {
+          "introductions": 148362,
+          "spans_prompt": 2809,
+          "supports_from_prompt": 1579
+        },
+        "mem_first": {
+          "seen_pair_hit": 406,
+          "seen_pair_miss": 882,
+          "unknown_target_miss": 63,
+          "unseen_pair_miss": 465
+        },
+        "prompt_suffix_by_position": {
+          "2": 887,
+          "3": 306,
+          "4": 76,
+          "5": 18,
+          "6": 5,
+          "7": 3,
+          "8": 1,
+          "9": 1,
+          "12": 1
+        },
+        "prompts_with_direct_draw": 996
+      },
+      "3": {
+        "drawn_from": {
+          "corpus_base": 37813,
+          "output_suffix": 108045,
+          "prompt_suffix": 1364,
+          "spelling": 5154
+        },
+        "later": {
+          "introductions": 152376,
+          "spans_prompt": 2835,
+          "supports_from_prompt": 1657
+        },
+        "mem_first": {
+          "seen_pair_hit": 406,
+          "seen_pair_miss": 882,
+          "unknown_target_miss": 63,
+          "unseen_pair_miss": 465
+        },
+        "prompt_suffix_by_position": {
+          "2": 905,
+          "3": 333,
+          "4": 94,
+          "5": 23,
+          "6": 6,
+          "7": 1,
+          "8": 2
+        },
+        "prompts_with_direct_draw": 1007
+      },
+      "4": {
+        "drawn_from": {
+          "corpus_base": 38157,
+          "output_suffix": 109080,
+          "prompt_suffix": 1282,
+          "spelling": 5338
+        },
+        "later": {
+          "introductions": 153857,
+          "spans_prompt": 2801,
+          "supports_from_prompt": 1608
+        },
+        "mem_first": {
+          "seen_pair_hit": 406,
+          "seen_pair_miss": 882,
+          "unknown_target_miss": 63,
+          "unseen_pair_miss": 465
+        },
+        "prompt_suffix_by_position": {
+          "2": 893,
+          "3": 277,
+          "4": 78,
+          "5": 21,
+          "6": 3,
+          "7": 5,
+          "8": 2,
+          "9": 2,
+          "11": 1
+        },
+        "prompts_with_direct_draw": 980
+      }
+    }
+  },
+  "later_reference": {
+    "introductions": 118855,
+    "spans_prompt": 1796,
+    "supports_from_prompt": 769
+  },
+  "pairs": {
+    "after_first": {
+      "neither": 56405,
+      "one_sided": 249090,
+      "opposite": 16440,
+      "other_bilateral": 356174,
+      "own": 35591,
+      "total": 713700
+    },
+    "all": {
+      "neither": 57096,
+      "one_sided": 252671,
+      "opposite": 16617,
+      "other_bilateral": 361002,
+      "own": 36348,
+      "total": 723734
+    },
+    "examples": {
+      "opposite": [
+        {
+          "distinguishing_counts": {
+            "European": [
+              0,
+              2
+            ]
+          },
+          "ending": "life , the lobsters are blue , only",
+          "odds_first_over_second": 0.7544341258523624,
+          "prior_units": 87,
+          "probabilities": [
+            2.5244333509967257e-05,
+            3.346128262881285e-05
+          ],
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "reference": "becoming",
+          "row": 4
+        },
+        {
+          "distinguishing_counts": {
+            "home": [
+              1,
+              0
+            ],
+            "start": [
+              2,
+              0
+            ]
+          },
+          "ending": "out of the 15 @-@ man team only",
+          "odds_first_over_second": 0.7544341258523622,
+          "prior_units": 55,
+          "probabilities": [
+            3.124236719120078e-05,
+            4.141165692352934e-05
+          ],
+          "prompt": " At the start of the match the home",
+          "reference": "William",
+          "row": 1903
+        }
+      ],
+      "own": [
+        {
+          "distinguishing_counts": {
+            "European": [
+              2,
+              0
+            ]
+          },
+          "ending": "clawed lobster from the eastern Atlantic Ocean ,",
+          "odds_first_over_second": 0.1458179152779354,
+          "prior_units": 25,
+          "probabilities": [
+            1.4580475338255581e-06,
+            9.99909737460212e-06
+          ],
+          "prompt": " Homarus gammarus , known as the European lobster",
+          "reference": "Mediterranean",
+          "row": 4
+        },
+        {
+          "distinguishing_counts": {
+            "Department": [
+              0,
+              1
+            ],
+            "MDOT": [
+              0,
+              1
+            ],
+            "Michigan": [
+              0,
+              3
+            ],
+            "Transportation": [
+              0,
+              1
+            ]
+          },
+          "ending": "as a part of its maintenance responsibilities ,",
+          "odds_first_over_second": 0.1458179152779354,
+          "prior_units": 18,
+          "probabilities": [
+            1.1513057100276891e-06,
+            7.895502468494695e-06
+          ],
+          "prompt": " The Michigan Department of Transportation ( MDOT )",
+          "reference": "tracks",
+          "row": 86
+        }
+      ]
+    },
+    "positions": 27220
+  },
+  "parent": "d0aa09314409e909278a4c467ead8d7509b5f3e38eb2d480f429fb0ba26dfaba",
+  "prompt": {
+    "coverage": {
+      "after_first": 34746,
+      "after_first_with_cue": 33940,
+      "any_cue": 34373,
+      "letter_cue": 32777,
+      "unique_base_and_cue_counts": 27539,
+      "unique_base_count": 6675,
+      "unique_count_pattern": 24840,
+      "unique_letter_counts": 19405,
+      "unique_presence_pattern": 108
+    },
+    "eligible": {
+      "maximum": 76610,
+      "middle": [
+        76493,
+        76493
+      ],
+      "minimum": 60349,
+      "n": 35190,
+      "total": 2642865062
+    },
+    "letter": {
+      "maximum": 69419,
+      "middle": [
+        53879,
+        53879
+      ],
+      "minimum": 0,
+      "n": 35190,
+      "total": 1730323984
+    },
+    "reached": {
+      "maximum": 75366,
+      "middle": [
+        66546,
+        66547
+      ],
+      "minimum": 20607,
+      "n": 35190,
+      "total": 2211400864
+    },
+    "same_base": {
+      "maximum": 36292,
+      "middle": [
+        82,
+        82
+      ],
+      "minimum": 1,
+      "n": 35190,
+      "total": 96022769
+    },
+    "same_base_and_cue_counts": {
+      "maximum": 29368,
+      "middle": [
+        1,
+        1
+      ],
+      "minimum": 1,
+      "n": 35190,
+      "total": 16266987
+    },
+    "same_cue_counts": {
+      "maximum": 45071,
+      "middle": [
+        1,
+        1
+      ],
+      "minimum": 1,
+      "n": 35190,
+      "total": 34089858
+    },
+    "same_letter_counts": {
+      "maximum": 76609,
+      "middle": [
+        1,
+        1
+      ],
+      "minimum": 1,
+      "n": 35190,
+      "total": 137739765
+    },
+    "same_presence_pattern": {
+      "maximum": 45071,
+      "middle": [
+        1186,
+        1186
+      ],
+      "minimum": 1,
+      "n": 35190,
+      "total": 159720898
+    }
+  },
+  "recordings": "a7a0a440f1fdcf60cfd0a683b8e467b8bc26e2f0d39c2fda70162470d1e648dc",
+  "training": {
+    "after_cut": {
+      "any_cue": 361247,
+      "letter_cue": 339262,
+      "positions": 373376
+    },
+    "base_classes": {
+      "29184": 1,
+      "33280": 6,
+      "33344": 4,
+      "37440": 8,
+      "37504": 20,
+      "41664": 72,
+      "41728": 29,
+      "45824": 119,
+      "45888": 127,
+      "49984": 224,
+      "50048": 503,
+      "54144": 441,
+      "54208": 2035,
+      "58304": 88,
+      "58368": 4447,
+      "58432": 2226,
+      "62528": 6997,
+      "62592": 10431,
+      "66688": 8579,
+      "66752": 39567,
+      "66816": 6889,
+      "70912": 20689,
+      "557568": 4,
+      "557632": 5,
+      "561728": 8,
+      "561792": 28,
+      "565952": 99,
+      "566016": 64,
+      "570112": 244,
+      "570176": 292,
+      "574272": 653,
+      "574336": 882,
+      "578432": 804,
+      "578496": 4344,
+      "582592": 235,
+      "582656": 10792,
+      "582720": 5576,
+      "586816": 19234,
+      "586880": 31307,
+      "590976": 25235,
+      "591040": 120821,
+      "591104": 21654,
+      "595200": 66307
+    },
+    "checked_addresses": 9499033,
+    "document": "4afa526c309efc10276601377f19e90f8af8169a433bf83e81283b5bbca9d1e9",
+    "edges": 705260,
+    "equal_gate_credit": {
+      "maximum": 76608,
+      "middle": [
+        48092,
+        48092
+      ],
+      "minimum": 65,
+      "n": 412090,
+      "total": 18936274625
+    },
+    "events": 2136211
+  }
+}

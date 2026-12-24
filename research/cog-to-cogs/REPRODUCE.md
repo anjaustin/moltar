@@ -132,12 +132,19 @@ The [separate memory and generation paths](meta-plasticity/document/rails/README
 
 The [probabilistic generator](probability/README.md#reproduce) trains two checkpoints from blank on the same tape. It needs the class-only document reader and the separated recordings for the handoff comparison. The recorder retains proved periodic failures, runs the five free readers with four fixed seeds, then scores literal validation continuations through END. A separate Python replay verifies the training commitments, probabilities, sampled choices and periods. The standalone generator takes a prompt without reading the evaluation data.
 
-The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting both into a fresh directory:
+The [coherence audit](coherence/README.md#reproduce) reads the frozen training commitments, MEM counts and probabilistic recordings. The [set reader](sets/README.md#reproduce) trains a separate circuit from blank, then compares growing and frozen row scores against disconnected GEN. It requires the original rails and probability runs under their archived names. The replay checks both the forecasts committed before each training input and the draws from private histories.
+
+The [hierarchy calculation](hierarchy/README.md#reproduce) reads the original training text and sealed set proposals. It checks the probability identities, matched contexts and first-hit timing at four scales. The recount uses a separate calculation with exclusive outcomes and reversed updates inside each row.
+
+The [formation calculation](hierarchy/formation/README.md#reproduce) uses those same training observations and commitments. It rebuilds partitions in chronological blocks, checks the learned thresholds and compares all orders of the four objectives. A separate recount uses ordinary word sets to verify conditional word losses and the comparison of timing and choice.
+
+The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting into a fresh directory:
 
 | Run | Archive | Entries | SHA-256 |
 |---|---|---:|---|
 | `wikitext2-rails` | `wikitext2-rails.zip` | 169 | `66ec32d057aa11881f9e37a1211d3e2d37f49216cbe1db941414ef64b2c6099b` |
 | `wikitext2-probability` | `wikitext2-probability.zip` | 126 | `3800d013cc14d4c5efe579b29363fd64743b4636a07b29e201fc7f16463dc5e8` |
+| `wikitext2-sets` | `wikitext2-sets.zip` | 85 | `dd8d9d764c9ede75c0b023fddc1163157b8652885e2f68a15cb044048ddc8f8a` |
 
 For live reader regressions, pair the [current adapter](transfer/REPRODUCE.md) with a freshly built `fact-tool`. The first [verification regression](verification/REPRODUCE.md) expects the original grammar and belongs with the archived sources. The [application audit](bsuite_redteam/ENGINEERING.md) records the distinction and the paired Mac and Motorola checks.
 
