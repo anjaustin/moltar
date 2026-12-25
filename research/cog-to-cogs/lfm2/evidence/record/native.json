@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "controls": 6,
+    "decisions": 40795,
+    "ended": 1438,
+    "full_context": [],
+    "requested": 1438
+  },
+  "files": {
+    "cpu0.jsonl": "4f45b2e8a0285207e5c65f240dd511f9cc3c464e89f00d639d025bcdc31f3baf",
+    "cpu0.log": "1672b0b625d5783bbb5a74208bcbb60dcae671bbdd953b3bd530e732c1af6a47",
+    "cpu1.jsonl": "65dacc89160abb18df87c125bbc6a58e6de880de4f210c8fd005671c76d49b5e",
+    "cpu1.log": "77b58fd6555a378c485b39a03d6b0a96c043e9086a83384dfd1e97c2faddeace",
+    "cpu2.jsonl": "0fc7f3e05119fa0b495838b103acf0a370cc837d98690848caa243da382d7a67",
+    "cpu2.log": "494c938f74d412ca1feb24e19591a74e7ee69087ab6b3bd27b5ad20a9965539d",
+    "drafts.jsonl": "4653e7e9c07c20c48656897093a406e00d7ef3cad9b842a18d10409cb76cc36f",
+    "input": "d758280f48279e582b8178905885c9c5d549868c1223eb83fd3597b189fe8a69",
+    "native": "78f44e4604272efb48b1a5baa4f6691bd21bcdc0e2dca2d1d5668d11d04423da",
+    "setup.json": "bb978e14fab895d5a25eb82ee82ba4037d4f610416bb95221d337550b4b077e3",
+    "token.log": "926e540abd6b80b49f9766cb8a37053e22e3dda707658f38edb61a89e8d4550f"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "files": {
+    "offers.jsonl": "0a57674054efdfa56d8176bb71fa9ecafd7bf4b77b40c6074ba768ea1034ae0e"
+  },
+  "pins": {
+    "code": {
+      "generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+      "lfm2/evidence/PLAN.md": "d3d529fa09953982770fcecbc1ed74ef9dcb343942c06bfa8722e55efea1f191",
+      "lfm2/evidence/acquire.py": "e998f89df0aec23fe331c45515c49d27aaeddc49e79535fd342d5f6518bd5158",
+      "lfm2/evidence/arbitration.py": "afb718f677243e9c4b86b9cf11aa867b93c95cc1c238b41037bcb1b8cc884e54",
+      "lfm2/evidence/mem.cpp": "f4b89875c7311a0ea1ef435f32749372fcb1165d6d461a3222ae74ff5ab6ad60",
+      "lfm2/evidence/passage.py": "2757c9b541f3f71ecf40543adbe055c91af891390c1988f4f35a5a6b5c3d34ae",
+      "lfm2/evidence/prefix.py": "d2db6d6b210a278f05d0e9d379c87d1a25d9d397cc0415b44598198b442dabbc",
+      "lfm2/evidence/rail_study.py": "92acff379f9dd09b4012cb8b9397d09adac765f79d5dae5cf926543b9d58451f",
+      "lfm2/redteam/challenge.py": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+      "lfm2/redteam/independent.py": "97a8ec51fd5e738883e27604394d9b20b8c9ee4cdb6cefc32f0df0ada2d50326",
+      "lfm2/redteam/probes.py": "2cc789c9e8c75a9f4ce16b2f2cdd7869a9a47c23c29de1c1aa034c34da59df9f"
+    },
+    "mem": "db0996d53b0cf5e8ba10a814462fc258a302b2297d22a9b14b00a6b5cf246651",
+    "prior": "30cb09d960ccb601d287ab149c8cee926fa86d46c38ae640ade6dcd206c5fd2e",
+    "replica": "9c85e5c185001baac932801b66a4917d6ee7101e5456ce29c2dc6456270cf7d9",
+    "source": "1fb44376d033c293e503e49a7bdc6b81588a1d20fdfc1c20558755c8f5301cca"
+  }
+}

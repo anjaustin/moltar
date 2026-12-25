@@ -15,6 +15,13 @@ answered both versions correctly on 189/787 pairs, up from 137 for the
 prior selector. A distracting sentence broke 113 correct answers.
 Using the passage only to filter the phrase candidates scored 197 pairs.
 
+The [independent MEM experiment](evidence/README.md) made all 64
+previously unreachable answers available. It ranked 12 first and
+recovered five pairs after arbitration. The switch gained 34 pairs
+and lost 31, reaching 192/787. Every possible table using its four
+signals failed the requirement to recover a lost answer while keeping
+all 189 earlier paired successes.
+
 [Offline recount](#reproduce) · [Original experiment index](archive/evidence.json) ·
 [Stand-alone benchmarks](archive/standalone.json) · [Reader training](../integration/dialogue/direct/README.md)
 

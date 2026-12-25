@@ -1,0 +1,25 @@
+{
+  "files": {
+    "calibration.field": "71581f7a1e17f540a1b755165d9c3029135d3d1b42114aaa246b62498ad419fc",
+    "calibration.trace": "d5000cf900799bce8f0e63dd4e8fa4c75dfa285b734239123a6a9cbc1b6d4e67",
+    "coqa-blind.field": "1fa885ef0dfcbdcf042a0bcefa5a6f4eebe82e5bb6d01adf3bec0d356704a909",
+    "coqa-blind.trace": "6e4d532713f7ed5f3aa3ee19738ab09b629e0c9428714aa1b167531ef2e89c0a",
+    "coqa.field": "514726c242aaf4369fefcc77de38071e9bc3b6c6746f2cb40dc8890086a4c69f",
+    "coqa.trace": "9331cfcd246a2e25b13eae302366d8ed59765c0865ce05dfc383371a81b4fa2e",
+    "external-blind.field": "b3ab439c3925a1708470aa15129eab50a87c54046854b040b78be7df1f380e6b",
+    "external-blind.trace": "5ae0e6b2c76d043523598a513a27fabc759f511254c7d76b3f6147645d3fc037",
+    "external.field": "0edff5abc2e78dbbd469e91ddb1d7044ae26043d6daec3f43b109ee4c65a8e51",
+    "external.trace": "bc3eb81d5478b3895b8bf611b2551d3c1d382ea018799442f4244d96e5fcc615",
+    "fit.trace": "e1299299f9c13cc2d2dd1ee6ccf31aacfc1d1c9435a5721173d62c230a5e4029",
+    "reader": "a6dc20a850791d50038c6f79d1bf375f48a99d2dc4d59c87d673d656fa8cb9f2",
+    "trained.json": "9b7e818a29d2eaab729bc9f1a3e7f4a6a103d86f7c04f6d90c961f365b50f638",
+    "weights": "7c7ff7c0732d175589cd2f1315940e47d4bae56cdf301ec1124a557686d0dd07"
+  },
+  "sizes": {
+    "calibration": 83733945,
+    "coqa": 27776961,
+    "coqa-blind": 27776961,
+    "external": 27011638,
+    "external-blind": 27011638
+  }
+}

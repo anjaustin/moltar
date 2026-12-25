@@ -1,0 +1,104 @@
+{
+  "coverage": {
+    "both_missed_eligible": 1081,
+    "both_readers_missed": 1081,
+    "cycled": 2
+  },
+  "drafts": {
+    "controls": 6,
+    "decisions": 40795,
+    "ended": 1438,
+    "failures": [],
+    "full_context": [],
+    "omitted": [
+      6734
+    ],
+    "repeated": 158,
+    "requested": 1438
+  },
+  "files": {
+    "feedback.jsonl": "d9c400fa4acba4f2a3928d989844f5e04929f475b30fc2ee26aabecda08ec068",
+    "offers.jsonl": "0a57674054efdfa56d8176bb71fa9ecafd7bf4b77b40c6074ba768ea1034ae0e",
+    "proposals.json": "810a63e03cd88a6a84878a900a0f51bd6671fd405274e31b96a2c585ccace3f1"
+  },
+  "policy": {
+    "counts": [
+      [
+        26,
+        1
+      ],
+      [
+        42,
+        2
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        17,
+        4
+      ],
+      [
+        40,
+        10
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        241,
+        137
+      ]
+    ],
+    "disagreements": 1097,
+    "lessons": 1439,
+    "policy": 60608,
+    "reverse": 70463,
+    "thresholds": [
+      30977,
+      189672
+    ]
+  }
+}

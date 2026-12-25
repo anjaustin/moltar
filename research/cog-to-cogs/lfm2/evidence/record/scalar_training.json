@@ -1,0 +1,18 @@
+{
+  "backend": "scalar",
+  "cells": 163479,
+  "files": {
+    "fit.trace": "e1299299f9c13cc2d2dd1ee6ccf31aacfc1d1c9435a5721173d62c230a5e4029",
+    "reader": "a6dc20a850791d50038c6f79d1bf375f48a99d2dc4d59c87d673d656fa8cb9f2",
+    "weights": "7c7ff7c0732d175589cd2f1315940e47d4bae56cdf301ec1124a557686d0dd07"
+  },
+  "inputs": "730a2c2c8ba5bff639b166b3b7f93b5776980ae14f617bcf7845cf3fe6f03837",
+  "nonzero": 153427,
+  "training": {
+    "available": 4594,
+    "correct": 686,
+    "intervals": 338473592,
+    "turns": 5760,
+    "updates": 3908
+  }
+}
