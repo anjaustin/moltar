@@ -1,0 +1,3 @@
+!record/*.json
+!bounds/*.json
+!transfer/*.json

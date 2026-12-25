@@ -1,0 +1,126 @@
+{
+  "code": "d61cd51a099d58a446a80aa114cca98657fd37d2486f3ac4c0e23e147dc417c1",
+  "counts": {
+    "all": {
+      "both_separately": 318,
+      "draft_interval": 345,
+      "maximal_shared": 227,
+      "needs_boundary": 89,
+      "no_target_text": 0,
+      "questions": 500,
+      "shared_interval": 316,
+      "source_interval": 402
+    },
+    "either": {
+      "both_separately": 104,
+      "draft_interval": 112,
+      "maximal_shared": 78,
+      "needs_boundary": 26,
+      "no_target_text": 0,
+      "questions": 142,
+      "shared_interval": 104,
+      "source_interval": 126
+    },
+    "neither": {
+      "both_separately": 214,
+      "draft_interval": 233,
+      "maximal_shared": 149,
+      "needs_boundary": 63,
+      "no_target_text": 0,
+      "questions": 358,
+      "shared_interval": 212,
+      "source_interval": 276
+    }
+  },
+  "distinct_normalized": {
+    "all_any": {
+      "maximum": 634,
+      "median": 18.5,
+      "minimum": 1,
+      "n": 500
+    },
+    "all_any_when_available": {
+      "maximum": 137,
+      "median": 17.0,
+      "minimum": 1,
+      "n": 316
+    },
+    "all_maximal": {
+      "maximum": 48,
+      "median": 9.0,
+      "minimum": 1,
+      "n": 500
+    },
+    "all_maximal_when_available": {
+      "maximum": 43,
+      "median": 8,
+      "minimum": 1,
+      "n": 227
+    },
+    "either_any": {
+      "maximum": 155,
+      "median": 16.0,
+      "minimum": 1,
+      "n": 142
+    },
+    "either_any_when_available": {
+      "maximum": 106,
+      "median": 13.5,
+      "minimum": 1,
+      "n": 104
+    },
+    "either_maximal": {
+      "maximum": 47,
+      "median": 8.0,
+      "minimum": 1,
+      "n": 142
+    },
+    "either_maximal_when_available": {
+      "maximum": 28,
+      "median": 7.0,
+      "minimum": 1,
+      "n": 78
+    },
+    "neither_any": {
+      "maximum": 634,
+      "median": 20.0,
+      "minimum": 1,
+      "n": 358
+    },
+    "neither_any_when_available": {
+      "maximum": 137,
+      "median": 20.0,
+      "minimum": 1,
+      "n": 212
+    },
+    "neither_maximal": {
+      "maximum": 48,
+      "median": 10.0,
+      "minimum": 1,
+      "n": 358
+    },
+    "neither_maximal_when_available": {
+      "maximum": 43,
+      "median": 8,
+      "minimum": 1,
+      "n": 149
+    }
+  },
+  "original": "dd532fca6af14ec522b465cdd4e42671ccfbba43c49f1ee722db0e42e72f2d5c",
+  "other_drafts": {
+    "at_least": 0,
+    "frequency": {
+      "0": 211,
+      "1": 176,
+      "2": 89,
+      "3": 19,
+      "4": 3,
+      "6": 1
+    },
+    "maximum": 6,
+    "median": 1,
+    "minimum": 0,
+    "n": 499
+  },
+  "parent": "f55fdfdf6680971c2a8963a2b5ddcc881207a90c6cfbf42496d091537b08fed2"
+}

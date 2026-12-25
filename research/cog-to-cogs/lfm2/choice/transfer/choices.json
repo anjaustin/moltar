@@ -1,0 +1,3179 @@
+{
+  "committed": "99ebd9eebde6fb1ddcb8c2527e15f6753dd9a57396fedc88d5998f57caa5501d",
+  "decisions": [
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 0,
+      "match": 1
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 0,
+      "length": 0,
+      "match": 0
+    },
+    {
+      "global": 0,
+      "joint": 1,
+      "length": 1,
+      "match": 1
+    }
+  ],
+  "details": {
+    "cnn": {
+      "kept": 5497,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "lessons": 585
+    },
+    "gutenberg": {
+      "kept": 5584,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "lessons": 597
+    },
+    "mctest": {
+      "kept": 6649,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "lessons": 659
+    },
+    "race": {
+      "kept": 5488,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "lessons": 565
+    },
+    "wikipedia": {
+      "kept": 5578,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "lessons": 578
+    }
+  },
+  "source": "9c136831f4ca926eda314f3fa22699a236938320d472fac8d66e2460390fb35a",
+  "split": "c70ddcb4166cc1ff2342aa2387edb5128dd2b2d263daafceea099a0edc091782"
+}

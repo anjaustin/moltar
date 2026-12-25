@@ -1,0 +1,397 @@
+{
+  "details": {
+    "cnn": {
+      "kept": 5497,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "lessons": 585
+    },
+    "gutenberg": {
+      "kept": 5584,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "lessons": 597
+    },
+    "mctest": {
+      "kept": 6649,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "lessons": 659
+    },
+    "race": {
+      "kept": 5488,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "lessons": 565
+    },
+    "wikipedia": {
+      "kept": 5578,
+      "learned": {
+        "global": [
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "length": [
+          0,
+          0,
+          1
+        ],
+        "match": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "lessons": 578
+    }
+  },
+  "metrics": {
+    "global": {
+      "action_changes": 0,
+      "all": {
+        "exact": 117,
+        "f1": 0.3491292685986185,
+        "gains": 0,
+        "losses": 0,
+        "n": 500,
+        "right": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "sources": {
+        "cnn": {
+          "exact": 21,
+          "f1": 0.3086855921855922,
+          "gains": 0,
+          "losses": 0,
+          "n": 100,
+          "right": 0
+        },
+        "gutenberg": {
+          "exact": 20,
+          "f1": 0.2812986633249791,
+          "gains": 0,
+          "losses": 0,
+          "n": 100,
+          "right": 0
+        },
+        "mctest": {
+          "exact": 35,
+          "f1": 0.47503968253968254,
+          "gains": 0,
+          "losses": 0,
+          "n": 100,
+          "right": 0
+        },
+        "race": {
+          "exact": 21,
+          "f1": 0.33671030070720476,
+          "gains": 0,
+          "losses": 0,
+          "n": 100,
+          "right": 0
+        },
+        "wikipedia": {
+          "exact": 20,
+          "f1": 0.3439121042356337,
+          "gains": 0,
+          "losses": 0,
+          "n": 100,
+          "right": 0
+        }
+      }
+    },
+    "joint": {
+      "action_changes": 33,
+      "all": {
+        "exact": 134,
+        "f1": 0.38793662276835655,
+        "gains": 20,
+        "losses": 3,
+        "n": 500,
+        "right": 124
+      },
+      "gains": 1,
+      "losses": 0,
+      "sources": {
+        "cnn": {
+          "exact": 21,
+          "f1": 0.3150308302808303,
+          "gains": 1,
+          "losses": 1,
+          "n": 100,
+          "right": 45
+        },
+        "gutenberg": {
+          "exact": 22,
+          "f1": 0.32759523809523805,
+          "gains": 3,
+          "losses": 1,
+          "n": 100,
+          "right": 19
+        },
+        "mctest": {
+          "exact": 41,
+          "f1": 0.5278968253968254,
+          "gains": 7,
+          "losses": 1,
+          "n": 100,
+          "right": 15
+        },
+        "race": {
+          "exact": 23,
+          "f1": 0.3583214118183158,
+          "gains": 2,
+          "losses": 0,
+          "n": 100,
+          "right": 17
+        },
+        "wikipedia": {
+          "exact": 27,
+          "f1": 0.41083880825057295,
+          "gains": 7,
+          "losses": 0,
+          "n": 100,
+          "right": 28
+        }
+      }
+    },
+    "length": {
+      "action_changes": 0,
+      "all": {
+        "exact": 127,
+        "f1": 0.3615106487423825,
+        "gains": 15,
+        "losses": 5,
+        "n": 500,
+        "right": 91
+      },
+      "gains": 0,
+      "losses": 0,
+      "sources": {
+        "cnn": {
+          "exact": 18,
+          "f1": 0.2770308302808303,
+          "gains": 1,
+          "losses": 4,
+          "n": 100,
+          "right": 23
+        },
+        "gutenberg": {
+          "exact": 23,
+          "f1": 0.3026904761904762,
+          "gains": 3,
+          "losses": 0,
+          "n": 100,
+          "right": 15
+        },
+        "mctest": {
+          "exact": 41,
+          "f1": 0.5155158730158731,
+          "gains": 7,
+          "losses": 1,
+          "n": 100,
+          "right": 14
+        },
+        "race": {
+          "exact": 22,
+          "f1": 0.33247725597416,
+          "gains": 1,
+          "losses": 0,
+          "n": 100,
+          "right": 17
+        },
+        "wikipedia": {
+          "exact": 23,
+          "f1": 0.379838808250573,
+          "gains": 3,
+          "losses": 0,
+          "n": 100,
+          "right": 22
+        }
+      }
+    },
+    "match": {
+      "action_changes": 103,
+      "all": {
+        "exact": 132,
+        "f1": 0.3796536629177496,
+        "gains": 18,
+        "losses": 3,
+        "n": 500,
+        "right": 131
+      },
+      "gains": 4,
+      "losses": 3,
+      "sources": {
+        "cnn": {
+          "exact": 20,
+          "f1": 0.30035225885225886,
+          "gains": 0,
+          "losses": 1,
+          "n": 100,
+          "right": 29
+        },
+        "gutenberg": {
+          "exact": 22,
+          "f1": 0.321484126984127,
+          "gains": 2,
+          "losses": 0,
+          "n": 100,
+          "right": 9
+        },
+        "mctest": {
+          "exact": 40,
+          "f1": 0.5157539682539682,
+          "gains": 7,
+          "losses": 2,
+          "n": 100,
+          "right": 46
+        },
+        "race": {
+          "exact": 23,
+          "f1": 0.3567103007072048,
+          "gains": 2,
+          "losses": 0,
+          "n": 100,
+          "right": 4
+        },
+        "wikipedia": {
+          "exact": 27,
+          "f1": 0.4039676597911892,
+          "gains": 7,
+          "losses": 0,
+          "n": 100,
+          "right": 43
+        }
+      }
+    }
+  },
+  "receipt": "3beb1e208dd539509b94d78bf9523180089eaa2810093b2a9333deda93142967"
+}
