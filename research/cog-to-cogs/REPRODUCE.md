@@ -140,6 +140,16 @@ The [formation calculation](hierarchy/formation/README.md#reproduce) uses those 
 
 The [integration calculation](integration/README.md#reproduce) reuses the frozen formation rules. It connects, disconnects and reverses the change in probability sent from set timing to word selection. The recount normalizes the proposed words directly.
 
+The [dialogue experiment](integration/dialogue/README.md#reproduce) fits the broad reader on the full WikiText training tape and separately trains a new generator on Stanford CoQA. Freeze the compiled circuits and scorer, record all four seeds without the answer column, then reveal the reference replies for conditional scoring. Keep the raw data and checkpoints local.
+
+The [direct answer experiment](integration/dialogue/direct/README.md#reproduce) trains two readers on CoQA with and without annotated evidence. It preserves the original timing error and replays the corrected feedback against the same nine conditions. The checks rebuild the attention weights, reproduce all reply files with explicit switch cells and measure which reference answers the available words could express.
+
+The [minimum training experiment](integration/dialogue/direct/minimum/README.md#reproduce) uses the corrected reader. It checks one correction at a time, measures which two-turn lessons teach completion and compares training prefixes with the story order held fixed or reversed.
+
+The [handset follow-up](integration/dialogue/direct/minimum/handset/README.md#reproduce) trains a blank reader on the Moto, separates attention and word selection, then reloads a checkpoint with no training vocabulary. The offline recount and feature traces use the preserved phone recordings.
+
+The [history experiments](integration/dialogue/direct/minimum/handset/access/README.md#reproduce) restore access to first-turn votes, compare the current question with accumulated evidence on the Moto, and replay both histories separately with one-bit switches on the host.
+
 The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting into a fresh directory:
 
 | Run | Archive | Entries | SHA-256 |

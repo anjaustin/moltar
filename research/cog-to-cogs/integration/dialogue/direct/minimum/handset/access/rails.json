@@ -1,0 +1,6265 @@
+{
+  "aggregate": {
+    "fixed": {
+      "original": {
+        "after": 1121,
+        "before": 1076,
+        "better": 12,
+        "changed_reply": 22303,
+        "evidence_gained": 4089,
+        "evidence_lost": 2435,
+        "exact_gained": 115,
+        "exact_lost": 70,
+        "identical_answers": 10,
+        "same": 11,
+        "worse": 2
+      }
+    },
+    "private": {
+      "current": {
+        "after": 1138,
+        "before": 1144,
+        "better": 2,
+        "changed_reply": 4566,
+        "evidence_gained": 848,
+        "evidence_lost": 741,
+        "exact_gained": 16,
+        "exact_lost": 22,
+        "identical_answers": 16,
+        "same": 20,
+        "worse": 3
+      }
+    },
+    "questions": {
+      "current": {
+        "after": 1131,
+        "before": 1144,
+        "better": 1,
+        "changed_reply": 14492,
+        "evidence_gained": 2227,
+        "evidence_lost": 2389,
+        "exact_gained": 48,
+        "exact_lost": 61,
+        "identical_answers": 13,
+        "same": 18,
+        "worse": 6
+      }
+    },
+    "split": {
+      "current": {
+        "after": 1118,
+        "before": 1144,
+        "better": 1,
+        "changed_reply": 15807,
+        "evidence_gained": 2376,
+        "evidence_lost": 2750,
+        "exact_gained": 47,
+        "exact_lost": 73,
+        "identical_answers": 13,
+        "same": 15,
+        "worse": 9
+      },
+      "fixed": {
+        "after": 1118,
+        "before": 1121,
+        "better": 3,
+        "changed_reply": 1089,
+        "evidence_gained": 205,
+        "evidence_lost": 194,
+        "exact_gained": 5,
+        "exact_lost": 8,
+        "identical_answers": 16,
+        "same": 17,
+        "worse": 5
+      },
+      "original": {
+        "after": 1118,
+        "before": 1076,
+        "better": 12,
+        "changed_reply": 23084,
+        "evidence_gained": 4238,
+        "evidence_lost": 2573,
+        "exact_gained": 116,
+        "exact_lost": 74,
+        "identical_answers": 10,
+        "same": 11,
+        "worse": 2
+      },
+      "private": {
+        "after": 1118,
+        "before": 1138,
+        "better": 2,
+        "changed_reply": 13663,
+        "evidence_gained": 1872,
+        "evidence_lost": 2353,
+        "exact_gained": 38,
+        "exact_lost": 58,
+        "identical_answers": 13,
+        "same": 15,
+        "worse": 8
+      },
+      "questions": {
+        "after": 1118,
+        "before": 1131,
+        "better": 2,
+        "changed_reply": 2514,
+        "evidence_gained": 359,
+        "evidence_lost": 571,
+        "exact_gained": 8,
+        "exact_lost": 21,
+        "identical_answers": 16,
+        "same": 16,
+        "worse": 7
+      },
+      "reset": {
+        "after": 1118,
+        "before": 1148,
+        "better": 6,
+        "changed_reply": 27896,
+        "evidence_gained": 3829,
+        "evidence_lost": 3249,
+        "exact_gained": 93,
+        "exact_lost": 123,
+        "identical_answers": 9,
+        "same": 10,
+        "worse": 9
+      }
+    }
+  },
+  "cases": [
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 85,
+            "cycle": 0,
+            "evidence": 2429,
+            "exact": 88,
+            "later": 78,
+            "new": 28,
+            "new_pair": 1,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 2239,
+              "changed_sentence": 2287,
+              "content_gained": 28,
+              "content_lost": 6,
+              "evidence_gained": 632,
+              "evidence_lost": 269,
+              "exact_gained": 28,
+              "exact_lost": 6,
+              "stories_better": 26,
+              "stories_worse": 6
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 89,
+            "cycle": 0,
+            "evidence": 2478,
+            "exact": 90,
+            "later": 80,
+            "new": 28,
+            "new_pair": 1,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 67,
+            "cycle": 0,
+            "evidence": 2115,
+            "exact": 68,
+            "later": 58,
+            "new": 21,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 669,
+              "changed_sentence": 684,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 120,
+              "evidence_lost": 102,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 85,
+            "cycle": 0,
+            "evidence": 2447,
+            "exact": 88,
+            "later": 78,
+            "new": 28,
+            "new_pair": 1,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1449,
+              "changed_sentence": 1483,
+              "content_gained": 9,
+              "content_lost": 3,
+              "evidence_gained": 322,
+              "evidence_lost": 242,
+              "exact_gained": 9,
+              "exact_lost": 4,
+              "stories_better": 9,
+              "stories_worse": 4
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 91,
+            "cycle": 0,
+            "evidence": 2509,
+            "exact": 93,
+            "later": 83,
+            "new": 29,
+            "new_pair": 1,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 85,
+            "cycle": 0,
+            "evidence": 2318,
+            "exact": 87,
+            "later": 77,
+            "new": 28,
+            "new_pair": 1,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1660,
+              "changed_sentence": 1702,
+              "content_gained": 7,
+              "content_lost": 4,
+              "evidence_gained": 349,
+              "evidence_lost": 291,
+              "exact_gained": 7,
+              "exact_lost": 5,
+              "stories_better": 7,
+              "stories_worse": 5
+            },
+            "fixed": {
+              "changed_reply": 247,
+              "changed_sentence": 254,
+              "content_gained": 1,
+              "content_lost": 2,
+              "evidence_gained": 43,
+              "evidence_lost": 34,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 2401,
+              "changed_sentence": 2454,
+              "content_gained": 28,
+              "content_lost": 7,
+              "evidence_gained": 660,
+              "evidence_lost": 288,
+              "exact_gained": 29,
+              "exact_lost": 7,
+              "stories_better": 27,
+              "stories_worse": 6
+            },
+            "private": {
+              "changed_reply": 1494,
+              "changed_sentence": 1537,
+              "content_gained": 6,
+              "content_lost": 3,
+              "evidence_gained": 301,
+              "evidence_lost": 261,
+              "exact_gained": 6,
+              "exact_lost": 4,
+              "stories_better": 6,
+              "stories_worse": 4
+            },
+            "questions": {
+              "changed_reply": 430,
+              "changed_sentence": 443,
+              "content_gained": 1,
+              "content_lost": 4,
+              "evidence_gained": 67,
+              "evidence_lost": 89,
+              "exact_gained": 1,
+              "exact_lost": 4,
+              "stories_better": 1,
+              "stories_worse": 4
+            },
+            "reset": {
+              "changed_reply": 2069,
+              "changed_sentence": 2113,
+              "content_gained": 10,
+              "content_lost": 7,
+              "evidence_gained": 453,
+              "evidence_lost": 284,
+              "exact_gained": 11,
+              "exact_lost": 8,
+              "stories_better": 11,
+              "stories_worse": 8
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 88,
+            "cycle": 0,
+            "evidence": 2487,
+            "exact": 90,
+            "later": 80,
+            "new": 28,
+            "new_pair": 1,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 2
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 73,
+            "cycle": 0,
+            "evidence": 2340,
+            "exact": 74,
+            "later": 63,
+            "new": 18,
+            "new_pair": 0,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1575,
+              "changed_sentence": 1609,
+              "content_gained": 18,
+              "content_lost": 4,
+              "evidence_gained": 498,
+              "evidence_lost": 167,
+              "exact_gained": 19,
+              "exact_lost": 4,
+              "stories_better": 19,
+              "stories_worse": 4
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 68,
+            "cycle": 0,
+            "evidence": 2267,
+            "exact": 69,
+            "later": 58,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 1936,
+            "exact": 54,
+            "later": 43,
+            "new": 13,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 599,
+              "changed_sentence": 608,
+              "content_gained": 3,
+              "content_lost": 3,
+              "evidence_gained": 97,
+              "evidence_lost": 92,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 73,
+            "cycle": 0,
+            "evidence": 2345,
+            "exact": 74,
+            "later": 63,
+            "new": 19,
+            "new_pair": 0,
+            "pair": 8,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1298,
+              "changed_sentence": 1331,
+              "content_gained": 6,
+              "content_lost": 6,
+              "evidence_gained": 237,
+              "evidence_lost": 279,
+              "exact_gained": 6,
+              "exact_lost": 6,
+              "stories_better": 6,
+              "stories_worse": 6
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 73,
+            "cycle": 0,
+            "evidence": 2298,
+            "exact": 74,
+            "later": 63,
+            "new": 18,
+            "new_pair": 0,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 68,
+            "cycle": 0,
+            "evidence": 2218,
+            "exact": 70,
+            "later": 59,
+            "new": 18,
+            "new_pair": 0,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1448,
+              "changed_sentence": 1483,
+              "content_gained": 6,
+              "content_lost": 10,
+              "evidence_gained": 253,
+              "evidence_lost": 316,
+              "exact_gained": 6,
+              "exact_lost": 10,
+              "stories_better": 6,
+              "stories_worse": 10
+            },
+            "fixed": {
+              "changed_reply": 116,
+              "changed_sentence": 119,
+              "content_gained": 2,
+              "content_lost": 1,
+              "evidence_gained": 23,
+              "evidence_lost": 13,
+              "exact_gained": 2,
+              "exact_lost": 1,
+              "stories_better": 2,
+              "stories_worse": 1
+            },
+            "original": {
+              "changed_reply": 1652,
+              "changed_sentence": 1690,
+              "content_gained": 19,
+              "content_lost": 4,
+              "evidence_gained": 515,
+              "evidence_lost": 174,
+              "exact_gained": 20,
+              "exact_lost": 4,
+              "stories_better": 20,
+              "stories_worse": 4
+            },
+            "private": {
+              "changed_reply": 1179,
+              "changed_sentence": 1207,
+              "content_gained": 5,
+              "content_lost": 9,
+              "evidence_gained": 197,
+              "evidence_lost": 265,
+              "exact_gained": 5,
+              "exact_lost": 9,
+              "stories_better": 5,
+              "stories_worse": 9
+            },
+            "questions": {
+              "changed_reply": 281,
+              "changed_sentence": 286,
+              "content_gained": 1,
+              "content_lost": 5,
+              "evidence_gained": 37,
+              "evidence_lost": 58,
+              "exact_gained": 1,
+              "exact_lost": 5,
+              "stories_better": 1,
+              "stories_worse": 5
+            },
+            "reset": {
+              "changed_reply": 1607,
+              "changed_sentence": 1640,
+              "content_gained": 8,
+              "content_lost": 7,
+              "evidence_gained": 334,
+              "evidence_lost": 275,
+              "exact_gained": 8,
+              "exact_lost": 8,
+              "stories_better": 7,
+              "stories_worse": 7
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 69,
+            "cycle": 0,
+            "evidence": 2277,
+            "exact": 70,
+            "later": 59,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 248
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 260
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2631,
+            "exact": 63,
+            "later": 57,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1703,
+              "changed_sentence": 1744,
+              "content_gained": 12,
+              "content_lost": 5,
+              "evidence_gained": 493,
+              "evidence_lost": 221,
+              "exact_gained": 12,
+              "exact_lost": 5,
+              "stories_better": 12,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 66,
+            "cycle": 0,
+            "evidence": 2628,
+            "exact": 66,
+            "later": 60,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 59,
+            "cycle": 0,
+            "evidence": 2356,
+            "exact": 59,
+            "later": 53,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 580,
+              "changed_sentence": 600,
+              "content_gained": 3,
+              "content_lost": 3,
+              "evidence_gained": 110,
+              "evidence_lost": 95,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2646,
+            "exact": 63,
+            "later": 57,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1238,
+              "changed_sentence": 1280,
+              "content_gained": 9,
+              "content_lost": 5,
+              "evidence_gained": 273,
+              "evidence_lost": 244,
+              "exact_gained": 9,
+              "exact_lost": 5,
+              "stories_better": 9,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 67,
+            "cycle": 0,
+            "evidence": 2660,
+            "exact": 67,
+            "later": 61,
+            "new": 10,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 61,
+            "cycle": 0,
+            "evidence": 2426,
+            "exact": 62,
+            "later": 56,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1431,
+              "changed_sentence": 1474,
+              "content_gained": 9,
+              "content_lost": 7,
+              "evidence_gained": 292,
+              "evidence_lost": 290,
+              "exact_gained": 9,
+              "exact_lost": 7,
+              "stories_better": 9,
+              "stories_worse": 7
+            },
+            "fixed": {
+              "changed_reply": 170,
+              "changed_sentence": 173,
+              "content_gained": 0,
+              "content_lost": 1,
+              "evidence_gained": 33,
+              "evidence_lost": 28,
+              "exact_gained": 0,
+              "exact_lost": 1,
+              "stories_better": 0,
+              "stories_worse": 1
+            },
+            "original": {
+              "changed_reply": 1844,
+              "changed_sentence": 1881,
+              "content_gained": 12,
+              "content_lost": 6,
+              "evidence_gained": 521,
+              "evidence_lost": 244,
+              "exact_gained": 12,
+              "exact_lost": 6,
+              "stories_better": 12,
+              "stories_worse": 6
+            },
+            "private": {
+              "changed_reply": 1145,
+              "changed_sentence": 1189,
+              "content_gained": 6,
+              "content_lost": 4,
+              "evidence_gained": 226,
+              "evidence_lost": 239,
+              "exact_gained": 6,
+              "exact_lost": 4,
+              "stories_better": 6,
+              "stories_worse": 4
+            },
+            "questions": {
+              "changed_reply": 335,
+              "changed_sentence": 342,
+              "content_gained": 1,
+              "content_lost": 3,
+              "evidence_gained": 47,
+              "evidence_lost": 74,
+              "exact_gained": 1,
+              "exact_lost": 3,
+              "stories_better": 1,
+              "stories_worse": 3
+            },
+            "reset": {
+              "changed_reply": 1644,
+              "changed_sentence": 1694,
+              "content_gained": 14,
+              "content_lost": 10,
+              "evidence_gained": 452,
+              "evidence_lost": 245,
+              "exact_gained": 14,
+              "exact_lost": 11,
+              "stories_better": 14,
+              "stories_worse": 11
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 65,
+            "cycle": 0,
+            "evidence": 2633,
+            "exact": 65,
+            "later": 59,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 301
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 42,
+            "cycle": 0,
+            "evidence": 556,
+            "exact": 46,
+            "later": 44,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 274
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 1961,
+              "changed_sentence": 1987,
+              "content_gained": 7,
+              "content_lost": 15,
+              "evidence_gained": 114,
+              "evidence_lost": 163,
+              "exact_gained": 7,
+              "exact_lost": 15,
+              "stories_better": 6,
+              "stories_worse": 13
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 317
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 20,
+            "cycle": 0,
+            "evidence": 499,
+            "exact": 20,
+            "later": 20,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 2026,
+              "changed_sentence": 2106,
+              "content_gained": 3,
+              "content_lost": 9,
+              "evidence_gained": 103,
+              "evidence_lost": 129,
+              "exact_gained": 3,
+              "exact_lost": 9,
+              "stories_better": 3,
+              "stories_worse": 9
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 16,
+            "cycle": 0,
+            "evidence": 460,
+            "exact": 16,
+            "later": 16,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 486,
+            "exact": 22,
+            "later": 22,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 331,
+              "changed_sentence": 337,
+              "content_gained": 2,
+              "content_lost": 0,
+              "evidence_gained": 33,
+              "evidence_lost": 31,
+              "exact_gained": 2,
+              "exact_lost": 0,
+              "stories_better": 2,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 501,
+            "exact": 22,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1965,
+              "changed_sentence": 2066,
+              "content_gained": 3,
+              "content_lost": 8,
+              "evidence_gained": 109,
+              "evidence_lost": 147,
+              "exact_gained": 3,
+              "exact_lost": 8,
+              "stories_better": 3,
+              "stories_worse": 8
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 15,
+            "cycle": 0,
+            "evidence": 461,
+            "exact": 15,
+            "later": 15,
+            "new": 0,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 503,
+            "exact": 22,
+            "later": 22,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 473
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 2067,
+              "changed_sentence": 2169,
+              "content_gained": 4,
+              "content_lost": 7,
+              "evidence_gained": 120,
+              "evidence_lost": 160,
+              "exact_gained": 4,
+              "exact_lost": 7,
+              "stories_better": 4,
+              "stories_worse": 7
+            },
+            "fixed": {
+              "changed_reply": 70,
+              "changed_sentence": 73,
+              "content_gained": 1,
+              "content_lost": 0,
+              "evidence_gained": 8,
+              "evidence_lost": 9,
+              "exact_gained": 1,
+              "exact_lost": 0,
+              "stories_better": 1,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 2060,
+              "changed_sentence": 2141,
+              "content_gained": 3,
+              "content_lost": 8,
+              "evidence_gained": 107,
+              "evidence_lost": 134,
+              "exact_gained": 3,
+              "exact_lost": 8,
+              "stories_better": 3,
+              "stories_worse": 8
+            },
+            "private": {
+              "changed_reply": 2120,
+              "changed_sentence": 2225,
+              "content_gained": 3,
+              "content_lost": 8,
+              "evidence_gained": 121,
+              "evidence_lost": 163,
+              "exact_gained": 3,
+              "exact_lost": 8,
+              "stories_better": 3,
+              "stories_worse": 8
+            },
+            "questions": {
+              "changed_reply": 173,
+              "changed_sentence": 176,
+              "content_gained": 3,
+              "content_lost": 1,
+              "evidence_gained": 22,
+              "evidence_lost": 24,
+              "exact_gained": 3,
+              "exact_lost": 1,
+              "stories_better": 3,
+              "stories_worse": 1
+            },
+            "reset": {
+              "changed_reply": 2552,
+              "changed_sentence": 2687,
+              "content_gained": 5,
+              "content_lost": 10,
+              "evidence_gained": 152,
+              "evidence_lost": 196,
+              "exact_gained": 5,
+              "exact_lost": 10,
+              "stories_better": 5,
+              "stories_worse": 10
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 17,
+            "cycle": 0,
+            "evidence": 459,
+            "exact": 17,
+            "later": 17,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        }
+      },
+      "sign": -1,
+      "turn": 394
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 67,
+            "cycle": 0,
+            "evidence": 2154,
+            "exact": 69,
+            "later": 66,
+            "new": 20,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1336,
+              "changed_sentence": 1387,
+              "content_gained": 11,
+              "content_lost": 7,
+              "evidence_gained": 278,
+              "evidence_lost": 234,
+              "exact_gained": 11,
+              "exact_lost": 8,
+              "stories_better": 11,
+              "stories_worse": 8
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 68,
+            "cycle": 0,
+            "evidence": 2162,
+            "exact": 70,
+            "later": 67,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 64,
+            "cycle": 0,
+            "evidence": 2118,
+            "exact": 67,
+            "later": 64,
+            "new": 19,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 568,
+              "changed_sentence": 593,
+              "content_gained": 1,
+              "content_lost": 5,
+              "evidence_gained": 113,
+              "evidence_lost": 80,
+              "exact_gained": 1,
+              "exact_lost": 5,
+              "stories_better": 1,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2187,
+            "exact": 65,
+            "later": 62,
+            "new": 19,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1366,
+              "changed_sentence": 1417,
+              "content_gained": 6,
+              "content_lost": 6,
+              "evidence_gained": 251,
+              "evidence_lost": 196,
+              "exact_gained": 6,
+              "exact_lost": 6,
+              "stories_better": 6,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 67,
+            "cycle": 0,
+            "evidence": 2209,
+            "exact": 69,
+            "later": 66,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 1946,
+            "exact": 65,
+            "later": 62,
+            "new": 18,
+            "new_pair": 0,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1498,
+              "changed_sentence": 1553,
+              "content_gained": 6,
+              "content_lost": 7,
+              "evidence_gained": 253,
+              "evidence_lost": 241,
+              "exact_gained": 6,
+              "exact_lost": 7,
+              "stories_better": 6,
+              "stories_worse": 6
+            },
+            "fixed": {
+              "changed_reply": 150,
+              "changed_sentence": 155,
+              "content_gained": 0,
+              "content_lost": 2,
+              "evidence_gained": 31,
+              "evidence_lost": 27,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1456,
+              "changed_sentence": 1511,
+              "content_gained": 11,
+              "content_lost": 9,
+              "evidence_gained": 303,
+              "evidence_lost": 255,
+              "exact_gained": 11,
+              "exact_lost": 10,
+              "stories_better": 11,
+              "stories_worse": 10
+            },
+            "private": {
+              "changed_reply": 1224,
+              "changed_sentence": 1281,
+              "content_gained": 6,
+              "content_lost": 3,
+              "evidence_gained": 192,
+              "evidence_lost": 213,
+              "exact_gained": 6,
+              "exact_lost": 3,
+              "stories_better": 5,
+              "stories_worse": 3
+            },
+            "questions": {
+              "changed_reply": 338,
+              "changed_sentence": 348,
+              "content_gained": 0,
+              "content_lost": 1,
+              "evidence_gained": 42,
+              "evidence_lost": 85,
+              "exact_gained": 0,
+              "exact_lost": 1,
+              "stories_better": 0,
+              "stories_worse": 1
+            },
+            "reset": {
+              "changed_reply": 1995,
+              "changed_sentence": 2072,
+              "content_gained": 9,
+              "content_lost": 6,
+              "evidence_gained": 449,
+              "evidence_lost": 229,
+              "exact_gained": 9,
+              "exact_lost": 6,
+              "stories_better": 9,
+              "stories_worse": 6
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 66,
+            "cycle": 0,
+            "evidence": 2166,
+            "exact": 68,
+            "later": 65,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 418
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 14,
+            "cycle": 0,
+            "evidence": 850,
+            "exact": 16,
+            "later": 15,
+            "new": 6,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1768,
+              "changed_sentence": 1854,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 147,
+              "evidence_lost": 185,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 13,
+            "cycle": 0,
+            "evidence": 827,
+            "exact": 15,
+            "later": 14,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 12,
+            "cycle": 0,
+            "evidence": 865,
+            "exact": 14,
+            "later": 13,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 14,
+            "cycle": 0,
+            "evidence": 850,
+            "exact": 16,
+            "later": 15,
+            "new": 6,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1198,
+              "changed_sentence": 1238,
+              "content_gained": 1,
+              "content_lost": 2,
+              "evidence_gained": 97,
+              "evidence_lost": 120,
+              "exact_gained": 1,
+              "exact_lost": 2,
+              "stories_better": 1,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 13,
+            "cycle": 0,
+            "evidence": 827,
+            "exact": 15,
+            "later": 14,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 9,
+            "cycle": 0,
+            "evidence": 808,
+            "exact": 11,
+            "later": 10,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1198,
+              "changed_sentence": 1238,
+              "content_gained": 1,
+              "content_lost": 2,
+              "evidence_gained": 97,
+              "evidence_lost": 120,
+              "exact_gained": 1,
+              "exact_lost": 2,
+              "stories_better": 1,
+              "stories_worse": 2
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1768,
+              "changed_sentence": 1854,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 147,
+              "evidence_lost": 185,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "private": {
+              "changed_reply": 1198,
+              "changed_sentence": 1238,
+              "content_gained": 1,
+              "content_lost": 2,
+              "evidence_gained": 97,
+              "evidence_lost": 120,
+              "exact_gained": 1,
+              "exact_lost": 2,
+              "stories_better": 1,
+              "stories_worse": 2
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 2021,
+              "changed_sentence": 2127,
+              "content_gained": 6,
+              "content_lost": 2,
+              "evidence_gained": 211,
+              "evidence_lost": 192,
+              "exact_gained": 6,
+              "exact_lost": 2,
+              "stories_better": 6,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 13,
+            "cycle": 0,
+            "evidence": 827,
+            "exact": 15,
+            "later": 14,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 437
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 490
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 503
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 547
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 64,
+            "cycle": 0,
+            "evidence": 2371,
+            "exact": 64,
+            "later": 58,
+            "new": 13,
+            "new_pair": 0,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1662,
+              "changed_sentence": 1772,
+              "content_gained": 11,
+              "content_lost": 3,
+              "evidence_gained": 452,
+              "evidence_lost": 217,
+              "exact_gained": 11,
+              "exact_lost": 3,
+              "stories_better": 11,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 62,
+            "cycle": 0,
+            "evidence": 2302,
+            "exact": 62,
+            "later": 56,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 2067,
+            "exact": 54,
+            "later": 48,
+            "new": 10,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 382,
+              "changed_sentence": 399,
+              "content_gained": 3,
+              "content_lost": 3,
+              "evidence_gained": 65,
+              "evidence_lost": 74,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 64,
+            "cycle": 0,
+            "evidence": 2362,
+            "exact": 64,
+            "later": 58,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1108,
+              "changed_sentence": 1198,
+              "content_gained": 5,
+              "content_lost": 7,
+              "evidence_gained": 198,
+              "evidence_lost": 257,
+              "exact_gained": 5,
+              "exact_lost": 7,
+              "stories_better": 3,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 62,
+            "cycle": 0,
+            "evidence": 2312,
+            "exact": 62,
+            "later": 56,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 62,
+            "cycle": 0,
+            "evidence": 2234,
+            "exact": 62,
+            "later": 56,
+            "new": 13,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1221,
+              "changed_sentence": 1313,
+              "content_gained": 7,
+              "content_lost": 8,
+              "evidence_gained": 212,
+              "evidence_lost": 293,
+              "exact_gained": 7,
+              "exact_lost": 8,
+              "stories_better": 5,
+              "stories_worse": 6
+            },
+            "fixed": {
+              "changed_reply": 102,
+              "changed_sentence": 107,
+              "content_gained": 1,
+              "content_lost": 0,
+              "evidence_gained": 10,
+              "evidence_lost": 22,
+              "exact_gained": 1,
+              "exact_lost": 0,
+              "stories_better": 1,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1731,
+              "changed_sentence": 1843,
+              "content_gained": 12,
+              "content_lost": 3,
+              "evidence_gained": 456,
+              "evidence_lost": 233,
+              "exact_gained": 12,
+              "exact_lost": 3,
+              "stories_better": 12,
+              "stories_worse": 3
+            },
+            "private": {
+              "changed_reply": 1002,
+              "changed_sentence": 1089,
+              "content_gained": 5,
+              "content_lost": 6,
+              "evidence_gained": 170,
+              "evidence_lost": 242,
+              "exact_gained": 5,
+              "exact_lost": 6,
+              "stories_better": 3,
+              "stories_worse": 4
+            },
+            "questions": {
+              "changed_reply": 201,
+              "changed_sentence": 214,
+              "content_gained": 2,
+              "content_lost": 1,
+              "evidence_gained": 31,
+              "evidence_lost": 53,
+              "exact_gained": 2,
+              "exact_lost": 1,
+              "stories_better": 2,
+              "stories_worse": 1
+            },
+            "reset": {
+              "changed_reply": 1360,
+              "changed_sentence": 1488,
+              "content_gained": 8,
+              "content_lost": 7,
+              "evidence_gained": 300,
+              "evidence_lost": 244,
+              "exact_gained": 8,
+              "exact_lost": 7,
+              "stories_better": 7,
+              "stories_worse": 6
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2290,
+            "exact": 63,
+            "later": 57,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 564
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 1,
+              "content_lost": 8,
+              "evidence_gained": 100,
+              "evidence_lost": 63,
+              "exact_gained": 2,
+              "exact_lost": 8,
+              "stories_better": 2,
+              "stories_worse": 8
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 323,
+            "exact": 36,
+            "later": 34,
+            "new": 6,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 492
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 392,
+            "exact": 35,
+            "later": 33,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 447
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 1,
+              "content_lost": 8,
+              "evidence_gained": 100,
+              "evidence_lost": 63,
+              "exact_gained": 2,
+              "exact_lost": 8,
+              "stories_better": 2,
+              "stories_worse": 8
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 1674,
+              "changed_sentence": 1696,
+              "content_gained": 5,
+              "content_lost": 10,
+              "evidence_gained": 65,
+              "evidence_lost": 97,
+              "exact_gained": 5,
+              "exact_lost": 10,
+              "stories_better": 5,
+              "stories_worse": 9
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 594
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1272,
+            "exact": 49,
+            "later": 42,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1290,
+              "changed_sentence": 1320,
+              "content_gained": 6,
+              "content_lost": 6,
+              "evidence_gained": 166,
+              "evidence_lost": 141,
+              "exact_gained": 7,
+              "exact_lost": 6,
+              "stories_better": 7,
+              "stories_worse": 6
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1224,
+            "exact": 49,
+            "later": 42,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1199,
+            "exact": 48,
+            "later": 41,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1272,
+            "exact": 49,
+            "later": 42,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 861,
+              "changed_sentence": 872,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 81,
+              "evidence_lost": 129,
+              "exact_gained": 1,
+              "exact_lost": 1,
+              "stories_better": 1,
+              "stories_worse": 1
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1224,
+            "exact": 49,
+            "later": 42,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 46,
+            "cycle": 0,
+            "evidence": 1247,
+            "exact": 48,
+            "later": 41,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 861,
+              "changed_sentence": 872,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 81,
+              "evidence_lost": 129,
+              "exact_gained": 1,
+              "exact_lost": 1,
+              "stories_better": 1,
+              "stories_worse": 1
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1290,
+              "changed_sentence": 1320,
+              "content_gained": 6,
+              "content_lost": 6,
+              "evidence_gained": 166,
+              "evidence_lost": 141,
+              "exact_gained": 7,
+              "exact_lost": 6,
+              "stories_better": 7,
+              "stories_worse": 6
+            },
+            "private": {
+              "changed_reply": 861,
+              "changed_sentence": 872,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 81,
+              "evidence_lost": 129,
+              "exact_gained": 1,
+              "exact_lost": 1,
+              "stories_better": 1,
+              "stories_worse": 1
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 1624,
+              "changed_sentence": 1656,
+              "content_gained": 4,
+              "content_lost": 3,
+              "evidence_gained": 161,
+              "evidence_lost": 184,
+              "exact_gained": 5,
+              "exact_lost": 4,
+              "stories_better": 5,
+              "stories_worse": 4
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1224,
+            "exact": 49,
+            "later": 42,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 624
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 642
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 92,
+              "evidence_lost": 102,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 523,
+            "exact": 12,
+            "later": 10,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 474
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 14,
+            "cycle": 0,
+            "evidence": 519,
+            "exact": 20,
+            "later": 18,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 223
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 92,
+              "evidence_lost": 102,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 2211,
+              "changed_sentence": 2279,
+              "content_gained": 2,
+              "content_lost": 6,
+              "evidence_gained": 103,
+              "evidence_lost": 109,
+              "exact_gained": 3,
+              "exact_lost": 10,
+              "stories_better": 3,
+              "stories_worse": 7
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 692
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2894,
+            "exact": 65,
+            "later": 59,
+            "new": 20,
+            "new_pair": 2,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1393,
+              "changed_sentence": 1408,
+              "content_gained": 6,
+              "content_lost": 3,
+              "evidence_gained": 381,
+              "evidence_lost": 222,
+              "exact_gained": 6,
+              "exact_lost": 3,
+              "stories_better": 6,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 56,
+            "cycle": 0,
+            "evidence": 2866,
+            "exact": 60,
+            "later": 54,
+            "new": 18,
+            "new_pair": 2,
+            "pair": 8,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 53,
+            "cycle": 0,
+            "evidence": 2707,
+            "exact": 57,
+            "later": 51,
+            "new": 17,
+            "new_pair": 1,
+            "pair": 8,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 752,
+              "changed_sentence": 755,
+              "content_gained": 0,
+              "content_lost": 3,
+              "evidence_gained": 148,
+              "evidence_lost": 126,
+              "exact_gained": 1,
+              "exact_lost": 3,
+              "stories_better": 1,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 60,
+            "cycle": 0,
+            "evidence": 2916,
+            "exact": 63,
+            "later": 57,
+            "new": 19,
+            "new_pair": 2,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1285,
+              "changed_sentence": 1300,
+              "content_gained": 5,
+              "content_lost": 10,
+              "evidence_gained": 262,
+              "evidence_lost": 253,
+              "exact_gained": 7,
+              "exact_lost": 10,
+              "stories_better": 7,
+              "stories_worse": 10
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 58,
+            "cycle": 0,
+            "evidence": 2903,
+            "exact": 62,
+            "later": 56,
+            "new": 18,
+            "new_pair": 2,
+            "pair": 8,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 65,
+            "cycle": 0,
+            "evidence": 2807,
+            "exact": 66,
+            "later": 60,
+            "new": 21,
+            "new_pair": 2,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1527,
+              "changed_sentence": 1542,
+              "content_gained": 4,
+              "content_lost": 12,
+              "evidence_gained": 295,
+              "evidence_lost": 325,
+              "exact_gained": 6,
+              "exact_lost": 12,
+              "stories_better": 6,
+              "stories_worse": 12
+            },
+            "fixed": {
+              "changed_reply": 175,
+              "changed_sentence": 177,
+              "content_gained": 0,
+              "content_lost": 1,
+              "evidence_gained": 35,
+              "evidence_lost": 37,
+              "exact_gained": 0,
+              "exact_lost": 1,
+              "stories_better": 0,
+              "stories_worse": 1
+            },
+            "original": {
+              "changed_reply": 1516,
+              "changed_sentence": 1531,
+              "content_gained": 6,
+              "content_lost": 4,
+              "evidence_gained": 404,
+              "evidence_lost": 247,
+              "exact_gained": 6,
+              "exact_lost": 4,
+              "stories_better": 6,
+              "stories_worse": 4
+            },
+            "private": {
+              "changed_reply": 1063,
+              "changed_sentence": 1079,
+              "content_gained": 5,
+              "content_lost": 10,
+              "evidence_gained": 185,
+              "evidence_lost": 237,
+              "exact_gained": 6,
+              "exact_lost": 10,
+              "stories_better": 6,
+              "stories_worse": 10
+            },
+            "questions": {
+              "changed_reply": 405,
+              "changed_sentence": 407,
+              "content_gained": 0,
+              "content_lost": 3,
+              "evidence_gained": 58,
+              "evidence_lost": 97,
+              "exact_gained": 0,
+              "exact_lost": 3,
+              "stories_better": 0,
+              "stories_worse": 3
+            },
+            "reset": {
+              "changed_reply": 1648,
+              "changed_sentence": 1668,
+              "content_gained": 3,
+              "content_lost": 13,
+              "evidence_gained": 364,
+              "evidence_lost": 307,
+              "exact_gained": 6,
+              "exact_lost": 13,
+              "stories_better": 5,
+              "stories_worse": 13
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 2864,
+            "exact": 59,
+            "later": 53,
+            "new": 18,
+            "new_pair": 2,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 702
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 716
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 132,
+            "cycle": 0,
+            "evidence": 2971,
+            "exact": 135,
+            "later": 107,
+            "new": 37,
+            "new_pair": 3,
+            "pair": 19,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1547,
+              "changed_sentence": 1587,
+              "content_gained": 17,
+              "content_lost": 9,
+              "evidence_gained": 461,
+              "evidence_lost": 230,
+              "exact_gained": 17,
+              "exact_lost": 9,
+              "stories_better": 16,
+              "stories_worse": 9
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 127,
+            "cycle": 0,
+            "evidence": 2923,
+            "exact": 129,
+            "later": 101,
+            "new": 37,
+            "new_pair": 3,
+            "pair": 16,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 119,
+            "cycle": 0,
+            "evidence": 2692,
+            "exact": 121,
+            "later": 93,
+            "new": 34,
+            "new_pair": 1,
+            "pair": 10,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 580,
+              "changed_sentence": 593,
+              "content_gained": 2,
+              "content_lost": 5,
+              "evidence_gained": 125,
+              "evidence_lost": 106,
+              "exact_gained": 2,
+              "exact_lost": 5,
+              "stories_better": 2,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 129,
+            "cycle": 0,
+            "evidence": 2990,
+            "exact": 132,
+            "later": 104,
+            "new": 38,
+            "new_pair": 3,
+            "pair": 16,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1104,
+              "changed_sentence": 1133,
+              "content_gained": 5,
+              "content_lost": 10,
+              "evidence_gained": 223,
+              "evidence_lost": 245,
+              "exact_gained": 5,
+              "exact_lost": 10,
+              "stories_better": 5,
+              "stories_worse": 10
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 127,
+            "cycle": 0,
+            "evidence": 2949,
+            "exact": 130,
+            "later": 102,
+            "new": 37,
+            "new_pair": 3,
+            "pair": 15,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 129,
+            "cycle": 0,
+            "evidence": 2920,
+            "exact": 132,
+            "later": 104,
+            "new": 36,
+            "new_pair": 2,
+            "pair": 16,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1311,
+              "changed_sentence": 1349,
+              "content_gained": 5,
+              "content_lost": 11,
+              "evidence_gained": 250,
+              "evidence_lost": 298,
+              "exact_gained": 5,
+              "exact_lost": 12,
+              "stories_better": 5,
+              "stories_worse": 11
+            },
+            "fixed": {
+              "changed_reply": 143,
+              "changed_sentence": 146,
+              "content_gained": 1,
+              "content_lost": 2,
+              "evidence_gained": 26,
+              "evidence_lost": 26,
+              "exact_gained": 1,
+              "exact_lost": 2,
+              "stories_better": 1,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1658,
+              "changed_sentence": 1698,
+              "content_gained": 17,
+              "content_lost": 10,
+              "evidence_gained": 483,
+              "evidence_lost": 252,
+              "exact_gained": 17,
+              "exact_lost": 10,
+              "stories_better": 16,
+              "stories_worse": 10
+            },
+            "private": {
+              "changed_reply": 954,
+              "changed_sentence": 984,
+              "content_gained": 3,
+              "content_lost": 6,
+              "evidence_gained": 163,
+              "evidence_lost": 230,
+              "exact_gained": 3,
+              "exact_lost": 7,
+              "stories_better": 3,
+              "stories_worse": 6
+            },
+            "questions": {
+              "changed_reply": 370,
+              "changed_sentence": 379,
+              "content_gained": 1,
+              "content_lost": 2,
+              "evidence_gained": 52,
+              "evidence_lost": 78,
+              "exact_gained": 1,
+              "exact_lost": 3,
+              "stories_better": 1,
+              "stories_worse": 3
+            },
+            "reset": {
+              "changed_reply": 1436,
+              "changed_sentence": 1474,
+              "content_gained": 8,
+              "content_lost": 11,
+              "evidence_gained": 296,
+              "evidence_lost": 293,
+              "exact_gained": 8,
+              "exact_lost": 12,
+              "stories_better": 8,
+              "stories_worse": 11
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 126,
+            "cycle": 0,
+            "evidence": 2923,
+            "exact": 128,
+            "later": 100,
+            "new": 37,
+            "new_pair": 3,
+            "pair": 15,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 736
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 61,
+            "cycle": 0,
+            "evidence": 2894,
+            "exact": 65,
+            "later": 46,
+            "new": 18,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1235,
+              "changed_sentence": 1357,
+              "content_gained": 6,
+              "content_lost": 3,
+              "evidence_gained": 355,
+              "evidence_lost": 208,
+              "exact_gained": 6,
+              "exact_lost": 3,
+              "stories_better": 6,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 60,
+            "cycle": 0,
+            "evidence": 2889,
+            "exact": 63,
+            "later": 44,
+            "new": 16,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 57,
+            "cycle": 0,
+            "evidence": 2742,
+            "exact": 60,
+            "later": 41,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 501,
+              "changed_sentence": 523,
+              "content_gained": 1,
+              "content_lost": 0,
+              "evidence_gained": 101,
+              "evidence_lost": 84,
+              "exact_gained": 1,
+              "exact_lost": 0,
+              "stories_better": 1,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 62,
+            "cycle": 0,
+            "evidence": 2911,
+            "exact": 66,
+            "later": 47,
+            "new": 18,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 1182,
+              "changed_sentence": 1300,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 262,
+              "evidence_lost": 253,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 61,
+            "cycle": 0,
+            "evidence": 2903,
+            "exact": 64,
+            "later": 45,
+            "new": 16,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 62,
+            "cycle": 0,
+            "evidence": 2807,
+            "exact": 67,
+            "later": 48,
+            "new": 19,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1300,
+              "changed_sentence": 1417,
+              "content_gained": 1,
+              "content_lost": 3,
+              "evidence_gained": 282,
+              "evidence_lost": 286,
+              "exact_gained": 1,
+              "exact_lost": 4,
+              "stories_better": 1,
+              "stories_worse": 4
+            },
+            "fixed": {
+              "changed_reply": 91,
+              "changed_sentence": 94,
+              "content_gained": 0,
+              "content_lost": 1,
+              "evidence_gained": 17,
+              "evidence_lost": 16,
+              "exact_gained": 0,
+              "exact_lost": 1,
+              "stories_better": 0,
+              "stories_worse": 1
+            },
+            "original": {
+              "changed_reply": 1288,
+              "changed_sentence": 1410,
+              "content_gained": 5,
+              "content_lost": 3,
+              "evidence_gained": 363,
+              "evidence_lost": 215,
+              "exact_gained": 5,
+              "exact_lost": 3,
+              "stories_better": 5,
+              "stories_worse": 3
+            },
+            "private": {
+              "changed_reply": 1035,
+              "changed_sentence": 1164,
+              "content_gained": 1,
+              "content_lost": 4,
+              "evidence_gained": 216,
+              "evidence_lost": 237,
+              "exact_gained": 1,
+              "exact_lost": 5,
+              "stories_better": 1,
+              "stories_worse": 5
+            },
+            "questions": {
+              "changed_reply": 260,
+              "changed_sentence": 271,
+              "content_gained": 0,
+              "content_lost": 2,
+              "evidence_gained": 45,
+              "evidence_lost": 58,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            },
+            "reset": {
+              "changed_reply": 1439,
+              "changed_sentence": 1581,
+              "content_gained": 1,
+              "content_lost": 4,
+              "evidence_gained": 357,
+              "evidence_lost": 274,
+              "exact_gained": 1,
+              "exact_lost": 6,
+              "stories_better": 1,
+              "stories_worse": 5
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 59,
+            "cycle": 0,
+            "evidence": 2890,
+            "exact": 62,
+            "later": 43,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 798
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 8,
+            "cycle": 0,
+            "evidence": 2217,
+            "exact": 12,
+            "later": 12,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1482,
+              "changed_sentence": 1791,
+              "content_gained": 5,
+              "content_lost": 2,
+              "evidence_gained": 394,
+              "evidence_lost": 243,
+              "exact_gained": 5,
+              "exact_lost": 2,
+              "stories_better": 5,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 7,
+            "cycle": 0,
+            "evidence": 2200,
+            "exact": 10,
+            "later": 10,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 4,
+            "cycle": 0,
+            "evidence": 2049,
+            "exact": 7,
+            "later": 7,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 273,
+              "changed_sentence": 325,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 56,
+              "evidence_lost": 53,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 8,
+            "cycle": 0,
+            "evidence": 2220,
+            "exact": 12,
+            "later": 12,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 947,
+              "changed_sentence": 1142,
+              "content_gained": 2,
+              "content_lost": 1,
+              "evidence_gained": 220,
+              "evidence_lost": 212,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 9,
+            "cycle": 0,
+            "evidence": 2225,
+            "exact": 12,
+            "later": 12,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 9,
+            "cycle": 0,
+            "evidence": 2063,
+            "exact": 12,
+            "later": 12,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 1005,
+              "changed_sentence": 1213,
+              "content_gained": 0,
+              "content_lost": 1,
+              "evidence_gained": 227,
+              "evidence_lost": 238,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            },
+            "fixed": {
+              "changed_reply": 72,
+              "changed_sentence": 89,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 22,
+              "evidence_lost": 16,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1535,
+              "changed_sentence": 1855,
+              "content_gained": 5,
+              "content_lost": 2,
+              "evidence_gained": 412,
+              "evidence_lost": 255,
+              "exact_gained": 5,
+              "exact_lost": 2,
+              "stories_better": 5,
+              "stories_worse": 2
+            },
+            "private": {
+              "changed_reply": 942,
+              "changed_sentence": 1143,
+              "content_gained": 0,
+              "content_lost": 1,
+              "evidence_gained": 210,
+              "evidence_lost": 224,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            },
+            "questions": {
+              "changed_reply": 151,
+              "changed_sentence": 179,
+              "content_gained": 0,
+              "content_lost": 2,
+              "evidence_gained": 25,
+              "evidence_lost": 44,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            },
+            "reset": {
+              "changed_reply": 1345,
+              "changed_sentence": 1633,
+              "content_gained": 0,
+              "content_lost": 2,
+              "evidence_gained": 375,
+              "evidence_lost": 232,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 7,
+            "cycle": 0,
+            "evidence": 2206,
+            "exact": 10,
+            "later": 10,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "turn": 818
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 208,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 467
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1171,
+              "changed_sentence": 1195,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 43,
+              "evidence_lost": 23,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 168,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 463
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 148,
+            "exact": 26,
+            "later": 21,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 459
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 208,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 467
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 940,
+              "changed_sentence": 943,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 14,
+              "evidence_lost": 54,
+              "exact_gained": 1,
+              "exact_lost": 1,
+              "stories_better": 1,
+              "stories_worse": 1
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 168,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 463
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 245,
+            "exact": 24,
+            "later": 19,
+            "new": 9,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 454
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 940,
+              "changed_sentence": 943,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 14,
+              "evidence_lost": 54,
+              "exact_gained": 1,
+              "exact_lost": 1,
+              "stories_better": 1,
+              "stories_worse": 1
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1171,
+              "changed_sentence": 1195,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 43,
+              "evidence_lost": 23,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            },
+            "private": {
+              "changed_reply": 940,
+              "changed_sentence": 943,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 14,
+              "evidence_lost": 54,
+              "exact_gained": 1,
+              "exact_lost": 1,
+              "stories_better": 1,
+              "stories_worse": 1
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 1972,
+              "changed_sentence": 2004,
+              "content_gained": 6,
+              "content_lost": 4,
+              "evidence_gained": 26,
+              "evidence_lost": 103,
+              "exact_gained": 6,
+              "exact_lost": 4,
+              "stories_better": 6,
+              "stories_worse": 4
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 168,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 463
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 875
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 1043
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 1283
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 126,
+              "evidence_lost": 50,
+              "exact_gained": 7,
+              "exact_lost": 3,
+              "stories_better": 7,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 20,
+            "cycle": 0,
+            "evidence": 392,
+            "exact": 20,
+            "later": 18,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 487
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 25,
+            "cycle": 0,
+            "evidence": 504,
+            "exact": 25,
+            "later": 23,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 255
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 126,
+              "evidence_lost": 50,
+              "exact_gained": 7,
+              "exact_lost": 3,
+              "stories_better": 7,
+              "stories_worse": 3
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 1407,
+              "changed_sentence": 1445,
+              "content_gained": 2,
+              "content_lost": 3,
+              "evidence_gained": 70,
+              "evidence_lost": 106,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 3
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 1305
+    },
+    {
+      "results": {
+        "current": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "fixed": {
+          "against": {
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "private": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "questions": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "reset": {
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "current": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "fixed": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "private": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "questions": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "reset": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "turn": 1557
+    }
+  ],
+  "passes": 156,
+  "receipt": {
+    "build": {
+      "cells": "cfadb6708eb126eff65158b1dde78792ab5d38e8556d0f4db196037298e62166",
+      "features.h": "46dedc2c66c75fdbdf7d6a68299b260ad913bed4b9317ca524d9679757856e08",
+      "rails.cpp": "7a0ec247e4f4f88dbd77f1cab2f173c963b1a3d68d4fb96042b28c0375c5ced0",
+      "votes.h": "e1a3e245c44f7a95149923c4d9d136738c4bf13797b62a27e7f8bff77579f235"
+    },
+    "models": [
+      2,
+      248,
+      260,
+      301,
+      317,
+      394,
+      418,
+      437,
+      490,
+      503,
+      547,
+      564,
+      594,
+      624,
+      642,
+      692,
+      702,
+      716,
+      736,
+      798,
+      818,
+      875,
+      1043,
+      1283,
+      1305,
+      1557
+    ],
+    "modes": [
+      "split",
+      "questions",
+      "private",
+      "current",
+      "reset",
+      "fixed"
+    ],
+    "parent": "f3bea48602a2b33c584e2150eb5f7450de7a80e2efb26862b3364be8bccc6783",
+    "plan": "014fcb8b5f4c53110ab3fc8e1fefb4f30a674a161eca6b20e97a4da910bb3942",
+    "recorded": "a132428deecfbc6ce045731f2e38fed1c97dadce5d89145beb3678b9b9a2be57",
+    "source": "7ddfc1af4de9c5e16f932e440edf1c2efce45eb6e4528b3bbdeaee8d5b70b4ad"
+  },
+  "turns": 1245348
+}

@@ -10,6 +10,17 @@ direction as the proposal's probability cost 1,106.79 bits against a
 fixed blend. Moving it in the opposite direction saved 777.74 bits on
 the same training observations.
 
+**Follow-up:** the [complete generator and dialogue experiment](dialogue/README.md)
+tested both directions with every forecast route active. Reverse saved
+0.144 bits over the fixed blend on CoQA and cost 0.221 bits on WikiText-2.
+No seed answered every turn of a validation conversation correctly.
+The working generator remains unchanged.
+
+**Direct feedback:** the [CoQA answer reader](dialogue/direct/README.md)
+learned where to start and stop in a passage. On 1,562 questions where
+both readers selected the same sentence containing the content answer,
+it matched 543 answers and the earlier generator matched four.
+
 [Decision and comparison](PLAN.md) · [Calculation](interaction.py) ·
 [Recount](recount.py) · [Measurements](results.json)
 

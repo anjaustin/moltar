@@ -1,0 +1,176 @@
+{
+  "active": {
+    "first": 24,
+    "normal": 16,
+    "reset": 24
+  },
+  "counts": {
+    "both_correct": 43,
+    "changed_sentence": 3994,
+    "changed_word": 3907,
+    "first": 500,
+    "first_exact": 10,
+    "followups": 7483,
+    "gained": 15,
+    "lost": 34,
+    "unchanged_score": 3945
+  },
+  "examples": [
+    {
+      "normal_margin": {
+        "current": -1,
+        "first_only": 0,
+        "lexical": 2,
+        "question_evidence": 0,
+        "turn_distance": -2
+      },
+      "normal_sentence": 6,
+      "reset_margin": {
+        "current": -1,
+        "first_only": 2,
+        "lexical": 2,
+        "question_evidence": 0,
+        "turn_distance": -1
+      },
+      "reset_sentence": 2,
+      "score": "lost",
+      "turn": 2
+    },
+    {
+      "normal_margin": {
+        "current": 0,
+        "first_only": 0,
+        "lexical": 0,
+        "question_evidence": 0,
+        "turn_distance": -1
+      },
+      "normal_sentence": 14,
+      "reset_margin": {
+        "current": 0,
+        "first_only": 4,
+        "lexical": 2,
+        "question_evidence": 2,
+        "turn_distance": 0
+      },
+      "reset_sentence": 23,
+      "score": "lost",
+      "turn": 10
+    }
+  ],
+  "first_only": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      0
+    ],
+    [
+      14,
+      0,
+      3
+    ],
+    [
+      14,
+      0,
+      4
+    ],
+    [
+      16,
+      0,
+      2
+    ],
+    [
+      16,
+      0,
+      3
+    ],
+    [
+      18,
+      0,
+      0
+    ],
+    [
+      18,
+      0,
+      1
+    ]
+  ],
+  "shifts": {
+    "gained": {
+      "current": {
+        "zero": 15
+      },
+      "first_only": {
+        "toward_normal": 7,
+        "zero": 8
+      },
+      "lexical": {
+        "toward_normal": 8,
+        "zero": 7
+      },
+      "question_evidence": {
+        "toward_normal": 9,
+        "toward_reset": 1,
+        "zero": 5
+      },
+      "turn_distance": {
+        "toward_normal": 9,
+        "zero": 6
+      }
+    },
+    "lost": {
+      "current": {
+        "zero": 34
+      },
+      "first_only": {
+        "toward_normal": 32,
+        "zero": 2
+      },
+      "lexical": {
+        "toward_normal": 18,
+        "zero": 16
+      },
+      "question_evidence": {
+        "toward_normal": 21,
+        "toward_reset": 4,
+        "zero": 9
+      },
+      "turn_distance": {
+        "toward_normal": 13,
+        "toward_reset": 12,
+        "zero": 9
+      }
+    },
+    "unchanged_score": {
+      "current": {
+        "zero": 3945
+      },
+      "first_only": {
+        "toward_normal": 3292,
+        "toward_reset": 11,
+        "zero": 642
+      },
+      "lexical": {
+        "toward_normal": 2462,
+        "toward_reset": 8,
+        "zero": 1475
+      },
+      "question_evidence": {
+        "toward_normal": 2415,
+        "toward_reset": 402,
+        "zero": 1128
+      },
+      "turn_distance": {
+        "toward_normal": 1871,
+        "toward_reset": 841,
+        "zero": 1233
+      }
+    }
+  },
+  "source": "8d1b20ccab6dbfa0cc75eaa7448515608e888911d768aae381cdd77847a26495",
+  "trace": "6d5533109d584f28c1c195fc6bfa2a346eb65e418d15b9439d0eddd59556f1d3"
+}

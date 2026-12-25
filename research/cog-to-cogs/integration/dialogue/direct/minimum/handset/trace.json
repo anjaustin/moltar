@@ -1,0 +1,416 @@
+{
+  "parent": "301e4e349c65ee50478f2c2283bb1425b98dacd3b1dea429a4ac2b6e91973754",
+  "results": {
+    "normal": {
+      "attention_tie": 2260,
+      "exact": 68,
+      "exact_both_unique": 34,
+      "exact_lexical_same": 58,
+      "examples": [
+        {
+          "attention": {
+            "choice": 6,
+            "next_score": 1,
+            "next_votes": [
+              [
+                1,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                24,
+                1
+              ]
+            ],
+            "runner": 7,
+            "score": 1,
+            "tied": true,
+            "votes": [
+              [
+                1,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                24,
+                1
+              ]
+            ]
+          },
+          "exact": false,
+          "lexical": 2,
+          "opening": {
+            "choice": 5,
+            "next_score": 3,
+            "next_votes": [
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                32,
+                1
+              ]
+            ],
+            "runner": 6,
+            "score": 3,
+            "tied": true,
+            "votes": [
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                32,
+                1
+              ]
+            ]
+          },
+          "story": 450,
+          "turn": 2
+        },
+        {
+          "attention": {
+            "choice": 14,
+            "next_score": 2,
+            "next_votes": [
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ]
+            ],
+            "runner": 20,
+            "score": 2,
+            "tied": true,
+            "votes": [
+              [
+                8,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                24,
+                1
+              ]
+            ]
+          },
+          "exact": false,
+          "lexical": 20,
+          "opening": {
+            "choice": 5,
+            "next_score": 2,
+            "next_votes": [
+              [
+                5,
+                1
+              ],
+              [
+                32,
+                1
+              ]
+            ],
+            "runner": 3,
+            "score": 3,
+            "tied": false,
+            "votes": [
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                31,
+                -1
+              ],
+              [
+                32,
+                1
+              ]
+            ]
+          },
+          "story": 450,
+          "turn": 10
+        }
+      ],
+      "lexical_same": 5502,
+      "opening_tie": 2537,
+      "turns": 7983
+    },
+    "reset": {
+      "attention_tie": 2090,
+      "exact": 87,
+      "exact_both_unique": 55,
+      "exact_lexical_same": 79,
+      "examples": [
+        {
+          "attention": {
+            "choice": 2,
+            "next_score": 1,
+            "next_votes": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                18,
+                -1
+              ],
+              [
+                24,
+                1
+              ]
+            ],
+            "runner": 5,
+            "score": 3,
+            "tied": false,
+            "votes": [
+              [
+                6,
+                1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                18,
+                1
+              ]
+            ]
+          },
+          "exact": true,
+          "lexical": 2,
+          "opening": {
+            "choice": 5,
+            "next_score": 4,
+            "next_votes": [
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                31,
+                -1
+              ],
+              [
+                32,
+                1
+              ]
+            ],
+            "runner": 6,
+            "score": 6,
+            "tied": false,
+            "votes": [
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                28,
+                1
+              ],
+              [
+                31,
+                1
+              ],
+              [
+                32,
+                1
+              ]
+            ]
+          },
+          "story": 450,
+          "turn": 2
+        },
+        {
+          "attention": {
+            "choice": 23,
+            "next_score": 1,
+            "next_votes": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                18,
+                -1
+              ],
+              [
+                24,
+                1
+              ]
+            ],
+            "runner": 5,
+            "score": 5,
+            "tied": false,
+            "votes": [
+              [
+                9,
+                1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                18,
+                1
+              ]
+            ]
+          },
+          "exact": true,
+          "lexical": 23,
+          "opening": {
+            "choice": 4,
+            "next_score": 2,
+            "next_votes": [
+              [
+                7,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                28,
+                -1
+              ],
+              [
+                32,
+                1
+              ]
+            ],
+            "runner": 5,
+            "score": 3,
+            "tied": false,
+            "votes": [
+              [
+                9,
+                1
+              ],
+              [
+                31,
+                1
+              ],
+              [
+                32,
+                1
+              ]
+            ]
+          },
+          "story": 450,
+          "turn": 10
+        }
+      ],
+      "lexical_same": 5578,
+      "opening_tie": 2388,
+      "turns": 7983
+    }
+  },
+  "sources": {
+    "research/cog-to-cogs/integration/dialogue/audit.py": "af98c9cf9ee8870b2b729133646ada965218c81940469bd7c3eb79660e7896d7",
+    "research/cog-to-cogs/integration/dialogue/direct/attention.py": "e31c13fa8e43d2fc0437b4ef2377b33eb07d0bd808c52e6f9edd8a02dedcd8ac",
+    "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/trace.py": "ef360888e308d080cac91f702c434922f07bd35165875d0d0555befb843a5cfc"
+  }
+}

@@ -6,6 +6,16 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **Language research direction:** [Integrate the switching paths](integration/README.md). Preserve separate MEM and GEN histories, let growing context revise attention, and give timing and word choice distinct feedback. Measure each connection's contribution to the complete forecast before changing the generator.
 
+**How much training does a decision require?** In the [minimum training experiment](integration/dialogue/direct/minimum/README.md), one correction put the correct sentence ahead of the earlier winner in all 59,262 initially wrong contests. It won against every alternative in 51,117. The current stopping rule needs at least two lessons to complete a multi-unit answer by pointing.
+
+**What must the phone remember?** The [Moto one-lesson experiment](integration/dialogue/direct/minimum/handset/README.md) retained 50 votes in 868 bytes with no training vocabulary. It preserved the two unfamiliar answers with history reset, matching 87 of 7,983 questions. With history retained, it matched 68 and missed both examples.
+
+**When does history help?** [Reading the current question alongside the conversation](integration/dialogue/direct/minimum/handset/access/README.md) recovered both answers on the Moto and raised the count from 68 to 90. Across 25 other single-lesson starts, the same rule gained 42 answers over ordinary history and lost 30 against reset.
+
+**What did direct feedback teach?** The [CoQA answer reader](integration/dialogue/direct/README.md) matched 1,796 of 7,983 answers with supporting spans and 1,759 with answers alone. It matched 428 content answers absent from the training answers. It still missed at least one turn in every conversation. For 1,249 content questions, even a perfect sentence choice would leave required words unavailable through its two answer paths.
+
+**Can it follow a conversation?** The [CoQA experiment](integration/dialogue/README.md) matched 344 of 7,983 answers and every turn in 0 of 500 conversations. The selected sentence contained the normalized content answer on 1,943 turns; GEN matched four. In a repeated question about a ship's destination, memory supplied the same sentence twice even though the destination had changed. The generator repeated its answer on all four seeds.
+
 **Semantic Memory:** A [standalone persistent reader](semantic/README.md) can reuse a source across questions and restarts. The third reader passed the earlier 400 requests on replay, then passed 170/200 with correct citations on fresh reports and changes. A scoring table repeated four plays already described in prose. Counting those plays twice preserved the longest distance and doubled the total.
 
 **Event identity:** The [follow-up experiment](semantic/identity/README.md) traced which distinctions the calculation never receives. Linking two accounts of the same plays raised the historical 170/200 to 176/200 on replay. A test on 28 additional reports exposed a second problem: a single document can cover multiple games.

@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "changed_selector": 18,
+    "current_selector_correct_sentence": 32,
+    "first_candidates": 8964,
+    "followup_candidates": 135065,
+    "live_selector_correct_sentence": 14,
+    "lost": 34
+  },
+  "fixed": {
+    "lexical": {
+      "changes": {
+        "changed_reply": 1851,
+        "changed_sentence": 1906,
+        "exact_gained": 21,
+        "exact_lost": 6
+      },
+      "losses": {
+        "another_correct_sentence": 0,
+        "behind_original": 20,
+        "margin_improved": 14,
+        "margin_unchanged": 7,
+        "margin_worse": 13,
+        "recovered": 14,
+        "won_all": 14
+      }
+    },
+    "live": {
+      "changes": {
+        "changed_reply": 796,
+        "changed_sentence": 819,
+        "exact_gained": 10,
+        "exact_lost": 3
+      },
+      "losses": {
+        "another_correct_sentence": 0,
+        "behind_original": 24,
+        "margin_improved": 12,
+        "margin_unchanged": 5,
+        "margin_worse": 17,
+        "only_after_feedback": 2,
+        "recovered": 9,
+        "won_all": 9,
+        "won_pair_only": 1
+      }
+    },
+    "split": {
+      "changes": {
+        "changed_reply": 2239,
+        "changed_sentence": 2287,
+        "exact_gained": 28,
+        "exact_lost": 6
+      },
+      "losses": {
+        "another_correct_sentence": 0,
+        "behind_original": 5,
+        "margin_improved": 32,
+        "margin_unchanged": 2,
+        "margin_worse": 0,
+        "recovered": 27,
+        "won_all": 27,
+        "won_pair_only": 2
+      }
+    }
+  },
+  "lexical_deficit": {
+    "0": 711,
+    "1": 914,
+    "2": 281
+  },
+  "parent": "5194d748f031d76b1a926ad2019fee0f55e3bdac09449e622009998a40a20878",
+  "sources": {
+    "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/margins.py": "1c1629cd97cd3ff619297da600104217278dd848d8178f3c45518ed1359f1fcb",
+    "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/score_views.py": "23219c4ce8b85cf98e17caa38c2d8c9398b6aaf06bb5762db7382cd8523a710c"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "aligned": "6ed6cb13dcb1584c65b69eeb3ab80fdfb85f124f01ec9a940cadf697adb0be89",
+  "attention": {
+    "commitments": "87128228b94ac0ef686c666c68a3db53dbbd207a2c560b045f75c19f4f45dda5",
+    "free": {
+      "adjacent": 7983,
+      "answer": 7983,
+      "first": 7983,
+      "full": 7983,
+      "lexical": 7983,
+      "point": 7983,
+      "pooled": 7983,
+      "questions": 7983,
+      "reset": 7983
+    },
+    "source": "e31c13fa8e43d2fc0437b4ef2377b33eb07d0bd808c52e6f9edd8a02dedcd8ac",
+    "training": {
+      "answer": {
+        "candidates": 1916008,
+        "correct_labelled": 22594,
+        "decisions": 108647,
+        "weights": 16461
+      },
+      "full": {
+        "candidates": 1916008,
+        "correct_labelled": 38223,
+        "decisions": 108647,
+        "weights": 19144
+      }
+    }
+  },
+  "diagnostics": {
+    "conflicting_questions": {
+      "all_correct": 0,
+      "different_sentence": 32,
+      "different_words": 31,
+      "exact": 7,
+      "groups": 43,
+      "turns": 90
+    },
+    "cycles": [
+      {
+        "emitted": 8,
+        "period": 4,
+        "sentence": 19,
+        "start": 4,
+        "story": 335,
+        "turn": 10
+      }
+    ],
+    "dialogues": {
+      "answer": {
+        "fewer": 124,
+        "more": 161,
+        "same": 215
+      },
+      "prior_1": {
+        "fewer": 10,
+        "more": 449,
+        "same": 41
+      },
+      "questions": {
+        "fewer": 51,
+        "more": 40,
+        "same": 409
+      },
+      "reset": {
+        "fewer": 48,
+        "more": 148,
+        "same": 304
+      }
+    },
+    "in_sentence": {
+      "continued_past_answer": 213,
+      "cycle": 1,
+      "exact": 863,
+      "opening_miss": 1333,
+      "other_after_opening": 8,
+      "recall_correct": 2,
+      "recall_miss": 76,
+      "stopped_early": 66
+    },
+    "opportunity": {
+      "answer": {
+        "any_line_or_recall": 5048,
+        "content": 6297,
+        "matched": 839,
+        "offered_exact": 39,
+        "selected_or_recall": 2657,
+        "whole_story_or_recall": 5318
+      },
+      "full": {
+        "any_line_or_recall": 5048,
+        "content": 6297,
+        "matched": 870,
+        "offered_exact": 41,
+        "selected_or_recall": 2676,
+        "whole_story_or_recall": 5318
+      }
+    },
+    "repeated_48": true,
+    "same_sentence_with_answer": {
+      "available": 1562,
+      "both": 3,
+      "full": 543,
+      "prior_1": 4
+    },
+    "selection": {
+      "both_miss": {
+        "answer": 263,
+        "full": 283,
+        "turns": 1260
+      },
+      "gained": {
+        "answer": 176,
+        "full": 216,
+        "turns": 579
+      },
+      "lost": {
+        "answer": 89,
+        "full": 52,
+        "turns": 321
+      },
+      "same": {
+        "answer": 1231,
+        "full": 1245,
+        "turns": 5823
+      }
+    },
+    "stored": {
+      "answer": {
+        "answers": 18032,
+        "pooled_end": 59,
+        "pooled_lengths": 64,
+        "prefixes": 157815,
+        "votes": [
+          1,
+          1
+        ]
+      },
+      "full": {
+        "answers": 14786,
+        "pooled_end": 59,
+        "pooled_lengths": 64,
+        "prefixes": 162911,
+        "votes": [
+          1,
+          1
+        ]
+      }
+    },
+    "types": {
+      "answer": {
+        "content": 6297,
+        "content_exact": 839,
+        "new_answer": 3983,
+        "new_answer_and_story": 3775,
+        "new_answer_and_story_exact": 376,
+        "new_answer_exact": 400,
+        "no": 745,
+        "no_exact": 160,
+        "unknown": 67,
+        "unknown_exact": 7,
+        "yes": 874,
+        "yes_exact": 753
+      },
+      "full": {
+        "content": 6297,
+        "content_exact": 870,
+        "new_answer": 3983,
+        "new_answer_and_story": 3775,
+        "new_answer_and_story_exact": 410,
+        "new_answer_exact": 428,
+        "no": 745,
+        "no_exact": 273,
+        "unknown": 67,
+        "unknown_exact": 1,
+        "yes": 874,
+        "yes_exact": 652
+      },
+      "prior_1": {
+        "content": 6297,
+        "content_exact": 19,
+        "new_answer": 3983,
+        "new_answer_and_story": 3775,
+        "new_answer_and_story_exact": 0,
+        "new_answer_exact": 0,
+        "no": 745,
+        "no_exact": 138,
+        "unknown": 67,
+        "unknown_exact": 1,
+        "yes": 874,
+        "yes_exact": 186
+      },
+      "questions": {
+        "content": 6297,
+        "content_exact": 885,
+        "new_answer": 3983,
+        "new_answer_and_story": 3775,
+        "new_answer_and_story_exact": 415,
+        "new_answer_exact": 432,
+        "no": 745,
+        "no_exact": 272,
+        "unknown": 67,
+        "unknown_exact": 2,
+        "yes": 874,
+        "yes_exact": 652
+      },
+      "reset": {
+        "content": 6297,
+        "content_exact": 732,
+        "new_answer": 3983,
+        "new_answer_and_story": 3775,
+        "new_answer_and_story_exact": 324,
+        "new_answer_exact": 335,
+        "no": 745,
+        "no_exact": 271,
+        "unknown": 67,
+        "unknown_exact": 3,
+        "yes": 874,
+        "yes_exact": 655
+      }
+    }
+  },
+  "matched": {
+    "arithmetic": {
+      "free": 9,
+      "receipt": "a6268a65042bb0a54f9a9d023879e9351ba78a35134ea34097edc6df4dcc9fcf",
+      "train": 6
+    },
+    "cells": {
+      "free": 9,
+      "receipt": "f65dfc3c8434d9b4bb7360594899f0c738ceccee04e80a2ac3d1f777b562c8a7",
+      "train": 6
+    }
+  },
+  "original": "96c771d59c2c4c7da02d17ce95480144f8a69cc907a8844248c991cea3527395",
+  "sources": {
+    "research/cog-to-cogs/integration/dialogue/direct/align.py": "62c3fa5cad9e1a4632d2767522976316cca66b68e1ecf262eea57b6e2451368d",
+    "research/cog-to-cogs/integration/dialogue/direct/attention.py": "e31c13fa8e43d2fc0437b4ef2377b33eb07d0bd808c52e6f9edd8a02dedcd8ac",
+    "research/cog-to-cogs/integration/dialogue/direct/reproduce_direct.py": "1c7358f55eebdf9c2da824a043c9644bdf07f56cb84a3963d15e8cee09db2d23",
+    "research/cog-to-cogs/integration/dialogue/direct/score_direct.py": "873d2f3a224b8af8c1c98cba93d660a544efdec3ebd2de3728344299a75bbd81",
+    "research/cog-to-cogs/integration/dialogue/direct/verify_direct.py": "f5558db76ab5611280f1ff80da01671ce565b21efab1ffd4fb3381e1fbbc211a"
+  },
+  "timing": {
+    "aligned": {
+      "answer": {
+        "kept_correct": 22594,
+        "unlabelled": 39014,
+        "updated_wrong": 47039
+      },
+      "full": {
+        "kept_correct": 38223,
+        "unlabelled": 1361,
+        "updated_wrong": 69063
+      }
+    },
+    "original": {
+      "answer": {
+        "kept_correct": 13995,
+        "missed_wrong": 7965,
+        "unlabelled": 39014,
+        "updated_correct": 10432,
+        "updated_wrong": 37241
+      },
+      "full": {
+        "kept_correct": 24511,
+        "missed_wrong": 11790,
+        "unlabelled": 1361,
+        "updated_correct": 16705,
+        "updated_wrong": 54280
+      }
+    }
+  },
+  "totals": {
+    "complete": 0,
+    "cycle": 17,
+    "end": 71830,
+    "turns": 71847
+  }
+}

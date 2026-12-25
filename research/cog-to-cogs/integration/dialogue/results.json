@@ -1,0 +1,4911 @@
+{
+  "audit": {
+    "attention": {
+      "no_sentence": 125,
+      "turns": 108647
+    },
+    "audit": "af98c9cf9ee8870b2b729133646ada965218c81940469bd7c3eb79660e7896d7",
+    "coqa": {
+      "bands": {
+        "0": 160540,
+        "1": 38123,
+        "2": 37308,
+        "3": 71590,
+        "4": 32018
+      },
+      "cases": 339579,
+      "distinct": 26573,
+      "model": "590b41b75d1e80bbb1dcff888b5567ae583930f7873bd99aebe97b8e1566fc3a",
+      "tree": {
+        "1": [
+          0,
+          12
+        ],
+        "10": [
+          0,
+          10
+        ],
+        "11": [
+          6,
+          4
+        ],
+        "12": [
+          7,
+          5
+        ],
+        "13": [
+          7,
+          5
+        ],
+        "14": [
+          7,
+          6
+        ],
+        "15": [
+          7,
+          5
+        ],
+        "2": [
+          2,
+          6
+        ],
+        "3": [
+          1,
+          4
+        ],
+        "4": [
+          7,
+          8
+        ],
+        "5": [
+          4,
+          6
+        ],
+        "6": [
+          0,
+          14
+        ],
+        "7": [
+          3,
+          4
+        ],
+        "8": [
+          7,
+          4
+        ],
+        "9": [
+          2,
+          5
+        ]
+      },
+      "tuples": 43676,
+      "vocabulary": 51289
+    },
+    "training": "262372dad29df93dc07091289bd39be5d057f2ff47910270b0effa2dcb327fbe",
+    "wiki": {
+      "bands": {
+        "0": 54701,
+        "1": 91464,
+        "2": 58602,
+        "3": 133153,
+        "4": 70008
+      },
+      "cases": 407928,
+      "distinct": 37003,
+      "model": "5a4ec2237b834defe993831daba1fb21682058e82b02fc766b3b2d5f6509c95b",
+      "tree": {
+        "1": [
+          0,
+          12
+        ],
+        "10": [
+          2,
+          3
+        ],
+        "11": [
+          4,
+          5
+        ],
+        "12": [
+          7,
+          3
+        ],
+        "13": [
+          2,
+          5
+        ],
+        "14": [
+          7,
+          4
+        ],
+        "15": [
+          7,
+          8
+        ],
+        "2": [
+          7,
+          10
+        ],
+        "3": [
+          1,
+          5
+        ],
+        "4": [
+          0,
+          7
+        ],
+        "5": [
+          0,
+          7
+        ],
+        "6": [
+          7,
+          5
+        ],
+        "7": [
+          7,
+          6
+        ],
+        "8": [
+          1,
+          2
+        ],
+        "9": [
+          7,
+          4
+        ]
+      },
+      "tuples": 96842,
+      "vocabulary": 76618
+    }
+  },
+  "conditional": {
+    "coqa": {
+      "bare": {
+        "bits": {
+          "forward": 253712.92082620753,
+          "half": 253711.39416682682,
+          "original": 253709.9722625133,
+          "reverse": 253710.13520784603
+        },
+        "bits_per_unit": {
+          "forward": 8.220084912561397,
+          "half": 8.220035450083486,
+          "original": 8.21998938158151,
+          "reverse": 8.219994660873029
+        },
+        "first_changed": 4,
+        "first_hits": 4,
+        "groups": 500,
+        "matched": {
+          "forward": {
+            "mean_share": 0.5724950329170776,
+            "saved_vs_mean": 0.029904179765761586
+          },
+          "reverse": {
+            "mean_share": 0.4275049670829224,
+            "saved_vs_mean": 0.04326044284381841
+          }
+        },
+        "member_hits": 194,
+        "reverse_vs": {
+          "forward": {
+            "better": 72,
+            "decreased": 102,
+            "increased": 92,
+            "saved": 2.785618361504042,
+            "tied": 355,
+            "worse": 73
+          },
+          "half": {
+            "better": 72,
+            "decreased": 102,
+            "increased": 92,
+            "saved": 1.2589589807937365,
+            "tied": 355,
+            "worse": 73
+          },
+          "original": {
+            "better": 69,
+            "decreased": 95,
+            "increased": 99,
+            "saved": -0.16294533273430015,
+            "tied": 355,
+            "worse": 76
+          }
+        },
+        "units": 30865
+      },
+      "full": {
+        "bits": {
+          "forward": 207604.9264638306,
+          "half": 207604.67191297785,
+          "original": 207612.21590248475,
+          "reverse": 207604.52795643263
+        },
+        "bits_per_unit": {
+          "forward": 6.726224735584986,
+          "half": 6.726216488351785,
+          "original": 6.726460907256917,
+          "reverse": 6.726211824280986
+        },
+        "first_changed": 2,
+        "first_hits": 2,
+        "groups": 500,
+        "matched": {
+          "forward": {
+            "mean_share": 0.5458082809123171,
+            "saved_vs_mean": -0.20884624000103716
+          },
+          "reverse": {
+            "mean_share": 0.45419171908768285,
+            "saved_vs_mean": 0.1981198155594916
+          }
+        },
+        "member_hits": 88,
+        "reverse_vs": {
+          "forward": {
+            "better": 40,
+            "decreased": 36,
+            "increased": 49,
+            "saved": 0.398507397971956,
+            "tied": 426,
+            "worse": 34
+          },
+          "half": {
+            "better": 40,
+            "decreased": 37,
+            "increased": 49,
+            "saved": 0.14395654521979628,
+            "tied": 426,
+            "worse": 34
+          },
+          "original": {
+            "better": 35,
+            "decreased": 50,
+            "increased": 38,
+            "saved": 7.687946052098276,
+            "tied": 425,
+            "worse": 40
+          }
+        },
+        "units": 30865
+      },
+      "questions": {
+        "bits": {
+          "forward": 207191.94839469017,
+          "half": 207191.26783149605,
+          "original": 207193.21294246629,
+          "reverse": 207190.69842487416
+        },
+        "bits_per_unit": {
+          "forward": 6.712844594028517,
+          "half": 6.712822544354319,
+          "original": 6.712885564311236,
+          "reverse": 6.7128040960594255
+        },
+        "first_changed": 3,
+        "first_hits": 3,
+        "groups": 500,
+        "matched": {
+          "forward": {
+            "mean_share": 0.5520475497735129,
+            "saved_vs_mean": -0.2636476438961916
+          },
+          "reverse": {
+            "mean_share": 0.4479524502264871,
+            "saved_vs_mean": 0.25646179072502534
+          }
+        },
+        "member_hits": 95,
+        "reverse_vs": {
+          "forward": {
+            "better": 48,
+            "decreased": 38,
+            "increased": 56,
+            "saved": 1.2499698160163704,
+            "tied": 419,
+            "worse": 33
+          },
+          "half": {
+            "better": 48,
+            "decreased": 39,
+            "increased": 56,
+            "saved": 0.5694066219054883,
+            "tied": 419,
+            "worse": 33
+          },
+          "original": {
+            "better": 35,
+            "decreased": 56,
+            "increased": 39,
+            "saved": 2.514517592126989,
+            "tied": 419,
+            "worse": 46
+          }
+        },
+        "units": 30865
+      },
+      "reset": {
+        "bits": {
+          "forward": 208160.17070982646,
+          "half": 208159.66827047104,
+          "original": 208161.56037606308,
+          "reverse": 208159.28554300664
+        },
+        "bits_per_unit": {
+          "forward": 6.74421418142966,
+          "half": 6.744197902817788,
+          "original": 6.744259205445102,
+          "reverse": 6.7441855027703435
+        },
+        "first_changed": 2,
+        "first_hits": 2,
+        "groups": 500,
+        "matched": {
+          "forward": {
+            "mean_share": 0.5551349186962062,
+            "saved_vs_mean": 0.027767894407517917
+          },
+          "reverse": {
+            "mean_share": 0.4448650813037937,
+            "saved_vs_mean": -0.015730609515536818
+          }
+        },
+        "member_hits": 101,
+        "reverse_vs": {
+          "forward": {
+            "better": 53,
+            "decreased": 39,
+            "increased": 61,
+            "saved": 0.8851668198256347,
+            "tied": 412,
+            "worse": 35
+          },
+          "half": {
+            "better": 53,
+            "decreased": 40,
+            "increased": 61,
+            "saved": 0.3827274644064507,
+            "tied": 412,
+            "worse": 35
+          },
+          "original": {
+            "better": 34,
+            "decreased": 62,
+            "increased": 39,
+            "saved": 2.2748330564321666,
+            "tied": 412,
+            "worse": 54
+          }
+        },
+        "units": 30865
+      }
+    },
+    "wiki": {
+      "bits": {
+        "forward": 1784150.73476914,
+        "half": 1784139.7311253876,
+        "original": 1784732.0223048485,
+        "reverse": 1784139.9517057957
+      },
+      "bits_per_unit": {
+        "forward": 8.95864875809243,
+        "half": 8.958593506157987,
+        "original": 8.961567542227867,
+        "reverse": 8.95859461374512
+      },
+      "groups": 1893,
+      "matched": {
+        "forward": {
+          "mean_share": 0.5739537151260203,
+          "saved_vs_mean": -37.10219544322146
+        },
+        "reverse": {
+          "mean_share": 0.4260462848739797,
+          "saved_vs_mean": 39.163366169635815
+        }
+      },
+      "member_hits": 4813,
+      "reverse_vs": {
+        "forward": {
+          "better": 669,
+          "decreased": 2873,
+          "increased": 1939,
+          "saved": 10.783063344171008,
+          "tied": 420,
+          "worse": 804
+        },
+        "half": {
+          "better": 654,
+          "decreased": 2873,
+          "increased": 1939,
+          "saved": -0.2205804082074628,
+          "tied": 420,
+          "worse": 819
+        },
+        "original": {
+          "better": 951,
+          "decreased": 1859,
+          "increased": 2954,
+          "saved": 592.0705990527925,
+          "tied": 420,
+          "worse": 522
+        }
+      },
+      "units": 199154
+    }
+  },
+  "coqa": {
+    "modal": {
+      "answer": "yes",
+      "scores": {
+        "annotated": 7918,
+        "changed_exact": 575,
+        "changed_found": 0,
+        "changed_target": 4479,
+        "complete": 0,
+        "consecutive_repeat": 0,
+        "content": 6297,
+        "content_exact": 0,
+        "content_exact_with_evidence": 0,
+        "content_with_evidence": 0,
+        "conversations": 500,
+        "empty": 0,
+        "empty_normalized": 0,
+        "evidence": 0,
+        "exact": 874,
+        "exact_runs": {
+          "1": 710,
+          "2": 61,
+          "3": 14
+        },
+        "exact_with_evidence": 0,
+        "f1": 0.10995514591313559,
+        "first": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "later": 7483,
+        "later_content_exact": 0,
+        "later_exact": 856,
+        "literal_match": 790,
+        "longest": 3,
+        "longest_reply": 1,
+        "no_sentence": 7983,
+        "role_marker": 0,
+        "same_exact": 275,
+        "same_found": 0,
+        "same_reply_as_last": 7483,
+        "same_target": 2888,
+        "three_including_content": 0,
+        "turns": 7983,
+        "units": 7983
+      },
+      "training": 11838
+    },
+    "seeds": {
+      "1": {
+        "reverse_vs": {
+          "bare": {
+            "evidence_gained": 2781,
+            "evidence_lost": 0,
+            "exact_gained": 180,
+            "exact_lost": 184,
+            "reply_changed": 7360,
+            "sentence_changed": 7970
+          },
+          "forward": {
+            "evidence_gained": 62,
+            "evidence_lost": 45,
+            "exact_gained": 3,
+            "exact_lost": 2,
+            "reply_changed": 646,
+            "sentence_changed": 302
+          },
+          "half": {
+            "evidence_gained": 58,
+            "evidence_lost": 36,
+            "exact_gained": 3,
+            "exact_lost": 3,
+            "reply_changed": 542,
+            "sentence_changed": 253
+          },
+          "original": {
+            "evidence_gained": 61,
+            "evidence_lost": 44,
+            "exact_gained": 8,
+            "exact_lost": 4,
+            "reply_changed": 634,
+            "sentence_changed": 275
+          },
+          "questions": {
+            "evidence_gained": 185,
+            "evidence_lost": 410,
+            "exact_gained": 27,
+            "exact_lost": 44,
+            "reply_changed": 1342,
+            "sentence_changed": 1460
+          },
+          "reset": {
+            "evidence_gained": 563,
+            "evidence_lost": 815,
+            "exact_gained": 73,
+            "exact_lost": 84,
+            "reply_changed": 2922,
+            "sentence_changed": 3202
+          }
+        },
+        "scores": {
+          "bare": {
+            "annotated": 7918,
+            "broad_draws": 292,
+            "changed_exact": 199,
+            "changed_found": 0,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 292,
+            "content": 6297,
+            "content_exact": 20,
+            "content_exact_with_evidence": 0,
+            "content_with_evidence": 0,
+            "conversations": 500,
+            "empty": 18,
+            "empty_normalized": 20,
+            "end": 7983,
+            "evidence": 0,
+            "exact": 348,
+            "exact_runs": {
+              "1": 318,
+              "2": 15
+            },
+            "exact_with_evidence": 0,
+            "f1": 0.050332694349348235,
+            "first": [
+              [
+                67,
+                0,
+                0,
+                1
+              ],
+              [
+                27,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                21,
+                0,
+                0,
+                1
+              ],
+              [
+                21,
+                0,
+                0,
+                1
+              ],
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 20,
+            "later_exact": 338,
+            "literal_match": 290,
+            "longest": 2,
+            "longest_reply": 490,
+            "member_choices": 684,
+            "no_sentence": 7983,
+            "replaced": 236,
+            "role_marker": 2549,
+            "same_exact": 135,
+            "same_found": 0,
+            "same_reply_as_last": 128,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 229,
+            "turns_with_choice": 617,
+            "units": 154184
+          },
+          "forward": {
+            "annotated": 7918,
+            "broad_draws": 250,
+            "changed_exact": 209,
+            "changed_found": 1261,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 263,
+            "content": 6297,
+            "content_exact": 19,
+            "content_exact_with_evidence": 4,
+            "content_with_evidence": 2236,
+            "conversations": 500,
+            "empty": 12,
+            "empty_normalized": 14,
+            "end": 7983,
+            "evidence": 2764,
+            "exact": 343,
+            "exact_runs": {
+              "1": 308,
+              "2": 16,
+              "3": 1
+            },
+            "exact_with_evidence": 101,
+            "f1": 0.05232541215545663,
+            "first": [
+              [
+                134,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                13,
+                0,
+                0,
+                1
+              ],
+              [
+                41,
+                0,
+                0,
+                1
+              ],
+              [
+                58,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                77,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                31,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 17,
+            "later_exact": 335,
+            "literal_match": 287,
+            "longest": 3,
+            "longest_reply": 545,
+            "member_choices": 463,
+            "no_sentence": 13,
+            "replaced": 191,
+            "role_marker": 2654,
+            "same_exact": 123,
+            "same_found": 1221,
+            "same_reply_as_last": 101,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 180,
+            "turns_with_choice": 412,
+            "units": 159706
+          },
+          "half": {
+            "annotated": 7918,
+            "broad_draws": 242,
+            "changed_exact": 211,
+            "changed_found": 1258,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 262,
+            "content": 6297,
+            "content_exact": 21,
+            "content_exact_with_evidence": 4,
+            "content_with_evidence": 2234,
+            "conversations": 500,
+            "empty": 13,
+            "empty_normalized": 15,
+            "end": 7983,
+            "evidence": 2759,
+            "exact": 344,
+            "exact_runs": {
+              "1": 309,
+              "2": 16,
+              "3": 1
+            },
+            "exact_with_evidence": 100,
+            "f1": 0.05254518945653829,
+            "first": [
+              [
+                134,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                23,
+                0,
+                0,
+                1
+              ],
+              [
+                21,
+                0,
+                0,
+                1
+              ],
+              [
+                155,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                77,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                31,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 19,
+            "later_exact": 336,
+            "literal_match": 287,
+            "longest": 3,
+            "longest_reply": 545,
+            "member_choices": 456,
+            "no_sentence": 13,
+            "replaced": 195,
+            "role_marker": 2648,
+            "same_exact": 122,
+            "same_found": 1218,
+            "same_reply_as_last": 105,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 186,
+            "turns_with_choice": 412,
+            "units": 158852
+          },
+          "original": {
+            "annotated": 7918,
+            "broad_draws": 0,
+            "changed_exact": 207,
+            "changed_found": 1262,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 271,
+            "content": 6297,
+            "content_exact": 22,
+            "content_exact_with_evidence": 5,
+            "content_with_evidence": 2242,
+            "conversations": 500,
+            "empty": 13,
+            "empty_normalized": 15,
+            "end": 7983,
+            "evidence": 2764,
+            "exact": 340,
+            "exact_runs": {
+              "1": 305,
+              "2": 16,
+              "3": 1
+            },
+            "exact_with_evidence": 99,
+            "f1": 0.05205715886003564,
+            "first": [
+              [
+                134,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                222,
+                0,
+                0,
+                1
+              ],
+              [
+                39,
+                0,
+                0,
+                1
+              ],
+              [
+                58,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                77,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                31,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 20,
+            "later_exact": 332,
+            "literal_match": 284,
+            "longest": 3,
+            "longest_reply": 545,
+            "member_choices": 461,
+            "no_sentence": 14,
+            "replaced": 0,
+            "role_marker": 2660,
+            "same_exact": 122,
+            "same_found": 1219,
+            "same_reply_as_last": 102,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 0,
+            "turns_with_choice": 413,
+            "units": 160368
+          },
+          "questions": {
+            "annotated": 7918,
+            "broad_draws": 197,
+            "changed_exact": 215,
+            "changed_found": 1406,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 276,
+            "content": 6297,
+            "content_exact": 26,
+            "content_exact_with_evidence": 5,
+            "content_with_evidence": 2427,
+            "conversations": 500,
+            "empty": 18,
+            "empty_normalized": 20,
+            "end": 7983,
+            "evidence": 3006,
+            "exact": 361,
+            "exact_runs": {
+              "1": 318,
+              "2": 20,
+              "3": 1
+            },
+            "exact_with_evidence": 115,
+            "f1": 0.05401720342190138,
+            "first": [
+              [
+                134,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                1
+              ],
+              [
+                45,
+                0,
+                0,
+                1
+              ],
+              [
+                155,
+                0,
+                0,
+                1
+              ],
+              [
+                72,
+                0,
+                0,
+                1
+              ],
+              [
+                77,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                31,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 24,
+            "later_exact": 353,
+            "literal_match": 306,
+            "longest": 3,
+            "longest_reply": 545,
+            "member_choices": 459,
+            "no_sentence": 22,
+            "replaced": 160,
+            "role_marker": 2641,
+            "same_exact": 135,
+            "same_found": 1317,
+            "same_reply_as_last": 108,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 157,
+            "turns_with_choice": 412,
+            "units": 160036
+          },
+          "reset": {
+            "annotated": 7918,
+            "broad_draws": 209,
+            "changed_exact": 217,
+            "changed_found": 1805,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 288,
+            "content": 6297,
+            "content_exact": 25,
+            "content_exact_with_evidence": 7,
+            "content_with_evidence": 2425,
+            "conversations": 500,
+            "empty": 21,
+            "empty_normalized": 24,
+            "end": 7983,
+            "evidence": 3033,
+            "exact": 355,
+            "exact_runs": {
+              "1": 316,
+              "2": 18,
+              "3": 1
+            },
+            "exact_with_evidence": 117,
+            "f1": 0.05247683090054871,
+            "first": [
+              [
+                134,
+                0,
+                0,
+                1
+              ],
+              [
+                85,
+                0,
+                0,
+                1
+              ],
+              [
+                92,
+                0,
+                1,
+                1
+              ],
+              [
+                44,
+                0,
+                1,
+                1
+              ],
+              [
+                45,
+                0,
+                0,
+                1
+              ],
+              [
+                155,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                77,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                133,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 347,
+            "literal_match": 301,
+            "longest": 3,
+            "longest_reply": 396,
+            "member_choices": 515,
+            "no_sentence": 434,
+            "replaced": 167,
+            "role_marker": 2629,
+            "same_exact": 127,
+            "same_found": 944,
+            "same_reply_as_last": 114,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 164,
+            "turns_with_choice": 467,
+            "units": 160665
+          },
+          "reverse": {
+            "annotated": 7918,
+            "broad_draws": 204,
+            "changed_exact": 210,
+            "changed_found": 1274,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 268,
+            "content": 6297,
+            "content_exact": 19,
+            "content_exact_with_evidence": 4,
+            "content_with_evidence": 2250,
+            "conversations": 500,
+            "empty": 14,
+            "empty_normalized": 16,
+            "end": 7983,
+            "evidence": 2781,
+            "exact": 344,
+            "exact_runs": {
+              "1": 309,
+              "2": 16,
+              "3": 1
+            },
+            "exact_with_evidence": 100,
+            "f1": 0.05243191834191787,
+            "first": [
+              [
+                134,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                106,
+                0,
+                0,
+                1
+              ],
+              [
+                45,
+                0,
+                0,
+                1
+              ],
+              [
+                155,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                77,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                31,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 17,
+            "later_exact": 336,
+            "literal_match": 289,
+            "longest": 3,
+            "longest_reply": 545,
+            "member_choices": 456,
+            "no_sentence": 13,
+            "replaced": 166,
+            "role_marker": 2656,
+            "same_exact": 123,
+            "same_found": 1226,
+            "same_reply_as_last": 102,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 161,
+            "turns_with_choice": 412,
+            "units": 160675
+          }
+        }
+      },
+      "2": {
+        "reverse_vs": {
+          "bare": {
+            "evidence_gained": 2728,
+            "evidence_lost": 0,
+            "exact_gained": 183,
+            "exact_lost": 173,
+            "reply_changed": 7371,
+            "sentence_changed": 7971
+          },
+          "forward": {
+            "evidence_gained": 36,
+            "evidence_lost": 45,
+            "exact_gained": 7,
+            "exact_lost": 1,
+            "reply_changed": 548,
+            "sentence_changed": 233
+          },
+          "half": {
+            "evidence_gained": 45,
+            "evidence_lost": 33,
+            "exact_gained": 7,
+            "exact_lost": 6,
+            "reply_changed": 460,
+            "sentence_changed": 200
+          },
+          "original": {
+            "evidence_gained": 48,
+            "evidence_lost": 54,
+            "exact_gained": 6,
+            "exact_lost": 7,
+            "reply_changed": 587,
+            "sentence_changed": 265
+          },
+          "questions": {
+            "evidence_gained": 169,
+            "evidence_lost": 447,
+            "exact_gained": 40,
+            "exact_lost": 25,
+            "reply_changed": 1400,
+            "sentence_changed": 1505
+          },
+          "reset": {
+            "evidence_gained": 534,
+            "evidence_lost": 839,
+            "exact_gained": 86,
+            "exact_lost": 63,
+            "reply_changed": 2933,
+            "sentence_changed": 3185
+          }
+        },
+        "scores": {
+          "bare": {
+            "annotated": 7918,
+            "broad_draws": 266,
+            "changed_exact": 200,
+            "changed_found": 0,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 271,
+            "content": 6297,
+            "content_exact": 22,
+            "content_exact_with_evidence": 0,
+            "content_with_evidence": 0,
+            "conversations": 500,
+            "empty": 18,
+            "empty_normalized": 22,
+            "end": 7983,
+            "evidence": 0,
+            "exact": 334,
+            "exact_runs": {
+              "1": 299,
+              "2": 16,
+              "3": 1
+            },
+            "exact_with_evidence": 0,
+            "f1": 0.04951146956164234,
+            "first": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                147,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 21,
+            "later_exact": 329,
+            "literal_match": 288,
+            "longest": 3,
+            "longest_reply": 359,
+            "member_choices": 628,
+            "no_sentence": 7983,
+            "replaced": 201,
+            "role_marker": 2672,
+            "same_exact": 124,
+            "same_found": 0,
+            "same_reply_as_last": 103,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 187,
+            "turns_with_choice": 556,
+            "units": 163599
+          },
+          "forward": {
+            "annotated": 7918,
+            "broad_draws": 243,
+            "changed_exact": 202,
+            "changed_found": 1247,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 300,
+            "content": 6297,
+            "content_exact": 16,
+            "content_exact_with_evidence": 2,
+            "content_with_evidence": 2219,
+            "conversations": 500,
+            "empty": 12,
+            "empty_normalized": 14,
+            "end": 7983,
+            "evidence": 2737,
+            "exact": 338,
+            "exact_runs": {
+              "1": 320,
+              "2": 9
+            },
+            "exact_with_evidence": 82,
+            "f1": 0.050910472160980894,
+            "first": [
+              [
+                71,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                81,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                1,
+                0
+              ],
+              [
+                72,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                64,
+                0,
+                0,
+                1
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                134,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 16,
+            "later_exact": 332,
+            "literal_match": 284,
+            "longest": 2,
+            "longest_reply": 370,
+            "member_choices": 409,
+            "no_sentence": 12,
+            "replaced": 197,
+            "role_marker": 2636,
+            "same_exact": 123,
+            "same_found": 1209,
+            "same_reply_as_last": 103,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 187,
+            "turns_with_choice": 368,
+            "units": 162982
+          },
+          "half": {
+            "annotated": 7918,
+            "broad_draws": 202,
+            "changed_exact": 205,
+            "changed_found": 1239,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 304,
+            "content": 6297,
+            "content_exact": 16,
+            "content_exact_with_evidence": 2,
+            "content_with_evidence": 2201,
+            "conversations": 500,
+            "empty": 11,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 2716,
+            "exact": 343,
+            "exact_runs": {
+              "1": 323,
+              "2": 10
+            },
+            "exact_with_evidence": 84,
+            "f1": 0.051292510828719995,
+            "first": [
+              [
+                71,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                81,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                1,
+                0
+              ],
+              [
+                72,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                64,
+                0,
+                0,
+                1
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                243,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 16,
+            "later_exact": 337,
+            "literal_match": 288,
+            "longest": 2,
+            "longest_reply": 370,
+            "member_choices": 408,
+            "no_sentence": 12,
+            "replaced": 164,
+            "role_marker": 2641,
+            "same_exact": 125,
+            "same_found": 1197,
+            "same_reply_as_last": 102,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 155,
+            "turns_with_choice": 373,
+            "units": 164889
+          },
+          "original": {
+            "annotated": 7918,
+            "broad_draws": 0,
+            "changed_exact": 206,
+            "changed_found": 1244,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 306,
+            "content": 6297,
+            "content_exact": 16,
+            "content_exact_with_evidence": 2,
+            "content_with_evidence": 2213,
+            "conversations": 500,
+            "empty": 11,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 2734,
+            "exact": 345,
+            "exact_runs": {
+              "1": 327,
+              "2": 9
+            },
+            "exact_with_evidence": 88,
+            "f1": 0.05170896329835398,
+            "first": [
+              [
+                71,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                81,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                1,
+                0
+              ],
+              [
+                72,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                64,
+                0,
+                0,
+                1
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                201,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 16,
+            "later_exact": 339,
+            "literal_match": 290,
+            "longest": 2,
+            "longest_reply": 382,
+            "member_choices": 408,
+            "no_sentence": 12,
+            "replaced": 0,
+            "role_marker": 2631,
+            "same_exact": 126,
+            "same_found": 1209,
+            "same_reply_as_last": 106,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 0,
+            "turns_with_choice": 374,
+            "units": 163870
+          },
+          "questions": {
+            "annotated": 7918,
+            "broad_draws": 189,
+            "changed_exact": 195,
+            "changed_found": 1406,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 292,
+            "content": 6297,
+            "content_exact": 14,
+            "content_exact_with_evidence": 2,
+            "content_with_evidence": 2427,
+            "conversations": 500,
+            "empty": 14,
+            "empty_normalized": 18,
+            "end": 7983,
+            "evidence": 3006,
+            "exact": 329,
+            "exact_runs": {
+              "1": 309,
+              "2": 10
+            },
+            "exact_with_evidence": 98,
+            "f1": 0.04985470869314828,
+            "first": [
+              [
+                71,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                81,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                72,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                64,
+                0,
+                0,
+                1
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                243,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 14,
+            "later_exact": 323,
+            "literal_match": 276,
+            "longest": 2,
+            "longest_reply": 370,
+            "member_choices": 430,
+            "no_sentence": 22,
+            "replaced": 142,
+            "role_marker": 2625,
+            "same_exact": 122,
+            "same_found": 1317,
+            "same_reply_as_last": 99,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 132,
+            "turns_with_choice": 377,
+            "units": 160897
+          },
+          "reset": {
+            "annotated": 7918,
+            "broad_draws": 199,
+            "changed_exact": 193,
+            "changed_found": 1805,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 278,
+            "content": 6297,
+            "content_exact": 15,
+            "content_exact_with_evidence": 4,
+            "content_with_evidence": 2425,
+            "conversations": 500,
+            "empty": 14,
+            "empty_normalized": 17,
+            "end": 7983,
+            "evidence": 3033,
+            "exact": 321,
+            "exact_runs": {
+              "1": 298,
+              "2": 10,
+              "3": 1
+            },
+            "exact_with_evidence": 103,
+            "f1": 0.0480986039048496,
+            "first": [
+              [
+                71,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                81,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                1,
+                0
+              ],
+              [
+                72,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                64,
+                0,
+                0,
+                1
+              ],
+              [
+                21,
+                0,
+                0,
+                1
+              ],
+              [
+                243,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 15,
+            "later_exact": 315,
+            "literal_match": 268,
+            "longest": 3,
+            "longest_reply": 342,
+            "member_choices": 499,
+            "no_sentence": 434,
+            "replaced": 149,
+            "role_marker": 2686,
+            "same_exact": 117,
+            "same_found": 944,
+            "same_reply_as_last": 128,
+            "same_target": 2888,
+            "three_including_content": 1,
+            "turns": 7983,
+            "turns_replaced": 140,
+            "turns_with_choice": 442,
+            "units": 162973
+          },
+          "reverse": {
+            "annotated": 7918,
+            "broad_draws": 174,
+            "changed_exact": 207,
+            "changed_found": 1243,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 307,
+            "content": 6297,
+            "content_exact": 16,
+            "content_exact_with_evidence": 2,
+            "content_with_evidence": 2214,
+            "conversations": 500,
+            "empty": 11,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 2728,
+            "exact": 344,
+            "exact_runs": {
+              "1": 324,
+              "2": 10
+            },
+            "exact_with_evidence": 86,
+            "f1": 0.0515046363067446,
+            "first": [
+              [
+                71,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                81,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                1,
+                0
+              ],
+              [
+                72,
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                64,
+                0,
+                0,
+                1
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                243,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 16,
+            "later_exact": 338,
+            "literal_match": 287,
+            "longest": 2,
+            "longest_reply": 370,
+            "member_choices": 423,
+            "no_sentence": 12,
+            "replaced": 134,
+            "role_marker": 2647,
+            "same_exact": 124,
+            "same_found": 1204,
+            "same_reply_as_last": 105,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 125,
+            "turns_with_choice": 378,
+            "units": 163953
+          }
+        }
+      },
+      "3": {
+        "reverse_vs": {
+          "bare": {
+            "evidence_gained": 2784,
+            "evidence_lost": 0,
+            "exact_gained": 198,
+            "exact_lost": 178,
+            "reply_changed": 7372,
+            "sentence_changed": 7972
+          },
+          "forward": {
+            "evidence_gained": 48,
+            "evidence_lost": 42,
+            "exact_gained": 3,
+            "exact_lost": 2,
+            "reply_changed": 642,
+            "sentence_changed": 263
+          },
+          "half": {
+            "evidence_gained": 45,
+            "evidence_lost": 36,
+            "exact_gained": 2,
+            "exact_lost": 1,
+            "reply_changed": 545,
+            "sentence_changed": 227
+          },
+          "original": {
+            "evidence_gained": 49,
+            "evidence_lost": 32,
+            "exact_gained": 4,
+            "exact_lost": 2,
+            "reply_changed": 645,
+            "sentence_changed": 259
+          },
+          "questions": {
+            "evidence_gained": 182,
+            "evidence_lost": 404,
+            "exact_gained": 30,
+            "exact_lost": 34,
+            "reply_changed": 1335,
+            "sentence_changed": 1440
+          },
+          "reset": {
+            "evidence_gained": 570,
+            "evidence_lost": 819,
+            "exact_gained": 84,
+            "exact_lost": 67,
+            "reply_changed": 2950,
+            "sentence_changed": 3180
+          }
+        },
+        "scores": {
+          "bare": {
+            "annotated": 7918,
+            "broad_draws": 270,
+            "changed_exact": 185,
+            "changed_found": 0,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 268,
+            "content": 6297,
+            "content_exact": 23,
+            "content_exact_with_evidence": 0,
+            "content_with_evidence": 0,
+            "conversations": 500,
+            "empty": 19,
+            "empty_normalized": 23,
+            "end": 7983,
+            "evidence": 0,
+            "exact": 320,
+            "exact_runs": {
+              "1": 298,
+              "2": 11
+            },
+            "exact_with_evidence": 0,
+            "f1": 0.04753515552328748,
+            "first": [
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                17,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                44,
+                0,
+                0,
+                1
+              ],
+              [
+                94,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 22,
+            "later_exact": 313,
+            "literal_match": 276,
+            "longest": 2,
+            "longest_reply": 516,
+            "member_choices": 569,
+            "no_sentence": 7983,
+            "replaced": 211,
+            "role_marker": 2679,
+            "same_exact": 122,
+            "same_found": 0,
+            "same_reply_as_last": 142,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 206,
+            "turns_with_choice": 492,
+            "units": 157952
+          },
+          "forward": {
+            "annotated": 7918,
+            "broad_draws": 271,
+            "changed_exact": 207,
+            "changed_found": 1273,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 279,
+            "content": 6297,
+            "content_exact": 24,
+            "content_exact_with_evidence": 3,
+            "content_with_evidence": 2246,
+            "conversations": 500,
+            "empty": 13,
+            "empty_normalized": 18,
+            "end": 7983,
+            "evidence": 2778,
+            "exact": 339,
+            "exact_runs": {
+              "1": 315,
+              "2": 9,
+              "3": 2
+            },
+            "exact_with_evidence": 93,
+            "f1": 0.05075204700100298,
+            "first": [
+              [
+                52,
+                0,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                1
+              ],
+              [
+                184,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                186,
+                0,
+                0,
+                1
+              ],
+              [
+                18,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 334,
+            "literal_match": 284,
+            "longest": 3,
+            "longest_reply": 328,
+            "member_choices": 481,
+            "no_sentence": 12,
+            "replaced": 211,
+            "role_marker": 2685,
+            "same_exact": 121,
+            "same_found": 1226,
+            "same_reply_as_last": 109,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 202,
+            "turns_with_choice": 435,
+            "units": 157291
+          },
+          "half": {
+            "annotated": 7918,
+            "broad_draws": 250,
+            "changed_exact": 206,
+            "changed_found": 1269,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 284,
+            "content": 6297,
+            "content_exact": 24,
+            "content_exact_with_evidence": 3,
+            "content_with_evidence": 2247,
+            "conversations": 500,
+            "empty": 12,
+            "empty_normalized": 17,
+            "end": 7983,
+            "evidence": 2775,
+            "exact": 339,
+            "exact_runs": {
+              "1": 317,
+              "2": 8,
+              "3": 2
+            },
+            "exact_with_evidence": 92,
+            "f1": 0.05072318523468572,
+            "first": [
+              [
+                271,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                1
+              ],
+              [
+                184,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                187,
+                0,
+                0,
+                1
+              ],
+              [
+                18,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 334,
+            "literal_match": 283,
+            "longest": 3,
+            "longest_reply": 328,
+            "member_choices": 492,
+            "no_sentence": 11,
+            "replaced": 200,
+            "role_marker": 2677,
+            "same_exact": 122,
+            "same_found": 1227,
+            "same_reply_as_last": 111,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 182,
+            "turns_with_choice": 432,
+            "units": 154223
+          },
+          "original": {
+            "annotated": 7918,
+            "broad_draws": 0,
+            "changed_exact": 206,
+            "changed_found": 1266,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 269,
+            "content": 6297,
+            "content_exact": 24,
+            "content_exact_with_evidence": 3,
+            "content_with_evidence": 2237,
+            "conversations": 500,
+            "empty": 12,
+            "empty_normalized": 17,
+            "end": 7983,
+            "evidence": 2767,
+            "exact": 338,
+            "exact_runs": {
+              "1": 314,
+              "2": 9,
+              "3": 2
+            },
+            "exact_with_evidence": 92,
+            "f1": 0.050779443505948624,
+            "first": [
+              [
+                16,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                1
+              ],
+              [
+                184,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                184,
+                0,
+                0,
+                1
+              ],
+              [
+                18,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 333,
+            "literal_match": 283,
+            "longest": 3,
+            "longest_reply": 457,
+            "member_choices": 485,
+            "no_sentence": 11,
+            "replaced": 0,
+            "role_marker": 2663,
+            "same_exact": 121,
+            "same_found": 1222,
+            "same_reply_as_last": 109,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 0,
+            "turns_with_choice": 428,
+            "units": 154703
+          },
+          "questions": {
+            "annotated": 7918,
+            "broad_draws": 217,
+            "changed_exact": 210,
+            "changed_found": 1406,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 278,
+            "content": 6297,
+            "content_exact": 24,
+            "content_exact_with_evidence": 5,
+            "content_with_evidence": 2427,
+            "conversations": 500,
+            "empty": 14,
+            "empty_normalized": 19,
+            "end": 7983,
+            "evidence": 3006,
+            "exact": 344,
+            "exact_runs": {
+              "1": 316,
+              "2": 11,
+              "3": 2
+            },
+            "exact_with_evidence": 107,
+            "f1": 0.05173843273229433,
+            "first": [
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                1
+              ],
+              [
+                184,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                220,
+                0,
+                0,
+                1
+              ],
+              [
+                18,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 339,
+            "literal_match": 290,
+            "longest": 3,
+            "longest_reply": 347,
+            "member_choices": 489,
+            "no_sentence": 22,
+            "replaced": 177,
+            "role_marker": 2648,
+            "same_exact": 122,
+            "same_found": 1317,
+            "same_reply_as_last": 114,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 169,
+            "turns_with_choice": 438,
+            "units": 153733
+          },
+          "reset": {
+            "annotated": 7918,
+            "broad_draws": 204,
+            "changed_exact": 195,
+            "changed_found": 1805,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 275,
+            "content": 6297,
+            "content_exact": 25,
+            "content_exact_with_evidence": 6,
+            "content_with_evidence": 2425,
+            "conversations": 500,
+            "empty": 14,
+            "empty_normalized": 17,
+            "end": 7983,
+            "evidence": 3033,
+            "exact": 323,
+            "exact_runs": {
+              "1": 300,
+              "2": 7,
+              "3": 3
+            },
+            "exact_with_evidence": 101,
+            "f1": 0.049196595410429686,
+            "first": [
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                92,
+                0,
+                1,
+                1
+              ],
+              [
+                184,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                18,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 24,
+            "later_exact": 318,
+            "literal_match": 272,
+            "longest": 3,
+            "longest_reply": 328,
+            "member_choices": 467,
+            "no_sentence": 434,
+            "replaced": 161,
+            "role_marker": 2677,
+            "same_exact": 117,
+            "same_found": 944,
+            "same_reply_as_last": 124,
+            "same_target": 2888,
+            "three_including_content": 2,
+            "turns": 7983,
+            "turns_replaced": 154,
+            "turns_with_choice": 425,
+            "units": 157203
+          },
+          "reverse": {
+            "annotated": 7918,
+            "broad_draws": 211,
+            "changed_exact": 207,
+            "changed_found": 1276,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 275,
+            "content": 6297,
+            "content_exact": 24,
+            "content_exact_with_evidence": 3,
+            "content_with_evidence": 2252,
+            "conversations": 500,
+            "empty": 13,
+            "empty_normalized": 18,
+            "end": 7983,
+            "evidence": 2784,
+            "exact": 340,
+            "exact_runs": {
+              "1": 316,
+              "2": 9,
+              "3": 2
+            },
+            "exact_with_evidence": 93,
+            "f1": 0.05093908889073813,
+            "first": [
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                1
+              ],
+              [
+                184,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                220,
+                0,
+                0,
+                1
+              ],
+              [
+                18,
+                0,
+                0,
+                1
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 335,
+            "literal_match": 284,
+            "longest": 3,
+            "longest_reply": 347,
+            "member_choices": 481,
+            "no_sentence": 11,
+            "replaced": 177,
+            "role_marker": 2689,
+            "same_exact": 122,
+            "same_found": 1229,
+            "same_reply_as_last": 112,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 167,
+            "turns_with_choice": 430,
+            "units": 155988
+          }
+        }
+      },
+      "4": {
+        "reverse_vs": {
+          "bare": {
+            "evidence_gained": 2753,
+            "evidence_lost": 0,
+            "exact_gained": 186,
+            "exact_lost": 180,
+            "reply_changed": 7376,
+            "sentence_changed": 7971
+          },
+          "forward": {
+            "evidence_gained": 58,
+            "evidence_lost": 56,
+            "exact_gained": 7,
+            "exact_lost": 5,
+            "reply_changed": 615,
+            "sentence_changed": 266
+          },
+          "half": {
+            "evidence_gained": 35,
+            "evidence_lost": 38,
+            "exact_gained": 6,
+            "exact_lost": 1,
+            "reply_changed": 483,
+            "sentence_changed": 188
+          },
+          "original": {
+            "evidence_gained": 46,
+            "evidence_lost": 57,
+            "exact_gained": 6,
+            "exact_lost": 8,
+            "reply_changed": 606,
+            "sentence_changed": 258
+          },
+          "questions": {
+            "evidence_gained": 183,
+            "evidence_lost": 436,
+            "exact_gained": 39,
+            "exact_lost": 27,
+            "reply_changed": 1398,
+            "sentence_changed": 1480
+          },
+          "reset": {
+            "evidence_gained": 552,
+            "evidence_lost": 832,
+            "exact_gained": 82,
+            "exact_lost": 73,
+            "reply_changed": 2987,
+            "sentence_changed": 3205
+          }
+        },
+        "scores": {
+          "bare": {
+            "annotated": 7918,
+            "broad_draws": 237,
+            "changed_exact": 197,
+            "changed_found": 0,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 267,
+            "content": 6297,
+            "content_exact": 23,
+            "content_exact_with_evidence": 0,
+            "content_with_evidence": 0,
+            "conversations": 500,
+            "empty": 16,
+            "empty_normalized": 20,
+            "end": 7983,
+            "evidence": 0,
+            "exact": 322,
+            "exact_runs": {
+              "1": 296,
+              "2": 13
+            },
+            "exact_with_evidence": 0,
+            "f1": 0.04732112417799529,
+            "first": [
+              [
+                28,
+                0,
+                0,
+                1
+              ],
+              [
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                5,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                34,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                82,
+                0,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 318,
+            "literal_match": 273,
+            "longest": 2,
+            "longest_reply": 417,
+            "member_choices": 552,
+            "no_sentence": 7983,
+            "replaced": 180,
+            "role_marker": 2686,
+            "same_exact": 117,
+            "same_found": 0,
+            "same_reply_as_last": 107,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 167,
+            "turns_with_choice": 475,
+            "units": 173287
+          },
+          "forward": {
+            "annotated": 7918,
+            "broad_draws": 248,
+            "changed_exact": 202,
+            "changed_found": 1255,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 312,
+            "content": 6297,
+            "content_exact": 26,
+            "content_exact_with_evidence": 7,
+            "content_with_evidence": 2215,
+            "conversations": 500,
+            "empty": 12,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 2751,
+            "exact": 326,
+            "exact_runs": {
+              "1": 298,
+              "2": 14
+            },
+            "exact_with_evidence": 91,
+            "f1": 0.04965272677886777,
+            "first": [
+              [
+                80,
+                0,
+                0,
+                1
+              ],
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                59,
+                0,
+                0,
+                1
+              ],
+              [
+                10,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                32,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 26,
+            "later_exact": 321,
+            "literal_match": 273,
+            "longest": 2,
+            "longest_reply": 533,
+            "member_choices": 447,
+            "no_sentence": 12,
+            "replaced": 199,
+            "role_marker": 2732,
+            "same_exact": 115,
+            "same_found": 1216,
+            "same_reply_as_last": 99,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 187,
+            "turns_with_choice": 405,
+            "units": 165092
+          },
+          "half": {
+            "annotated": 7918,
+            "broad_draws": 219,
+            "changed_exact": 200,
+            "changed_found": 1249,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 277,
+            "content": 6297,
+            "content_exact": 25,
+            "content_exact_with_evidence": 6,
+            "content_with_evidence": 2219,
+            "conversations": 500,
+            "empty": 11,
+            "empty_normalized": 12,
+            "end": 7983,
+            "evidence": 2756,
+            "exact": 323,
+            "exact_runs": {
+              "1": 295,
+              "2": 14
+            },
+            "exact_with_evidence": 90,
+            "f1": 0.049316304834227914,
+            "first": [
+              [
+                80,
+                0,
+                0,
+                1
+              ],
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                56,
+                0,
+                0,
+                1
+              ],
+              [
+                10,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                32,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 25,
+            "later_exact": 318,
+            "literal_match": 270,
+            "longest": 2,
+            "longest_reply": 533,
+            "member_choices": 452,
+            "no_sentence": 12,
+            "replaced": 172,
+            "role_marker": 2723,
+            "same_exact": 114,
+            "same_found": 1227,
+            "same_reply_as_last": 102,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 162,
+            "turns_with_choice": 404,
+            "units": 165072
+          },
+          "original": {
+            "annotated": 7918,
+            "broad_draws": 0,
+            "changed_exact": 207,
+            "changed_found": 1265,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 280,
+            "content": 6297,
+            "content_exact": 26,
+            "content_exact_with_evidence": 6,
+            "content_with_evidence": 2228,
+            "conversations": 500,
+            "empty": 12,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 2764,
+            "exact": 330,
+            "exact_runs": {
+              "1": 302,
+              "2": 14
+            },
+            "exact_with_evidence": 89,
+            "f1": 0.0500271258277404,
+            "first": [
+              [
+                80,
+                0,
+                0,
+                1
+              ],
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                67,
+                0,
+                0,
+                1
+              ],
+              [
+                10,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                32,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 26,
+            "later_exact": 325,
+            "literal_match": 275,
+            "longest": 2,
+            "longest_reply": 533,
+            "member_choices": 444,
+            "no_sentence": 12,
+            "replaced": 0,
+            "role_marker": 2712,
+            "same_exact": 114,
+            "same_found": 1219,
+            "same_reply_as_last": 99,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 0,
+            "turns_with_choice": 404,
+            "units": 163635
+          },
+          "questions": {
+            "annotated": 7918,
+            "broad_draws": 205,
+            "changed_exact": 195,
+            "changed_found": 1406,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 302,
+            "content": 6297,
+            "content_exact": 21,
+            "content_exact_with_evidence": 5,
+            "content_with_evidence": 2427,
+            "conversations": 500,
+            "empty": 9,
+            "empty_normalized": 11,
+            "end": 7983,
+            "evidence": 3006,
+            "exact": 316,
+            "exact_runs": {
+              "1": 290,
+              "2": 13
+            },
+            "exact_with_evidence": 98,
+            "f1": 0.04815760497439169,
+            "first": [
+              [
+                80,
+                0,
+                0,
+                1
+              ],
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                67,
+                0,
+                0,
+                1
+              ],
+              [
+                10,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                32,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 21,
+            "later_exact": 311,
+            "literal_match": 266,
+            "longest": 2,
+            "longest_reply": 503,
+            "member_choices": 467,
+            "no_sentence": 22,
+            "replaced": 163,
+            "role_marker": 2686,
+            "same_exact": 113,
+            "same_found": 1317,
+            "same_reply_as_last": 103,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 157,
+            "turns_with_choice": 423,
+            "units": 166489
+          },
+          "reset": {
+            "annotated": 7918,
+            "broad_draws": 211,
+            "changed_exact": 191,
+            "changed_found": 1805,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 316,
+            "content": 6297,
+            "content_exact": 23,
+            "content_exact_with_evidence": 6,
+            "content_with_evidence": 2425,
+            "conversations": 500,
+            "empty": 10,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 3033,
+            "exact": 319,
+            "exact_runs": {
+              "1": 292,
+              "2": 12,
+              "3": 1
+            },
+            "exact_with_evidence": 101,
+            "f1": 0.04839753709449988,
+            "first": [
+              [
+                80,
+                0,
+                0,
+                1
+              ],
+              [
+                30,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                0,
+                1,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                10,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 23,
+            "later_exact": 314,
+            "literal_match": 274,
+            "longest": 3,
+            "longest_reply": 503,
+            "member_choices": 457,
+            "no_sentence": 434,
+            "replaced": 177,
+            "role_marker": 2734,
+            "same_exact": 119,
+            "same_found": 944,
+            "same_reply_as_last": 101,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 172,
+            "turns_with_choice": 412,
+            "units": 175110
+          },
+          "reverse": {
+            "annotated": 7918,
+            "broad_draws": 198,
+            "changed_exact": 202,
+            "changed_found": 1256,
+            "changed_target": 4479,
+            "complete": 0,
+            "consecutive_repeat": 289,
+            "content": 6297,
+            "content_exact": 25,
+            "content_exact_with_evidence": 6,
+            "content_with_evidence": 2214,
+            "conversations": 500,
+            "empty": 11,
+            "empty_normalized": 13,
+            "end": 7983,
+            "evidence": 2753,
+            "exact": 328,
+            "exact_runs": {
+              "1": 300,
+              "2": 14
+            },
+            "exact_with_evidence": 93,
+            "f1": 0.04999384135265733,
+            "first": [
+              [
+                80,
+                0,
+                0,
+                1
+              ],
+              [
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                67,
+                0,
+                0,
+                1
+              ],
+              [
+                10,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                32,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "later": 7483,
+            "later_content_exact": 25,
+            "later_exact": 323,
+            "literal_match": 274,
+            "longest": 2,
+            "longest_reply": 533,
+            "member_choices": 444,
+            "no_sentence": 12,
+            "replaced": 166,
+            "role_marker": 2710,
+            "same_exact": 117,
+            "same_found": 1218,
+            "same_reply_as_last": 102,
+            "same_target": 2888,
+            "three_including_content": 0,
+            "turns": 7983,
+            "turns_replaced": 157,
+            "turns_with_choice": 402,
+            "units": 164489
+          }
+        }
+      }
+    }
+  },
+  "frozen": "635234401704121b4a5771ae42d621f23ae884d1e37c20484e12370226c2313c",
+  "inputs": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror"
+    ],
+    "inputs": {
+      "audit": "5030004ba6c7d825b11d91055a8a7542a1195963968d0f6394dbc930975e8ad4",
+      "histories": [
+        "full",
+        "questions",
+        "reset",
+        "bare"
+      ],
+      "prior": "893a4f9a251c6f7ba7fbc1ed58d0a0e35cedaf4fcda2a452fbce0c2837c8bc7f",
+      "rules": [
+        "original",
+        "half",
+        "reverse",
+        "forward"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sources": {
+        "research/cog-to-cogs/integration/dialogue/audit.py": "af98c9cf9ee8870b2b729133646ada965218c81940469bd7c3eb79660e7896d7",
+        "research/cog-to-cogs/integration/dialogue/experiment.py": "b5b67f8a115f665fdcd5c3d61d7190fd7db541a04ea053573522f10382da3e11",
+        "research/cog-to-cogs/integration/dialogue/metrics.py": "0a4e130d6b16245684ac69d7a3ad6f9637e89b55a8e33666904499804fbcbb20",
+        "research/cog-to-cogs/integration/dialogue/respond.cpp": "0d738347bfff3b156f07f9c55ae757b119613cbc0e89e908e2600763f9b8b4cc"
+      },
+      "training": "262372dad29df93dc07091289bd39be5d057f2ff47910270b0effa2dcb327fbe",
+      "validation": "d66f4811dd137818923a3db7a629ce3cf9e73977b5e2541471311c1566bf349f"
+    },
+    "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "reader": "b169b51de1d322691bf7829a3e7620a6e1b3107e98b96448f7a1afcb659bf304"
+  },
+  "observations": "8de7f28ed11c5e1f07dbf447d8733ef32c086d7716045637a7dc58ff329002dc",
+  "responses": "ef27d158297db56ba503210499312950b8b9203426bf9387a75fcb72199fc1c1",
+  "training": {
+    "coqa": {
+      "events": 4535659,
+      "future": 179039,
+      "future_classes": 498,
+      "nonempty": 108647,
+      "novel": 346551,
+      "now": 32018,
+      "now_classes": 1198,
+      "offered": 339579,
+      "rows": 108647,
+      "tickets": 516889,
+      "train_ns": 158439975375
+    },
+    "files": {
+      "coqa/attention.bin": "4f48961218885fa89ea9a52038673181a7dcafe6d5293fd1440807d607d1d682",
+      "coqa/broad.bin": "590b41b75d1e80bbb1dcff888b5567ae583930f7873bd99aebe97b8e1566fc3a",
+      "coqa/cases.bin": "ea60b8a3ae7cf6d57ff44975572a30d16482329f25f155cedcd9841d097f7cb4",
+      "coqa/commits.bin": "9c5dbc7d28c9776ff65013894fc4da8ec3096da76aa2edd126f26e39fd237dfd",
+      "coqa/external.bin": "828f0b87db7ae5f214b5ee63961409940c670ad78b65247963cbd96a93f10052",
+      "coqa/model.bin": "f2002e7b9598228cc6d4ed3d111c6f051c79092bf29eafd050bcf2d1b41203ca",
+      "coqa/ordered.json": "300913a6ebdea579fb78c86937cd943c407d01075d112a54ca4e2307ecc236b7",
+      "coqa/routes.bin": "ee3dd52a91dc8da61f6208af6b0a0f670bfa29568e1f30ec0278d94b788f5559",
+      "coqa/sets.bin": "0a3d94d8fdbc69ab51fd323536a46ab5c497b049e5b94337db47c17159b16d27",
+      "coqa/spelling.bin": "3637495372d6cde25bcad4c0882bb8c735f2b2c466d8eb4c8cc1757d86e7288c",
+      "coqa/stats.json": "df0f621f2abd2ee3582be4aa87273bed897ec20b898a5a5570986a58ec14fbef",
+      "coqa/stops.bin": "9807be00e92fc5c80f52dbe517d625ee8b9ef4c626c8cb721ab7eb597d20ae61",
+      "coqa/train.bin": "bb1024810f36beb8044078111691851729fe5708d02d616fc03b757129163efe",
+      "coqa/types.bin": "230074cc09c12c2677de8773791a6a2f1cc39729caae43ce53f43d8fa915907b",
+      "inputs.json": "9b0b64f58c9e512dff795305830bcd0167f3d6593c425a30dd6137da236d7d63",
+      "sealed.h": "ba085841bfcb6a3a11e995a310762d0fd08150b962f1160f82a63272cb8a8dc7",
+      "train": "2de2b1d8ff541bc9b2fb8067d3df918edeeee5d052b934f055b2ac607a169ce9",
+      "wiki/broad.bin": "5a4ec2237b834defe993831daba1fb21682058e82b02fc766b3b2d5f6509c95b",
+      "wiki/cases.bin": "5f6be7b0e2f72bef6309d8bf2241e9a33c2615de26b81e94436268c2fd9b5336",
+      "wiki/commits.bin": "7f254fa692dac9c517f0c830933d3e04d79a15291b4047b8817903e3088f69e6",
+      "wiki/stops.bin": "28899b6577630724a2a0f740414db2cfcfe3615f00d96ec445f54c0b51f54068"
+    },
+    "inputs": {
+      "cells": "a18ef36d87acf24027ee44b6edbb6a1b4c34718f59d9dd279ac85611b9716090",
+      "model": "3311d5310f33dc37e7159e0dc2bb8c871af8fb49d2f413d7eff45f0b5434373a",
+      "plan": "9f2660bc89d9129c5cdfa4b366cea05a497f636c0bcf49cba1740be4cb4776e1",
+      "revision": "0d9e9952f1ef6e5415492d3d84b5873259137e3c",
+      "sources": {
+        "research/cog-to-cogs/integration/dialogue/build.py": "d86612b72867482dcf4ae75a44ed03489a4f12d98a7f4cb9946f1ccdcefa4183",
+        "research/cog-to-cogs/integration/dialogue/paths.h": "7011e968f930d8c8946a1fbd957af54c1beb78e795bfb5a7d069569d81be4839",
+        "research/cog-to-cogs/integration/dialogue/train.cpp": "995f3de4ef3141d884c5ea3c480a864dae6ff4b9988e1a41a0c33e0ce99b153c"
+      },
+      "train": "4272ee344ef27112c50237a1ae3b1c90e65e11a101d6874b2f57e4c08d147135",
+      "wired": "f36506efadf5c2187964ab9391bf9b2abe744cfa98f1e549671ca3d028020c0b"
+    },
+    "ordered": {
+      "events": 4535659,
+      "history_gates": 707,
+      "peak_rss": 1191788544,
+      "rows": 108647,
+      "spelling_events": 421414,
+      "spelling_gates": 166,
+      "train_ns": 13384270000,
+      "types": 51289,
+      "word_gates": 382
+    }
+  },
+  "wiki": {
+    "references": {
+      "immediate_repeat_share": 0.0009,
+      "mean_distinct_words": 23.36,
+      "mean_prompt_words_reused": 1.53,
+      "prompts": 1739,
+      "responses_reusing_at_least_one": 0.7844,
+      "reused_share_of_distinct_words": 0.0654
+    },
+    "seeds": {
+      "1": {
+        "handoff": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3443,
+            "empty": 0,
+            "end": 1893,
+            "exact": 29,
+            "first_correct": 406,
+            "longest": 955,
+            "member_choices": 5901,
+            "replaced": 3245,
+            "topic": {
+              "immediate_repeat_share": 0.0036,
+              "mean_distinct_words": 23.03,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1801,
+              "responses_reusing_at_least_one": 0.7035,
+              "reused_share_of_distinct_words": 0.0518
+            },
+            "turns_replaced": 1295,
+            "units": 236885
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 2936,
+            "empty": 0,
+            "end": 1893,
+            "exact": 29,
+            "first_correct": 406,
+            "longest": 1061,
+            "member_choices": 5929,
+            "replaced": 2758,
+            "topic": {
+              "immediate_repeat_share": 0.004,
+              "mean_distinct_words": 23.0,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1801,
+              "responses_reusing_at_least_one": 0.6885,
+              "reused_share_of_distinct_words": 0.0519
+            },
+            "turns_replaced": 1209,
+            "units": 236377
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 29,
+            "first_correct": 406,
+            "longest": 938,
+            "member_choices": 5830,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0037,
+              "mean_distinct_words": 22.96,
+              "mean_prompt_words_reused": 1.17,
+              "prompts": 1801,
+              "responses_reusing_at_least_one": 0.6852,
+              "reused_share_of_distinct_words": 0.051
+            },
+            "turns_replaced": 0,
+            "units": 228011
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2488,
+            "empty": 0,
+            "end": 1893,
+            "exact": 29,
+            "first_correct": 406,
+            "longest": 1369,
+            "member_choices": 6007,
+            "replaced": 2353,
+            "topic": {
+              "immediate_repeat_share": 0.0033,
+              "mean_distinct_words": 22.9,
+              "mean_prompt_words_reused": 1.17,
+              "prompts": 1801,
+              "responses_reusing_at_least_one": 0.6907,
+              "reused_share_of_distinct_words": 0.0511
+            },
+            "turns_replaced": 1090,
+            "units": 238702
+          }
+        },
+        "prompt": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3564,
+            "empty": 0,
+            "end": 1893,
+            "exact": 21,
+            "first_correct": 200,
+            "longest": 1022,
+            "member_choices": 6169,
+            "replaced": 3355,
+            "topic": {
+              "immediate_repeat_share": 0.003,
+              "mean_distinct_words": 23.09,
+              "mean_prompt_words_reused": 1.2,
+              "prompts": 1809,
+              "responses_reusing_at_least_one": 0.6888,
+              "reused_share_of_distinct_words": 0.0521
+            },
+            "turns_replaced": 1319,
+            "units": 229869
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 3010,
+            "empty": 0,
+            "end": 1893,
+            "exact": 21,
+            "first_correct": 198,
+            "longest": 1156,
+            "member_choices": 6165,
+            "replaced": 2810,
+            "topic": {
+              "immediate_repeat_share": 0.0033,
+              "mean_distinct_words": 23.13,
+              "mean_prompt_words_reused": 1.24,
+              "prompts": 1807,
+              "responses_reusing_at_least_one": 0.7006,
+              "reused_share_of_distinct_words": 0.0535
+            },
+            "turns_replaced": 1217,
+            "units": 234102
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 21,
+            "first_correct": 201,
+            "longest": 938,
+            "member_choices": 6020,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0032,
+              "mean_distinct_words": 23.22,
+              "mean_prompt_words_reused": 1.22,
+              "prompts": 1810,
+              "responses_reusing_at_least_one": 0.7006,
+              "reused_share_of_distinct_words": 0.0527
+            },
+            "turns_replaced": 0,
+            "units": 229542
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2580,
+            "empty": 0,
+            "end": 1893,
+            "exact": 21,
+            "first_correct": 200,
+            "longest": 1002,
+            "member_choices": 6260,
+            "replaced": 2413,
+            "topic": {
+              "immediate_repeat_share": 0.0032,
+              "mean_distinct_words": 23.15,
+              "mean_prompt_words_reused": 1.21,
+              "prompts": 1808,
+              "responses_reusing_at_least_one": 0.6991,
+              "reused_share_of_distinct_words": 0.0524
+            },
+            "turns_replaced": 1129,
+            "units": 233076
+          }
+        }
+      },
+      "2": {
+        "handoff": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3492,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 409,
+            "longest": 1313,
+            "member_choices": 5996,
+            "replaced": 3279,
+            "topic": {
+              "immediate_repeat_share": 0.0033,
+              "mean_distinct_words": 22.93,
+              "mean_prompt_words_reused": 1.13,
+              "prompts": 1800,
+              "responses_reusing_at_least_one": 0.6794,
+              "reused_share_of_distinct_words": 0.0494
+            },
+            "turns_replaced": 1283,
+            "units": 230835
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 2889,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 409,
+            "longest": 1272,
+            "member_choices": 5801,
+            "replaced": 2697,
+            "topic": {
+              "immediate_repeat_share": 0.0033,
+              "mean_distinct_words": 22.9,
+              "mean_prompt_words_reused": 1.13,
+              "prompts": 1800,
+              "responses_reusing_at_least_one": 0.6794,
+              "reused_share_of_distinct_words": 0.0494
+            },
+            "turns_replaced": 1173,
+            "units": 219766
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 409,
+            "longest": 1076,
+            "member_choices": 5703,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0033,
+              "mean_distinct_words": 22.79,
+              "mean_prompt_words_reused": 1.14,
+              "prompts": 1800,
+              "responses_reusing_at_least_one": 0.6789,
+              "reused_share_of_distinct_words": 0.0498
+            },
+            "turns_replaced": 0,
+            "units": 218664
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2522,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 409,
+            "longest": 1147,
+            "member_choices": 5980,
+            "replaced": 2373,
+            "topic": {
+              "immediate_repeat_share": 0.0035,
+              "mean_distinct_words": 22.88,
+              "mean_prompt_words_reused": 1.16,
+              "prompts": 1800,
+              "responses_reusing_at_least_one": 0.6833,
+              "reused_share_of_distinct_words": 0.0508
+            },
+            "turns_replaced": 1103,
+            "units": 234639
+          }
+        },
+        "prompt": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3457,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 213,
+            "longest": 1135,
+            "member_choices": 5916,
+            "replaced": 3247,
+            "topic": {
+              "immediate_repeat_share": 0.0028,
+              "mean_distinct_words": 22.69,
+              "mean_prompt_words_reused": 1.18,
+              "prompts": 1817,
+              "responses_reusing_at_least_one": 0.6802,
+              "reused_share_of_distinct_words": 0.052
+            },
+            "turns_replaced": 1274,
+            "units": 220848
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 2979,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 211,
+            "longest": 893,
+            "member_choices": 6012,
+            "replaced": 2770,
+            "topic": {
+              "immediate_repeat_share": 0.0032,
+              "mean_distinct_words": 22.6,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1818,
+              "responses_reusing_at_least_one": 0.6936,
+              "reused_share_of_distinct_words": 0.0525
+            },
+            "turns_replaced": 1203,
+            "units": 222725
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 211,
+            "longest": 1294,
+            "member_choices": 5879,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0032,
+              "mean_distinct_words": 22.7,
+              "mean_prompt_words_reused": 1.18,
+              "prompts": 1819,
+              "responses_reusing_at_least_one": 0.6756,
+              "reused_share_of_distinct_words": 0.0518
+            },
+            "turns_replaced": 0,
+            "units": 217348
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2466,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 211,
+            "longest": 1160,
+            "member_choices": 6124,
+            "replaced": 2309,
+            "topic": {
+              "immediate_repeat_share": 0.0036,
+              "mean_distinct_words": 22.58,
+              "mean_prompt_words_reused": 1.17,
+              "prompts": 1819,
+              "responses_reusing_at_least_one": 0.68,
+              "reused_share_of_distinct_words": 0.0518
+            },
+            "turns_replaced": 1093,
+            "units": 231254
+          }
+        }
+      },
+      "3": {
+        "handoff": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3545,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 406,
+            "longest": 1080,
+            "member_choices": 6117,
+            "replaced": 3335,
+            "topic": {
+              "immediate_repeat_share": 0.0041,
+              "mean_distinct_words": 22.99,
+              "mean_prompt_words_reused": 1.16,
+              "prompts": 1797,
+              "responses_reusing_at_least_one": 0.6817,
+              "reused_share_of_distinct_words": 0.0503
+            },
+            "turns_replaced": 1322,
+            "units": 234246
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 2974,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 406,
+            "longest": 1097,
+            "member_choices": 5981,
+            "replaced": 2812,
+            "topic": {
+              "immediate_repeat_share": 0.0041,
+              "mean_distinct_words": 22.91,
+              "mean_prompt_words_reused": 1.14,
+              "prompts": 1798,
+              "responses_reusing_at_least_one": 0.6902,
+              "reused_share_of_distinct_words": 0.0499
+            },
+            "turns_replaced": 1226,
+            "units": 235811
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 406,
+            "longest": 962,
+            "member_choices": 5960,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0041,
+              "mean_distinct_words": 22.87,
+              "mean_prompt_words_reused": 1.15,
+              "prompts": 1798,
+              "responses_reusing_at_least_one": 0.6846,
+              "reused_share_of_distinct_words": 0.0501
+            },
+            "turns_replaced": 0,
+            "units": 231747
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2537,
+            "empty": 0,
+            "end": 1893,
+            "exact": 30,
+            "first_correct": 406,
+            "longest": 860,
+            "member_choices": 6033,
+            "replaced": 2397,
+            "topic": {
+              "immediate_repeat_share": 0.0034,
+              "mean_distinct_words": 23.11,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1797,
+              "responses_reusing_at_least_one": 0.6962,
+              "reused_share_of_distinct_words": 0.0516
+            },
+            "turns_replaced": 1149,
+            "units": 233754
+          }
+        },
+        "prompt": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3541,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 194,
+            "longest": 822,
+            "member_choices": 6017,
+            "replaced": 3335,
+            "topic": {
+              "immediate_repeat_share": 0.0036,
+              "mean_distinct_words": 23.05,
+              "mean_prompt_words_reused": 1.18,
+              "prompts": 1800,
+              "responses_reusing_at_least_one": 0.6956,
+              "reused_share_of_distinct_words": 0.0514
+            },
+            "turns_replaced": 1296,
+            "units": 225126
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 2958,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 194,
+            "longest": 967,
+            "member_choices": 5912,
+            "replaced": 2752,
+            "topic": {
+              "immediate_repeat_share": 0.0031,
+              "mean_distinct_words": 23.19,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1801,
+              "responses_reusing_at_least_one": 0.7046,
+              "reused_share_of_distinct_words": 0.0513
+            },
+            "turns_replaced": 1224,
+            "units": 227301
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 194,
+            "longest": 1066,
+            "member_choices": 6143,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0034,
+              "mean_distinct_words": 23.01,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1801,
+              "responses_reusing_at_least_one": 0.7102,
+              "reused_share_of_distinct_words": 0.0518
+            },
+            "turns_replaced": 0,
+            "units": 236828
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2545,
+            "empty": 0,
+            "end": 1893,
+            "exact": 14,
+            "first_correct": 195,
+            "longest": 1176,
+            "member_choices": 6058,
+            "replaced": 2406,
+            "topic": {
+              "immediate_repeat_share": 0.0031,
+              "mean_distinct_words": 22.96,
+              "mean_prompt_words_reused": 1.17,
+              "prompts": 1799,
+              "responses_reusing_at_least_one": 0.6982,
+              "reused_share_of_distinct_words": 0.0512
+            },
+            "turns_replaced": 1118,
+            "units": 234830
+          }
+        }
+      },
+      "4": {
+        "handoff": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3283,
+            "empty": 0,
+            "end": 1893,
+            "exact": 22,
+            "first_correct": 408,
+            "longest": 958,
+            "member_choices": 5588,
+            "replaced": 3073,
+            "topic": {
+              "immediate_repeat_share": 0.0033,
+              "mean_distinct_words": 22.93,
+              "mean_prompt_words_reused": 1.19,
+              "prompts": 1791,
+              "responses_reusing_at_least_one": 0.6929,
+              "reused_share_of_distinct_words": 0.052
+            },
+            "turns_replaced": 1271,
+            "units": 215327
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 2922,
+            "empty": 0,
+            "end": 1893,
+            "exact": 22,
+            "first_correct": 408,
+            "longest": 965,
+            "member_choices": 5804,
+            "replaced": 2745,
+            "topic": {
+              "immediate_repeat_share": 0.0028,
+              "mean_distinct_words": 23.08,
+              "mean_prompt_words_reused": 1.2,
+              "prompts": 1791,
+              "responses_reusing_at_least_one": 0.7102,
+              "reused_share_of_distinct_words": 0.0522
+            },
+            "turns_replaced": 1203,
+            "units": 226335
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 22,
+            "first_correct": 408,
+            "longest": 873,
+            "member_choices": 5674,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.003,
+              "mean_distinct_words": 22.78,
+              "mean_prompt_words_reused": 1.17,
+              "prompts": 1791,
+              "responses_reusing_at_least_one": 0.7007,
+              "reused_share_of_distinct_words": 0.0515
+            },
+            "turns_replaced": 0,
+            "units": 223639
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2411,
+            "empty": 0,
+            "end": 1893,
+            "exact": 22,
+            "first_correct": 408,
+            "longest": 933,
+            "member_choices": 5745,
+            "replaced": 2265,
+            "topic": {
+              "immediate_repeat_share": 0.0032,
+              "mean_distinct_words": 22.92,
+              "mean_prompt_words_reused": 1.22,
+              "prompts": 1791,
+              "responses_reusing_at_least_one": 0.7052,
+              "reused_share_of_distinct_words": 0.0532
+            },
+            "turns_replaced": 1068,
+            "units": 228320
+          }
+        },
+        "prompt": {
+          "forward": {
+            "body_exact": 0,
+            "broad_draws": 3507,
+            "empty": 0,
+            "end": 1893,
+            "exact": 19,
+            "first_correct": 193,
+            "longest": 910,
+            "member_choices": 6112,
+            "replaced": 3272,
+            "topic": {
+              "immediate_repeat_share": 0.0034,
+              "mean_distinct_words": 23.14,
+              "mean_prompt_words_reused": 1.18,
+              "prompts": 1806,
+              "responses_reusing_at_least_one": 0.7071,
+              "reused_share_of_distinct_words": 0.0512
+            },
+            "turns_replaced": 1326,
+            "units": 233536
+          },
+          "half": {
+            "body_exact": 0,
+            "broad_draws": 3011,
+            "empty": 0,
+            "end": 1893,
+            "exact": 19,
+            "first_correct": 193,
+            "longest": 1245,
+            "member_choices": 6018,
+            "replaced": 2846,
+            "topic": {
+              "immediate_repeat_share": 0.0035,
+              "mean_distinct_words": 23.06,
+              "mean_prompt_words_reused": 1.2,
+              "prompts": 1808,
+              "responses_reusing_at_least_one": 0.7129,
+              "reused_share_of_distinct_words": 0.0522
+            },
+            "turns_replaced": 1212,
+            "units": 235526
+          },
+          "original": {
+            "body_exact": 0,
+            "broad_draws": 0,
+            "empty": 0,
+            "end": 1893,
+            "exact": 19,
+            "first_correct": 193,
+            "longest": 1178,
+            "member_choices": 5975,
+            "replaced": 0,
+            "topic": {
+              "immediate_repeat_share": 0.0039,
+              "mean_distinct_words": 22.95,
+              "mean_prompt_words_reused": 1.18,
+              "prompts": 1809,
+              "responses_reusing_at_least_one": 0.7026,
+              "reused_share_of_distinct_words": 0.0515
+            },
+            "turns_replaced": 0,
+            "units": 232661
+          },
+          "reverse": {
+            "body_exact": 0,
+            "broad_draws": 2398,
+            "empty": 0,
+            "end": 1893,
+            "exact": 19,
+            "first_correct": 192,
+            "longest": 975,
+            "member_choices": 5881,
+            "replaced": 2284,
+            "topic": {
+              "immediate_repeat_share": 0.0034,
+              "mean_distinct_words": 23.21,
+              "mean_prompt_words_reused": 1.2,
+              "prompts": 1807,
+              "responses_reusing_at_least_one": 0.71,
+              "reused_share_of_distinct_words": 0.0519
+            },
+            "turns_replaced": 1102,
+            "units": 229551
+          }
+        }
+      }
+    }
+  }
+}
