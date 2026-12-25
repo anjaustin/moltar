@@ -1,0 +1,101 @@
+{
+  "code": "203bf11204680e68fa649c8df57517a80807d4325730d291d24aabd93d0ea978",
+  "findings": "72a382ab6978bed60033e7a38df6a898445d6f3786da56f8b58dad076a38cc4f",
+  "identical": {
+    "1": 8,
+    "2": 8,
+    "3": 8,
+    "4": 8,
+    "5": 8,
+    "6": 8,
+    "7": 8,
+    "8": 8,
+    "9": 8,
+    "10": 8,
+    "11": 8,
+    "12": 8,
+    "13": 8,
+    "14": 8,
+    "15": 4,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0
+  },
+  "reverse": {
+    "changed_integer_reverse_sum": 8,
+    "changed_last_row_maximum": 8,
+    "changed_reverse_sum": 8
+  },
+  "rows": [
+    {
+      "correct": 0.9077248573303223,
+      "first_difference": 15,
+      "query": "What time does bus K leave?",
+      "reversed": 0.8725006580352783,
+      "timetable": "On today's schedule K leaves at 16:03 and M at 16:57"
+    },
+    {
+      "correct": 0.9070672988891602,
+      "first_difference": 15,
+      "query": "What time does bus K leave?",
+      "reversed": 0.8711256384849548,
+      "timetable": "On today's schedule K leaves at 16:57 and M at 16:03"
+    },
+    {
+      "correct": 0.9059008955955505,
+      "first_difference": 16,
+      "query": "What time does bus K leave?",
+      "reversed": 0.8711751699447632,
+      "timetable": "On today's schedule M leaves at 16:03 and K at 16:57"
+    },
+    {
+      "correct": 0.9064344167709351,
+      "first_difference": 16,
+      "query": "What time does bus K leave?",
+      "reversed": 0.869282066822052,
+      "timetable": "On today's schedule M leaves at 16:57 and K at 16:03"
+    },
+    {
+      "correct": 0.9077248573303223,
+      "first_difference": 15,
+      "query": "What time does bus M leave?",
+      "reversed": 0.8721644878387451,
+      "timetable": "On today's schedule K leaves at 16:03 and M at 16:57"
+    },
+    {
+      "correct": 0.9070672988891602,
+      "first_difference": 15,
+      "query": "What time does bus M leave?",
+      "reversed": 0.8707399964332581,
+      "timetable": "On today's schedule K leaves at 16:57 and M at 16:03"
+    },
+    {
+      "correct": 0.9059008955955505,
+      "first_difference": 16,
+      "query": "What time does bus M leave?",
+      "reversed": 0.8708274364471436,
+      "timetable": "On today's schedule M leaves at 16:03 and K at 16:57"
+    },
+    {
+      "correct": 0.9064344167709351,
+      "first_difference": 16,
+      "query": "What time does bus M leave?",
+      "reversed": 0.8690633177757263,
+      "timetable": "On today's schedule M leaves at 16:57 and K at 16:03"
+    }
+  ]
+}

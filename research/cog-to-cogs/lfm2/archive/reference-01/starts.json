@@ -1,0 +1,302 @@
+{
+  "code": "6297f728afabe75b92e6d84d63c96864399c58c992873a29bdaeca1140408173",
+  "counts": {
+    "all": {
+      "next": {
+        "compatible_only_without_repair": 7809,
+        "incompatible": 99,
+        "possible_with_repair": 75,
+        "questions": 7983,
+        "touched": 200
+      },
+      "original": {
+        "compatible_only_without_repair": 7763,
+        "incompatible": 155,
+        "possible_with_repair": 65,
+        "questions": 7983,
+        "touched": 221
+      },
+      "previous": {
+        "compatible_only_without_repair": 7877,
+        "incompatible": 83,
+        "possible_with_repair": 23,
+        "questions": 7983,
+        "touched": 107
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 7952,
+        "incompatible": 10,
+        "possible_with_repair": 21,
+        "questions": 7983,
+        "touched": 45
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 7740,
+        "incompatible": 105,
+        "possible_with_repair": 138,
+        "questions": 7983,
+        "touched": 286
+      }
+    },
+    "content": {
+      "next": {
+        "compatible_only_without_repair": 6123,
+        "incompatible": 99,
+        "possible_with_repair": 75,
+        "questions": 6297,
+        "touched": 200
+      },
+      "original": {
+        "compatible_only_without_repair": 6077,
+        "incompatible": 155,
+        "possible_with_repair": 65,
+        "questions": 6297,
+        "touched": 221
+      },
+      "previous": {
+        "compatible_only_without_repair": 6191,
+        "incompatible": 83,
+        "possible_with_repair": 23,
+        "questions": 6297,
+        "touched": 107
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 6266,
+        "incompatible": 10,
+        "possible_with_repair": 21,
+        "questions": 6297,
+        "touched": 45
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 6054,
+        "incompatible": 105,
+        "possible_with_repair": 138,
+        "questions": 6297,
+        "touched": 286
+      }
+    },
+    "first": {
+      "next": {
+        "compatible_only_without_repair": 490,
+        "incompatible": 5,
+        "possible_with_repair": 5,
+        "questions": 500,
+        "touched": 18
+      },
+      "original": {
+        "compatible_only_without_repair": 481,
+        "incompatible": 16,
+        "possible_with_repair": 3,
+        "questions": 500,
+        "touched": 20
+      },
+      "previous": {
+        "compatible_only_without_repair": 491,
+        "incompatible": 7,
+        "possible_with_repair": 2,
+        "questions": 500,
+        "touched": 9
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 499,
+        "incompatible": 0,
+        "possible_with_repair": 1,
+        "questions": 500,
+        "touched": 5
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 477,
+        "incompatible": 11,
+        "possible_with_repair": 12,
+        "questions": 500,
+        "touched": 37
+      }
+    },
+    "first_id_differs_by_space": {
+      "next": {
+        "compatible_only_without_repair": 618,
+        "incompatible": 8,
+        "possible_with_repair": 1,
+        "questions": 627,
+        "touched": 9
+      },
+      "original": {
+        "compatible_only_without_repair": 624,
+        "incompatible": 3,
+        "possible_with_repair": 0,
+        "questions": 627,
+        "touched": 3
+      },
+      "previous": {
+        "compatible_only_without_repair": 622,
+        "incompatible": 5,
+        "possible_with_repair": 0,
+        "questions": 627,
+        "touched": 5
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 627,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 627,
+        "touched": 0
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 420,
+        "incompatible": 93,
+        "possible_with_repair": 114,
+        "questions": 627,
+        "touched": 231
+      }
+    },
+    "first_id_same": {
+      "next": {
+        "compatible_only_without_repair": 205,
+        "incompatible": 10,
+        "possible_with_repair": 21,
+        "questions": 236,
+        "touched": 45
+      },
+      "original": {
+        "compatible_only_without_repair": 225,
+        "incompatible": 11,
+        "possible_with_repair": 0,
+        "questions": 236,
+        "touched": 11
+      },
+      "previous": {
+        "compatible_only_without_repair": 236,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 236,
+        "touched": 0
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 205,
+        "incompatible": 10,
+        "possible_with_repair": 21,
+        "questions": 236,
+        "touched": 45
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 200,
+        "incompatible": 12,
+        "possible_with_repair": 24,
+        "questions": 236,
+        "touched": 55
+      }
+    },
+    "later": {
+      "next": {
+        "compatible_only_without_repair": 7319,
+        "incompatible": 94,
+        "possible_with_repair": 70,
+        "questions": 7483,
+        "touched": 182
+      },
+      "original": {
+        "compatible_only_without_repair": 7282,
+        "incompatible": 139,
+        "possible_with_repair": 62,
+        "questions": 7483,
+        "touched": 201
+      },
+      "previous": {
+        "compatible_only_without_repair": 7386,
+        "incompatible": 76,
+        "possible_with_repair": 21,
+        "questions": 7483,
+        "touched": 98
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 7453,
+        "incompatible": 10,
+        "possible_with_repair": 20,
+        "questions": 7483,
+        "touched": 40
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 7263,
+        "incompatible": 94,
+        "possible_with_repair": 126,
+        "questions": 7483,
+        "touched": 249
+      }
+    },
+    "literal_bytes_at_learned_start": {
+      "next": {
+        "compatible_only_without_repair": 928,
+        "incompatible": 2,
+        "possible_with_repair": 21,
+        "questions": 951,
+        "touched": 35
+      },
+      "original": {
+        "compatible_only_without_repair": 937,
+        "incompatible": 14,
+        "possible_with_repair": 0,
+        "questions": 951,
+        "touched": 14
+      },
+      "previous": {
+        "compatible_only_without_repair": 947,
+        "incompatible": 4,
+        "possible_with_repair": 0,
+        "questions": 951,
+        "touched": 4
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 930,
+        "incompatible": 0,
+        "possible_with_repair": 21,
+        "questions": 951,
+        "touched": 33
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 816,
+        "incompatible": 0,
+        "possible_with_repair": 135,
+        "questions": 951,
+        "touched": 175
+      }
+    },
+    "short": {
+      "next": {
+        "compatible_only_without_repair": 1686,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 1686,
+        "touched": 0
+      },
+      "original": {
+        "compatible_only_without_repair": 1686,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 1686,
+        "touched": 0
+      },
+      "previous": {
+        "compatible_only_without_repair": 1686,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 1686,
+        "touched": 0
+      },
+      "synchronized": {
+        "compatible_only_without_repair": 1686,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 1686,
+        "touched": 0
+      },
+      "synchronized_space": {
+        "compatible_only_without_repair": 1686,
+        "incompatible": 0,
+        "possible_with_repair": 0,
+        "questions": 1686,
+        "touched": 0
+      }
+    }
+  },
+  "parent": "a92919c726d12994cf7fd7633901318523964921d30f783d13fd925f4ca0e875"
+}

@@ -1,0 +1,270 @@
+{
+  "code": "37ea8bb85f3eb25f6f32fbc789351db8b36b11759d8914a8dc51e993670510b8",
+  "counts": {
+    "after": 889,
+    "before": 756,
+    "either": 911,
+    "fixed_ok": 734,
+    "n": 996
+  },
+  "parent": "c46e704553a0912cb43e4043915cabf8e5d88e57d704cde87ecdaea98ada8c8e",
+  "permissions": {
+    "always": {
+      "conflicting": 1,
+      "groups": 1,
+      "incompatible_cost": 22,
+      "max_correct": 889,
+      "max_correct_with_no_losses": 756
+    },
+    "source_options": {
+      "conflicting": 4,
+      "groups": 29,
+      "incompatible_cost": 21,
+      "max_correct": 890,
+      "max_correct_with_no_losses": 883
+    },
+    "tokens": {
+      "conflicting": 4,
+      "groups": 19,
+      "incompatible_cost": 22,
+      "max_correct": 889,
+      "max_correct_with_no_losses": 875
+    },
+    "with_all": {
+      "conflicting": 0,
+      "groups": 201,
+      "incompatible_cost": 0,
+      "max_correct": 911,
+      "max_correct_with_no_losses": 911
+    },
+    "with_native_scores_and_address": {
+      "conflicting": 2,
+      "groups": 199,
+      "incompatible_cost": 2,
+      "max_correct": 909,
+      "max_correct_with_no_losses": 909
+    },
+    "with_passage": {
+      "conflicting": 0,
+      "groups": 201,
+      "incompatible_cost": 0,
+      "max_correct": 911,
+      "max_correct_with_no_losses": 911
+    },
+    "with_prefix_and_question": {
+      "conflicting": 7,
+      "groups": 101,
+      "incompatible_cost": 18,
+      "max_correct": 893,
+      "max_correct_with_no_losses": 891
+    }
+  },
+  "subjects": {
+    "23/clock": {
+      "addressed_correctly": 16,
+      "all_correct": 0,
+      "gained": 15,
+      "groups": 16,
+      "lost": 16,
+      "original": 17,
+      "switched": 16,
+      "total": 32,
+      "unique_addresses": 0
+    },
+    "23/intro": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 1,
+      "groups": 16,
+      "lost": 0,
+      "original": 31,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "23/original": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 5,
+      "groups": 16,
+      "lost": 0,
+      "original": 27,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "23/unknown": {
+      "addressed_correctly": 0,
+      "all_correct": 0,
+      "gained": 0,
+      "groups": 8,
+      "lost": 0,
+      "original": 0,
+      "switched": 0,
+      "total": 16,
+      "unique_addresses": 0
+    },
+    "24/after": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 5,
+      "groups": 16,
+      "lost": 0,
+      "original": 27,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/base": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 6,
+      "groups": 16,
+      "lost": 0,
+      "original": 26,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/before": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 2,
+      "groups": 16,
+      "lost": 0,
+      "original": 30,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/carry": {
+      "addressed_correctly": 32,
+      "all_correct": 12,
+      "gained": 3,
+      "groups": 16,
+      "lost": 0,
+      "original": 25,
+      "switched": 28,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/correct": {
+      "addressed_correctly": 32,
+      "all_correct": 12,
+      "gained": 2,
+      "groups": 16,
+      "lost": 0,
+      "original": 26,
+      "switched": 28,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/midnight": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 6,
+      "groups": 16,
+      "lost": 0,
+      "original": 26,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/reversed": {
+      "addressed_correctly": 0,
+      "all_correct": 0,
+      "gained": 0,
+      "groups": 16,
+      "lost": 6,
+      "original": 6,
+      "switched": 0,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/shared": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 6,
+      "groups": 16,
+      "lost": 0,
+      "original": 26,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "24/unknown": {
+      "addressed_correctly": 0,
+      "all_correct": 0,
+      "gained": 0,
+      "groups": 16,
+      "lost": 0,
+      "original": 0,
+      "switched": 0,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "27/route": {
+      "addressed_correctly": 32,
+      "all_correct": 16,
+      "gained": 5,
+      "groups": 16,
+      "lost": 0,
+      "original": 27,
+      "switched": 32,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "27/three": {
+      "addressed_correctly": 432,
+      "all_correct": 144,
+      "gained": 78,
+      "groups": 144,
+      "lost": 0,
+      "original": 354,
+      "switched": 432,
+      "total": 432,
+      "unique_addresses": 144
+    },
+    "27/two": {
+      "addressed_correctly": 32,
+      "all_correct": 13,
+      "gained": 5,
+      "groups": 16,
+      "lost": 0,
+      "original": 24,
+      "switched": 29,
+      "total": 32,
+      "unique_addresses": 16
+    },
+    "collision": {
+      "addressed_correctly": 16,
+      "all_correct": 0,
+      "gained": 15,
+      "groups": 24,
+      "lost": 16,
+      "original": 17,
+      "switched": 16,
+      "total": 48,
+      "unique_addresses": 0
+    },
+    "distinct": {
+      "addressed_correctly": 784,
+      "all_correct": 309,
+      "gained": 124,
+      "groups": 352,
+      "lost": 6,
+      "original": 655,
+      "switched": 773,
+      "total": 848,
+      "unique_addresses": 352
+    }
+  },
+  "unrecoverable": {
+    "23/unknown": 16,
+    "24/carry": 4,
+    "24/correct": 4,
+    "24/reversed": 26,
+    "24/unknown": 32,
+    "27/two": 3
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "code": "168612a6e0b02035b0d28a41bc0adf6c00112a2329cda95ecf6cd82afa824e94",
+  "counts": {
+    "all": {
+      "alternate_can_be_repaired": 68,
+      "fewer_than_two_tokens": 2053,
+      "hit": 221,
+      "n": 7983,
+      "only_after_opening": 0,
+      "positions_that_could_be_repaired": 72,
+      "would_override_reference": 155
+    },
+    "content": {
+      "alternate_can_be_repaired": 68,
+      "fewer_than_two_tokens": 516,
+      "hit": 221,
+      "n": 6297,
+      "only_after_opening": 0,
+      "positions_that_could_be_repaired": 72,
+      "would_override_reference": 155
+    },
+    "first": {
+      "alternate_can_be_repaired": 4,
+      "fewer_than_two_tokens": 78,
+      "hit": 20,
+      "n": 500,
+      "only_after_opening": 0,
+      "positions_that_could_be_repaired": 4,
+      "would_override_reference": 16
+    },
+    "later": {
+      "alternate_can_be_repaired": 64,
+      "fewer_than_two_tokens": 1975,
+      "hit": 201,
+      "n": 7483,
+      "only_after_opening": 0,
+      "positions_that_could_be_repaired": 68,
+      "would_override_reference": 139
+    },
+    "short": {
+      "alternate_can_be_repaired": 0,
+      "fewer_than_two_tokens": 1537,
+      "hit": 0,
+      "n": 1686,
+      "only_after_opening": 0,
+      "positions_that_could_be_repaired": 0,
+      "would_override_reference": 0
+    },
+    "what_time": {
+      "alternate_can_be_repaired": 1,
+      "fewer_than_two_tokens": 1,
+      "hit": 2,
+      "n": 24,
+      "only_after_opening": 0,
+      "positions_that_could_be_repaired": 1,
+      "would_override_reference": 1
+    }
+  },
+  "records": "801e11e4b6025fa2500da94861483307c0fefe6ad50aa30cad96508301a1f2f9",
+  "validated": 305
+}

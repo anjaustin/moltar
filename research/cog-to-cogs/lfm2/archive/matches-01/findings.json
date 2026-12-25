@@ -1,0 +1,21 @@
+{
+  "capture": "9b7b5ca00c9edd95f546ed00cc288b69045344df4555bb3e4e36df384dc2c741",
+  "changes": {
+    " correct ->  reversed": 8
+  },
+  "counts": {
+    "changed_cosines": 256,
+    "changed_rows_winning": 0,
+    "different_vectors": 8,
+    "distinct_triples": 8,
+    "equal_all_cosines": 0,
+    "equal_lengths": 8,
+    "equal_maxima_and_rows": 8,
+    "equal_scores": 8,
+    "equal_to_unknown_maxima": 0,
+    "equal_to_unknown_scores": 0,
+    "rows": 256,
+    "same_per_query_token": 256,
+    "total_winners": 256
+  }
+}

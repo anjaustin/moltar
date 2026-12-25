@@ -1,0 +1,34 @@
+{
+  "panels": {
+    "initial": {
+      "in_training": 0,
+      "passages": 270,
+      "passages_seen": 0,
+      "printed_clock_count": 46,
+      "printed_clocks_as_answer": 0,
+      "printed_clocks_in_story": 0,
+      "printed_clocks_seen_as_what_time_answers": 0,
+      "questions": 24
+    },
+    "other": {
+      "in_training": 0,
+      "passages": 212,
+      "passages_seen": 0,
+      "printed_clock_count": 20,
+      "printed_clocks_as_answer": 0,
+      "printed_clocks_in_story": 1,
+      "printed_clocks_seen_as_what_time_answers": 0,
+      "questions": 14
+    }
+  },
+  "pin": [
+    7199,
+    "4272ee344ef27112c50237a1ae3b1c90e65e11a101d6874b2f57e4c08d147135"
+  ],
+  "training": {
+    "all": 108647,
+    "what time": 253,
+    "what time clock anywhere": 38,
+    "what time numeric first": 50
+  }
+}

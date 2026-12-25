@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "starts_numeric": {
+      "n": 366,
+      "nearest_full_span_normal": 94,
+      "nearest_full_span_opening": 98,
+      "no_number_after_match_normal": 191,
+      "no_number_after_match_opening": 167,
+      "opening_full_match": 130,
+      "original_contained": 168,
+      "selected_full_contained": 162,
+      "span_present": 305,
+      "unambiguous_opening_location": 121,
+      "unique": 277
+    },
+    "unique_numeric": {
+      "n": 277,
+      "nearest_full_span_normal": 88,
+      "nearest_full_span_opening": 90,
+      "no_number_after_match_normal": 139,
+      "no_number_after_match_opening": 114,
+      "opening_full_match": 121,
+      "original_contained": 151,
+      "selected_full_contained": 149,
+      "span_present": 277,
+      "unambiguous_opening_location": 121,
+      "unique": 277
+    },
+    "what_time": {
+      "n": 24,
+      "nearest_full_span_normal": 0,
+      "nearest_full_span_opening": 0,
+      "no_number_after_match_normal": 21,
+      "no_number_after_match_opening": 22,
+      "opening_full_match": 1,
+      "original_contained": 8,
+      "selected_full_contained": 3,
+      "span_present": 19,
+      "unambiguous_opening_location": 1,
+      "unique": 17
+    }
+  },
+  "ref": "a2b7bfe8a433fb3f0eed535ee1781eccb3daf84f6524962e1e770c95d4b60a1f"
+}

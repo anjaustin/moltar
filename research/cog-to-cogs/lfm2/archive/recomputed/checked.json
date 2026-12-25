@@ -1,0 +1,14 @@
+{
+  "calls": {
+    "extended": 13010,
+    "restarted": 2710
+  },
+  "controls": 12,
+  "files": {
+    "inputs.json": "86bda21ac7c1b65eef1bbe7e6fffb11feb48c9960a8ac5c5a6de081865f45792",
+    "log": "fbdb52a2241984d74b2565d77d322c2452a23b74291fae468edcf6b3d2918051",
+    "raw": "aa773253aa91386187f0d4fdcd5ca884d49c9bc5c29b180aaa4693ca5aea639f"
+  },
+  "novel": 15637,
+  "total": 15720
+}

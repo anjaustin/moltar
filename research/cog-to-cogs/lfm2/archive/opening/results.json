@@ -1,0 +1,46 @@
+{
+  "records": "a2b7bfe8a433fb3f0eed535ee1781eccb3daf84f6524962e1e770c95d4b60a1f",
+  "scores": {
+    "both_opening": 168,
+    "coqa": {
+      "different": 6289,
+      "gained": 648,
+      "lost": 2693,
+      "n": 7918,
+      "opening": 1767,
+      "original": 3812
+    },
+    "order": {
+      "different": 300,
+      "gained": 300,
+      "lost": 0,
+      "n": 300,
+      "opening": 300,
+      "original": 0
+    },
+    "repetition": {
+      "different": 800,
+      "gained": 800,
+      "lost": 0,
+      "n": 800,
+      "opening": 800,
+      "original": 0
+    },
+    "route": {
+      "different": 216,
+      "gained": 0,
+      "lost": 216,
+      "n": 384,
+      "opening": 168,
+      "original": 384
+    },
+    "time": {
+      "different": 384,
+      "gained": 384,
+      "lost": 0,
+      "n": 384,
+      "opening": 384,
+      "original": 0
+    }
+  }
+}

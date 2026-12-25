@@ -1,0 +1,92 @@
+{
+  "code": "52a4892de3dcaa7231fb98c41ca897e877a4be17b5f4fabffb7e2560a4719dff",
+  "coverage": {
+    "changed_word_won": 0,
+    "distinct_doc_winners": 86,
+    "never_won": 170
+  },
+  "groups": 8,
+  "qualifier_matches": {
+    "native/correct": {
+      "4: does": 8
+    },
+    "native/reversed": {
+      "22:<|im_end|>": 8
+    },
+    "nonpadding/correct": {
+      "4: does": 8
+    },
+    "nonpadding/reversed": {
+      "4: does": 8
+    },
+    "padding/correct": {
+      "22:<|im_end|>": 3,
+      "23:<|im_end|>": 5
+    },
+    "padding/reversed": {
+      "22:<|im_end|>": 8
+    },
+    "question/correct": {
+      "4: does": 8
+    },
+    "question/reversed": {
+      "4: does": 8
+    },
+    "subject/correct": {
+      "6: K": 4,
+      "6: M": 4
+    },
+    "subject/reversed": {
+      "6: K": 4,
+      "6: M": 4
+    }
+  },
+  "rows": {
+    "native": {
+      "changed_similarities": 256,
+      "different_document_sum": 8,
+      "n": 8,
+      "qualifier_distinct": 8,
+      "qualifier_higher_on_correct": 8,
+      "same_document_except_last": 8,
+      "same_query_winners": 8
+    },
+    "nonpadding": {
+      "changed_similarities": 72,
+      "different_document_sum": 8,
+      "n": 8,
+      "qualifier_distinct": 8,
+      "qualifier_higher_on_correct": 8,
+      "same_document_except_last": 8,
+      "same_query_winners": 8
+    },
+    "padding": {
+      "changed_similarities": 184,
+      "different_document_sum": 8,
+      "n": 8,
+      "qualifier_distinct": 8,
+      "qualifier_higher_on_correct": 8,
+      "same_document_except_last": 8,
+      "same_query_winners": 8
+    },
+    "question": {
+      "changed_similarities": 48,
+      "different_document_sum": 8,
+      "n": 8,
+      "qualifier_distinct": 8,
+      "qualifier_higher_on_correct": 8,
+      "same_document_except_last": 8,
+      "same_query_winners": 8
+    },
+    "subject": {
+      "changed_similarities": 8,
+      "different_document_sum": 8,
+      "n": 8,
+      "qualifier_distinct": 8,
+      "qualifier_higher_on_correct": 8,
+      "same_document_except_last": 8,
+      "same_query_winners": 8
+    }
+  },
+  "source": "b2d076644a86cc52b8cbd0a466ccc25dca80035e5520fc244d3a2cfcb9cd111d"
+}

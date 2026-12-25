@@ -1,0 +1,72 @@
+{
+  "code": "7b72c0c252a746e7eaead1611fbde14d0abdee8900fa661344fbb57d1380105c",
+  "counts": {
+    "23": {
+      "cases": 28,
+      "equal_address": 28,
+      "equal_after": 28,
+      "equal_base": 28,
+      "equal_before": 28,
+      "equal_changes": 28,
+      "equal_hits": 28,
+      "equal_ids": 28,
+      "equal_scores": 28,
+      "equal_switched": 28,
+      "same_rank": 28
+    },
+    "24": {
+      "cases": 80,
+      "equal_address": 80,
+      "equal_after": 80,
+      "equal_base": 79,
+      "equal_before": 80,
+      "equal_changes": 80,
+      "equal_hits": 79,
+      "equal_ids": 79,
+      "equal_scores": 80,
+      "equal_switched": 79,
+      "same_rank": 80
+    },
+    "fresh": {
+      "cases": 100,
+      "equal_address": 100,
+      "equal_after": 100,
+      "equal_base": 100,
+      "equal_before": 100,
+      "equal_changes": 100,
+      "equal_hits": 100,
+      "equal_ids": 100,
+      "equal_scores": 100,
+      "equal_switched": 100,
+      "same_rank": 100
+    },
+    "overall": {
+      "cases": 208,
+      "equal_address": 208,
+      "equal_after": 208,
+      "equal_base": 207,
+      "equal_before": 208,
+      "equal_changes": 208,
+      "equal_hits": 207,
+      "equal_ids": 207,
+      "equal_scores": 208,
+      "equal_switched": 207,
+      "same_rank": 208
+    }
+  },
+  "phone_ns": {
+    "gate": 179691.5,
+    "init": 1310845307.0,
+    "opened_and_gated": 847039.0,
+    "opening": 664961.5,
+    "plain": 651548115.0,
+    "retrieval": 310651115.5,
+    "switch_minus_baseline": 1284500.0,
+    "switched": 652828923.0,
+    "with_retrieval_and_opening": 959903539.5
+  },
+  "receipts": {
+    "arm-build-01": "9eb93ddb1b2b4b3b1878e6063505e672cbbc03820ea0505ce0d7fe37eb7f6db1",
+    "mac-build-01": "c46e704553a0912cb43e4043915cabf8e5d88e57d704cde87ecdaea98ada8c8e"
+  }
+}

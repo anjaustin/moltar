@@ -1,0 +1,4 @@
+__pycache__/
+!archive/arm-build-01/
+!archive/mac-build-01/
+!archive/**/*.json
