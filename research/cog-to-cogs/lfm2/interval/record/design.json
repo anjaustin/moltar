@@ -1,0 +1,49 @@
+{
+  "columns": 50,
+  "dataset": {
+    "train": [
+      7199,
+      "4272ee344ef27112c50237a1ae3b1c90e65e11a101d6874b2f57e4c08d147135"
+    ],
+    "validation": [
+      500,
+      "d66f4811dd137818923a3db7a629ce3cf9e73977b5e2541471311c1566bf349f"
+    ]
+  },
+  "domains": {
+    "cnn": 161,
+    "gutenberg": 148,
+    "mctest": 87,
+    "race": 181,
+    "wikipedia": 168
+  },
+  "draft_ids": "42990c20002820e6b85e8cad369b37a3f2e918b89e05c4e7d01ed05542f354fe",
+  "native": "dd532fca6af14ec522b465cdd4e42671ccfbba43c49f1ee722db0e42e72f2d5c",
+  "revision": "0d9e9952f1ef6e5415492d3d84b5873259137e3c",
+  "sources": {
+    "generation/pulse.py": "1e95e6336af182f9b860134beb601e3c21d7bbfb39c78da49feffe62728b4362",
+    "integration/dialogue/build.py": "d86612b72867482dcf4ae75a44ed03489a4f12d98a7f4cb9946f1ccdcefa4183",
+    "integration/dialogue/direct/score_direct.py": "873d2f3a224b8af8c1c98cba93d660a544efdec3ebd2de3728344299a75bbd81",
+    "integration/dialogue/metrics.py": "0a4e130d6b16245684ac69d7a3ad6f9637e89b55a8e33666904499804fbcbb20",
+    "lfm2/choice/bounds/committed.json": "99ebd9eebde6fb1ddcb8c2527e15f6753dd9a57396fedc88d5998f57caa5501d",
+    "lfm2/choice/bounds/matrix.json": "930710d82636108d62ea9c6d2b750e3fc22eca058c2a1de09844d3df3680d6fe",
+    "lfm2/choice/bounds/observed.json": "e48045c173d17e1939c58e2b036585ceb4e08c047911e8ff6655198fb901ef3d",
+    "lfm2/choice/bounds/validation.jsonl": "8bae160e8708cddc33a61bd16fba6e0f3cd73f6d943114c1d0f83aa05cdc9d44",
+    "lfm2/choice/bounds/withheld.jsonl": "2e1bef778d523b2c15604f7c8ffc31d3233a15e8df25c9e587435c229ec26cae",
+    "lfm2/choice/check_choice.py": "22dae70af2aba43c51b2e1e26a74c18de5556252dee541f6eb2f37c75c14d38b",
+    "lfm2/choice/collect.py": "9a84f40919e2eab0fc5a19fb54d787a4522ade31ff43e73977399f5a136e2691",
+    "lfm2/choice/learn_choice.py": "70b553dec9412fff1ad8a1db4ef90f39ef17aac1a98668f6c277353e502e43d4",
+    "lfm2/choice/observed.py": "1adb6de6a75d78d02c2ab83d6483ec2f8672c4d540f504de15b4aa22bf3cc6c2",
+    "lfm2/choice/preference.py": "fd325249d19e91586dbf09fc59de54f3bac62b922a84bb01e730772e0b8ae191",
+    "lfm2/choice/recover.py": "563d65549f7ca0ab598cc427dc3255c9a76b5e1a4340e45432f6d9b0dc69047e",
+    "lfm2/choice/spans.py": "d61cd51a099d58a446a80aa114cca98657fd37d2486f3ac4c0e23e147dc417c1",
+    "lfm2/choice/transfer/sources.json": "c70ddcb4166cc1ff2342aa2387edb5128dd2b2d263daafceea099a0edc091782",
+    "lfm2/interval/PLAN.md": "85faebdf792f78bae4e6167a0146d149ee7c1e9e06a22db76ce09f8bc52ba0f6",
+    "lfm2/interval/grade_interval.py": "31361874373c3296c37b7186dde4b86eb4b79f8709e8bd21ec638ceb5d45cf66",
+    "lfm2/interval/interval_net.py": "237541fd4d49d11547db5758d8e67faf87348cbd775b3000a7129c65764e735e",
+    "lfm2/interval/learn_interval.py": "d87199f1d4032da663aa1f7c14a54050a400118e25331f16a569ce89d741f288",
+    "lfm2/interval/recount_interval.py": "36aa920e6d2be5ffc331ba7b8f61ed4f5ae902f936a250086e650fbf0df86cf8",
+    "lfm2/interval/verify_net.py": "a29b55e57030e6eedcd4bbbed4bcc267c52489501dd36b12b8d92694425cdee8"
+  },
+  "width": 32
+}

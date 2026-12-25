@@ -5,7 +5,9 @@ set of possible continuations raised complete timetable answers from
 145 to 166 of 208. On CoQA, the same intervention reduced word F1.
 There the useful signal went the other way: comparing two complete
 reader answers with LFM2's full draft raised exact matches from 117 to
-131 of 500. All panels had been exposed during development.
+131 of 500. Learning to select phrases shared by the draft and passage
+then gave a [combined result of 189](interval/README.md). All panels had
+been exposed during development.
 
 [Offline recount](#reproduce) · [Original experiment index](archive/evidence.json) ·
 [Stand-alone benchmarks](archive/standalone.json) · [Reader training](../integration/dialogue/direct/README.md)
@@ -138,6 +140,14 @@ gave 133/500. Even a perfect choice between the two readers could only
 reach 142. On 212 of the 358 questions both readers missed, a complete
 answer occurred as a phrase shared by the passage and the LFM2 draft.
 That last count measures availability with the answer key.
+
+The [interval experiment](interval/README.md) trained a fresh bank on
+745 completed CoQA training drafts. It selected both endpoints of a
+shared phrase and scored 179 exact on its own. Keeping the previous
+joint choice when either reader matched the draft gave 189, gaining
+81 and losing 25 against 133. Every gain came from a question both
+readers missed. Every loss came from a question with no exact shared
+phrase. Both new studies ran on the host.
 
 ## Reproduce
 
