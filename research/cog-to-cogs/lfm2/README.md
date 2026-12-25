@@ -130,12 +130,14 @@ of the drafts scored 116–118. With the other default the circuit gained
 30 offered an exact candidate and the circuit selected it on 29.
 Neither reader matched on 358 of the full 500 questions.
 
-## SYNTHESIZE — the next decision
+## SYNTHESIZE — learning the decision
 
-Measure whether training feedback can teach the switches when LFM2's
-draft is informative. Keep the original reader commitments and grades,
-separate GEN from MEM, and compare to both tie rules, length alone and
-misdirected feedback. Better selection alone cannot fix missing candidates.
+The [new preference experiment](choice/README.md) recovered the original
+131/500 rule from CoQA feedback. Adding the relative answer lengths
+gave 133/500. Even a perfect choice between the two readers could only
+reach 142. On 212 of the 358 questions both readers missed, a complete
+answer occurred as a phrase shared by the passage and the LFM2 draft.
+That last count measures availability with the answer key.
 
 ## Reproduce
 

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "choices.json": "6f2f32f03971069b608c96f59ad59c1c4fdcad72491a90d77c377e43495bffb5",
+    "design.json": "6e23182fb40448bab80da3fb263cd5ffb5ab316f2f2e062e9f867af926c141f4",
+    "possible.json": "ffa7b7c68a8a5c70a97ef4b4c792ade968f6b66e691dcd8bdb0c82e8d93d0472",
+    "trained.json": "69f21906e1f0218eb2cc0fa7d4eed7a110d8919e4feec198e12a70d7fc192211",
+    "validation.jsonl": "8bae160e8708cddc33a61bd16fba6e0f3cd73f6d943114c1d0f83aa05cdc9d44",
+    "withheld.jsonl": "2e1bef778d523b2c15604f7c8ffc31d3233a15e8df25c9e587435c229ec26cae"
+  }
+}
