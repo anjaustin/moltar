@@ -1,0 +1,291 @@
+{
+  "files": {
+    "groups.json": "22aa71f3a45fd889c733d0498e6cae936df4068ab24977f6ccfbf3e9b6ce0491",
+    "sealed.json": "c8293b2e6fa53c1aa0cd4995cecf1f61ebf1353ad1046608694734d9a8ee6b82",
+    "setup.json": "ac8996aad1b2c9a57f5aca24e88bfbb05776f71da91476a7fd437e916808af8f"
+  },
+  "local": {
+    "coqa": {
+      "aligned": 500,
+      "insertion_changes": [
+        {
+          "after": 0,
+          "before": 0,
+          "crossed": null,
+          "new": [
+            2,
+            4
+          ],
+          "old": [
+            7,
+            8
+          ],
+          "route": 0,
+          "row": 173,
+          "same": false
+        }
+      ],
+      "positions": 24580
+    },
+    "external": {
+      "aligned": 1787,
+      "crossed": 6296,
+      "insertion_changes": [
+        {
+          "after": 0,
+          "before": 0,
+          "crossed": null,
+          "new": [
+            18,
+            22
+          ],
+          "old": [
+            20,
+            22
+          ],
+          "route": 2,
+          "row": 452,
+          "same": false
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "crossed": 0,
+          "new": [
+            18,
+            22
+          ],
+          "old": [
+            20,
+            22
+          ],
+          "route": 2,
+          "row": 452,
+          "same": false
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "crossed": 1,
+          "new": [
+            18,
+            22
+          ],
+          "old": [
+            20,
+            22
+          ],
+          "route": 2,
+          "row": 452,
+          "same": false
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "crossed": 2,
+          "new": [
+            18,
+            22
+          ],
+          "old": [
+            20,
+            22
+          ],
+          "route": 2,
+          "row": 452,
+          "same": false
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "crossed": 3,
+          "new": [
+            18,
+            22
+          ],
+          "old": [
+            20,
+            22
+          ],
+          "route": 2,
+          "row": 452,
+          "same": false
+        }
+      ],
+      "positions": 85654
+    },
+    "insertion": {
+      "after": 41,
+      "index": 6734,
+      "literal_length": 1,
+      "nonzero_snapshot": 4582,
+      "prior": 704,
+      "target_in_story": false
+    },
+    "prompts": {
+      "coqa": 500,
+      "external": 1787,
+      "train": 746
+    },
+    "reader_turns": {
+      "coqa": 7983,
+      "external": 1787
+    },
+    "references": 5827,
+    "titles": 48
+  },
+  "program": "4e711752a9cae9d25c5c31c036b4ef1278123cc7ee471706e651917cf43552e4",
+  "reader": "97a8ec51fd5e738883e27604394d9b20b8c9ee4cdb6cefc32f0df0ada2d50326",
+  "replay": "c1ee22150ed8b02f89fb667cc6c62fa787c667d1e325de9ef8a7f91dfe95cce0",
+  "report": {
+    "both": {
+      "any": 445,
+      "available": 392,
+      "either": 162,
+      "filter": 197,
+      "intact": 189,
+      "joint": 137,
+      "offer": 244,
+      "proposals": 269,
+      "shortcut": 178
+    },
+    "by_title": {
+      "filter": {
+        "negative": 12,
+        "net": -8,
+        "omit_one": [
+          -9,
+          -6
+        ],
+        "positive": 5,
+        "tied": 31
+      },
+      "joint": {
+        "negative": 7,
+        "net": 52,
+        "omit_one": [
+          43,
+          55
+        ],
+        "positive": 28,
+        "tied": 13
+      },
+      "shortcut": {
+        "negative": 7,
+        "net": 11,
+        "omit_one": [
+          8,
+          14
+        ],
+        "positive": 15,
+        "tied": 26
+      }
+    },
+    "copy": {
+      "broken_via_interval": 42,
+      "broken_via_reader": 31,
+      "right": 0,
+      "total": 157
+    },
+    "losses": {
+      "any": 18,
+      "offer": 21,
+      "proposals": 10,
+      "unreachable": 64
+    },
+    "panels": {
+      "coqa": {
+        "coqa": {
+          "any": 354,
+          "available": 316,
+          "changed": 500,
+          "changed_intact": 189,
+          "changed_wrong": 148,
+          "double_miss_gains": 81,
+          "either": 142,
+          "filter": 183,
+          "ignored_hit": 20,
+          "inserted_over_hit": 25,
+          "intact": 189,
+          "joint": 133,
+          "n": 500,
+          "offer": 234,
+          "proposals": 242,
+          "shortcut": 153,
+          "use": 280,
+          "wrong": 148
+        }
+      },
+      "external": {
+        "extended": {
+          "any": 459,
+          "available": 409,
+          "changed": 787,
+          "changed_intact": 224,
+          "changed_wrong": 172,
+          "double_miss_gains": 113,
+          "either": 167,
+          "filter": 224,
+          "ignored_hit": 15,
+          "inserted_over_hit": 33,
+          "intact": 224,
+          "joint": 144,
+          "n": 787,
+          "offer": 272,
+          "proposals": 295,
+          "shortcut": 211,
+          "use": 522,
+          "wrong": 172
+        },
+        "originals": {
+          "any": 712,
+          "available": 674,
+          "changed": 487,
+          "changed_intact": 184,
+          "changed_wrong": 141,
+          "double_miss_gains": 162,
+          "either": 257,
+          "filter": 383,
+          "ignored_hit": 28,
+          "inserted_over_hit": 31,
+          "intact": 366,
+          "joint": 235,
+          "n": 1000,
+          "offer": 425,
+          "proposals": 445,
+          "shortcut": 353,
+          "use": 616,
+          "wrong": 323
+        },
+        "paired": {
+          "any": 563,
+          "available": 534,
+          "changed": 274,
+          "changed_intact": 120,
+          "changed_wrong": 87,
+          "double_miss_gains": 129,
+          "either": 213,
+          "filter": 318,
+          "ignored_hit": 23,
+          "inserted_over_hit": 23,
+          "intact": 302,
+          "joint": 196,
+          "n": 787,
+          "offer": 348,
+          "proposals": 364,
+          "shortcut": 288,
+          "use": 475,
+          "wrong": 269
+        }
+      }
+    },
+    "single_change": {
+      "draft_same_wrong_text": 29,
+      "draft_wrong": 103,
+      "passage_same_wrong_text": 0,
+      "passage_wrong": 1,
+      "readers_same_wrong_text": 6,
+      "readers_wrong": 8
+    }
+  }
+}

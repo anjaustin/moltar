@@ -1,0 +1,885 @@
+{
+  "code": {
+    "grade_red.py": "973eaed65380b96ecf2c596bed024f99b52156a047e86b2a802742d617913af4",
+    "overlap.py": "44b1bf1dc75eacd6d358f54ffed010644026b903b98a712a94effef9b2f6a347",
+    "recount_red.py": "bf01d70547625a47eebead882cb8d17c2cf00c6e9ecb895a7fc618f1e54ce136"
+  },
+  "files": {
+    "committed.json": "8ba9033ee73dea7babc1dcab67bba16539696c7afe41472493d128f18fd4a4a7",
+    "cross.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decisions.jsonl": "ced7b712000eec09e0a3c3b4619777cefcf2c58a3340bf6cf87dde6a7ed58e74",
+    "design.json": "ad31d396625cd83efcc65ebd7b9c2d7934218bfc925467fe90611484d866fdb2",
+    "frozen.json": "93f1eebb4373a82aced3f8b9cdddb5bceb1c06ae8303497a0ff023e02e24d4e3",
+    "grades.jsonl": "c373ddcf6d4fd3c6ffaa4e6da4227b609b497ed9d0ba0d8d8bb9fcbb435cc514",
+    "mixed.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overlaps.jsonl": "b36239c68db324051f211631245ebb33c094bc9b4e51fbe35ab667fa4eea2f42"
+  },
+  "report": {
+    "counts": {
+      "invalid_inputs": 0,
+      "no_shared_intervals": 0,
+      "use_interval": 280
+    },
+    "sections": {
+      "coqa": {
+        "available": 316,
+        "either": 142,
+        "n": 500,
+        "near": 39,
+        "overlap": [
+          35,
+          36,
+          49,
+          1
+        ],
+        "scores": {
+          "anonymous": {
+            "empty": 10,
+            "exact": 180,
+            "f1": 0.5060759018759019,
+            "first": 180,
+            "gained": 72,
+            "literal": 148,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "anonymous_alone": {
+            "empty": 21,
+            "exact": 159,
+            "f1": 0.4517349206349206,
+            "first": 159,
+            "gained": 96,
+            "literal": 135,
+            "lost": 70,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft": {
+            "empty": 0,
+            "exact": 5,
+            "f1": 0.24411111306316172,
+            "first": 5,
+            "gained": 4,
+            "literal": 4,
+            "lost": 132,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft_only": {
+            "empty": 1,
+            "exact": 167,
+            "f1": 0.506748576373896,
+            "first": 167,
+            "gained": 59,
+            "literal": 134,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft_only_alone": {
+            "empty": 5,
+            "exact": 143,
+            "f1": 0.4555395159898357,
+            "first": 143,
+            "gained": 75,
+            "literal": 112,
+            "lost": 65,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "filter": {
+            "empty": 9,
+            "exact": 183,
+            "f1": 0.5207037518037517,
+            "first": 183,
+            "gained": 75,
+            "literal": 154,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "filter_alone": {
+            "empty": 15,
+            "exact": 170,
+            "f1": 0.47874119214119215,
+            "first": 170,
+            "gained": 94,
+            "literal": 146,
+            "lost": 57,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact": {
+            "empty": 6,
+            "exact": 189,
+            "f1": 0.5189497835497835,
+            "first": 189,
+            "gained": 81,
+            "literal": 159,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 11,
+            "exact": 179,
+            "f1": 0.47965504495504496,
+            "first": 179,
+            "gained": 101,
+            "literal": 152,
+            "lost": 55,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 133,
+            "f1": 0.38910328943502315,
+            "first": 133,
+            "gained": 0,
+            "literal": 113,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "left": {
+            "empty": 0,
+            "exact": 117,
+            "f1": 0.3491292685986185,
+            "first": 117,
+            "gained": 4,
+            "literal": 99,
+            "lost": 20,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "next_question": {
+            "empty": 3,
+            "exact": 148,
+            "f1": 0.42575887445887445,
+            "first": 148,
+            "gained": 40,
+            "literal": 126,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "next_question_alone": {
+            "empty": 3,
+            "exact": 96,
+            "f1": 0.2894871572871573,
+            "first": 96,
+            "gained": 48,
+            "literal": 88,
+            "lost": 85,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "no_question": {
+            "empty": 0,
+            "exact": 166,
+            "f1": 0.4699919635919636,
+            "first": 166,
+            "gained": 58,
+            "literal": 139,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "no_question_alone": {
+            "empty": 0,
+            "exact": 126,
+            "f1": 0.3623007659007659,
+            "first": 126,
+            "gained": 77,
+            "literal": 113,
+            "lost": 84,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "right": {
+            "empty": 0,
+            "exact": 120,
+            "f1": 0.3547677915995254,
+            "first": 120,
+            "gained": 5,
+            "literal": 104,
+            "lost": 18,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "shortcut": {
+            "empty": 5,
+            "exact": 153,
+            "f1": 0.4682146631146631,
+            "first": 153,
+            "gained": 45,
+            "literal": 122,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "shortcut_alone": {
+            "empty": 6,
+            "exact": 130,
+            "f1": 0.41087068487068484,
+            "first": 130,
+            "gained": 72,
+            "literal": 102,
+            "lost": 75,
+            "missing": 0,
+            "suffix_only": 0
+          }
+        },
+        "vs_intact": {
+          "anonymous": {
+            "gained": 21,
+            "lost": 12
+          },
+          "anonymous_alone": {
+            "gained": 66,
+            "lost": 36
+          },
+          "draft": {
+            "gained": 187,
+            "lost": 3
+          },
+          "draft_only": {
+            "gained": 38,
+            "lost": 16
+          },
+          "draft_only_alone": {
+            "gained": 78,
+            "lost": 32
+          },
+          "filter": {
+            "gained": 11,
+            "lost": 5
+          },
+          "filter_alone": {
+            "gained": 43,
+            "lost": 24
+          },
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 30,
+            "lost": 20
+          },
+          "joint": {
+            "gained": 81,
+            "lost": 25
+          },
+          "left": {
+            "gained": 98,
+            "lost": 26
+          },
+          "next_question": {
+            "gained": 44,
+            "lost": 3
+          },
+          "next_question_alone": {
+            "gained": 104,
+            "lost": 11
+          },
+          "no_question": {
+            "gained": 28,
+            "lost": 5
+          },
+          "no_question_alone": {
+            "gained": 87,
+            "lost": 24
+          },
+          "right": {
+            "gained": 98,
+            "lost": 29
+          },
+          "shortcut": {
+            "gained": 42,
+            "lost": 6
+          },
+          "shortcut_alone": {
+            "gained": 92,
+            "lost": 33
+          }
+        }
+      },
+      "coqa_filtered": {
+        "available": 260,
+        "either": 118,
+        "n": 416,
+        "near": 0,
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scores": {
+          "anonymous": {
+            "empty": 8,
+            "exact": 151,
+            "f1": 0.504338023088023,
+            "first": 151,
+            "gained": 61,
+            "literal": 123,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "anonymous_alone": {
+            "empty": 19,
+            "exact": 130,
+            "f1": 0.4439751221001221,
+            "first": 130,
+            "gained": 80,
+            "literal": 109,
+            "lost": 61,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft": {
+            "empty": 0,
+            "exact": 4,
+            "f1": 0.23770100158878715,
+            "first": 4,
+            "gained": 3,
+            "literal": 3,
+            "lost": 110,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft_only": {
+            "empty": 1,
+            "exact": 141,
+            "f1": 0.5066403447717387,
+            "first": 141,
+            "gained": 51,
+            "literal": 111,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft_only_alone": {
+            "empty": 5,
+            "exact": 120,
+            "f1": 0.4536360940811898,
+            "first": 120,
+            "gained": 64,
+            "literal": 92,
+            "lost": 55,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "filter": {
+            "empty": 9,
+            "exact": 152,
+            "f1": 0.5091219544344544,
+            "first": 152,
+            "gained": 62,
+            "literal": 126,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "filter_alone": {
+            "empty": 15,
+            "exact": 139,
+            "f1": 0.4617024401880171,
+            "first": 139,
+            "gained": 78,
+            "literal": 118,
+            "lost": 50,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact": {
+            "empty": 5,
+            "exact": 160,
+            "f1": 0.5123938561438561,
+            "first": 160,
+            "gained": 70,
+            "literal": 132,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 10,
+            "exact": 149,
+            "f1": 0.4678717916698686,
+            "first": 149,
+            "gained": 86,
+            "literal": 125,
+            "lost": 48,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 111,
+            "f1": 0.3868426449273451,
+            "first": 111,
+            "gained": 0,
+            "literal": 93,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "left": {
+            "empty": 0,
+            "exact": 99,
+            "f1": 0.3518874714780734,
+            "first": 99,
+            "gained": 3,
+            "literal": 85,
+            "lost": 15,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "next_question": {
+            "empty": 2,
+            "exact": 126,
+            "f1": 0.42386883949383947,
+            "first": 126,
+            "gained": 36,
+            "literal": 106,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "next_question_alone": {
+            "empty": 2,
+            "exact": 78,
+            "f1": 0.27719953657453655,
+            "first": 78,
+            "gained": 42,
+            "literal": 70,
+            "lost": 75,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "no_question": {
+            "empty": 0,
+            "exact": 141,
+            "f1": 0.468734617412502,
+            "first": 141,
+            "gained": 51,
+            "literal": 117,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "no_question_alone": {
+            "empty": 0,
+            "exact": 105,
+            "f1": 0.35081937293475757,
+            "first": 105,
+            "gained": 65,
+            "literal": 93,
+            "lost": 71,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "right": {
+            "empty": 0,
+            "exact": 99,
+            "f1": 0.3483441642413645,
+            "first": 99,
+            "gained": 4,
+            "literal": 85,
+            "lost": 16,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "shortcut": {
+            "empty": 5,
+            "exact": 128,
+            "f1": 0.46148549634126557,
+            "first": 128,
+            "gained": 38,
+            "literal": 101,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "shortcut_alone": {
+            "empty": 6,
+            "exact": 107,
+            "f1": 0.4015196342119419,
+            "first": 107,
+            "gained": 60,
+            "literal": 84,
+            "lost": 64,
+            "missing": 0,
+            "suffix_only": 0
+          }
+        },
+        "vs_intact": {
+          "anonymous": {
+            "gained": 19,
+            "lost": 10
+          },
+          "anonymous_alone": {
+            "gained": 59,
+            "lost": 29
+          },
+          "draft": {
+            "gained": 158,
+            "lost": 2
+          },
+          "draft_only": {
+            "gained": 32,
+            "lost": 13
+          },
+          "draft_only_alone": {
+            "gained": 66,
+            "lost": 26
+          },
+          "filter": {
+            "gained": 10,
+            "lost": 2
+          },
+          "filter_alone": {
+            "gained": 39,
+            "lost": 18
+          },
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 27,
+            "lost": 16
+          },
+          "joint": {
+            "gained": 70,
+            "lost": 21
+          },
+          "left": {
+            "gained": 83,
+            "lost": 22
+          },
+          "next_question": {
+            "gained": 37,
+            "lost": 3
+          },
+          "next_question_alone": {
+            "gained": 91,
+            "lost": 9
+          },
+          "no_question": {
+            "gained": 23,
+            "lost": 4
+          },
+          "no_question_alone": {
+            "gained": 73,
+            "lost": 18
+          },
+          "right": {
+            "gained": 86,
+            "lost": 25
+          },
+          "shortcut": {
+            "gained": 37,
+            "lost": 5
+          },
+          "shortcut_alone": {
+            "gained": 80,
+            "lost": 27
+          }
+        }
+      },
+      "used_interval": {
+        "available": 136,
+        "either": 29,
+        "n": 280,
+        "near": 24,
+        "overlap": [
+          22,
+          23,
+          26,
+          1
+        ],
+        "scores": {
+          "anonymous": {
+            "empty": 10,
+            "exact": 72,
+            "f1": 0.36983276643990926,
+            "first": 72,
+            "gained": 72,
+            "literal": 57,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "anonymous_alone": {
+            "empty": 10,
+            "exact": 72,
+            "f1": 0.36983276643990926,
+            "first": 72,
+            "gained": 72,
+            "literal": 57,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft": {
+            "empty": 0,
+            "exact": 2,
+            "f1": 0.19422445974052854,
+            "first": 2,
+            "gained": 2,
+            "literal": 2,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft_only": {
+            "empty": 1,
+            "exact": 59,
+            "f1": 0.3710339709006132,
+            "first": 59,
+            "gained": 59,
+            "literal": 43,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "draft_only_alone": {
+            "empty": 1,
+            "exact": 59,
+            "f1": 0.3710339709006132,
+            "first": 59,
+            "gained": 59,
+            "literal": 43,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "filter": {
+            "empty": 9,
+            "exact": 75,
+            "f1": 0.3959539270253556,
+            "first": 75,
+            "gained": 75,
+            "literal": 63,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "filter_alone": {
+            "empty": 9,
+            "exact": 75,
+            "f1": 0.3959539270253556,
+            "first": 75,
+            "gained": 75,
+            "literal": 63,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact": {
+            "empty": 6,
+            "exact": 81,
+            "f1": 0.39282184085755517,
+            "first": 81,
+            "gained": 81,
+            "literal": 68,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 6,
+            "exact": 81,
+            "f1": 0.39282184085755517,
+            "first": 81,
+            "gained": 81,
+            "literal": 68,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 25,
+            "f1": 0.16095310136691163,
+            "first": 25,
+            "gained": 0,
+            "literal": 22,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "left": {
+            "empty": 0,
+            "exact": 23,
+            "f1": 0.15211448258606594,
+            "first": 23,
+            "gained": 1,
+            "literal": 21,
+            "lost": 3,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "next_question": {
+            "empty": 3,
+            "exact": 40,
+            "f1": 0.2264095031952175,
+            "first": 40,
+            "gained": 40,
+            "literal": 35,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "next_question_alone": {
+            "empty": 3,
+            "exact": 40,
+            "f1": 0.2264095031952175,
+            "first": 40,
+            "gained": 40,
+            "literal": 35,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "no_question": {
+            "empty": 0,
+            "exact": 58,
+            "f1": 0.3053971623614481,
+            "first": 58,
+            "gained": 58,
+            "literal": 48,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "no_question_alone": {
+            "empty": 0,
+            "exact": 58,
+            "f1": 0.3053971623614481,
+            "first": 58,
+            "gained": 58,
+            "literal": 48,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "right": {
+            "empty": 0,
+            "exact": 27,
+            "f1": 0.17522180884990482,
+            "first": 27,
+            "gained": 3,
+            "literal": 24,
+            "lost": 1,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "shortcut": {
+            "empty": 5,
+            "exact": 45,
+            "f1": 0.3022234115091258,
+            "first": 45,
+            "gained": 45,
+            "literal": 31,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "shortcut_alone": {
+            "empty": 5,
+            "exact": 45,
+            "f1": 0.3022234115091258,
+            "first": 45,
+            "gained": 45,
+            "literal": 31,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          }
+        },
+        "vs_intact": {
+          "anonymous": {
+            "gained": 21,
+            "lost": 12
+          },
+          "anonymous_alone": {
+            "gained": 21,
+            "lost": 12
+          },
+          "draft": {
+            "gained": 80,
+            "lost": 1
+          },
+          "draft_only": {
+            "gained": 38,
+            "lost": 16
+          },
+          "draft_only_alone": {
+            "gained": 38,
+            "lost": 16
+          },
+          "filter": {
+            "gained": 11,
+            "lost": 5
+          },
+          "filter_alone": {
+            "gained": 11,
+            "lost": 5
+          },
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 0,
+            "lost": 0
+          },
+          "joint": {
+            "gained": 81,
+            "lost": 25
+          },
+          "left": {
+            "gained": 81,
+            "lost": 23
+          },
+          "next_question": {
+            "gained": 44,
+            "lost": 3
+          },
+          "next_question_alone": {
+            "gained": 44,
+            "lost": 3
+          },
+          "no_question": {
+            "gained": 28,
+            "lost": 5
+          },
+          "no_question_alone": {
+            "gained": 28,
+            "lost": 5
+          },
+          "right": {
+            "gained": 81,
+            "lost": 27
+          },
+          "shortcut": {
+            "gained": 42,
+            "lost": 6
+          },
+          "shortcut_alone": {
+            "gained": 42,
+            "lost": 6
+          }
+        }
+      }
+    }
+  },
+  "source": "CoQA"
+}

@@ -1,0 +1,83 @@
+{
+  "code": {
+    "PLAN.md": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+    "challenge.py": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+    "independent.py": "97a8ec51fd5e738883e27604394d9b20b8c9ee4cdb6cefc32f0df0ada2d50326",
+    "probes.py": "2cc789c9e8c75a9f4ce16b2f2cdd7869a9a47c23c29de1c1aa034c34da59df9f"
+  },
+  "files": {
+    "anonymous.trace": "3ee678ed405a7e26def88525ba9e9ed9e4a40b9f39bccd6897e90bf636c41404",
+    "anonymous.weights": "d3e293e47284d82e41ac4860a742292e9c1b1d4ca1046eca725e61552ee0aceb",
+    "no_question.trace": "0263a3776159c4bc843816b316e235a3866347ab98e2434d4d0c955849b6ce5e",
+    "no_question.weights": "364f4ce22b9031eb43b6c0375d70c59406ad53e7c4804e756ce5ca4cfc6eda2a"
+  },
+  "parent": {
+    "cpu": "0a61a782acfb62262fe1df2ef1a4277f504e4312536d724af5d535ca17363cb2",
+    "dataset": "017fd323d1fa0ceaf17899fcc019b14bd6cca88e28a7285cc664a2b21c3a9072",
+    "plan": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+    "program": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+    "readers": "f65dfc3c8434d9b4bb7360594899f0c738ceccee04e80a2ac3d1f777b562c8a7",
+    "revision": "0eb158aad5fd6cf738033016948d2fd7d30bed8a",
+    "trained": "10f7b3f5666f188ffe5d3d02bf6b494e6cd6ac380516523950bd01af80633584"
+  },
+  "stats": {
+    "anonymous": {
+      "before": 206,
+      "fields": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        48,
+        49
+      ],
+      "nonzero": 443,
+      "updates": 289
+    },
+    "no_question": {
+      "before": 171,
+      "fields": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        22,
+        46,
+        47,
+        48
+      ],
+      "nonzero": 3299,
+      "updates": 325
+    }
+  }
+}

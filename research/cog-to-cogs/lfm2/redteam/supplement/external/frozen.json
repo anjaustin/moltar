@@ -1,0 +1,32 @@
+{
+  "files": {
+    "trace.jsonl": "3cc4b5967f255e186fd8fb521abcaecd40d98a567bda22ab0dfeae0e203deebd",
+    "weights": "abc0c07bbbad9162ab7bd4ce063157c496f258dbf77ff4a47159d3a3f868fda0"
+  },
+  "lock": {
+    "amendment": "34484a054a6d503a14615a8912a997c6d5a5beffcb35564d9ddf8a58a3b81b7d",
+    "code": {
+      "PLAN.md": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+      "challenge.py": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+      "independent.py": "97a8ec51fd5e738883e27604394d9b20b8c9ee4cdb6cefc32f0df0ada2d50326",
+      "probes.py": "2cc789c9e8c75a9f4ce16b2f2cdd7869a9a47c23c29de1c1aa034c34da59df9f"
+    },
+    "parent": {
+      "cpu": "0a61a782acfb62262fe1df2ef1a4277f504e4312536d724af5d535ca17363cb2",
+      "dataset": "017fd323d1fa0ceaf17899fcc019b14bd6cca88e28a7285cc664a2b21c3a9072",
+      "plan": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+      "program": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+      "readers": "f65dfc3c8434d9b4bb7360594899f0c738ceccee04e80a2ac3d1f777b562c8a7",
+      "revision": "0eb158aad5fd6cf738033016948d2fd7d30bed8a",
+      "trained": "10f7b3f5666f188ffe5d3d02bf6b494e6cd6ac380516523950bd01af80633584"
+    },
+    "program": "c32f88a69058e30182f2b11d13a104dc8369641e4a5d4b132e7387296129ece6"
+  },
+  "stats": {
+    "available": 539,
+    "changed": 262,
+    "hits": 277,
+    "n": 745,
+    "nonzero": 5491
+  }
+}

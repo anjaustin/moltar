@@ -1,0 +1,5 @@
+!coqa/*.json
+!external/*.json
+!replay.json
+!supplement/*/*.json
+!audit/*.json

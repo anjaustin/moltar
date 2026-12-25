@@ -1,0 +1,178 @@
+{
+  "code": "31e7ff6c1645b9ae7ff13d2b3e91c4c562398e2149b3e790cc3ea032f198a555",
+  "files": {
+    "committed.json": "cd7bef6084e7c2380da7502ad63aae7e125792a183806b11167d495d3efa9759",
+    "decisions.jsonl": "470a7f5d0ed3b3c7dbd561bff49131386e5afd29ef867bbd27bab279ea5d31a8",
+    "frozen.json": "f6188d46142175a419532d5fec43ae7b39d477b656e0160add86976156faf5a5",
+    "grades.jsonl": "704507cc3368b7cf25db2ebace666439c6377f9200de49bd07ac197e3fe176ba"
+  },
+  "parent": "38c5e77619c24d6896c74878445fd3ac8f934af92ae250447e3999b0653d3e33",
+  "report": {
+    "sections": {
+      "coqa": {
+        "n": 500,
+        "scores": {
+          "intact": {
+            "empty": 6,
+            "exact": 189,
+            "f1": 0.5189497835497835,
+            "first": 189,
+            "gained": 81,
+            "literal": 159,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 11,
+            "exact": 179,
+            "f1": 0.47965504495504496,
+            "first": 179,
+            "gained": 101,
+            "literal": 152,
+            "lost": 55,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 133,
+            "f1": 0.38910328943502315,
+            "first": 133,
+            "gained": 0,
+            "literal": 113,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "matched": {
+            "empty": 5,
+            "exact": 193,
+            "f1": 0.5308669552669553,
+            "first": 193,
+            "gained": 85,
+            "literal": 159,
+            "lost": 25,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "matched_alone": {
+            "empty": 7,
+            "exact": 178,
+            "f1": 0.48686333666333664,
+            "first": 178,
+            "gained": 100,
+            "literal": 148,
+            "lost": 55,
+            "missing": 0,
+            "suffix_only": 0
+          }
+        },
+        "vs_intact": {
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 30,
+            "lost": 20
+          },
+          "joint": {
+            "gained": 81,
+            "lost": 25
+          },
+          "matched": {
+            "gained": 19,
+            "lost": 23
+          },
+          "matched_alone": {
+            "gained": 49,
+            "lost": 38
+          }
+        }
+      },
+      "coqa_filtered": {
+        "n": 416,
+        "scores": {
+          "intact": {
+            "empty": 5,
+            "exact": 160,
+            "f1": 0.5123938561438561,
+            "first": 160,
+            "gained": 70,
+            "literal": 132,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 10,
+            "exact": 149,
+            "f1": 0.4678717916698686,
+            "first": 149,
+            "gained": 86,
+            "literal": 125,
+            "lost": 48,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 111,
+            "f1": 0.3868426449273451,
+            "first": 111,
+            "gained": 0,
+            "literal": 93,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "matched": {
+            "empty": 5,
+            "exact": 164,
+            "f1": 0.5318055208680209,
+            "first": 164,
+            "gained": 74,
+            "literal": 132,
+            "lost": 21,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "matched_alone": {
+            "empty": 7,
+            "exact": 150,
+            "f1": 0.4883087265298804,
+            "first": 150,
+            "gained": 87,
+            "literal": 123,
+            "lost": 48,
+            "missing": 0,
+            "suffix_only": 0
+          }
+        },
+        "vs_intact": {
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 27,
+            "lost": 16
+          },
+          "joint": {
+            "gained": 70,
+            "lost": 21
+          },
+          "matched": {
+            "gained": 16,
+            "lost": 20
+          },
+          "matched_alone": {
+            "gained": 43,
+            "lost": 33
+          }
+        }
+      }
+    }
+  }
+}
