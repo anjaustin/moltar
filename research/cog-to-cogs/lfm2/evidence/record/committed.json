@@ -1,0 +1,21 @@
+{
+  "arms": [
+    "incumbent",
+    "mem",
+    "learned",
+    "global",
+    "reverse",
+    "omission",
+    "blind"
+  ],
+  "files": {
+    "coqa.jsonl": "63bcebda0dcdc5f8b0ab1628d3fc64fdfa798f47aa51205b9f54df1b9cd17c12",
+    "exchange.field": "37905ab3a14dc13266f0b3f9c9e214e666d6b0ca247d79f58174da8627d8c1d5",
+    "exchange.input": "d58a73727f20272c9a0675b250592fcec04cb6b449c0a12774f57488ca2c9a7b",
+    "exchange.jsonl": "aed271ea655e57eee2427247c293d0a1cae2076fdc80a6f1a10eed469fa03aee",
+    "exchange.trace": "a3f8f662d6f8c9261adb6285114d460a85cfb5f171bda9525df353cf06f559f5",
+    "external.jsonl": "8b779ce25d647449b04c03e880093f7d29a12888d40c79141eb83ef06c6054fc",
+    "lexicon": "cbc3921b44443b38886e462d610a39708e0df7964595585037307e81d6c5694c"
+  },
+  "trained": "185eb140177b83cb6c2ef89ebc42ab4d1978387385b41754f51d496ec532cc74"
+}

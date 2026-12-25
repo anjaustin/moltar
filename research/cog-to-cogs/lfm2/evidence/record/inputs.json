@@ -1,0 +1,43 @@
+{
+  "files": {
+    "calibration.input": "9cd5438dbfdbcb6926de8c02004a4cb59a4b1cd7635de627a2aeafaf18949714",
+    "coqa.input": "369cf8d3d9e7bd6dad370d326cc2c80be0c0c80df5cd892a0a93f48bb5fd3b16",
+    "external.input": "02a2a192b1df9d59f26f6b328de160bafb5a80015afb4631d118a2e2f9614327",
+    "fit.input": "28b193f3b15e5be64653656aeba7fff8f7ae1efb747a3d554af4484bba09ea76",
+    "lexicon": "cbc3921b44443b38886e462d610a39708e0df7964595585037307e81d6c5694c"
+  },
+  "sources": {
+    "code": {
+      "integration/dialogue/direct/align.py": "62c3fa5cad9e1a4632d2767522976316cca66b68e1ecf262eea57b6e2451368d",
+      "integration/dialogue/direct/learn_direct.py": "c2a0521eaf8a57d870b61ed9c29891fa07af37f3e7c2b5f506fe8724dfe70bf0",
+      "integration/dialogue/direct/votes.h": "8f381077e789d887bf2e784388176582743b0ba73ce64c173d1f31c3fc05e8a1",
+      "integration/dialogue/paths.h": "7011e968f930d8c8946a1fbd957af54c1beb78e795bfb5a7d069569d81be4839",
+      "lfm2/evidence/PLAN.md": "d3d529fa09953982770fcecbc1ed74ef9dcb343942c06bfa8722e55efea1f191",
+      "lfm2/evidence/acquire.py": "e998f89df0aec23fe331c45515c49d27aaeddc49e79535fd342d5f6518bd5158",
+      "lfm2/evidence/mem.cpp": "f4b89875c7311a0ea1ef435f32749372fcb1165d6d461a3222ae74ff5ab6ad60",
+      "lfm2/evidence/passage.py": "2757c9b541f3f71ecf40543adbe055c91af891390c1988f4f35a5a6b5c3d34ae",
+      "lfm2/redteam/independent.py": "97a8ec51fd5e738883e27604394d9b20b8c9ee4cdb6cefc32f0df0ada2d50326"
+    },
+    "headers": {
+      "build/cog-to-cogs/dialogue-02/sealed.h": "ba085841bfcb6a3a11e995a310762d0fd08150b962f1160f82a63272cb8a8dc7",
+      "build/cog-to-cogs/wikitext2-probability/one/single.h": "5f5c5cadcc76a56b74af14c2bd6b27bec76e9f9994d623f13ec6691ba0c7ef4e",
+      "build/cog-to-cogs/wikitext2-probability/run/court.h": "b669f490b9aeb0747285a80893c372f45d5a6766fc6ab7bd689e1904d5efb6ba",
+      "build/cog-to-cogs/wikitext2-probability/run/draw.h": "1c282666be6fbefa31bae4a1d6981dc3a9796b884d531434dfdf78f239c640a3",
+      "build/cog-to-cogs/wikitext2-probability/run/local.h": "e281957ae751d1b3e46ca8c3531b7fe773a0828089d3c30035af53fb609689ac",
+      "build/cog-to-cogs/wikitext2-probability/run/switches.h": "75b2d3e08cbbb74b173d13a7192b7e9a98a7a64fe65f99c0d8460d93ddabf3e1",
+      "build/cog-to-cogs/wikitext2-sets/logic/cells.h": "a18ef36d87acf24027ee44b6edbb6a1b4c34718f59d9dd279ac85611b9716090",
+      "build/cog-to-cogs/wikitext2-sets/ordered.h": "7d9394d45344b78cf077b1ac348c9d661ad5fa4c6dd40ecc6ca31fd186ddedbe",
+      "research/cog-to-cogs/sets/lanes.h": "aae9e25fd983251f4bac1e39d9c600298affd7b0d0054de1f72c466b4a24926a"
+    },
+    "parent": {
+      "cpu": "0a61a782acfb62262fe1df2ef1a4277f504e4312536d724af5d535ca17363cb2",
+      "dataset": "017fd323d1fa0ceaf17899fcc019b14bd6cca88e28a7285cc664a2b21c3a9072",
+      "plan": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+      "program": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+      "readers": "f65dfc3c8434d9b4bb7360594899f0c738ceccee04e80a2ac3d1f777b562c8a7",
+      "revision": "0eb158aad5fd6cf738033016948d2fd7d30bed8a",
+      "trained": "10f7b3f5666f188ffe5d3d02bf6b494e6cd6ac380516523950bd01af80633584"
+    }
+  },
+  "tokens": 53644
+}
