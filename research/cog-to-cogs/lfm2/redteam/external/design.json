@@ -1,0 +1,21 @@
+{
+  "arms": [
+    "intact",
+    "anonymous",
+    "no_question",
+    "next_question",
+    "draft_only",
+    "filter",
+    "shortcut"
+  ],
+  "code": {
+    "PLAN.md": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+    "challenge.py": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+    "independent.py": "97a8ec51fd5e738883e27604394d9b20b8c9ee4cdb6cefc32f0df0ada2d50326",
+    "probes.py": "2cc789c9e8c75a9f4ce16b2f2cdd7869a9a47c23c29de1c1aa034c34da59df9f"
+  },
+  "n": 1787,
+  "pairs": 787,
+  "trained": "93f1eebb4373a82aced3f8b9cdddb5bceb1c06ae8303497a0ff023e02e24d4e3",
+  "upstream": "c8293b2e6fa53c1aa0cd4995cecf1f61ebf1353ad1046608694734d9a8ee6b82"
+}

@@ -6,8 +6,14 @@ set of possible continuations raised complete timetable answers from
 There the useful signal went the other way: comparing two complete
 reader answers with LFM2's full draft raised exact matches from 117 to
 131 of 500. Learning to select phrases shared by the draft and passage
-then gave a [combined result of 189](interval/README.md). All panels had
-been exposed during development.
+then gave a [combined result of 189](interval/README.md). Those panels
+had been exposed during development.
+
+The [red team](redteam/README.md) reproduced 189/500 from raw records.
+On a separate SQuAD Adversarial challenge, the frozen combination
+answered both versions correctly on 189/787 pairs, up from 137 for the
+prior selector. A distracting sentence broke 113 correct answers.
+Using the passage only to filter the phrase candidates scored 197 pairs.
 
 [Offline recount](#reproduce) · [Original experiment index](archive/evidence.json) ·
 [Stand-alone benchmarks](archive/standalone.json) · [Reader training](../integration/dialogue/direct/README.md)

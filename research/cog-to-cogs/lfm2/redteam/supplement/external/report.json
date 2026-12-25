@@ -1,0 +1,370 @@
+{
+  "code": "31e7ff6c1645b9ae7ff13d2b3e91c4c562398e2149b3e790cc3ea032f198a555",
+  "files": {
+    "committed.json": "bdaad25fdefcc5e4d210f3f70a9dcfda56dfb0d7b85f19a7424de37ab026d77c",
+    "decisions.jsonl": "e8bb427ea5581b78d75729f13a74f1324be56d863296a5dbc5d3323dcaaf8c59",
+    "frozen.json": "f6188d46142175a419532d5fec43ae7b39d477b656e0160add86976156faf5a5",
+    "grades.jsonl": "a186e7be14a9f96c64d4d082a024d8ed4edea1f3560543d36789967f198387f2"
+  },
+  "parent": "d05ec57281bd603cc14f9985b01d6f3a41c654ca20821f3b257755291d43bd91",
+  "report": {
+    "filtered": {
+      "n": 747,
+      "scores": {
+        "intact": {
+          "both": 172,
+          "broken": 111,
+          "changed": 372,
+          "first_both": 142,
+          "intact_gains": 0,
+          "intact_losses": 0,
+          "literal_both": 169,
+          "repaired": 32
+        },
+        "intact_alone": {
+          "both": 153,
+          "broken": 101,
+          "changed": 378,
+          "first_both": 130,
+          "intact_gains": 34,
+          "intact_losses": 15,
+          "literal_both": 148,
+          "repaired": 34
+        },
+        "joint": {
+          "both": 126,
+          "broken": 58,
+          "changed": 269,
+          "first_both": 106,
+          "intact_gains": 81,
+          "intact_losses": 35,
+          "literal_both": 132,
+          "repaired": 6
+        },
+        "matched": {
+          "both": 157,
+          "broken": 103,
+          "changed": 384,
+          "first_both": 128,
+          "intact_gains": 23,
+          "intact_losses": 8,
+          "literal_both": 155,
+          "repaired": 27
+        },
+        "matched_alone": {
+          "both": 121,
+          "broken": 86,
+          "changed": 397,
+          "first_both": 100,
+          "intact_gains": 71,
+          "intact_losses": 20,
+          "literal_both": 117,
+          "repaired": 27
+        }
+      }
+    },
+    "pairs": {
+      "n": 787,
+      "scores": {
+        "intact": {
+          "both": 189,
+          "broken": 113,
+          "changed": 387,
+          "first_both": 155,
+          "intact_gains": 0,
+          "intact_losses": 0,
+          "literal_both": 184,
+          "repaired": 35
+        },
+        "intact_alone": {
+          "both": 168,
+          "broken": 104,
+          "changed": 392,
+          "first_both": 144,
+          "intact_gains": 39,
+          "intact_losses": 18,
+          "literal_both": 163,
+          "repaired": 37
+        },
+        "joint": {
+          "both": 137,
+          "broken": 59,
+          "changed": 281,
+          "first_both": 112,
+          "intact_gains": 88,
+          "intact_losses": 36,
+          "literal_both": 141,
+          "repaired": 7
+        },
+        "matched": {
+          "both": 174,
+          "broken": 105,
+          "changed": 399,
+          "first_both": 141,
+          "intact_gains": 25,
+          "intact_losses": 10,
+          "literal_both": 169,
+          "repaired": 31
+        },
+        "matched_alone": {
+          "both": 135,
+          "broken": 88,
+          "changed": 409,
+          "first_both": 114,
+          "intact_gains": 78,
+          "intact_losses": 24,
+          "literal_both": 130,
+          "repaired": 29
+        }
+      }
+    },
+    "sections": {
+      "extended": {
+        "n": 787,
+        "scores": {
+          "intact": {
+            "empty": 11,
+            "exact": 224,
+            "f1": 0.38930743891316427,
+            "first": 184,
+            "gained": 113,
+            "literal": 215,
+            "lost": 33,
+            "missing": 0,
+            "suffix_only": 157
+          },
+          "intact_alone": {
+            "empty": 15,
+            "exact": 205,
+            "f1": 0.36241714514567497,
+            "first": 176,
+            "gained": 128,
+            "literal": 194,
+            "lost": 67,
+            "missing": 1,
+            "suffix_only": 146
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 144,
+            "f1": 0.2609953264472027,
+            "first": 117,
+            "gained": 0,
+            "literal": 147,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 214
+          },
+          "matched": {
+            "empty": 14,
+            "exact": 205,
+            "f1": 0.3729742722778532,
+            "first": 165,
+            "gained": 97,
+            "literal": 198,
+            "lost": 36,
+            "missing": 0,
+            "suffix_only": 154
+          },
+          "matched_alone": {
+            "empty": 20,
+            "exact": 164,
+            "f1": 0.3262171165850521,
+            "first": 137,
+            "gained": 107,
+            "literal": 156,
+            "lost": 87,
+            "missing": 0,
+            "suffix_only": 145
+          }
+        },
+        "vs_intact": {
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 34,
+            "lost": 15
+          },
+          "joint": {
+            "gained": 113,
+            "lost": 33
+          },
+          "matched": {
+            "gained": 35,
+            "lost": 16
+          },
+          "matched_alone": {
+            "gained": 86,
+            "lost": 26
+          }
+        }
+      },
+      "originals": {
+        "n": 1000,
+        "scores": {
+          "intact": {
+            "empty": 21,
+            "exact": 366,
+            "f1": 0.4890914427360079,
+            "first": 312,
+            "gained": 162,
+            "literal": 357,
+            "lost": 31,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 28,
+            "exact": 329,
+            "f1": 0.4484690651136303,
+            "first": 289,
+            "gained": 190,
+            "literal": 312,
+            "lost": 96,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 235,
+            "f1": 0.3326418582142495,
+            "first": 196,
+            "gained": 0,
+            "literal": 247,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "matched": {
+            "empty": 16,
+            "exact": 338,
+            "f1": 0.4704913253413254,
+            "first": 284,
+            "gained": 134,
+            "literal": 331,
+            "lost": 31,
+            "missing": 0,
+            "suffix_only": 8
+          },
+          "matched_alone": {
+            "empty": 25,
+            "exact": 273,
+            "f1": 0.4108820806644336,
+            "first": 235,
+            "gained": 156,
+            "literal": 259,
+            "lost": 118,
+            "missing": 0,
+            "suffix_only": 9
+          }
+        },
+        "vs_intact": {
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 65,
+            "lost": 28
+          },
+          "joint": {
+            "gained": 162,
+            "lost": 31
+          },
+          "matched": {
+            "gained": 49,
+            "lost": 21
+          },
+          "matched_alone": {
+            "gained": 136,
+            "lost": 43
+          }
+        }
+      },
+      "paired": {
+        "n": 787,
+        "scores": {
+          "intact": {
+            "empty": 17,
+            "exact": 302,
+            "f1": 0.5014269166677874,
+            "first": 258,
+            "gained": 129,
+            "literal": 295,
+            "lost": 23,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "intact_alone": {
+            "empty": 22,
+            "exact": 272,
+            "f1": 0.45987174728542607,
+            "first": 240,
+            "gained": 152,
+            "literal": 259,
+            "lost": 76,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "joint": {
+            "empty": 0,
+            "exact": 196,
+            "f1": 0.34098355416321274,
+            "first": 163,
+            "gained": 0,
+            "literal": 204,
+            "lost": 0,
+            "missing": 0,
+            "suffix_only": 0
+          },
+          "matched": {
+            "empty": 12,
+            "exact": 279,
+            "f1": 0.482281053691473,
+            "first": 232,
+            "gained": 106,
+            "literal": 275,
+            "lost": 23,
+            "missing": 0,
+            "suffix_only": 8
+          },
+          "matched_alone": {
+            "empty": 19,
+            "exact": 223,
+            "f1": 0.4162351998849495,
+            "first": 191,
+            "gained": 124,
+            "literal": 214,
+            "lost": 97,
+            "missing": 0,
+            "suffix_only": 9
+          }
+        },
+        "vs_intact": {
+          "intact": {
+            "gained": 0,
+            "lost": 0
+          },
+          "intact_alone": {
+            "gained": 53,
+            "lost": 23
+          },
+          "joint": {
+            "gained": 129,
+            "lost": 23
+          },
+          "matched": {
+            "gained": 41,
+            "lost": 18
+          },
+          "matched_alone": {
+            "gained": 115,
+            "lost": 36
+          }
+        }
+      }
+    }
+  }
+}

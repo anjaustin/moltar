@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "controls": 6,
+    "decisions": 43690,
+    "ended": 1787,
+    "full_context": [],
+    "requested": 1787
+  },
+  "files": {
+    "answer.bin": "5bdcdc2a57f211e139e329c3779c0040400246a459b518b9c746d1d1ac6f313c",
+    "cpu0.jsonl": "a2662b084c2ad1f8b555e3940f45526943e63f21156bf6d25d1444e21b0035d2",
+    "cpu0.log": "74d8ded084c28e83fbcb35c600284e16d85d167e5234d29317ae776a79021194",
+    "cpu1.jsonl": "59dc047b602c34239e1b0d2d5783950fce8d3a31b9800bb3cd9f01fc03e5ab25",
+    "cpu1.log": "9d5507877bd2c38667d01fab1936d550c0208ec3baa5eff4ac2eea6dd00e23d7",
+    "cpu2.jsonl": "9706185fea012cc9a7be4852c00d9024126236ccd76e95644f3bb5d9604fbd3c",
+    "cpu2.log": "039eb6d7d8cfbd356e5200f654ebec88e7a8ad047faf63213fad08f91cb974fe",
+    "drafts.jsonl": "a538905e62ef371fc6dd9b4c8a40c98031a11af311eed9fe02a84e20615248eb",
+    "full.bin": "d9eceee43b6715c6674b4040fb4390f313cbceba6d35465754e5d14ef09672c8",
+    "input": "8a78d76ce80330a98183e466c74faff2da6e1479112fcd0f996d281d1d8a1ad2",
+    "native": "78f44e4604272efb48b1a5baa4f6691bd21bcdc0e2dca2d1d5668d11d04423da",
+    "pairs.jsonl": "9b6cb669f18f5f9fd797664a3139f3f5cb7ae85d31f3e2432e12e4f97d1f8803",
+    "questions.tape": "b7b94d78ce937e51e2386ec3a8d849e69702c3b346ecd00ad486e84b7c072c5e",
+    "setup.json": "ac8996aad1b2c9a57f5aca24e88bfbb05776f71da91476a7fd437e916808af8f",
+    "token.log": "926e540abd6b80b49f9766cb8a37053e22e3dda707658f38edb61a89e8d4550f"
+  }
+}

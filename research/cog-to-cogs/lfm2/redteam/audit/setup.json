@@ -1,0 +1,26 @@
+{
+  "files": {
+    "answer.bin": "5bdcdc2a57f211e139e329c3779c0040400246a459b518b9c746d1d1ac6f313c",
+    "full.bin": "d9eceee43b6715c6674b4040fb4390f313cbceba6d35465754e5d14ef09672c8",
+    "input": "8a78d76ce80330a98183e466c74faff2da6e1479112fcd0f996d281d1d8a1ad2",
+    "native": "78f44e4604272efb48b1a5baa4f6691bd21bcdc0e2dca2d1d5668d11d04423da",
+    "pairs.jsonl": "9b6cb669f18f5f9fd797664a3139f3f5cb7ae85d31f3e2432e12e4f97d1f8803",
+    "questions.tape": "b7b94d78ce937e51e2386ec3a8d849e69702c3b346ecd00ad486e84b7c072c5e",
+    "token.log": "926e540abd6b80b49f9766cb8a37053e22e3dda707658f38edb61a89e8d4550f"
+  },
+  "full_context": "78f44e4604272efb48b1a5baa4f6691bd21bcdc0e2dca2d1d5668d11d04423da",
+  "generator": "8e3ebc1c608dc8683adf8c3b3e6a40e2f4eab22aa33b908bff2ac03a1c16d796",
+  "locks": {
+    "cpu": "0a61a782acfb62262fe1df2ef1a4277f504e4312536d724af5d535ca17363cb2",
+    "dataset": "017fd323d1fa0ceaf17899fcc019b14bd6cca88e28a7285cc664a2b21c3a9072",
+    "plan": "5c561286e7c7cd3625bfe8536046941e1ce51f89c7250c95f9b387157783512f",
+    "program": "3f8b8c217563ea1319e1f8a2e647704d3b2c862641df7a915db3f2778032d599",
+    "readers": "f65dfc3c8434d9b4bb7360594899f0c738ceccee04e80a2ac3d1f777b562c8a7",
+    "revision": "0eb158aad5fd6cf738033016948d2fd7d30bed8a",
+    "trained": "10f7b3f5666f188ffe5d3d02bf6b494e6cd6ac380516523950bd01af80633584"
+  },
+  "max_prompt": 817,
+  "pairs": 787,
+  "rows": 1787,
+  "step": "58e69fdaad15fc33659ca62a8a24e4066bb039d2790932e5e5bcad60370d6596"
+}
