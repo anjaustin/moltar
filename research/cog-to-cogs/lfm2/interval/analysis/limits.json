@@ -1,0 +1,211 @@
+{
+  "code": "ae252fcc0746f31b5215db543d982e4963a980e95f231c77dfb3da64e43656e9",
+  "exposure": "0b15d6e209f417b24a59b890489451a1f2ff1716f3f1a339d47adaac01604161",
+  "report": {
+    "ceilings": {
+      "actual": 189,
+      "actual_gate_perfect_interval": 244,
+      "any_shared": 316,
+      "both_correct": 78,
+      "either_or_any_shared": 354,
+      "either_or_formed": 242,
+      "either_reader": 142,
+      "formed": 179,
+      "gain_vs_fixed": 83,
+      "ignored_good_interval": 20,
+      "joint_or_any_shared": 349,
+      "joint_or_formed": 234,
+      "loss_vs_fixed": 28,
+      "overrode_good_reader": 25,
+      "previous_fixed": 134,
+      "prior_joint": 133
+    },
+    "interval_lengths": {
+      "1": {
+        "exact": 45,
+        "n": 148
+      },
+      "2": {
+        "exact": 26,
+        "n": 86
+      },
+      "3": {
+        "exact": 8,
+        "n": 36
+      },
+      "4": {
+        "exact": 1,
+        "n": 3
+      },
+      "5": {
+        "exact": 1,
+        "n": 6
+      },
+      "7": {
+        "exact": 0,
+        "n": 1
+      }
+    },
+    "questions": {
+      "all": {
+        "actual": 189,
+        "formed": 179,
+        "gain": 81,
+        "literal_in_draft": 322,
+        "loss": 25,
+        "n": 500,
+        "neither_reader": 358,
+        "prior": 133,
+        "shared_available": 316
+      },
+      "content": {
+        "actual": 178,
+        "formed": 176,
+        "gain": 79,
+        "literal_in_draft": 303,
+        "loss": 15,
+        "n": 464,
+        "neither_reader": 341,
+        "prior": 114,
+        "shared_available": 313
+      },
+      "fresh_story": {
+        "actual": 178,
+        "formed": 166,
+        "gain": 75,
+        "literal_in_draft": 299,
+        "loss": 24,
+        "n": 465,
+        "neither_reader": 330,
+        "prior": 127,
+        "shared_available": 293
+      },
+      "fresh_story_and_unseen_answer": {
+        "actual": 73,
+        "formed": 69,
+        "gain": 32,
+        "literal_in_draft": 139,
+        "loss": 11,
+        "n": 236,
+        "neither_reader": 183,
+        "prior": 52,
+        "shared_available": 135
+      },
+      "gain": {
+        "actual": 81,
+        "formed": 81,
+        "gain": 81,
+        "literal_in_draft": 75,
+        "loss": 0,
+        "n": 81,
+        "neither_reader": 81,
+        "prior": 0,
+        "shared_available": 81
+      },
+      "kept_reader": {
+        "actual": 108,
+        "formed": 98,
+        "gain": 0,
+        "literal_in_draft": 174,
+        "loss": 0,
+        "n": 220,
+        "neither_reader": 107,
+        "prior": 108,
+        "shared_available": 180
+      },
+      "loss": {
+        "actual": 0,
+        "formed": 0,
+        "gain": 0,
+        "literal_in_draft": 0,
+        "loss": 25,
+        "n": 25,
+        "neither_reader": 0,
+        "prior": 25,
+        "shared_available": 0
+      },
+      "no": {
+        "actual": 4,
+        "formed": 3,
+        "gain": 2,
+        "literal_in_draft": 12,
+        "loss": 0,
+        "n": 16,
+        "neither_reader": 14,
+        "prior": 2,
+        "shared_available": 3
+      },
+      "repeated_story": {
+        "actual": 11,
+        "formed": 13,
+        "gain": 6,
+        "literal_in_draft": 23,
+        "loss": 1,
+        "n": 35,
+        "neither_reader": 28,
+        "prior": 6,
+        "shared_available": 23
+      },
+      "seen_answer": {
+        "actual": 113,
+        "formed": 107,
+        "gain": 48,
+        "literal_in_draft": 178,
+        "loss": 14,
+        "n": 250,
+        "neither_reader": 164,
+        "prior": 79,
+        "shared_available": 176
+      },
+      "unknown": {
+        "actual": 0,
+        "formed": 0,
+        "gain": 0,
+        "literal_in_draft": 0,
+        "loss": 0,
+        "n": 2,
+        "neither_reader": 2,
+        "prior": 0,
+        "shared_available": 0
+      },
+      "unseen_answer": {
+        "actual": 76,
+        "formed": 72,
+        "gain": 33,
+        "literal_in_draft": 144,
+        "loss": 11,
+        "n": 250,
+        "neither_reader": 194,
+        "prior": 54,
+        "shared_available": 140
+      },
+      "used_interval": {
+        "actual": 81,
+        "formed": 81,
+        "gain": 81,
+        "literal_in_draft": 148,
+        "loss": 25,
+        "n": 280,
+        "neither_reader": 251,
+        "prior": 25,
+        "shared_available": 136
+      },
+      "yes": {
+        "actual": 7,
+        "formed": 0,
+        "gain": 0,
+        "literal_in_draft": 7,
+        "loss": 10,
+        "n": 18,
+        "neither_reader": 1,
+        "prior": 17,
+        "shared_available": 0
+      }
+    },
+    "training": {
+      "neither_reader": 0,
+      "observed": 745
+    }
+  },
+  "result": "360ada51cf00956011bf7f8dd6c49919a14b6337a529dd321bbc19f7109d5b29"
+}

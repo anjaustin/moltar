@@ -1,0 +1,2106 @@
+{
+  "files": {
+    "actions.jsonl": "86b4908d257bc7c4e6db9332329f22c3dc64f0adb5bd5c7f0bfd0dda32ce15bf",
+    "committed.json": "81ce224011cd8ab2030ff4ac46a6cba44eb8846485403162bb70ac8a475c7c2f",
+    "design.json": "3e4bfec4a056ef0b77de57e1b2bdf159884c7aedec86b9d794b725177820a85b",
+    "grades.jsonl": "8b3aa66cde176c2783f5bb615511072453d65a8e9e7a2a8a36cfb302eb24ef13",
+    "trained.json": "10f7b3f5666f188ffe5d3d02bf6b494e6cd6ac380516523950bd01af80633584",
+    "training.jsonl": "eadbb399cfffb1e14c35a926bfea09cff870478b08ef5c1addeb36feac6b4787"
+  },
+  "report": {
+    "groups": {
+      "all": {
+        "n": 500,
+        "scores": {
+          "answer_reader": {
+            "exact": 120,
+            "f1": 0.3547677915995254,
+            "gain": 5,
+            "loss": 18
+          },
+          "blank": {
+            "exact": 125,
+            "f1": 0.3564124098124098,
+            "gain": 17,
+            "loss": 25
+          },
+          "blank_alone": {
+            "exact": 46,
+            "f1": 0.1407095238095238,
+            "gain": 24,
+            "loss": 111
+          },
+          "draft_only": {
+            "exact": 167,
+            "f1": 0.506748576373896,
+            "gain": 59,
+            "loss": 25
+          },
+          "draft_only_alone": {
+            "exact": 143,
+            "f1": 0.4555395159898357,
+            "gain": 75,
+            "loss": 65
+          },
+          "joint": {
+            "exact": 133,
+            "f1": 0.38910328943502315,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 189,
+            "f1": 0.5189497835497835,
+            "gain": 81,
+            "loss": 25
+          },
+          "learned_alone": {
+            "exact": 179,
+            "f1": 0.47965504495504496,
+            "gain": 101,
+            "loss": 55
+          },
+          "longest": {
+            "exact": 130,
+            "f1": 0.4248934649891172,
+            "gain": 22,
+            "loss": 25
+          },
+          "longest_alone": {
+            "exact": 49,
+            "f1": 0.27429560203335945,
+            "gain": 37,
+            "loss": 121
+          },
+          "maximal": {
+            "exact": 174,
+            "f1": 0.4843112554112554,
+            "gain": 66,
+            "loss": 25
+          },
+          "maximal_alone": {
+            "exact": 148,
+            "f1": 0.4031037518037518,
+            "gain": 85,
+            "loss": 70
+          },
+          "other": {
+            "exact": 4,
+            "f1": 0.01600952380952381,
+            "gain": 1,
+            "loss": 130
+          },
+          "other_alone": {
+            "exact": 1,
+            "f1": 0.00860952380952381,
+            "gain": 1,
+            "loss": 133
+          },
+          "other_joint": {
+            "exact": 128,
+            "f1": 0.3635106487423825,
+            "gain": 6,
+            "loss": 11
+          },
+          "reverse": {
+            "exact": 112,
+            "f1": 0.31304098124098123,
+            "gain": 4,
+            "loss": 25
+          },
+          "reverse_alone": {
+            "exact": 6,
+            "f1": 0.024738095238095236,
+            "gain": 4,
+            "loss": 131
+          },
+          "span_reader": {
+            "exact": 117,
+            "f1": 0.3491292685986185,
+            "gain": 4,
+            "loss": 20
+          },
+          "withheld": {
+            "exact": 186,
+            "f1": 0.5071160173160173,
+            "gain": 78,
+            "loss": 25
+          },
+          "withheld_alone": {
+            "exact": 173,
+            "f1": 0.4579838272838273,
+            "gain": 102,
+            "loss": 62
+          }
+        }
+      },
+      "available": {
+        "n": 316,
+        "scores": {
+          "answer_reader": {
+            "exact": 85,
+            "f1": 0.397240279886408,
+            "gain": 1,
+            "loss": 16
+          },
+          "blank": {
+            "exact": 117,
+            "f1": 0.5009614682083037,
+            "gain": 17,
+            "loss": 0
+          },
+          "blank_alone": {
+            "exact": 46,
+            "f1": 0.20189873417721518,
+            "gain": 24,
+            "loss": 78
+          },
+          "draft_only": {
+            "exact": 145,
+            "f1": 0.6625301386377336,
+            "gain": 45,
+            "loss": 0
+          },
+          "draft_only_alone": {
+            "exact": 122,
+            "f1": 0.5897497325108084,
+            "gain": 61,
+            "loss": 39
+          },
+          "joint": {
+            "exact": 100,
+            "f1": 0.45690313812521555,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 181,
+            "f1": 0.7286362723071583,
+            "gain": 81,
+            "loss": 0
+          },
+          "learned_alone": {
+            "exact": 179,
+            "f1": 0.6973995238235745,
+            "gain": 101,
+            "loss": 22
+          },
+          "longest": {
+            "exact": 122,
+            "f1": 0.5746673730782151,
+            "gain": 22,
+            "loss": 0
+          },
+          "longest_alone": {
+            "exact": 49,
+            "f1": 0.3648718332860065,
+            "gain": 37,
+            "loss": 88
+          },
+          "maximal": {
+            "exact": 166,
+            "f1": 0.6766998648327762,
+            "gain": 66,
+            "loss": 0
+          },
+          "maximal_alone": {
+            "exact": 148,
+            "f1": 0.5818389592123769,
+            "gain": 85,
+            "loss": 37
+          },
+          "other": {
+            "exact": 3,
+            "f1": 0.014195298372513562,
+            "gain": 0,
+            "loss": 97
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.004068716094032549,
+            "gain": 0,
+            "loss": 100
+          },
+          "other_joint": {
+            "exact": 93,
+            "f1": 0.41068211231558216,
+            "gain": 4,
+            "loss": 11
+          },
+          "reverse": {
+            "exact": 104,
+            "f1": 0.4400964893053501,
+            "gain": 4,
+            "loss": 0
+          },
+          "reverse_alone": {
+            "exact": 6,
+            "f1": 0.029535864978902957,
+            "gain": 4,
+            "loss": 98
+          },
+          "span_reader": {
+            "exact": 86,
+            "f1": 0.3974741027980045,
+            "gain": 3,
+            "loss": 17
+          },
+          "withheld": {
+            "exact": 178,
+            "f1": 0.7107339214934152,
+            "gain": 78,
+            "loss": 0
+          },
+          "withheld_alone": {
+            "exact": 173,
+            "f1": 0.6625226039783002,
+            "gain": 102,
+            "loss": 29
+          }
+        }
+      },
+      "cnn": {
+        "n": 100,
+        "scores": {
+          "answer_reader": {
+            "exact": 17,
+            "f1": 0.25436416361416364,
+            "gain": 0,
+            "loss": 4
+          },
+          "blank": {
+            "exact": 17,
+            "f1": 0.27779365079365076,
+            "gain": 1,
+            "loss": 5
+          },
+          "blank_alone": {
+            "exact": 4,
+            "f1": 0.11666666666666665,
+            "gain": 2,
+            "loss": 19
+          },
+          "draft_only": {
+            "exact": 29,
+            "f1": 0.4476758764111705,
+            "gain": 13,
+            "loss": 5
+          },
+          "draft_only_alone": {
+            "exact": 23,
+            "f1": 0.3937155589508531,
+            "gain": 18,
+            "loss": 16
+          },
+          "joint": {
+            "exact": 21,
+            "f1": 0.3150308302808303,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 32,
+            "f1": 0.45396248196248196,
+            "gain": 16,
+            "loss": 5
+          },
+          "learned_alone": {
+            "exact": 30,
+            "f1": 0.4284545454545454,
+            "gain": 21,
+            "loss": 12
+          },
+          "longest": {
+            "exact": 20,
+            "f1": 0.3715562770562771,
+            "gain": 4,
+            "loss": 5
+          },
+          "longest_alone": {
+            "exact": 9,
+            "f1": 0.2528163503163503,
+            "gain": 8,
+            "loss": 20
+          },
+          "maximal": {
+            "exact": 26,
+            "f1": 0.40441269841269845,
+            "gain": 10,
+            "loss": 5
+          },
+          "maximal_alone": {
+            "exact": 21,
+            "f1": 0.3361190476190476,
+            "gain": 14,
+            "loss": 14
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.008333333333333333,
+            "gain": 0,
+            "loss": 21
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.003333333333333333,
+            "gain": 0,
+            "loss": 21
+          },
+          "other_joint": {
+            "exact": 18,
+            "f1": 0.2770308302808303,
+            "gain": 0,
+            "loss": 3
+          },
+          "reverse": {
+            "exact": 16,
+            "f1": 0.24112698412698413,
+            "gain": 0,
+            "loss": 5
+          },
+          "reverse_alone": {
+            "exact": 0,
+            "f1": 0.006666666666666666,
+            "gain": 0,
+            "loss": 21
+          },
+          "span_reader": {
+            "exact": 21,
+            "f1": 0.3086855921855922,
+            "gain": 1,
+            "loss": 1
+          },
+          "withheld": {
+            "exact": 30,
+            "f1": 0.4346984126984127,
+            "gain": 14,
+            "loss": 5
+          },
+          "withheld_alone": {
+            "exact": 31,
+            "f1": 0.4230952380952381,
+            "gain": 22,
+            "loss": 12
+          }
+        }
+      },
+      "fresh": {
+        "n": 465,
+        "scores": {
+          "answer_reader": {
+            "exact": 115,
+            "f1": 0.361606207763703,
+            "gain": 4,
+            "loss": 16
+          },
+          "blank": {
+            "exact": 118,
+            "f1": 0.3607097084516439,
+            "gain": 15,
+            "loss": 24
+          },
+          "blank_alone": {
+            "exact": 42,
+            "f1": 0.1391141833077317,
+            "gain": 22,
+            "loss": 107
+          },
+          "draft_only": {
+            "exact": 158,
+            "f1": 0.5119672352202671,
+            "gain": 55,
+            "loss": 24
+          },
+          "draft_only_alone": {
+            "exact": 134,
+            "f1": 0.4584910310182565,
+            "gain": 69,
+            "loss": 62
+          },
+          "joint": {
+            "exact": 127,
+            "f1": 0.3966930205924514,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 178,
+            "f1": 0.5184047851789787,
+            "gain": 75,
+            "loss": 24
+          },
+          "learned_alone": {
+            "exact": 166,
+            "f1": 0.47466748305457984,
+            "gain": 92,
+            "loss": 53
+          },
+          "longest": {
+            "exact": 122,
+            "f1": 0.4273304027020717,
+            "gain": 19,
+            "loss": 24
+          },
+          "longest_alone": {
+            "exact": 44,
+            "f1": 0.27330300269844077,
+            "gain": 33,
+            "loss": 116
+          },
+          "maximal": {
+            "exact": 162,
+            "f1": 0.4832839919936694,
+            "gain": 59,
+            "loss": 24
+          },
+          "maximal_alone": {
+            "exact": 136,
+            "f1": 0.39898508898508894,
+            "gain": 77,
+            "loss": 68
+          },
+          "other": {
+            "exact": 4,
+            "f1": 0.017214541730670763,
+            "gain": 1,
+            "loss": 124
+          },
+          "other_alone": {
+            "exact": 1,
+            "f1": 0.009257552483358935,
+            "gain": 1,
+            "loss": 127
+          },
+          "other_joint": {
+            "exact": 122,
+            "f1": 0.3691740521057409,
+            "gain": 6,
+            "loss": 11
+          },
+          "reverse": {
+            "exact": 107,
+            "f1": 0.31980853077627275,
+            "gain": 4,
+            "loss": 24
+          },
+          "reverse_alone": {
+            "exact": 6,
+            "f1": 0.024807987711213515,
+            "gain": 4,
+            "loss": 125
+          },
+          "span_reader": {
+            "exact": 111,
+            "f1": 0.3537102024887903,
+            "gain": 4,
+            "loss": 20
+          },
+          "withheld": {
+            "exact": 173,
+            "f1": 0.5052962807801518,
+            "gain": 70,
+            "loss": 24
+          },
+          "withheld_alone": {
+            "exact": 157,
+            "f1": 0.4502642280061635,
+            "gain": 90,
+            "loss": 60
+          }
+        }
+      },
+      "gutenberg": {
+        "n": 100,
+        "scores": {
+          "answer_reader": {
+            "exact": 21,
+            "f1": 0.30578571428571427,
+            "gain": 1,
+            "loss": 2
+          },
+          "blank": {
+            "exact": 21,
+            "f1": 0.3074047619047619,
+            "gain": 7,
+            "loss": 8
+          },
+          "blank_alone": {
+            "exact": 11,
+            "f1": 0.14066666666666666,
+            "gain": 8,
+            "loss": 19
+          },
+          "draft_only": {
+            "exact": 27,
+            "f1": 0.4375417529330573,
+            "gain": 13,
+            "loss": 8
+          },
+          "draft_only_alone": {
+            "exact": 22,
+            "f1": 0.39731108082738514,
+            "gain": 14,
+            "loss": 14
+          },
+          "joint": {
+            "exact": 22,
+            "f1": 0.32759523809523805,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 33,
+            "f1": 0.4554047619047619,
+            "gain": 19,
+            "loss": 8
+          },
+          "learned_alone": {
+            "exact": 29,
+            "f1": 0.4050970695970696,
+            "gain": 21,
+            "loss": 14
+          },
+          "longest": {
+            "exact": 20,
+            "f1": 0.32572294372294375,
+            "gain": 6,
+            "loss": 8
+          },
+          "longest_alone": {
+            "exact": 11,
+            "f1": 0.23002128573181202,
+            "gain": 9,
+            "loss": 20
+          },
+          "maximal": {
+            "exact": 31,
+            "f1": 0.42373809523809525,
+            "gain": 17,
+            "loss": 8
+          },
+          "maximal_alone": {
+            "exact": 27,
+            "f1": 0.354984126984127,
+            "gain": 20,
+            "loss": 15
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.013999999999999999,
+            "gain": 0,
+            "loss": 22
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.013999999999999999,
+            "gain": 0,
+            "loss": 22
+          },
+          "other_joint": {
+            "exact": 23,
+            "f1": 0.3026904761904762,
+            "gain": 1,
+            "loss": 0
+          },
+          "reverse": {
+            "exact": 16,
+            "f1": 0.24407142857142858,
+            "gain": 2,
+            "loss": 8
+          },
+          "reverse_alone": {
+            "exact": 2,
+            "f1": 0.03666666666666667,
+            "gain": 2,
+            "loss": 22
+          },
+          "span_reader": {
+            "exact": 20,
+            "f1": 0.2812986633249791,
+            "gain": 1,
+            "loss": 3
+          },
+          "withheld": {
+            "exact": 33,
+            "f1": 0.45407142857142857,
+            "gain": 19,
+            "loss": 8
+          },
+          "withheld_alone": {
+            "exact": 31,
+            "f1": 0.4094047619047619,
+            "gain": 23,
+            "loss": 14
+          }
+        }
+      },
+      "mctest": {
+        "n": 100,
+        "scores": {
+          "answer_reader": {
+            "exact": 34,
+            "f1": 0.4636111111111111,
+            "gain": 1,
+            "loss": 8
+          },
+          "blank": {
+            "exact": 38,
+            "f1": 0.49511904761904757,
+            "gain": 3,
+            "loss": 6
+          },
+          "blank_alone": {
+            "exact": 13,
+            "f1": 0.16333333333333333,
+            "gain": 3,
+            "loss": 31
+          },
+          "draft_only": {
+            "exact": 46,
+            "f1": 0.6428650793650793,
+            "gain": 11,
+            "loss": 6
+          },
+          "draft_only_alone": {
+            "exact": 42,
+            "f1": 0.5801031746031746,
+            "gain": 14,
+            "loss": 13
+          },
+          "joint": {
+            "exact": 41,
+            "f1": 0.5278968253968254,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 49,
+            "f1": 0.6319761904761905,
+            "gain": 14,
+            "loss": 6
+          },
+          "learned_alone": {
+            "exact": 48,
+            "f1": 0.5817142857142857,
+            "gain": 17,
+            "loss": 10
+          },
+          "longest": {
+            "exact": 36,
+            "f1": 0.5197026862026862,
+            "gain": 1,
+            "loss": 6
+          },
+          "longest_alone": {
+            "exact": 7,
+            "f1": 0.2537863802863803,
+            "gain": 3,
+            "loss": 37
+          },
+          "maximal": {
+            "exact": 47,
+            "f1": 0.6143095238095239,
+            "gain": 12,
+            "loss": 6
+          },
+          "maximal_alone": {
+            "exact": 41,
+            "f1": 0.5163809523809524,
+            "gain": 14,
+            "loss": 14
+          },
+          "other": {
+            "exact": 2,
+            "f1": 0.023333333333333334,
+            "gain": 0,
+            "loss": 39
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.003333333333333333,
+            "gain": 0,
+            "loss": 41
+          },
+          "other_joint": {
+            "exact": 41,
+            "f1": 0.5155158730158731,
+            "gain": 2,
+            "loss": 2
+          },
+          "reverse": {
+            "exact": 36,
+            "f1": 0.4617857142857143,
+            "gain": 1,
+            "loss": 6
+          },
+          "reverse_alone": {
+            "exact": 1,
+            "f1": 0.02333333333333333,
+            "gain": 1,
+            "loss": 41
+          },
+          "span_reader": {
+            "exact": 35,
+            "f1": 0.47503968253968254,
+            "gain": 1,
+            "loss": 7
+          },
+          "withheld": {
+            "exact": 48,
+            "f1": 0.6136428571428572,
+            "gain": 13,
+            "loss": 6
+          },
+          "withheld_alone": {
+            "exact": 44,
+            "f1": 0.5345714285714286,
+            "gain": 16,
+            "loss": 13
+          }
+        }
+      },
+      "missed_by_both": {
+        "n": 358,
+        "scores": {
+          "answer_reader": {
+            "exact": 0,
+            "f1": 0.15349319124700933,
+            "gain": 0,
+            "loss": 0
+          },
+          "blank": {
+            "exact": 17,
+            "f1": 0.18307133586463192,
+            "gain": 17,
+            "loss": 0
+          },
+          "blank_alone": {
+            "exact": 23,
+            "f1": 0.1062051077414206,
+            "gain": 23,
+            "loss": 0
+          },
+          "draft_only": {
+            "exact": 59,
+            "f1": 0.39311785739903016,
+            "gain": 59,
+            "loss": 0
+          },
+          "draft_only_alone": {
+            "exact": 74,
+            "f1": 0.4026766257566812,
+            "gain": 74,
+            "loss": 0
+          },
+          "joint": {
+            "exact": 0,
+            "f1": 0.16415064366423826,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 81,
+            "f1": 0.40942707199690437,
+            "gain": 81,
+            "loss": 0
+          },
+          "learned_alone": {
+            "exact": 100,
+            "f1": 0.4218490696144327,
+            "gain": 100,
+            "loss": 0
+          },
+          "longest": {
+            "exact": 22,
+            "f1": 0.2788615831851197,
+            "gain": 22,
+            "loss": 0
+          },
+          "longest_alone": {
+            "exact": 37,
+            "f1": 0.2855957014305582,
+            "gain": 37,
+            "loss": 0
+          },
+          "maximal": {
+            "exact": 66,
+            "f1": 0.36244588744588746,
+            "gain": 66,
+            "loss": 0
+          },
+          "maximal_alone": {
+            "exact": 84,
+            "f1": 0.3440240392754359,
+            "gain": 84,
+            "loss": 0
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.010388401170524076,
+            "gain": 0,
+            "loss": 0
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.008433093907954242,
+            "gain": 0,
+            "loss": 0
+          },
+          "other_joint": {
+            "exact": 0,
+            "f1": 0.14637693692405107,
+            "gain": 0,
+            "loss": 0
+          },
+          "reverse": {
+            "exact": 4,
+            "f1": 0.12435891234773916,
+            "gain": 4,
+            "loss": 0
+          },
+          "reverse_alone": {
+            "exact": 4,
+            "f1": 0.02337722798616653,
+            "gain": 4,
+            "loss": 0
+          },
+          "span_reader": {
+            "exact": 0,
+            "f1": 0.14951547223802789,
+            "gain": 0,
+            "loss": 0
+          },
+          "withheld": {
+            "exact": 78,
+            "f1": 0.39615831096278026,
+            "gain": 78,
+            "loss": 0
+          },
+          "withheld_alone": {
+            "exact": 101,
+            "f1": 0.41001776001776,
+            "gain": 101,
+            "loss": 0
+          }
+        }
+      },
+      "needs_boundary": {
+        "n": 89,
+        "scores": {
+          "answer_reader": {
+            "exact": 18,
+            "f1": 0.3934785967502425,
+            "gain": 1,
+            "loss": 6
+          },
+          "blank": {
+            "exact": 23,
+            "f1": 0.46251520015564956,
+            "gain": 0,
+            "loss": 0
+          },
+          "blank_alone": {
+            "exact": 0,
+            "f1": 0.03445692883895131,
+            "gain": 0,
+            "loss": 23
+          },
+          "draft_only": {
+            "exact": 27,
+            "f1": 0.6042130778085835,
+            "gain": 4,
+            "loss": 0
+          },
+          "draft_only_alone": {
+            "exact": 19,
+            "f1": 0.48647412200782986,
+            "gain": 10,
+            "loss": 14
+          },
+          "joint": {
+            "exact": 23,
+            "f1": 0.4732003731012323,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 33,
+            "f1": 0.6443504061481589,
+            "gain": 10,
+            "loss": 0
+          },
+          "learned_alone": {
+            "exact": 27,
+            "f1": 0.5246230673196965,
+            "gain": 15,
+            "loss": 11
+          },
+          "longest": {
+            "exact": 23,
+            "f1": 0.6114784878585563,
+            "gain": 0,
+            "loss": 0
+          },
+          "longest_alone": {
+            "exact": 0,
+            "f1": 0.46078364751262185,
+            "gain": 0,
+            "loss": 23
+          },
+          "maximal": {
+            "exact": 23,
+            "f1": 0.5321781215039643,
+            "gain": 0,
+            "loss": 0
+          },
+          "maximal_alone": {
+            "exact": 0,
+            "f1": 0.23284287497770642,
+            "gain": 0,
+            "loss": 23
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.00882825040128411,
+            "gain": 0,
+            "loss": 23
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.00882825040128411,
+            "gain": 0,
+            "loss": 23
+          },
+          "other_joint": {
+            "exact": 18,
+            "f1": 0.3796209188476208,
+            "gain": 3,
+            "loss": 8
+          },
+          "reverse": {
+            "exact": 23,
+            "f1": 0.4568972226275597,
+            "gain": 0,
+            "loss": 0
+          },
+          "reverse_alone": {
+            "exact": 0,
+            "f1": 0.0,
+            "gain": 0,
+            "loss": 23
+          },
+          "span_reader": {
+            "exact": 19,
+            "f1": 0.40034291551145484,
+            "gain": 2,
+            "loss": 6
+          },
+          "withheld": {
+            "exact": 33,
+            "f1": 0.6361642103215136,
+            "gain": 10,
+            "loss": 0
+          },
+          "withheld_alone": {
+            "exact": 28,
+            "f1": 0.543748885321919,
+            "gain": 16,
+            "loss": 11
+          }
+        }
+      },
+      "new_opportunity": {
+        "n": 212,
+        "scores": {
+          "answer_reader": {
+            "exact": 0,
+            "f1": 0.17969148637156404,
+            "gain": 0,
+            "loss": 0
+          },
+          "blank": {
+            "exact": 17,
+            "f1": 0.26322558468784885,
+            "gain": 17,
+            "loss": 0
+          },
+          "blank_alone": {
+            "exact": 23,
+            "f1": 0.15864779874213836,
+            "gain": 23,
+            "loss": 0
+          },
+          "draft_only": {
+            "exact": 45,
+            "f1": 0.5040543575920934,
+            "gain": 45,
+            "loss": 0
+          },
+          "draft_only_alone": {
+            "exact": 60,
+            "f1": 0.5277711544220979,
+            "gain": 60,
+            "loss": 0
+          },
+          "joint": {
+            "exact": 0,
+            "f1": 0.19755373418664204,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 81,
+            "f1": 0.6025899153257643,
+            "gain": 81,
+            "loss": 0
+          },
+          "learned_alone": {
+            "exact": 100,
+            "f1": 0.6319466696825188,
+            "gain": 100,
+            "loss": 0
+          },
+          "longest": {
+            "exact": 22,
+            "f1": 0.3730891032675282,
+            "gain": 22,
+            "loss": 0
+          },
+          "longest_alone": {
+            "exact": 37,
+            "f1": 0.38919455249115026,
+            "gain": 37,
+            "loss": 0
+          },
+          "maximal": {
+            "exact": 66,
+            "f1": 0.52517527022244,
+            "gain": 66,
+            "loss": 0
+          },
+          "maximal_alone": {
+            "exact": 84,
+            "f1": 0.5064615154237796,
+            "gain": 84,
+            "loss": 0
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.005660377358490566,
+            "gain": 0,
+            "loss": 0
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.0047169811320754715,
+            "gain": 0,
+            "loss": 0
+          },
+          "other_joint": {
+            "exact": 0,
+            "f1": 0.16843811709932685,
+            "gain": 0,
+            "loss": 0
+          },
+          "reverse": {
+            "exact": 4,
+            "f1": 0.17250231424759724,
+            "gain": 4,
+            "loss": 0
+          },
+          "reverse_alone": {
+            "exact": 4,
+            "f1": 0.03223270440251572,
+            "gain": 4,
+            "loss": 0
+          },
+          "span_reader": {
+            "exact": 0,
+            "f1": 0.1712349834158935,
+            "gain": 0,
+            "loss": 0
+          },
+          "withheld": {
+            "exact": 78,
+            "f1": 0.5759052792071659,
+            "gain": 78,
+            "loss": 0
+          },
+          "withheld_alone": {
+            "exact": 101,
+            "f1": 0.6055892482779275,
+            "gain": 101,
+            "loss": 0
+          }
+        }
+      },
+      "no_reader_in_draft": {
+        "n": 280,
+        "scores": {
+          "answer_reader": {
+            "exact": 27,
+            "f1": 0.17522180884990482,
+            "gain": 3,
+            "loss": 1
+          },
+          "blank": {
+            "exact": 17,
+            "f1": 0.10257653061224489,
+            "gain": 17,
+            "loss": 25
+          },
+          "blank_alone": {
+            "exact": 17,
+            "f1": 0.10257653061224489,
+            "gain": 17,
+            "loss": 25
+          },
+          "draft_only": {
+            "exact": 59,
+            "f1": 0.3710339709006132,
+            "gain": 59,
+            "loss": 25
+          },
+          "draft_only_alone": {
+            "exact": 59,
+            "f1": 0.3710339709006132,
+            "gain": 59,
+            "loss": 25
+          },
+          "joint": {
+            "exact": 25,
+            "f1": 0.16095310136691163,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 81,
+            "f1": 0.39282184085755517,
+            "gain": 81,
+            "loss": 25
+          },
+          "learned_alone": {
+            "exact": 81,
+            "f1": 0.39282184085755517,
+            "gain": 81,
+            "loss": 25
+          },
+          "longest": {
+            "exact": 22,
+            "f1": 0.22486412914207946,
+            "gain": 22,
+            "loss": 25
+          },
+          "longest_alone": {
+            "exact": 22,
+            "f1": 0.22486412914207946,
+            "gain": 22,
+            "loss": 25
+          },
+          "maximal": {
+            "exact": 66,
+            "f1": 0.3309673263244692,
+            "gain": 66,
+            "loss": 25
+          },
+          "maximal_alone": {
+            "exact": 66,
+            "f1": 0.3309673263244692,
+            "gain": 66,
+            "loss": 25
+          },
+          "other": {
+            "exact": 1,
+            "f1": 0.011853741496598638,
+            "gain": 1,
+            "loss": 25
+          },
+          "other_alone": {
+            "exact": 1,
+            "f1": 0.00935374149659864,
+            "gain": 1,
+            "loss": 25
+          },
+          "other_joint": {
+            "exact": 26,
+            "f1": 0.1645245299383402,
+            "gain": 1,
+            "loss": 0
+          },
+          "reverse": {
+            "exact": 4,
+            "f1": 0.025127551020408163,
+            "gain": 4,
+            "loss": 25
+          },
+          "reverse_alone": {
+            "exact": 4,
+            "f1": 0.025127551020408163,
+            "gain": 4,
+            "loss": 25
+          },
+          "span_reader": {
+            "exact": 23,
+            "f1": 0.15211448258606594,
+            "gain": 1,
+            "loss": 3
+          },
+          "withheld": {
+            "exact": 78,
+            "f1": 0.37169011544011543,
+            "gain": 78,
+            "loss": 25
+          },
+          "withheld_alone": {
+            "exact": 78,
+            "f1": 0.37169011544011543,
+            "gain": 78,
+            "loss": 25
+          }
+        }
+      },
+      "offered": {
+        "n": 142,
+        "scores": {
+          "answer_reader": {
+            "exact": 120,
+            "f1": 0.862206572769953,
+            "gain": 5,
+            "loss": 18
+          },
+          "blank": {
+            "exact": 108,
+            "f1": 0.7934272300469484,
+            "gain": 0,
+            "loss": 25
+          },
+          "blank_alone": {
+            "exact": 23,
+            "f1": 0.22769953051643194,
+            "gain": 1,
+            "loss": 111
+          },
+          "draft_only": {
+            "exact": 108,
+            "f1": 0.7932260228034875,
+            "gain": 0,
+            "loss": 25
+          },
+          "draft_only_alone": {
+            "exact": 69,
+            "f1": 0.5888135631973661,
+            "gain": 1,
+            "loss": 65
+          },
+          "joint": {
+            "exact": 133,
+            "f1": 0.9562374245472837,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 108,
+            "f1": 0.7950704225352113,
+            "gain": 0,
+            "loss": 25
+          },
+          "learned_alone": {
+            "exact": 79,
+            "f1": 0.6253912363067293,
+            "gain": 1,
+            "loss": 55
+          },
+          "longest": {
+            "exact": 108,
+            "f1": 0.7930583501006037,
+            "gain": 0,
+            "loss": 25
+          },
+          "longest_alone": {
+            "exact": 12,
+            "f1": 0.24580661904605566,
+            "gain": 0,
+            "loss": 121
+          },
+          "maximal": {
+            "exact": 108,
+            "f1": 0.7915492957746479,
+            "gain": 0,
+            "loss": 25
+          },
+          "maximal_alone": {
+            "exact": 64,
+            "f1": 0.5520511960652806,
+            "gain": 1,
+            "loss": 70
+          },
+          "other": {
+            "exact": 4,
+            "f1": 0.030181086519114688,
+            "gain": 1,
+            "loss": 130
+          },
+          "other_alone": {
+            "exact": 1,
+            "f1": 0.009054325955734405,
+            "gain": 1,
+            "loss": 133
+          },
+          "other_joint": {
+            "exact": 128,
+            "f1": 0.9109322602280348,
+            "gain": 6,
+            "loss": 11
+          },
+          "reverse": {
+            "exact": 108,
+            "f1": 0.7887323943661971,
+            "gain": 0,
+            "loss": 25
+          },
+          "reverse_alone": {
+            "exact": 2,
+            "f1": 0.028169014084507043,
+            "gain": 0,
+            "loss": 131
+          },
+          "span_reader": {
+            "exact": 117,
+            "f1": 0.8523809523809524,
+            "gain": 4,
+            "loss": 20
+          },
+          "withheld": {
+            "exact": 108,
+            "f1": 0.7868544600938967,
+            "gain": 0,
+            "loss": 25
+          },
+          "withheld_alone": {
+            "exact": 72,
+            "f1": 0.5789123630672925,
+            "gain": 1,
+            "loss": 62
+          }
+        }
+      },
+      "race": {
+        "n": 100,
+        "scores": {
+          "answer_reader": {
+            "exact": 22,
+            "f1": 0.35447725597416,
+            "gain": 0,
+            "loss": 0
+          },
+          "blank": {
+            "exact": 21,
+            "f1": 0.30208225108225106,
+            "gain": 3,
+            "loss": 4
+          },
+          "blank_alone": {
+            "exact": 9,
+            "f1": 0.12185714285714284,
+            "gain": 4,
+            "loss": 17
+          },
+          "draft_only": {
+            "exact": 33,
+            "f1": 0.4997258297258297,
+            "gain": 15,
+            "loss": 4
+          },
+          "draft_only_alone": {
+            "exact": 29,
+            "f1": 0.44357930957930963,
+            "gain": 18,
+            "loss": 11
+          },
+          "joint": {
+            "exact": 22,
+            "f1": 0.3646547451516492,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 37,
+            "f1": 0.5130266955266954,
+            "gain": 19,
+            "loss": 4
+          },
+          "learned_alone": {
+            "exact": 36,
+            "f1": 0.4660230325230325,
+            "gain": 23,
+            "loss": 9
+          },
+          "longest": {
+            "exact": 23,
+            "f1": 0.407500444000444,
+            "gain": 5,
+            "loss": 4
+          },
+          "longest_alone": {
+            "exact": 10,
+            "f1": 0.26828471528471526,
+            "gain": 7,
+            "loss": 19
+          },
+          "maximal": {
+            "exact": 34,
+            "f1": 0.488502886002886,
+            "gain": 16,
+            "loss": 4
+          },
+          "maximal_alone": {
+            "exact": 32,
+            "f1": 0.41109595959595957,
+            "gain": 19,
+            "loss": 9
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.006190476190476191,
+            "gain": 0,
+            "loss": 22
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.006190476190476191,
+            "gain": 0,
+            "loss": 22
+          },
+          "other_joint": {
+            "exact": 22,
+            "f1": 0.33247725597416,
+            "gain": 1,
+            "loss": 1
+          },
+          "reverse": {
+            "exact": 19,
+            "f1": 0.2770822510822511,
+            "gain": 1,
+            "loss": 4
+          },
+          "reverse_alone": {
+            "exact": 3,
+            "f1": 0.032857142857142856,
+            "gain": 1,
+            "loss": 20
+          },
+          "span_reader": {
+            "exact": 21,
+            "f1": 0.33671030070720476,
+            "gain": 1,
+            "loss": 2
+          },
+          "withheld": {
+            "exact": 37,
+            "f1": 0.5262409812409813,
+            "gain": 19,
+            "loss": 4
+          },
+          "withheld_alone": {
+            "exact": 33,
+            "f1": 0.46398046398046394,
+            "gain": 22,
+            "loss": 11
+          }
+        }
+      },
+      "reader_in_draft": {
+        "n": 220,
+        "scores": {
+          "answer_reader": {
+            "exact": 93,
+            "f1": 0.5832808605535877,
+            "gain": 2,
+            "loss": 17
+          },
+          "blank": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "blank_alone": {
+            "exact": 29,
+            "f1": 0.18924242424242424,
+            "gain": 7,
+            "loss": 86
+          },
+          "draft_only": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "draft_only_alone": {
+            "exact": 84,
+            "f1": 0.5630920279215734,
+            "gain": 16,
+            "loss": 40
+          },
+          "joint": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned_alone": {
+            "exact": 98,
+            "f1": 0.5901700319882138,
+            "gain": 20,
+            "loss": 30
+          },
+          "longest": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "longest_alone": {
+            "exact": 27,
+            "f1": 0.3372083857131704,
+            "gain": 15,
+            "loss": 96
+          },
+          "maximal": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "maximal_alone": {
+            "exact": 82,
+            "f1": 0.49491374786829334,
+            "gain": 19,
+            "loss": 45
+          },
+          "other": {
+            "exact": 3,
+            "f1": 0.0212987012987013,
+            "gain": 0,
+            "loss": 105
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.007662337662337662,
+            "gain": 0,
+            "loss": 108
+          },
+          "other_joint": {
+            "exact": 102,
+            "f1": 0.6167657090384363,
+            "gain": 5,
+            "loss": 11
+          },
+          "reverse": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "reverse_alone": {
+            "exact": 2,
+            "f1": 0.024242424242424242,
+            "gain": 0,
+            "loss": 106
+          },
+          "span_reader": {
+            "exact": 94,
+            "f1": 0.5998753598873215,
+            "gain": 3,
+            "loss": 17
+          },
+          "withheld": {
+            "exact": 108,
+            "f1": 0.6794762560671652,
+            "gain": 0,
+            "loss": 0
+          },
+          "withheld_alone": {
+            "exact": 95,
+            "f1": 0.5678121878121878,
+            "gain": 24,
+            "loss": 37
+          }
+        }
+      },
+      "repeated": {
+        "n": 35,
+        "scores": {
+          "answer_reader": {
+            "exact": 5,
+            "f1": 0.2639145482754505,
+            "gain": 1,
+            "loss": 2
+          },
+          "blank": {
+            "exact": 7,
+            "f1": 0.29931972789115646,
+            "gain": 2,
+            "loss": 1
+          },
+          "blank_alone": {
+            "exact": 4,
+            "f1": 0.1619047619047619,
+            "gain": 2,
+            "loss": 4
+          },
+          "draft_only": {
+            "exact": 9,
+            "f1": 0.4374149659863945,
+            "gain": 4,
+            "loss": 1
+          },
+          "draft_only_alone": {
+            "exact": 9,
+            "f1": 0.4163265306122449,
+            "gain": 6,
+            "loss": 3
+          },
+          "joint": {
+            "exact": 6,
+            "f1": 0.28826828977204916,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 11,
+            "f1": 0.5261904761904762,
+            "gain": 6,
+            "loss": 1
+          },
+          "learned_alone": {
+            "exact": 13,
+            "f1": 0.5459183673469388,
+            "gain": 9,
+            "loss": 2
+          },
+          "longest": {
+            "exact": 8,
+            "f1": 0.39251700680272106,
+            "gain": 3,
+            "loss": 1
+          },
+          "longest_alone": {
+            "exact": 5,
+            "f1": 0.2874829931972789,
+            "gain": 4,
+            "loss": 5
+          },
+          "maximal": {
+            "exact": 12,
+            "f1": 0.49795918367346936,
+            "gain": 7,
+            "loss": 1
+          },
+          "maximal_alone": {
+            "exact": 12,
+            "f1": 0.4578231292517006,
+            "gain": 8,
+            "loss": 2
+          },
+          "other": {
+            "exact": 0,
+            "f1": 0.0,
+            "gain": 0,
+            "loss": 6
+          },
+          "other_alone": {
+            "exact": 0,
+            "f1": 0.0,
+            "gain": 0,
+            "loss": 6
+          },
+          "other_joint": {
+            "exact": 6,
+            "f1": 0.28826828977204916,
+            "gain": 0,
+            "loss": 0
+          },
+          "reverse": {
+            "exact": 5,
+            "f1": 0.22312925170068026,
+            "gain": 0,
+            "loss": 1
+          },
+          "reverse_alone": {
+            "exact": 0,
+            "f1": 0.023809523809523808,
+            "gain": 0,
+            "loss": 6
+          },
+          "span_reader": {
+            "exact": 6,
+            "f1": 0.28826828977204916,
+            "gain": 0,
+            "loss": 0
+          },
+          "withheld": {
+            "exact": 13,
+            "f1": 0.5312925170068027,
+            "gain": 8,
+            "loss": 1
+          },
+          "withheld_alone": {
+            "exact": 16,
+            "f1": 0.5605442176870749,
+            "gain": 12,
+            "loss": 2
+          }
+        }
+      },
+      "unavailable": {
+        "n": 184,
+        "scores": {
+          "answer_reader": {
+            "exact": 35,
+            "f1": 0.2818259095416183,
+            "gain": 4,
+            "loss": 2
+          },
+          "blank": {
+            "exact": 8,
+            "f1": 0.1081651138716356,
+            "gain": 0,
+            "loss": 25
+          },
+          "blank_alone": {
+            "exact": 0,
+            "f1": 0.03562370600414078,
+            "gain": 0,
+            "loss": 33
+          },
+          "draft_only": {
+            "exact": 22,
+            "f1": 0.23921067596426207,
+            "gain": 14,
+            "loss": 25
+          },
+          "draft_only_alone": {
+            "exact": 21,
+            "f1": 0.22504805718207807,
+            "gain": 14,
+            "loss": 26
+          },
+          "joint": {
+            "exact": 33,
+            "f1": 0.27266441885838844,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 8,
+            "f1": 0.1588360311186398,
+            "gain": 0,
+            "loss": 25
+          },
+          "learned_alone": {
+            "exact": 0,
+            "f1": 0.10570257037648342,
+            "gain": 0,
+            "loss": 33
+          },
+          "longest": {
+            "exact": 8,
+            "f1": 0.1676730576187098,
+            "gain": 0,
+            "loss": 25
+          },
+          "longest_alone": {
+            "exact": 0,
+            "f1": 0.11874077009946574,
+            "gain": 0,
+            "loss": 33
+          },
+          "maximal": {
+            "exact": 8,
+            "f1": 0.15390473053516532,
+            "gain": 0,
+            "loss": 25
+          },
+          "maximal_alone": {
+            "exact": 0,
+            "f1": 0.09614546081937388,
+            "gain": 0,
+            "loss": 33
+          },
+          "other": {
+            "exact": 1,
+            "f1": 0.019125258799171842,
+            "gain": 1,
+            "loss": 33
+          },
+          "other_alone": {
+            "exact": 1,
+            "f1": 0.016407867494824015,
+            "gain": 1,
+            "loss": 33
+          },
+          "other_joint": {
+            "exact": 35,
+            "f1": 0.2824987873884091,
+            "gain": 2,
+            "loss": 0
+          },
+          "reverse": {
+            "exact": 8,
+            "f1": 0.09483695652173912,
+            "gain": 0,
+            "loss": 25
+          },
+          "reverse_alone": {
+            "exact": 0,
+            "f1": 0.016498447204968944,
+            "gain": 0,
+            "loss": 33
+          },
+          "span_reader": {
+            "exact": 31,
+            "f1": 0.2661022707344554,
+            "gain": 1,
+            "loss": 3
+          },
+          "withheld": {
+            "exact": 8,
+            "f1": 0.15742439927222535,
+            "gain": 0,
+            "loss": 25
+          },
+          "withheld_alone": {
+            "exact": 0,
+            "f1": 0.10671071078679774,
+            "gain": 0,
+            "loss": 33
+          }
+        }
+      },
+      "wikipedia": {
+        "n": 100,
+        "scores": {
+          "answer_reader": {
+            "exact": 26,
+            "f1": 0.39560071301247773,
+            "gain": 3,
+            "loss": 4
+          },
+          "blank": {
+            "exact": 28,
+            "f1": 0.3996623376623376,
+            "gain": 3,
+            "loss": 2
+          },
+          "blank_alone": {
+            "exact": 9,
+            "f1": 0.1610238095238095,
+            "gain": 7,
+            "loss": 25
+          },
+          "draft_only": {
+            "exact": 32,
+            "f1": 0.5059343434343435,
+            "gain": 7,
+            "loss": 2
+          },
+          "draft_only_alone": {
+            "exact": 27,
+            "f1": 0.46298845598845595,
+            "gain": 11,
+            "loss": 11
+          },
+          "joint": {
+            "exact": 27,
+            "f1": 0.41033880825057295,
+            "gain": 0,
+            "loss": 0
+          },
+          "learned": {
+            "exact": 38,
+            "f1": 0.5403787878787879,
+            "gain": 13,
+            "loss": 2
+          },
+          "learned_alone": {
+            "exact": 36,
+            "f1": 0.5169862914862915,
+            "gain": 19,
+            "loss": 10
+          },
+          "longest": {
+            "exact": 31,
+            "f1": 0.49998497396323477,
+            "gain": 6,
+            "loss": 2
+          },
+          "longest_alone": {
+            "exact": 12,
+            "f1": 0.3665692785475394,
+            "gain": 10,
+            "loss": 25
+          },
+          "maximal": {
+            "exact": 36,
+            "f1": 0.49059307359307364,
+            "gain": 11,
+            "loss": 2
+          },
+          "maximal_alone": {
+            "exact": 27,
+            "f1": 0.3969386724386725,
+            "gain": 18,
+            "loss": 18
+          },
+          "other": {
+            "exact": 2,
+            "f1": 0.02819047619047619,
+            "gain": 1,
+            "loss": 26
+          },
+          "other_alone": {
+            "exact": 1,
+            "f1": 0.01619047619047619,
+            "gain": 1,
+            "loss": 27
+          },
+          "other_joint": {
+            "exact": 24,
+            "f1": 0.389838808250573,
+            "gain": 2,
+            "loss": 5
+          },
+          "reverse": {
+            "exact": 25,
+            "f1": 0.3411385281385282,
+            "gain": 0,
+            "loss": 2
+          },
+          "reverse_alone": {
+            "exact": 0,
+            "f1": 0.024166666666666666,
+            "gain": 0,
+            "loss": 27
+          },
+          "span_reader": {
+            "exact": 20,
+            "f1": 0.3439121042356337,
+            "gain": 0,
+            "loss": 7
+          },
+          "withheld": {
+            "exact": 38,
+            "f1": 0.5069264069264069,
+            "gain": 13,
+            "loss": 2
+          },
+          "withheld_alone": {
+            "exact": 34,
+            "f1": 0.45886724386724387,
+            "gain": 19,
+            "loss": 12
+          }
+        }
+      }
+    },
+    "interval_actions": {
+      "blank": 280,
+      "draft_only": 280,
+      "learned": 280,
+      "longest": 280,
+      "maximal": 280,
+      "other": 490,
+      "reverse": 280,
+      "withheld": 280
+    },
+    "paired": {
+      "answer_reader": {
+        "gain": 98,
+        "loss": 29
+      },
+      "blank": {
+        "gain": 65,
+        "loss": 1
+      },
+      "blank_alone": {
+        "gain": 151,
+        "loss": 8
+      },
+      "draft_only": {
+        "gain": 38,
+        "loss": 16
+      },
+      "draft_only_alone": {
+        "gain": 78,
+        "loss": 32
+      },
+      "joint": {
+        "gain": 81,
+        "loss": 25
+      },
+      "learned": {
+        "gain": 0,
+        "loss": 0
+      },
+      "learned_alone": {
+        "gain": 30,
+        "loss": 20
+      },
+      "longest": {
+        "gain": 64,
+        "loss": 5
+      },
+      "longest_alone": {
+        "gain": 160,
+        "loss": 20
+      },
+      "maximal": {
+        "gain": 17,
+        "loss": 2
+      },
+      "maximal_alone": {
+        "gain": 62,
+        "loss": 21
+      },
+      "other": {
+        "gain": 186,
+        "loss": 1
+      },
+      "other_alone": {
+        "gain": 189,
+        "loss": 1
+      },
+      "other_joint": {
+        "gain": 92,
+        "loss": 31
+      },
+      "reverse": {
+        "gain": 77,
+        "loss": 0
+      },
+      "reverse_alone": {
+        "gain": 183,
+        "loss": 0
+      },
+      "span_reader": {
+        "gain": 98,
+        "loss": 26
+      },
+      "withheld": {
+        "gain": 12,
+        "loss": 9
+      },
+      "withheld_alone": {
+        "gain": 49,
+        "loss": 33
+      }
+    }
+  }
+}

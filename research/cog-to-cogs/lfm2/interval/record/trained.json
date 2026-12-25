@@ -1,0 +1,78 @@
+{
+  "files": {
+    "cnn.scalar": "8892454c28684d8201cd3f7f90d9a0e983abcb2c9174a272dc826ecf2f7128b9",
+    "cnn.switch": "8892454c28684d8201cd3f7f90d9a0e983abcb2c9174a272dc826ecf2f7128b9",
+    "design.json": "3e4bfec4a056ef0b77de57e1b2bdf159884c7aedec86b9d794b725177820a85b",
+    "gutenberg.scalar": "3a50dab68bf6178e145c78464ae29cf90f7bde7cbee0b4b85725ff2b17ceafb2",
+    "gutenberg.switch": "3a50dab68bf6178e145c78464ae29cf90f7bde7cbee0b4b85725ff2b17ceafb2",
+    "intact.scalar": "41e06aee8baee95af61ea36336cef9d5549d96d6ec25601a9c97fc7ba8b27055",
+    "intact.switch": "41e06aee8baee95af61ea36336cef9d5549d96d6ec25601a9c97fc7ba8b27055",
+    "mctest.scalar": "b7d2876370301913f9f1a3c399a0b3c2084854ed44b56be5a7887bb604908c45",
+    "mctest.switch": "b7d2876370301913f9f1a3c399a0b3c2084854ed44b56be5a7887bb604908c45",
+    "race.scalar": "3038f61495008ac7154331d017891fdabb1cf7aa56130c2bd1a4fda8db6674ac",
+    "race.switch": "3038f61495008ac7154331d017891fdabb1cf7aa56130c2bd1a4fda8db6674ac",
+    "reverse.scalar": "8bc02bc7211b3e2029a8bafd786a6cb4b4a187cb7928c997de34229de13bbf66",
+    "reverse.switch": "8bc02bc7211b3e2029a8bafd786a6cb4b4a187cb7928c997de34229de13bbf66",
+    "training.jsonl": "eadbb399cfffb1e14c35a926bfea09cff870478b08ef5c1addeb36feac6b4787",
+    "wikipedia.scalar": "9b2e5a4e764e3be2a3e9201cc94c282b8a6f32c75c818e8631534e5fc1fda858",
+    "wikipedia.switch": "9b2e5a4e764e3be2a3e9201cc94c282b8a6f32c75c818e8631534e5fc1fda858"
+  },
+  "stats": {
+    "cnn": {
+      "available": 374,
+      "correct_before_teaching": 187,
+      "intervals": 22180,
+      "questions": 584,
+      "updates": 187,
+      "writes": 12964
+    },
+    "gutenberg": {
+      "available": 424,
+      "correct_before_teaching": 218,
+      "intervals": 23853,
+      "questions": 597,
+      "updates": 206,
+      "writes": 14560
+    },
+    "intact": {
+      "available": 496,
+      "correct_before_teaching": 269,
+      "intervals": 29274,
+      "questions": 745,
+      "updates": 227,
+      "writes": 15976
+    },
+    "mctest": {
+      "available": 431,
+      "correct_before_teaching": 217,
+      "intervals": 26886,
+      "questions": 658,
+      "updates": 214,
+      "writes": 15198
+    },
+    "race": {
+      "available": 368,
+      "correct_before_teaching": 183,
+      "intervals": 22524,
+      "questions": 564,
+      "updates": 185,
+      "writes": 13170
+    },
+    "reverse": {
+      "available": 496,
+      "correct_before_teaching": 11,
+      "intervals": 29274,
+      "questions": 745,
+      "updates": 485,
+      "writes": 40122
+    },
+    "wikipedia": {
+      "available": 387,
+      "correct_before_teaching": 200,
+      "intervals": 21653,
+      "questions": 577,
+      "updates": 187,
+      "writes": 13238
+    }
+  }
+}
