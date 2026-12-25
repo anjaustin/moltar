@@ -1,0 +1,6869 @@
+{
+  "aggregate": {
+    "lexical": {
+      "live": {
+        "after": 1118,
+        "before": 1084,
+        "better": 8,
+        "changed_reply": 17788,
+        "evidence_gained": 3301,
+        "evidence_lost": 1784,
+        "exact_gained": 87,
+        "exact_lost": 53,
+        "identical_answers": 10,
+        "same": 13,
+        "worse": 4
+      },
+      "original": {
+        "after": 1118,
+        "before": 1076,
+        "better": 5,
+        "changed_reply": 14307,
+        "evidence_gained": 4362,
+        "evidence_lost": 2055,
+        "exact_gained": 95,
+        "exact_lost": 53,
+        "identical_answers": 16,
+        "same": 17,
+        "worse": 3
+      }
+    },
+    "live": {
+      "lexical": {
+        "after": 1084,
+        "before": 1118,
+        "better": 4,
+        "changed_reply": 17788,
+        "evidence_gained": 1784,
+        "evidence_lost": 3301,
+        "exact_gained": 53,
+        "exact_lost": 87,
+        "identical_answers": 10,
+        "same": 13,
+        "worse": 8
+      },
+      "original": {
+        "after": 1084,
+        "before": 1076,
+        "better": 7,
+        "changed_reply": 17228,
+        "evidence_gained": 2742,
+        "evidence_lost": 1952,
+        "exact_gained": 71,
+        "exact_lost": 63,
+        "identical_answers": 10,
+        "same": 12,
+        "worse": 6
+      }
+    },
+    "split": {
+      "lexical": {
+        "after": 1118,
+        "before": 1118,
+        "better": 9,
+        "changed_reply": 28399,
+        "evidence_gained": 4342,
+        "evidence_lost": 4984,
+        "exact_gained": 127,
+        "exact_lost": 127,
+        "identical_answers": 10,
+        "same": 11,
+        "worse": 5
+      },
+      "live": {
+        "after": 1118,
+        "before": 1084,
+        "better": 7,
+        "changed_reply": 17018,
+        "evidence_gained": 3456,
+        "evidence_lost": 2581,
+        "exact_gained": 97,
+        "exact_lost": 63,
+        "identical_answers": 13,
+        "same": 15,
+        "worse": 3
+      },
+      "original": {
+        "after": 1118,
+        "before": 1076,
+        "better": 12,
+        "changed_reply": 23084,
+        "evidence_gained": 4238,
+        "evidence_lost": 2573,
+        "exact_gained": 116,
+        "exact_lost": 74,
+        "identical_answers": 10,
+        "same": 11,
+        "worse": 2
+      }
+    }
+  },
+  "candidates": 15267074,
+  "cases": [
+    {
+      "model": {
+        "answers": 0,
+        "attention": 24,
+        "bytes": 868,
+        "opening": 26,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "fresh-lex": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2941,
+              "changed_sentence": 3015,
+              "content_gained": 14,
+              "content_lost": 16,
+              "evidence_gained": 490,
+              "evidence_lost": 662,
+              "exact_gained": 15,
+              "exact_lost": 17,
+              "stories_better": 15,
+              "stories_worse": 16
+            },
+            "live": {
+              "changed_reply": 1534,
+              "changed_sentence": 1574,
+              "content_gained": 11,
+              "content_lost": 6,
+              "evidence_gained": 341,
+              "evidence_lost": 244,
+              "exact_gained": 12,
+              "exact_lost": 6,
+              "stories_better": 12,
+              "stories_worse": 6
+            },
+            "original": {
+              "changed_reply": 1897,
+              "changed_sentence": 1944,
+              "content_gained": 21,
+              "content_lost": 7,
+              "evidence_gained": 512,
+              "evidence_lost": 275,
+              "exact_gained": 22,
+              "exact_lost": 7,
+              "stories_better": 21,
+              "stories_worse": 6
+            },
+            "reset": {
+              "changed_reply": 2705,
+              "changed_sentence": 2757,
+              "content_gained": 11,
+              "content_lost": 15,
+              "evidence_gained": 489,
+              "evidence_lost": 455,
+              "exact_gained": 12,
+              "exact_lost": 16,
+              "stories_better": 12,
+              "stories_worse": 15
+            }
+          },
+          "correct_by_previous_result": {
+            "both": 42,
+            "gained": 9,
+            "lost": 19,
+            "neither": 3
+          },
+          "example": [
+            {
+              "attention": {
+                "score": 2,
+                "target": 2,
+                "target_margin": 1,
+                "target_score": 2,
+                "tied": false,
+                "winner": 2
+              },
+              "current": 2,
+              "evidence": [
+                {
+                  "new": 12,
+                  "past": 1,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 2
+                }
+              ],
+              "live": 2,
+              "opening": 5,
+              "opening_margin": 2,
+              "opening_score": 6,
+              "turn": 2
+            },
+            {
+              "attention": {
+                "score": 3,
+                "target": 23,
+                "target_margin": 1,
+                "target_score": 3,
+                "tied": false,
+                "winner": 23
+              },
+              "current": 23,
+              "evidence": [
+                {
+                  "new": 0,
+                  "past": 7,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 20
+                },
+                {
+                  "new": 5,
+                  "past": 0,
+                  "private": 0,
+                  "score": 3,
+                  "sentence": 23
+                }
+              ],
+              "live": 20,
+              "opening": 4,
+              "opening_margin": 1,
+              "opening_score": 3,
+              "turn": 10
+            }
+          ],
+          "replay": {
+            "attention_ties": 1856,
+            "decisions": 7983,
+            "different_selectors": 3064,
+            "sentences": 144029,
+            "two_distinct_nominations": 2636,
+            "word_ties": 2450
+          },
+          "totals": {
+            "complete": 0,
+            "content": 81,
+            "cycle": 0,
+            "evidence": 2352,
+            "exact": 83,
+            "later": 73,
+            "new": 29,
+            "new_pair": 1,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "fresh-q": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1130,
+              "changed_sentence": 1154,
+              "content_gained": 3,
+              "content_lost": 7,
+              "evidence_gained": 161,
+              "evidence_lost": 308,
+              "exact_gained": 3,
+              "exact_lost": 8,
+              "stories_better": 3,
+              "stories_worse": 8
+            },
+            "live": {
+              "changed_reply": 1081,
+              "changed_sentence": 1108,
+              "content_gained": 5,
+              "content_lost": 2,
+              "evidence_gained": 221,
+              "evidence_lost": 99,
+              "exact_gained": 5,
+              "exact_lost": 2,
+              "stories_better": 5,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1711,
+              "changed_sentence": 1765,
+              "content_gained": 15,
+              "content_lost": 3,
+              "evidence_gained": 417,
+              "evidence_lost": 155,
+              "exact_gained": 15,
+              "exact_lost": 3,
+              "stories_better": 15,
+              "stories_worse": 3
+            },
+            "reset": {
+              "changed_reply": 3400,
+              "changed_sentence": 3468,
+              "content_gained": 16,
+              "content_lost": 22,
+              "evidence_gained": 707,
+              "evidence_lost": 648,
+              "exact_gained": 16,
+              "exact_lost": 23,
+              "stories_better": 15,
+              "stories_worse": 22
+            }
+          },
+          "correct_by_previous_result": {
+            "both": 41,
+            "gained": 14,
+            "lost": 13,
+            "neither": 2
+          },
+          "example": [
+            {
+              "attention": {
+                "score": 2,
+                "target": 2,
+                "target_margin": 1,
+                "target_score": 2,
+                "tied": false,
+                "winner": 2
+              },
+              "current": 2,
+              "evidence": [
+                {
+                  "new": 12,
+                  "past": 1,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 2
+                }
+              ],
+              "live": 2,
+              "opening": 5,
+              "opening_margin": 2,
+              "opening_score": 6,
+              "turn": 2
+            },
+            {
+              "attention": {
+                "score": 3,
+                "target": 23,
+                "target_margin": -2,
+                "target_score": 1,
+                "tied": false,
+                "winner": 20
+              },
+              "current": 23,
+              "evidence": [
+                {
+                  "new": 0,
+                  "past": 7,
+                  "private": 0,
+                  "score": 3,
+                  "sentence": 20
+                },
+                {
+                  "new": 5,
+                  "past": 0,
+                  "private": 0,
+                  "score": 1,
+                  "sentence": 23
+                }
+              ],
+              "live": 20,
+              "opening": 2,
+              "opening_margin": 0,
+              "opening_score": 2,
+              "turn": 10
+            }
+          ],
+          "replay": {
+            "attention_ties": 1105,
+            "decisions": 7983,
+            "different_selectors": 3224,
+            "sentences": 144029,
+            "two_distinct_nominations": 2796,
+            "word_ties": 2499
+          },
+          "totals": {
+            "complete": 0,
+            "content": 79,
+            "cycle": 0,
+            "evidence": 2377,
+            "exact": 80,
+            "later": 70,
+            "new": 23,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1639,
+              "changed_sentence": 1686,
+              "content_gained": 10,
+              "content_lost": 3,
+              "evidence_gained": 436,
+              "evidence_lost": 167,
+              "exact_gained": 11,
+              "exact_lost": 3,
+              "stories_better": 10,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 2226,
+              "changed_sentence": 2293,
+              "content_gained": 22,
+              "content_lost": 6,
+              "evidence_gained": 638,
+              "evidence_lost": 229,
+              "exact_gained": 23,
+              "exact_lost": 6,
+              "stories_better": 22,
+              "stories_worse": 6
+            },
+            "reset": {
+              "changed_reply": 3988,
+              "changed_sentence": 4065,
+              "content_gained": 21,
+              "content_lost": 23,
+              "evidence_gained": 936,
+              "evidence_lost": 730,
+              "exact_gained": 21,
+              "exact_lost": 23,
+              "stories_better": 19,
+              "stories_worse": 21
+            }
+          },
+          "correct_by_previous_result": {
+            "both": 38,
+            "gained": 14,
+            "lost": 16,
+            "neither": 7
+          },
+          "example": [
+            {
+              "attention": {
+                "score": 1,
+                "target": 2,
+                "target_margin": 1,
+                "target_score": 1,
+                "tied": false,
+                "winner": 2
+              },
+              "current": 2,
+              "evidence": [
+                {
+                  "new": 12,
+                  "past": 1,
+                  "private": 0,
+                  "score": 1,
+                  "sentence": 2
+                }
+              ],
+              "live": 2,
+              "opening": 5,
+              "opening_margin": 2,
+              "opening_score": 6,
+              "turn": 2
+            },
+            {
+              "attention": {
+                "score": 3,
+                "target": 23,
+                "target_margin": -3,
+                "target_score": 0,
+                "tied": false,
+                "winner": 20
+              },
+              "current": 23,
+              "evidence": [
+                {
+                  "new": 0,
+                  "past": 7,
+                  "private": 2,
+                  "score": 3,
+                  "sentence": 20
+                },
+                {
+                  "new": 5,
+                  "past": 0,
+                  "private": 0,
+                  "score": 0,
+                  "sentence": 23
+                }
+              ],
+              "live": 20,
+              "opening": 2,
+              "opening_margin": 0,
+              "opening_score": 2,
+              "turn": 10
+            }
+          ],
+          "replay": {
+            "attention_ties": 629,
+            "decisions": 7983,
+            "different_selectors": 3304,
+            "sentences": 144029,
+            "two_distinct_nominations": 2877,
+            "word_ties": 2536
+          },
+          "totals": {
+            "complete": 0,
+            "content": 83,
+            "cycle": 0,
+            "evidence": 2524,
+            "exact": 85,
+            "later": 75,
+            "new": 27,
+            "new_pair": 0,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1639,
+              "changed_sentence": 1686,
+              "content_gained": 3,
+              "content_lost": 10,
+              "evidence_gained": 167,
+              "evidence_lost": 436,
+              "exact_gained": 3,
+              "exact_lost": 11,
+              "stories_better": 3,
+              "stories_worse": 10
+            },
+            "original": {
+              "changed_reply": 931,
+              "changed_sentence": 960,
+              "content_gained": 12,
+              "content_lost": 3,
+              "evidence_gained": 253,
+              "evidence_lost": 113,
+              "exact_gained": 12,
+              "exact_lost": 3,
+              "stories_better": 12,
+              "stories_worse": 3
+            },
+            "reset": {
+              "changed_reply": 3697,
+              "changed_sentence": 3773,
+              "content_gained": 15,
+              "content_lost": 24,
+              "evidence_gained": 672,
+              "evidence_lost": 735,
+              "exact_gained": 15,
+              "exact_lost": 25,
+              "stories_better": 14,
+              "stories_worse": 23
+            }
+          },
+          "correct_by_previous_result": {
+            "both": 41,
+            "gained": 14,
+            "lost": 11,
+            "neither": 1
+          },
+          "example": [
+            {
+              "attention": {
+                "score": 2,
+                "target": 2,
+                "target_margin": 1,
+                "target_score": 2,
+                "tied": false,
+                "winner": 2
+              },
+              "current": 2,
+              "evidence": [
+                {
+                  "new": 12,
+                  "past": 1,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 2
+                }
+              ],
+              "live": 2,
+              "opening": 5,
+              "opening_margin": 2,
+              "opening_score": 6,
+              "turn": 2
+            },
+            {
+              "attention": {
+                "score": 4,
+                "target": 23,
+                "target_margin": -3,
+                "target_score": 1,
+                "tied": false,
+                "winner": 20
+              },
+              "current": 23,
+              "evidence": [
+                {
+                  "new": 0,
+                  "past": 7,
+                  "private": 0,
+                  "score": 4,
+                  "sentence": 20
+                },
+                {
+                  "new": 5,
+                  "past": 0,
+                  "private": 0,
+                  "score": 1,
+                  "sentence": 23
+                }
+              ],
+              "live": 20,
+              "opening": 2,
+              "opening_margin": 0,
+              "opening_score": 2,
+              "turn": 10
+            }
+          ],
+          "replay": {
+            "attention_ties": 1412,
+            "decisions": 7983,
+            "different_selectors": 3166,
+            "sentences": 144029,
+            "two_distinct_nominations": 2738,
+            "word_ties": 2521
+          },
+          "totals": {
+            "complete": 0,
+            "content": 76,
+            "cycle": 0,
+            "evidence": 2255,
+            "exact": 77,
+            "later": 67,
+            "new": 25,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2226,
+              "changed_sentence": 2293,
+              "content_gained": 6,
+              "content_lost": 22,
+              "evidence_gained": 229,
+              "evidence_lost": 638,
+              "exact_gained": 6,
+              "exact_lost": 23,
+              "stories_better": 6,
+              "stories_worse": 22
+            },
+            "live": {
+              "changed_reply": 931,
+              "changed_sentence": 960,
+              "content_gained": 3,
+              "content_lost": 12,
+              "evidence_gained": 113,
+              "evidence_lost": 253,
+              "exact_gained": 3,
+              "exact_lost": 12,
+              "stories_better": 3,
+              "stories_worse": 12
+            },
+            "reset": {
+              "changed_reply": 3907,
+              "changed_sentence": 3994,
+              "content_gained": 15,
+              "content_lost": 33,
+              "evidence_gained": 649,
+              "evidence_lost": 852,
+              "exact_gained": 15,
+              "exact_lost": 34,
+              "stories_better": 15,
+              "stories_worse": 30
+            }
+          },
+          "correct_by_previous_result": {
+            "both": 43,
+            "gained": 15,
+            "lost": 0,
+            "neither": 0
+          },
+          "example": [
+            {
+              "attention": {
+                "score": 1,
+                "target": 2,
+                "target_margin": -1,
+                "target_score": 0,
+                "tied": true,
+                "winner": 6
+              },
+              "current": 2,
+              "evidence": [
+                {
+                  "new": 12,
+                  "past": 1,
+                  "private": 0,
+                  "score": 0,
+                  "sentence": 2
+                },
+                {
+                  "new": 0,
+                  "past": 0,
+                  "private": 0,
+                  "score": 1,
+                  "sentence": 6
+                }
+              ],
+              "live": 2,
+              "opening": 5,
+              "opening_margin": 0,
+              "opening_score": 3,
+              "turn": 2
+            },
+            {
+              "attention": {
+                "score": 2,
+                "target": 23,
+                "target_margin": -1,
+                "target_score": 1,
+                "tied": true,
+                "winner": 14
+              },
+              "current": 23,
+              "evidence": [
+                {
+                  "new": 2,
+                  "past": 2,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 14
+                },
+                {
+                  "new": 0,
+                  "past": 7,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 20
+                },
+                {
+                  "new": 5,
+                  "past": 0,
+                  "private": 0,
+                  "score": 1,
+                  "sentence": 23
+                }
+              ],
+              "live": 20,
+              "opening": 5,
+              "opening_margin": 1,
+              "opening_score": 3,
+              "turn": 10
+            }
+          ],
+          "replay": {
+            "attention_ties": 2260,
+            "decisions": 7983,
+            "different_selectors": 3116,
+            "sentences": 144029,
+            "two_distinct_nominations": 2688,
+            "word_ties": 2537
+          },
+          "totals": {
+            "complete": 0,
+            "content": 67,
+            "cycle": 0,
+            "evidence": 2115,
+            "exact": 68,
+            "later": 58,
+            "new": 21,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2754,
+              "changed_sentence": 2812,
+              "content_gained": 17,
+              "content_lost": 12,
+              "evidence_gained": 542,
+              "evidence_lost": 579,
+              "exact_gained": 18,
+              "exact_lost": 13,
+              "stories_better": 18,
+              "stories_worse": 13
+            },
+            "live": {
+              "changed_reply": 2133,
+              "changed_sentence": 2180,
+              "content_gained": 18,
+              "content_lost": 6,
+              "evidence_gained": 517,
+              "evidence_lost": 285,
+              "exact_gained": 19,
+              "exact_lost": 6,
+              "stories_better": 19,
+              "stories_worse": 6
+            },
+            "original": {
+              "changed_reply": 2401,
+              "changed_sentence": 2454,
+              "content_gained": 28,
+              "content_lost": 7,
+              "evidence_gained": 660,
+              "evidence_lost": 288,
+              "exact_gained": 29,
+              "exact_lost": 7,
+              "stories_better": 27,
+              "stories_worse": 6
+            },
+            "reset": {
+              "changed_reply": 2069,
+              "changed_sentence": 2113,
+              "content_gained": 10,
+              "content_lost": 7,
+              "evidence_gained": 453,
+              "evidence_lost": 284,
+              "exact_gained": 11,
+              "exact_lost": 8,
+              "stories_better": 11,
+              "stories_worse": 8
+            }
+          },
+          "correct_by_previous_result": {
+            "both": 42,
+            "gained": 9,
+            "lost": 27,
+            "neither": 2
+          },
+          "example": [
+            {
+              "attention": {
+                "score": 2,
+                "target": 2,
+                "target_margin": 1,
+                "target_score": 2,
+                "tied": false,
+                "winner": 2
+              },
+              "current": 2,
+              "evidence": [
+                {
+                  "new": 12,
+                  "past": 1,
+                  "private": 0,
+                  "score": 2,
+                  "sentence": 2
+                }
+              ],
+              "live": 2,
+              "opening": 5,
+              "opening_margin": 2,
+              "opening_score": 6,
+              "turn": 2
+            },
+            {
+              "attention": {
+                "score": 3,
+                "target": 23,
+                "target_margin": 2,
+                "target_score": 3,
+                "tied": false,
+                "winner": 23
+              },
+              "current": 23,
+              "evidence": [
+                {
+                  "new": 0,
+                  "past": 7,
+                  "private": 0,
+                  "score": 1,
+                  "sentence": 20
+                },
+                {
+                  "new": 5,
+                  "past": 0,
+                  "private": 0,
+                  "score": 3,
+                  "sentence": 23
+                }
+              ],
+              "live": 20,
+              "opening": 4,
+              "opening_margin": 1,
+              "opening_score": 3,
+              "turn": 10
+            }
+          ],
+          "replay": {
+            "attention_ties": 1618,
+            "decisions": 7983,
+            "different_selectors": 3108,
+            "sentences": 144029,
+            "two_distinct_nominations": 2680,
+            "word_ties": 2417
+          },
+          "totals": {
+            "complete": 0,
+            "content": 88,
+            "cycle": 0,
+            "evidence": 2487,
+            "exact": 90,
+            "later": 80,
+            "new": 28,
+            "new_pair": 1,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        }
+      },
+      "sign": 1,
+      "source": "wikipedia",
+      "story": 1,
+      "turn": 2
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 28,
+        "bytes": 900,
+        "opening": 24,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 7,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1342,
+              "changed_sentence": 1367,
+              "content_gained": 12,
+              "content_lost": 4,
+              "evidence_gained": 428,
+              "evidence_lost": 152,
+              "exact_gained": 13,
+              "exact_lost": 4,
+              "stories_better": 13,
+              "stories_worse": 4
+            },
+            "original": {
+              "changed_reply": 2259,
+              "changed_sentence": 2302,
+              "content_gained": 22,
+              "content_lost": 5,
+              "evidence_gained": 745,
+              "evidence_lost": 274,
+              "exact_gained": 23,
+              "exact_lost": 5,
+              "stories_better": 23,
+              "stories_worse": 5
+            }
+          },
+          "replay": {
+            "attention_ties": 1085,
+            "decisions": 7983,
+            "different_selectors": 3196,
+            "sentences": 144029,
+            "two_distinct_nominations": 2775,
+            "word_ties": 2478
+          },
+          "totals": {
+            "complete": 0,
+            "content": 71,
+            "cycle": 0,
+            "evidence": 2407,
+            "exact": 72,
+            "later": 61,
+            "new": 16,
+            "new_pair": 0,
+            "pair": 4,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1342,
+              "changed_sentence": 1367,
+              "content_gained": 4,
+              "content_lost": 12,
+              "evidence_gained": 152,
+              "evidence_lost": 428,
+              "exact_gained": 4,
+              "exact_lost": 13,
+              "stories_better": 4,
+              "stories_worse": 13
+            },
+            "original": {
+              "changed_reply": 1296,
+              "changed_sentence": 1323,
+              "content_gained": 10,
+              "content_lost": 1,
+              "evidence_gained": 349,
+              "evidence_lost": 154,
+              "exact_gained": 10,
+              "exact_lost": 1,
+              "stories_better": 10,
+              "stories_worse": 1
+            }
+          },
+          "replay": {
+            "attention_ties": 1230,
+            "decisions": 7983,
+            "different_selectors": 3119,
+            "sentences": 144029,
+            "two_distinct_nominations": 2698,
+            "word_ties": 2437
+          },
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2131,
+            "exact": 63,
+            "later": 52,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2259,
+              "changed_sentence": 2302,
+              "content_gained": 5,
+              "content_lost": 22,
+              "evidence_gained": 274,
+              "evidence_lost": 745,
+              "exact_gained": 5,
+              "exact_lost": 23,
+              "stories_better": 5,
+              "stories_worse": 23
+            },
+            "live": {
+              "changed_reply": 1296,
+              "changed_sentence": 1323,
+              "content_gained": 1,
+              "content_lost": 10,
+              "evidence_gained": 154,
+              "evidence_lost": 349,
+              "exact_gained": 1,
+              "exact_lost": 10,
+              "stories_better": 1,
+              "stories_worse": 10
+            }
+          },
+          "replay": {
+            "attention_ties": 1919,
+            "decisions": 7983,
+            "different_selectors": 3060,
+            "sentences": 144029,
+            "two_distinct_nominations": 2639,
+            "word_ties": 2414
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 1936,
+            "exact": 54,
+            "later": 43,
+            "new": 13,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2368,
+              "changed_sentence": 2405,
+              "content_gained": 15,
+              "content_lost": 17,
+              "evidence_gained": 443,
+              "evidence_lost": 573,
+              "exact_gained": 16,
+              "exact_lost": 18,
+              "stories_better": 16,
+              "stories_worse": 18
+            },
+            "live": {
+              "changed_reply": 1682,
+              "changed_sentence": 1721,
+              "content_gained": 14,
+              "content_lost": 8,
+              "evidence_gained": 399,
+              "evidence_lost": 253,
+              "exact_gained": 15,
+              "exact_lost": 8,
+              "stories_better": 15,
+              "stories_worse": 8
+            },
+            "original": {
+              "changed_reply": 1652,
+              "changed_sentence": 1690,
+              "content_gained": 19,
+              "content_lost": 4,
+              "evidence_gained": 515,
+              "evidence_lost": 174,
+              "exact_gained": 20,
+              "exact_lost": 4,
+              "stories_better": 20,
+              "stories_worse": 4
+            }
+          },
+          "replay": {
+            "attention_ties": 1369,
+            "decisions": 7983,
+            "different_selectors": 3044,
+            "sentences": 144029,
+            "two_distinct_nominations": 2623,
+            "word_ties": 2399
+          },
+          "totals": {
+            "complete": 0,
+            "content": 69,
+            "cycle": 0,
+            "evidence": 2277,
+            "exact": 70,
+            "later": 59,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "source": "race",
+      "story": 17,
+      "turn": 248
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 260,
+        "opening": 12,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 6,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2620,
+            "sentences": 144029,
+            "two_distinct_nominations": 2202,
+            "word_ties": 3691
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2620,
+            "sentences": 144029,
+            "two_distinct_nominations": 2202,
+            "word_ties": 3691
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2620,
+            "sentences": 144029,
+            "two_distinct_nominations": 2202,
+            "word_ties": 3691
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2620,
+            "sentences": 144029,
+            "two_distinct_nominations": 2202,
+            "word_ties": 3691
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 35,
+            "later": 24,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 164
+          }
+        }
+      },
+      "sign": 0,
+      "source": "race",
+      "story": 18,
+      "turn": 260
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 26,
+        "bytes": 740,
+        "opening": 16,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 17,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1242,
+              "changed_sentence": 1273,
+              "content_gained": 6,
+              "content_lost": 5,
+              "evidence_gained": 383,
+              "evidence_lost": 159,
+              "exact_gained": 6,
+              "exact_lost": 5,
+              "stories_better": 6,
+              "stories_worse": 5
+            },
+            "original": {
+              "changed_reply": 1896,
+              "changed_sentence": 1938,
+              "content_gained": 7,
+              "content_lost": 10,
+              "evidence_gained": 580,
+              "evidence_lost": 257,
+              "exact_gained": 7,
+              "exact_lost": 10,
+              "stories_better": 7,
+              "stories_worse": 10
+            }
+          },
+          "replay": {
+            "attention_ties": 563,
+            "decisions": 7983,
+            "different_selectors": 3187,
+            "sentences": 144029,
+            "two_distinct_nominations": 2761,
+            "word_ties": 3847
+          },
+          "totals": {
+            "complete": 0,
+            "content": 56,
+            "cycle": 0,
+            "evidence": 2679,
+            "exact": 56,
+            "later": 50,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1242,
+              "changed_sentence": 1273,
+              "content_gained": 5,
+              "content_lost": 6,
+              "evidence_gained": 159,
+              "evidence_lost": 383,
+              "exact_gained": 5,
+              "exact_lost": 6,
+              "stories_better": 5,
+              "stories_worse": 6
+            },
+            "original": {
+              "changed_reply": 919,
+              "changed_sentence": 937,
+              "content_gained": 2,
+              "content_lost": 6,
+              "evidence_gained": 245,
+              "evidence_lost": 146,
+              "exact_gained": 2,
+              "exact_lost": 6,
+              "stories_better": 2,
+              "stories_worse": 6
+            }
+          },
+          "replay": {
+            "attention_ties": 1038,
+            "decisions": 7983,
+            "different_selectors": 3128,
+            "sentences": 144029,
+            "two_distinct_nominations": 2702,
+            "word_ties": 3903
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 2455,
+            "exact": 55,
+            "later": 49,
+            "new": 9,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1896,
+              "changed_sentence": 1938,
+              "content_gained": 10,
+              "content_lost": 7,
+              "evidence_gained": 257,
+              "evidence_lost": 580,
+              "exact_gained": 10,
+              "exact_lost": 7,
+              "stories_better": 10,
+              "stories_worse": 7
+            },
+            "live": {
+              "changed_reply": 919,
+              "changed_sentence": 937,
+              "content_gained": 6,
+              "content_lost": 2,
+              "evidence_gained": 146,
+              "evidence_lost": 245,
+              "exact_gained": 6,
+              "exact_lost": 2,
+              "stories_better": 6,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 1842,
+            "decisions": 7983,
+            "different_selectors": 3084,
+            "sentences": 144029,
+            "two_distinct_nominations": 2658,
+            "word_ties": 3892
+          },
+          "totals": {
+            "complete": 0,
+            "content": 59,
+            "cycle": 0,
+            "evidence": 2356,
+            "exact": 59,
+            "later": 53,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2400,
+              "changed_sentence": 2457,
+              "content_gained": 16,
+              "content_lost": 7,
+              "evidence_gained": 511,
+              "evidence_lost": 557,
+              "exact_gained": 16,
+              "exact_lost": 7,
+              "stories_better": 16,
+              "stories_worse": 7
+            },
+            "live": {
+              "changed_reply": 1859,
+              "changed_sentence": 1894,
+              "content_gained": 14,
+              "content_lost": 4,
+              "evidence_gained": 473,
+              "evidence_lost": 295,
+              "exact_gained": 14,
+              "exact_lost": 4,
+              "stories_better": 14,
+              "stories_worse": 4
+            },
+            "original": {
+              "changed_reply": 1844,
+              "changed_sentence": 1881,
+              "content_gained": 12,
+              "content_lost": 6,
+              "evidence_gained": 521,
+              "evidence_lost": 244,
+              "exact_gained": 12,
+              "exact_lost": 6,
+              "stories_better": 12,
+              "stories_worse": 6
+            }
+          },
+          "replay": {
+            "attention_ties": 1173,
+            "decisions": 7983,
+            "different_selectors": 3073,
+            "sentences": 144029,
+            "two_distinct_nominations": 2646,
+            "word_ties": 3853
+          },
+          "totals": {
+            "complete": 0,
+            "content": 65,
+            "cycle": 0,
+            "evidence": 2633,
+            "exact": 65,
+            "later": 59,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "source": "race",
+      "story": 20,
+      "turn": 301
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 6,
+        "bytes": 484,
+        "opening": 20,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 14,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7473,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 3476
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7472,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 3477
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7473,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 3476
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 1,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7472,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 3477
+          },
+          "totals": {
+            "complete": 0,
+            "content": 34,
+            "cycle": 0,
+            "evidence": 507,
+            "exact": 38,
+            "later": 36,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 0,
+      "source": "wikipedia",
+      "story": 21,
+      "turn": 317
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 18,
+        "bytes": 804,
+        "opening": 28,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 5,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1311,
+              "changed_sentence": 1370,
+              "content_gained": 3,
+              "content_lost": 1,
+              "evidence_gained": 80,
+              "evidence_lost": 70,
+              "exact_gained": 3,
+              "exact_lost": 1,
+              "stories_better": 3,
+              "stories_worse": 1
+            },
+            "original": {
+              "changed_reply": 28,
+              "changed_sentence": 29,
+              "content_gained": 0,
+              "content_lost": 2,
+              "evidence_gained": 1,
+              "evidence_lost": 11,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 4024,
+            "decisions": 7983,
+            "different_selectors": 2622,
+            "sentences": 144029,
+            "two_distinct_nominations": 2198,
+            "word_ties": 3612
+          },
+          "totals": {
+            "complete": 0,
+            "content": 20,
+            "cycle": 0,
+            "evidence": 476,
+            "exact": 20,
+            "later": 20,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1311,
+              "changed_sentence": 1370,
+              "content_gained": 1,
+              "content_lost": 3,
+              "evidence_gained": 70,
+              "evidence_lost": 80,
+              "exact_gained": 1,
+              "exact_lost": 3,
+              "stories_better": 1,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 1313,
+              "changed_sentence": 1373,
+              "content_gained": 0,
+              "content_lost": 4,
+              "evidence_gained": 69,
+              "evidence_lost": 89,
+              "exact_gained": 0,
+              "exact_lost": 4,
+              "stories_better": 0,
+              "stories_worse": 4
+            }
+          },
+          "replay": {
+            "attention_ties": 3278,
+            "decisions": 7983,
+            "different_selectors": 2615,
+            "sentences": 144029,
+            "two_distinct_nominations": 2192,
+            "word_ties": 3677
+          },
+          "totals": {
+            "complete": 0,
+            "content": 18,
+            "cycle": 0,
+            "evidence": 466,
+            "exact": 18,
+            "later": 18,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 28,
+              "changed_sentence": 29,
+              "content_gained": 2,
+              "content_lost": 0,
+              "evidence_gained": 11,
+              "evidence_lost": 1,
+              "exact_gained": 2,
+              "exact_lost": 0,
+              "stories_better": 2,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 1313,
+              "changed_sentence": 1373,
+              "content_gained": 4,
+              "content_lost": 0,
+              "evidence_gained": 89,
+              "evidence_lost": 69,
+              "exact_gained": 4,
+              "exact_lost": 0,
+              "stories_better": 4,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 4021,
+            "decisions": 7983,
+            "different_selectors": 2625,
+            "sentences": 144029,
+            "two_distinct_nominations": 2201,
+            "word_ties": 3615
+          },
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 486,
+            "exact": 22,
+            "later": 22,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2067,
+              "changed_sentence": 2147,
+              "content_gained": 4,
+              "content_lost": 7,
+              "evidence_gained": 109,
+              "evidence_lost": 126,
+              "exact_gained": 4,
+              "exact_lost": 7,
+              "stories_better": 4,
+              "stories_worse": 7
+            },
+            "live": {
+              "changed_reply": 1470,
+              "changed_sentence": 1525,
+              "content_gained": 3,
+              "content_lost": 4,
+              "evidence_gained": 82,
+              "evidence_lost": 89,
+              "exact_gained": 3,
+              "exact_lost": 4,
+              "stories_better": 3,
+              "stories_worse": 4
+            },
+            "original": {
+              "changed_reply": 2060,
+              "changed_sentence": 2141,
+              "content_gained": 3,
+              "content_lost": 8,
+              "evidence_gained": 107,
+              "evidence_lost": 134,
+              "exact_gained": 3,
+              "exact_lost": 8,
+              "stories_better": 3,
+              "stories_worse": 8
+            }
+          },
+          "replay": {
+            "attention_ties": 3238,
+            "decisions": 7983,
+            "different_selectors": 2619,
+            "sentences": 144029,
+            "two_distinct_nominations": 2196,
+            "word_ties": 3624
+          },
+          "totals": {
+            "complete": 0,
+            "content": 17,
+            "cycle": 0,
+            "evidence": 459,
+            "exact": 17,
+            "later": 17,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        }
+      },
+      "sign": -1,
+      "source": "race",
+      "story": 26,
+      "turn": 394
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 28,
+        "bytes": 804,
+        "opening": 18,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 3,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1925,
+              "changed_sentence": 1981,
+              "content_gained": 18,
+              "content_lost": 6,
+              "evidence_gained": 580,
+              "evidence_lost": 179,
+              "exact_gained": 19,
+              "exact_lost": 6,
+              "stories_better": 19,
+              "stories_worse": 6
+            },
+            "original": {
+              "changed_reply": 2322,
+              "changed_sentence": 2390,
+              "content_gained": 21,
+              "content_lost": 5,
+              "evidence_gained": 680,
+              "evidence_lost": 252,
+              "exact_gained": 21,
+              "exact_lost": 5,
+              "stories_better": 19,
+              "stories_worse": 5
+            }
+          },
+          "replay": {
+            "attention_ties": 1204,
+            "decisions": 7983,
+            "different_selectors": 3264,
+            "sentences": 144029,
+            "two_distinct_nominations": 2837,
+            "word_ties": 1875
+          },
+          "totals": {
+            "complete": 0,
+            "content": 80,
+            "cycle": 0,
+            "evidence": 2546,
+            "exact": 83,
+            "later": 80,
+            "new": 25,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1925,
+              "changed_sentence": 1981,
+              "content_gained": 6,
+              "content_lost": 18,
+              "evidence_gained": 179,
+              "evidence_lost": 580,
+              "exact_gained": 6,
+              "exact_lost": 19,
+              "stories_better": 6,
+              "stories_worse": 19
+            },
+            "original": {
+              "changed_reply": 1078,
+              "changed_sentence": 1104,
+              "content_gained": 9,
+              "content_lost": 5,
+              "evidence_gained": 208,
+              "evidence_lost": 181,
+              "exact_gained": 9,
+              "exact_lost": 6,
+              "stories_better": 8,
+              "stories_worse": 6
+            }
+          },
+          "replay": {
+            "attention_ties": 1536,
+            "decisions": 7983,
+            "different_selectors": 3106,
+            "sentences": 144029,
+            "two_distinct_nominations": 2682,
+            "word_ties": 1633
+          },
+          "totals": {
+            "complete": 0,
+            "content": 68,
+            "cycle": 0,
+            "evidence": 2145,
+            "exact": 70,
+            "later": 67,
+            "new": 21,
+            "new_pair": 0,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2322,
+              "changed_sentence": 2390,
+              "content_gained": 5,
+              "content_lost": 21,
+              "evidence_gained": 252,
+              "evidence_lost": 680,
+              "exact_gained": 5,
+              "exact_lost": 21,
+              "stories_better": 5,
+              "stories_worse": 19
+            },
+            "live": {
+              "changed_reply": 1078,
+              "changed_sentence": 1104,
+              "content_gained": 5,
+              "content_lost": 9,
+              "evidence_gained": 181,
+              "evidence_lost": 208,
+              "exact_gained": 6,
+              "exact_lost": 9,
+              "stories_better": 6,
+              "stories_worse": 8
+            }
+          },
+          "replay": {
+            "attention_ties": 2242,
+            "decisions": 7983,
+            "different_selectors": 3072,
+            "sentences": 144029,
+            "two_distinct_nominations": 2648,
+            "word_ties": 1499
+          },
+          "totals": {
+            "complete": 0,
+            "content": 64,
+            "cycle": 0,
+            "evidence": 2118,
+            "exact": 67,
+            "later": 64,
+            "new": 19,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2819,
+              "changed_sentence": 2922,
+              "content_gained": 9,
+              "content_lost": 23,
+              "evidence_gained": 375,
+              "evidence_lost": 755,
+              "exact_gained": 9,
+              "exact_lost": 24,
+              "stories_better": 9,
+              "stories_worse": 24
+            },
+            "live": {
+              "changed_reply": 1530,
+              "changed_sentence": 1582,
+              "content_gained": 7,
+              "content_lost": 9,
+              "evidence_gained": 281,
+              "evidence_lost": 260,
+              "exact_gained": 8,
+              "exact_lost": 10,
+              "stories_better": 8,
+              "stories_worse": 10
+            },
+            "original": {
+              "changed_reply": 1456,
+              "changed_sentence": 1511,
+              "content_gained": 11,
+              "content_lost": 9,
+              "evidence_gained": 303,
+              "evidence_lost": 255,
+              "exact_gained": 11,
+              "exact_lost": 10,
+              "stories_better": 11,
+              "stories_worse": 10
+            }
+          },
+          "replay": {
+            "attention_ties": 1704,
+            "decisions": 7983,
+            "different_selectors": 3023,
+            "sentences": 144029,
+            "two_distinct_nominations": 2599,
+            "word_ties": 1523
+          },
+          "totals": {
+            "complete": 0,
+            "content": 66,
+            "cycle": 0,
+            "evidence": 2166,
+            "exact": 68,
+            "later": 65,
+            "new": 17,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "source": "wikipedia",
+      "story": 28,
+      "turn": 418
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 22,
+        "bytes": 740,
+        "opening": 20,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 1,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1455,
+              "changed_sentence": 1532,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 170,
+              "evidence_lost": 121,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 3178,
+            "decisions": 7983,
+            "different_selectors": 2694,
+            "sentences": 144029,
+            "two_distinct_nominations": 2268,
+            "word_ties": 4366
+          },
+          "totals": {
+            "complete": 0,
+            "content": 12,
+            "cycle": 0,
+            "evidence": 865,
+            "exact": 14,
+            "later": 13,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1455,
+              "changed_sentence": 1532,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 121,
+              "evidence_lost": 170,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1455,
+              "changed_sentence": 1532,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 121,
+              "evidence_lost": 170,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 2524,
+            "decisions": 7983,
+            "different_selectors": 2705,
+            "sentences": 144029,
+            "two_distinct_nominations": 2278,
+            "word_ties": 4305
+          },
+          "totals": {
+            "complete": 0,
+            "content": 12,
+            "cycle": 0,
+            "evidence": 816,
+            "exact": 14,
+            "later": 13,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 1455,
+              "changed_sentence": 1532,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 170,
+              "evidence_lost": 121,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 3178,
+            "decisions": 7983,
+            "different_selectors": 2694,
+            "sentences": 144029,
+            "two_distinct_nominations": 2268,
+            "word_ties": 4366
+          },
+          "totals": {
+            "complete": 0,
+            "content": 12,
+            "cycle": 0,
+            "evidence": 865,
+            "exact": 14,
+            "later": 13,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1768,
+              "changed_sentence": 1854,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 147,
+              "evidence_lost": 185,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "live": {
+              "changed_reply": 1200,
+              "changed_sentence": 1244,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 111,
+              "evidence_lost": 100,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1768,
+              "changed_sentence": 1854,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 147,
+              "evidence_lost": 185,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 2648,
+            "decisions": 7983,
+            "different_selectors": 2730,
+            "sentences": 144029,
+            "two_distinct_nominations": 2303,
+            "word_ties": 4293
+          },
+          "totals": {
+            "complete": 0,
+            "content": 13,
+            "cycle": 0,
+            "evidence": 827,
+            "exact": 15,
+            "later": 14,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        }
+      },
+      "sign": 0,
+      "source": "wikipedia",
+      "story": 29,
+      "turn": 437
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 68,
+        "opening": 0,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 1,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "source": "wikipedia",
+      "story": 33,
+      "turn": 490
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 356,
+        "opening": 18,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 2224
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 2224
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 2224
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2711,
+            "sentences": 144029,
+            "two_distinct_nominations": 2287,
+            "word_ties": 2224
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 55,
+            "later": 42,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 212
+          }
+        }
+      },
+      "sign": 0,
+      "source": "cnn",
+      "story": 34,
+      "turn": 503
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 196,
+        "opening": 8,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 3,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2750,
+            "sentences": 144029,
+            "two_distinct_nominations": 2328,
+            "word_ties": 6168
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2750,
+            "sentences": 144029,
+            "two_distinct_nominations": 2328,
+            "word_ties": 6168
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2750,
+            "sentences": 144029,
+            "two_distinct_nominations": 2328,
+            "word_ties": 6168
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2750,
+            "sentences": 144029,
+            "two_distinct_nominations": 2328,
+            "word_ties": 6168
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 23,
+            "later": 12,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 195
+          }
+        }
+      },
+      "sign": 0,
+      "source": "race",
+      "story": 36,
+      "turn": 547
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 28,
+        "bytes": 836,
+        "opening": 20,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1175,
+              "changed_sentence": 1261,
+              "content_gained": 9,
+              "content_lost": 3,
+              "evidence_gained": 405,
+              "evidence_lost": 138,
+              "exact_gained": 9,
+              "exact_lost": 3,
+              "stories_better": 8,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1922,
+              "changed_sentence": 2041,
+              "content_gained": 22,
+              "content_lost": 5,
+              "evidence_gained": 668,
+              "evidence_lost": 231,
+              "exact_gained": 22,
+              "exact_lost": 5,
+              "stories_better": 21,
+              "stories_worse": 4
+            }
+          },
+          "replay": {
+            "attention_ties": 878,
+            "decisions": 7983,
+            "different_selectors": 3126,
+            "sentences": 144029,
+            "two_distinct_nominations": 2703,
+            "word_ties": 3613
+          },
+          "totals": {
+            "complete": 0,
+            "content": 71,
+            "cycle": 0,
+            "evidence": 2504,
+            "exact": 71,
+            "later": 65,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 6,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1175,
+              "changed_sentence": 1261,
+              "content_gained": 3,
+              "content_lost": 9,
+              "evidence_gained": 138,
+              "evidence_lost": 405,
+              "exact_gained": 3,
+              "exact_lost": 9,
+              "stories_better": 2,
+              "stories_worse": 8
+            },
+            "original": {
+              "changed_reply": 1171,
+              "changed_sentence": 1230,
+              "content_gained": 15,
+              "content_lost": 4,
+              "evidence_gained": 317,
+              "evidence_lost": 147,
+              "exact_gained": 15,
+              "exact_lost": 4,
+              "stories_better": 14,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 1092,
+            "decisions": 7983,
+            "different_selectors": 3053,
+            "sentences": 144029,
+            "two_distinct_nominations": 2630,
+            "word_ties": 3600
+          },
+          "totals": {
+            "complete": 0,
+            "content": 65,
+            "cycle": 0,
+            "evidence": 2237,
+            "exact": 65,
+            "later": 59,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 5,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 497
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1922,
+              "changed_sentence": 2041,
+              "content_gained": 5,
+              "content_lost": 22,
+              "evidence_gained": 231,
+              "evidence_lost": 668,
+              "exact_gained": 5,
+              "exact_lost": 22,
+              "stories_better": 4,
+              "stories_worse": 21
+            },
+            "live": {
+              "changed_reply": 1171,
+              "changed_sentence": 1230,
+              "content_gained": 4,
+              "content_lost": 15,
+              "evidence_gained": 147,
+              "evidence_lost": 317,
+              "exact_gained": 4,
+              "exact_lost": 15,
+              "stories_better": 3,
+              "stories_worse": 14
+            }
+          },
+          "replay": {
+            "attention_ties": 1787,
+            "decisions": 7983,
+            "different_selectors": 2984,
+            "sentences": 144029,
+            "two_distinct_nominations": 2562,
+            "word_ties": 3594
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 2067,
+            "exact": 54,
+            "later": 48,
+            "new": 10,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 496
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2220,
+              "changed_sentence": 2382,
+              "content_gained": 11,
+              "content_lost": 19,
+              "evidence_gained": 393,
+              "evidence_lost": 607,
+              "exact_gained": 11,
+              "exact_lost": 19,
+              "stories_better": 10,
+              "stories_worse": 18
+            },
+            "live": {
+              "changed_reply": 1643,
+              "changed_sentence": 1758,
+              "content_gained": 8,
+              "content_lost": 10,
+              "evidence_gained": 371,
+              "evidence_lost": 318,
+              "exact_gained": 8,
+              "exact_lost": 10,
+              "stories_better": 8,
+              "stories_worse": 10
+            },
+            "original": {
+              "changed_reply": 1731,
+              "changed_sentence": 1843,
+              "content_gained": 12,
+              "content_lost": 3,
+              "evidence_gained": 456,
+              "evidence_lost": 233,
+              "exact_gained": 12,
+              "exact_lost": 3,
+              "stories_better": 12,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 1169,
+            "decisions": 7983,
+            "different_selectors": 2939,
+            "sentences": 144029,
+            "two_distinct_nominations": 2516,
+            "word_ties": 3598
+          },
+          "totals": {
+            "complete": 0,
+            "content": 63,
+            "cycle": 0,
+            "evidence": 2290,
+            "exact": 63,
+            "later": 57,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        }
+      },
+      "sign": 1,
+      "source": "cnn",
+      "story": 37,
+      "turn": 564
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 10,
+        "bytes": 516,
+        "opening": 18,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 15,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 8,
+              "content_lost": 1,
+              "evidence_gained": 63,
+              "evidence_lost": 100,
+              "exact_gained": 8,
+              "exact_lost": 2,
+              "stories_better": 8,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 4405,
+            "decisions": 7983,
+            "different_selectors": 2694,
+            "sentences": 144029,
+            "two_distinct_nominations": 2267,
+            "word_ties": 2764
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 323,
+            "exact": 36,
+            "later": 34,
+            "new": 6,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 492
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 1,
+              "content_lost": 8,
+              "evidence_gained": 100,
+              "evidence_lost": 63,
+              "exact_gained": 2,
+              "exact_lost": 8,
+              "stories_better": 2,
+              "stories_worse": 8
+            },
+            "original": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 1,
+              "content_lost": 8,
+              "evidence_gained": 100,
+              "evidence_lost": 63,
+              "exact_gained": 2,
+              "exact_lost": 8,
+              "stories_better": 2,
+              "stories_worse": 8
+            }
+          },
+          "replay": {
+            "attention_ties": 4019,
+            "decisions": 7983,
+            "different_selectors": 2716,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 2816
+          },
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 8,
+              "content_lost": 1,
+              "evidence_gained": 63,
+              "evidence_lost": 100,
+              "exact_gained": 8,
+              "exact_lost": 2,
+              "stories_better": 8,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 4405,
+            "decisions": 7983,
+            "different_selectors": 2694,
+            "sentences": 144029,
+            "two_distinct_nominations": 2267,
+            "word_ties": 2764
+          },
+          "totals": {
+            "complete": 0,
+            "content": 35,
+            "cycle": 0,
+            "evidence": 323,
+            "exact": 36,
+            "later": 34,
+            "new": 6,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 492
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 1,
+              "content_lost": 8,
+              "evidence_gained": 100,
+              "evidence_lost": 63,
+              "exact_gained": 2,
+              "exact_lost": 8,
+              "stories_better": 2,
+              "stories_worse": 8
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1512,
+              "changed_sentence": 1518,
+              "content_gained": 1,
+              "content_lost": 8,
+              "evidence_gained": 100,
+              "evidence_lost": 63,
+              "exact_gained": 2,
+              "exact_lost": 8,
+              "stories_better": 2,
+              "stories_worse": 8
+            }
+          },
+          "replay": {
+            "attention_ties": 4019,
+            "decisions": 7983,
+            "different_selectors": 2716,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 2816
+          },
+          "totals": {
+            "complete": 0,
+            "content": 28,
+            "cycle": 0,
+            "evidence": 360,
+            "exact": 30,
+            "later": 28,
+            "new": 5,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 486
+          }
+        }
+      },
+      "sign": 0,
+      "source": "mctest",
+      "story": 38,
+      "turn": 594
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 24,
+        "bytes": 804,
+        "opening": 22,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 4,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1069,
+              "changed_sentence": 1094,
+              "content_gained": 8,
+              "content_lost": 4,
+              "evidence_gained": 136,
+              "evidence_lost": 121,
+              "exact_gained": 8,
+              "exact_lost": 4,
+              "stories_better": 8,
+              "stories_worse": 4
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 3006,
+            "decisions": 7983,
+            "different_selectors": 2812,
+            "sentences": 144029,
+            "two_distinct_nominations": 2389,
+            "word_ties": 2314
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1199,
+            "exact": 48,
+            "later": 41,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1069,
+              "changed_sentence": 1094,
+              "content_gained": 4,
+              "content_lost": 8,
+              "evidence_gained": 121,
+              "evidence_lost": 136,
+              "exact_gained": 4,
+              "exact_lost": 8,
+              "stories_better": 4,
+              "stories_worse": 8
+            },
+            "original": {
+              "changed_reply": 1069,
+              "changed_sentence": 1094,
+              "content_gained": 4,
+              "content_lost": 8,
+              "evidence_gained": 121,
+              "evidence_lost": 136,
+              "exact_gained": 4,
+              "exact_lost": 8,
+              "stories_better": 4,
+              "stories_worse": 8
+            }
+          },
+          "replay": {
+            "attention_ties": 2460,
+            "decisions": 7983,
+            "different_selectors": 2810,
+            "sentences": 144029,
+            "two_distinct_nominations": 2387,
+            "word_ties": 2269
+          },
+          "totals": {
+            "complete": 0,
+            "content": 43,
+            "cycle": 0,
+            "evidence": 1184,
+            "exact": 44,
+            "later": 37,
+            "new": 13,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 1069,
+              "changed_sentence": 1094,
+              "content_gained": 8,
+              "content_lost": 4,
+              "evidence_gained": 136,
+              "evidence_lost": 121,
+              "exact_gained": 8,
+              "exact_lost": 4,
+              "stories_better": 8,
+              "stories_worse": 4
+            }
+          },
+          "replay": {
+            "attention_ties": 3006,
+            "decisions": 7983,
+            "different_selectors": 2812,
+            "sentences": 144029,
+            "two_distinct_nominations": 2389,
+            "word_ties": 2314
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1199,
+            "exact": 48,
+            "later": 41,
+            "new": 12,
+            "new_pair": 0,
+            "pair": 3,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1290,
+              "changed_sentence": 1320,
+              "content_gained": 6,
+              "content_lost": 6,
+              "evidence_gained": 166,
+              "evidence_lost": 141,
+              "exact_gained": 7,
+              "exact_lost": 6,
+              "stories_better": 7,
+              "stories_worse": 6
+            },
+            "live": {
+              "changed_reply": 934,
+              "changed_sentence": 956,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 141,
+              "evidence_lost": 101,
+              "exact_gained": 8,
+              "exact_lost": 3,
+              "stories_better": 8,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 1290,
+              "changed_sentence": 1320,
+              "content_gained": 6,
+              "content_lost": 6,
+              "evidence_gained": 166,
+              "evidence_lost": 141,
+              "exact_gained": 7,
+              "exact_lost": 6,
+              "stories_better": 7,
+              "stories_worse": 6
+            }
+          },
+          "replay": {
+            "attention_ties": 2423,
+            "decisions": 7983,
+            "different_selectors": 2838,
+            "sentences": 144029,
+            "two_distinct_nominations": 2415,
+            "word_ties": 2319
+          },
+          "totals": {
+            "complete": 0,
+            "content": 47,
+            "cycle": 0,
+            "evidence": 1224,
+            "exact": 49,
+            "later": 42,
+            "new": 14,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 0,
+      "source": "cnn",
+      "story": 40,
+      "turn": 624
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 452,
+        "opening": 24,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2736,
+            "sentences": 144029,
+            "two_distinct_nominations": 2310,
+            "word_ties": 2388
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2736,
+            "sentences": 144029,
+            "two_distinct_nominations": 2310,
+            "word_ties": 2388
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2736,
+            "sentences": 144029,
+            "two_distinct_nominations": 2310,
+            "word_ties": 2388
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2736,
+            "sentences": 144029,
+            "two_distinct_nominations": 2310,
+            "word_ties": 2388
+          },
+          "totals": {
+            "complete": 0,
+            "content": 52,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 52,
+            "later": 39,
+            "new": 11,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 434
+          }
+        }
+      },
+      "sign": 0,
+      "source": "cnn",
+      "story": 41,
+      "turn": 642
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 10,
+        "bytes": 388,
+        "opening": 10,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 11,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 102,
+              "evidence_lost": 92,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 4685,
+            "decisions": 7983,
+            "different_selectors": 2717,
+            "sentences": 144029,
+            "two_distinct_nominations": 2292,
+            "word_ties": 4566
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 523,
+            "exact": 12,
+            "later": 10,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 474
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 92,
+              "evidence_lost": 102,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 92,
+              "evidence_lost": 102,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 4655,
+            "decisions": 7983,
+            "different_selectors": 2716,
+            "sentences": 144029,
+            "two_distinct_nominations": 2291,
+            "word_ties": 4381
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 102,
+              "evidence_lost": 92,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 4685,
+            "decisions": 7983,
+            "different_selectors": 2717,
+            "sentences": 144029,
+            "two_distinct_nominations": 2292,
+            "word_ties": 4566
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 523,
+            "exact": 12,
+            "later": 10,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 474
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 92,
+              "evidence_lost": 102,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1207,
+              "changed_sentence": 1230,
+              "content_gained": 1,
+              "content_lost": 1,
+              "evidence_gained": 92,
+              "evidence_lost": 102,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 4655,
+            "decisions": 7983,
+            "different_selectors": 2716,
+            "sentences": 144029,
+            "two_distinct_nominations": 2291,
+            "word_ties": 4381
+          },
+          "totals": {
+            "complete": 0,
+            "content": 10,
+            "cycle": 0,
+            "evidence": 513,
+            "exact": 13,
+            "later": 11,
+            "new": 3,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 439
+          }
+        }
+      },
+      "sign": 0,
+      "source": "wikipedia",
+      "story": 43,
+      "turn": 692
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 30,
+        "bytes": 932,
+        "opening": 24,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 1,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 682,
+              "changed_sentence": 688,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 149,
+              "evidence_lost": 140,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1419,
+              "changed_sentence": 1432,
+              "content_gained": 5,
+              "content_lost": 4,
+              "evidence_gained": 322,
+              "evidence_lost": 305,
+              "exact_gained": 5,
+              "exact_lost": 5,
+              "stories_better": 4,
+              "stories_worse": 5
+            }
+          },
+          "replay": {
+            "attention_ties": 525,
+            "decisions": 7983,
+            "different_selectors": 3397,
+            "sentences": 144029,
+            "two_distinct_nominations": 2971,
+            "word_ties": 4145
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 2724,
+            "exact": 57,
+            "later": 51,
+            "new": 18,
+            "new_pair": 1,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 498
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 682,
+              "changed_sentence": 688,
+              "content_gained": 2,
+              "content_lost": 3,
+              "evidence_gained": 140,
+              "evidence_lost": 149,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 932,
+              "changed_sentence": 941,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 201,
+              "evidence_lost": 193,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 683,
+            "decisions": 7983,
+            "different_selectors": 3357,
+            "sentences": 144029,
+            "two_distinct_nominations": 2932,
+            "word_ties": 4116
+          },
+          "totals": {
+            "complete": 0,
+            "content": 53,
+            "cycle": 0,
+            "evidence": 2715,
+            "exact": 56,
+            "later": 50,
+            "new": 18,
+            "new_pair": 1,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1419,
+              "changed_sentence": 1432,
+              "content_gained": 4,
+              "content_lost": 5,
+              "evidence_gained": 305,
+              "evidence_lost": 322,
+              "exact_gained": 5,
+              "exact_lost": 5,
+              "stories_better": 5,
+              "stories_worse": 4
+            },
+            "live": {
+              "changed_reply": 932,
+              "changed_sentence": 941,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 193,
+              "evidence_lost": 201,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 1215,
+            "decisions": 7983,
+            "different_selectors": 3312,
+            "sentences": 144029,
+            "two_distinct_nominations": 2887,
+            "word_ties": 4105
+          },
+          "totals": {
+            "complete": 0,
+            "content": 53,
+            "cycle": 0,
+            "evidence": 2707,
+            "exact": 57,
+            "later": 51,
+            "new": 17,
+            "new_pair": 1,
+            "pair": 8,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2143,
+              "changed_sentence": 2161,
+              "content_gained": 9,
+              "content_lost": 8,
+              "evidence_gained": 530,
+              "evidence_lost": 390,
+              "exact_gained": 10,
+              "exact_lost": 8,
+              "stories_better": 10,
+              "stories_worse": 7
+            },
+            "live": {
+              "changed_reply": 1735,
+              "changed_sentence": 1748,
+              "content_gained": 7,
+              "content_lost": 5,
+              "evidence_gained": 435,
+              "evidence_lost": 286,
+              "exact_gained": 8,
+              "exact_lost": 5,
+              "stories_better": 8,
+              "stories_worse": 5
+            },
+            "original": {
+              "changed_reply": 1516,
+              "changed_sentence": 1531,
+              "content_gained": 6,
+              "content_lost": 4,
+              "evidence_gained": 404,
+              "evidence_lost": 247,
+              "exact_gained": 6,
+              "exact_lost": 4,
+              "stories_better": 6,
+              "stories_worse": 4
+            }
+          },
+          "replay": {
+            "attention_ties": 991,
+            "decisions": 7983,
+            "different_selectors": 3277,
+            "sentences": 144029,
+            "two_distinct_nominations": 2853,
+            "word_ties": 4025
+          },
+          "totals": {
+            "complete": 0,
+            "content": 55,
+            "cycle": 0,
+            "evidence": 2864,
+            "exact": 59,
+            "later": 53,
+            "new": 18,
+            "new_pair": 2,
+            "pair": 7,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "source": "gutenberg",
+      "story": 44,
+      "turn": 702
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 68,
+        "opening": 0,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "source": "cnn",
+      "story": 45,
+      "turn": 716
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 30,
+        "bytes": 900,
+        "opening": 22,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 1,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 510,
+              "changed_sentence": 522,
+              "content_gained": 3,
+              "content_lost": 6,
+              "evidence_gained": 123,
+              "evidence_lost": 104,
+              "exact_gained": 4,
+              "exact_lost": 6,
+              "stories_better": 4,
+              "stories_worse": 6
+            },
+            "original": {
+              "changed_reply": 1440,
+              "changed_sentence": 1477,
+              "content_gained": 8,
+              "content_lost": 16,
+              "evidence_gained": 377,
+              "evidence_lost": 270,
+              "exact_gained": 9,
+              "exact_lost": 16,
+              "stories_better": 9,
+              "stories_worse": 16
+            }
+          },
+          "replay": {
+            "attention_ties": 419,
+            "decisions": 7983,
+            "different_selectors": 3297,
+            "sentences": 144029,
+            "two_distinct_nominations": 2870,
+            "word_ties": 1531
+          },
+          "totals": {
+            "complete": 0,
+            "content": 111,
+            "cycle": 0,
+            "evidence": 2799,
+            "exact": 114,
+            "later": 86,
+            "new": 31,
+            "new_pair": 1,
+            "pair": 11,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 510,
+              "changed_sentence": 522,
+              "content_gained": 6,
+              "content_lost": 3,
+              "evidence_gained": 104,
+              "evidence_lost": 123,
+              "exact_gained": 6,
+              "exact_lost": 4,
+              "stories_better": 6,
+              "stories_worse": 4
+            },
+            "original": {
+              "changed_reply": 1071,
+              "changed_sentence": 1097,
+              "content_gained": 7,
+              "content_lost": 12,
+              "evidence_gained": 285,
+              "evidence_lost": 197,
+              "exact_gained": 7,
+              "exact_lost": 12,
+              "stories_better": 6,
+              "stories_worse": 12
+            }
+          },
+          "replay": {
+            "attention_ties": 564,
+            "decisions": 7983,
+            "different_selectors": 3295,
+            "sentences": 144029,
+            "two_distinct_nominations": 2868,
+            "word_ties": 1465
+          },
+          "totals": {
+            "complete": 0,
+            "content": 114,
+            "cycle": 0,
+            "evidence": 2780,
+            "exact": 116,
+            "later": 88,
+            "new": 30,
+            "new_pair": 1,
+            "pair": 11,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1440,
+              "changed_sentence": 1477,
+              "content_gained": 16,
+              "content_lost": 8,
+              "evidence_gained": 270,
+              "evidence_lost": 377,
+              "exact_gained": 16,
+              "exact_lost": 9,
+              "stories_better": 16,
+              "stories_worse": 9
+            },
+            "live": {
+              "changed_reply": 1071,
+              "changed_sentence": 1097,
+              "content_gained": 12,
+              "content_lost": 7,
+              "evidence_gained": 197,
+              "evidence_lost": 285,
+              "exact_gained": 12,
+              "exact_lost": 7,
+              "stories_better": 12,
+              "stories_worse": 6
+            }
+          },
+          "replay": {
+            "attention_ties": 1290,
+            "decisions": 7983,
+            "different_selectors": 3230,
+            "sentences": 144029,
+            "two_distinct_nominations": 2803,
+            "word_ties": 1477
+          },
+          "totals": {
+            "complete": 0,
+            "content": 119,
+            "cycle": 0,
+            "evidence": 2692,
+            "exact": 121,
+            "later": 93,
+            "new": 34,
+            "new_pair": 1,
+            "pair": 10,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 499
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2089,
+              "changed_sentence": 2137,
+              "content_gained": 25,
+              "content_lost": 10,
+              "evidence_gained": 513,
+              "evidence_lost": 389,
+              "exact_gained": 25,
+              "exact_lost": 11,
+              "stories_better": 22,
+              "stories_worse": 11
+            },
+            "live": {
+              "changed_reply": 1804,
+              "changed_sentence": 1843,
+              "content_gained": 21,
+              "content_lost": 9,
+              "evidence_gained": 452,
+              "evidence_lost": 309,
+              "exact_gained": 21,
+              "exact_lost": 9,
+              "stories_better": 20,
+              "stories_worse": 9
+            },
+            "original": {
+              "changed_reply": 1658,
+              "changed_sentence": 1698,
+              "content_gained": 17,
+              "content_lost": 10,
+              "evidence_gained": 483,
+              "evidence_lost": 252,
+              "exact_gained": 17,
+              "exact_lost": 10,
+              "stories_better": 16,
+              "stories_worse": 10
+            }
+          },
+          "replay": {
+            "attention_ties": 915,
+            "decisions": 7983,
+            "different_selectors": 3196,
+            "sentences": 144029,
+            "two_distinct_nominations": 2770,
+            "word_ties": 1449
+          },
+          "totals": {
+            "complete": 0,
+            "content": 126,
+            "cycle": 0,
+            "evidence": 2923,
+            "exact": 128,
+            "later": 100,
+            "new": 37,
+            "new_pair": 3,
+            "pair": 15,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "source": "gutenberg",
+      "story": 47,
+      "turn": 736
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 30,
+        "bytes": 548,
+        "opening": 0,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 555,
+              "changed_sentence": 580,
+              "content_gained": 1,
+              "content_lost": 3,
+              "evidence_gained": 144,
+              "evidence_lost": 101,
+              "exact_gained": 2,
+              "exact_lost": 3,
+              "stories_better": 2,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 1180,
+              "changed_sentence": 1262,
+              "content_gained": 4,
+              "content_lost": 4,
+              "evidence_gained": 318,
+              "evidence_lost": 230,
+              "exact_gained": 5,
+              "exact_lost": 4,
+              "stories_better": 4,
+              "stories_worse": 4
+            }
+          },
+          "replay": {
+            "attention_ties": 464,
+            "decisions": 7983,
+            "different_selectors": 3040,
+            "sentences": 144029,
+            "two_distinct_nominations": 2621,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 57,
+            "cycle": 0,
+            "evidence": 2830,
+            "exact": 61,
+            "later": 42,
+            "new": 16,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 492
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 555,
+              "changed_sentence": 580,
+              "content_gained": 3,
+              "content_lost": 1,
+              "evidence_gained": 101,
+              "evidence_lost": 144,
+              "exact_gained": 3,
+              "exact_lost": 2,
+              "stories_better": 3,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 777,
+              "changed_sentence": 844,
+              "content_gained": 3,
+              "content_lost": 1,
+              "evidence_gained": 200,
+              "evidence_lost": 155,
+              "exact_gained": 3,
+              "exact_lost": 1,
+              "stories_better": 3,
+              "stories_worse": 1
+            }
+          },
+          "replay": {
+            "attention_ties": 651,
+            "decisions": 7983,
+            "different_selectors": 3001,
+            "sentences": 144029,
+            "two_distinct_nominations": 2582,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 59,
+            "cycle": 0,
+            "evidence": 2787,
+            "exact": 62,
+            "later": 43,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 493
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1180,
+              "changed_sentence": 1262,
+              "content_gained": 4,
+              "content_lost": 4,
+              "evidence_gained": 230,
+              "evidence_lost": 318,
+              "exact_gained": 4,
+              "exact_lost": 5,
+              "stories_better": 4,
+              "stories_worse": 4
+            },
+            "live": {
+              "changed_reply": 777,
+              "changed_sentence": 844,
+              "content_gained": 1,
+              "content_lost": 3,
+              "evidence_gained": 155,
+              "evidence_lost": 200,
+              "exact_gained": 1,
+              "exact_lost": 3,
+              "stories_better": 1,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 1194,
+            "decisions": 7983,
+            "different_selectors": 2993,
+            "sentences": 144029,
+            "two_distinct_nominations": 2574,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 57,
+            "cycle": 0,
+            "evidence": 2742,
+            "exact": 60,
+            "later": 41,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1734,
+              "changed_sentence": 1874,
+              "content_gained": 7,
+              "content_lost": 5,
+              "evidence_gained": 426,
+              "evidence_lost": 366,
+              "exact_gained": 7,
+              "exact_lost": 6,
+              "stories_better": 7,
+              "stories_worse": 5
+            },
+            "live": {
+              "changed_reply": 1376,
+              "changed_sentence": 1510,
+              "content_gained": 5,
+              "content_lost": 5,
+              "evidence_gained": 363,
+              "evidence_lost": 260,
+              "exact_gained": 5,
+              "exact_lost": 5,
+              "stories_better": 5,
+              "stories_worse": 5
+            },
+            "original": {
+              "changed_reply": 1288,
+              "changed_sentence": 1410,
+              "content_gained": 5,
+              "content_lost": 3,
+              "evidence_gained": 363,
+              "evidence_lost": 215,
+              "exact_gained": 5,
+              "exact_lost": 3,
+              "stories_better": 5,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 958,
+            "decisions": 7983,
+            "different_selectors": 2958,
+            "sentences": 144029,
+            "two_distinct_nominations": 2539,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 59,
+            "cycle": 0,
+            "evidence": 2890,
+            "exact": 62,
+            "later": 43,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 2,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 494
+          }
+        }
+      },
+      "sign": 1,
+      "source": "gutenberg",
+      "story": 52,
+      "turn": 798
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 28,
+        "bytes": 868,
+        "opening": 22,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 7,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1410,
+              "changed_sentence": 1674,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 471,
+              "evidence_lost": 150,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1841,
+              "changed_sentence": 2199,
+              "content_gained": 3,
+              "content_lost": 1,
+              "evidence_gained": 671,
+              "evidence_lost": 225,
+              "exact_gained": 3,
+              "exact_lost": 1,
+              "stories_better": 3,
+              "stories_worse": 1
+            }
+          },
+          "replay": {
+            "attention_ties": 1023,
+            "decisions": 7983,
+            "different_selectors": 3041,
+            "sentences": 144029,
+            "two_distinct_nominations": 2624,
+            "word_ties": 2916
+          },
+          "totals": {
+            "complete": 0,
+            "content": 6,
+            "cycle": 0,
+            "evidence": 2495,
+            "exact": 9,
+            "later": 9,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1410,
+              "changed_sentence": 1674,
+              "content_gained": 2,
+              "content_lost": 2,
+              "evidence_gained": 150,
+              "evidence_lost": 471,
+              "exact_gained": 2,
+              "exact_lost": 2,
+              "stories_better": 2,
+              "stories_worse": 2
+            },
+            "original": {
+              "changed_reply": 1035,
+              "changed_sentence": 1259,
+              "content_gained": 2,
+              "content_lost": 0,
+              "evidence_gained": 277,
+              "evidence_lost": 152,
+              "exact_gained": 2,
+              "exact_lost": 0,
+              "stories_better": 2,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 1367,
+            "decisions": 7983,
+            "different_selectors": 2960,
+            "sentences": 144029,
+            "two_distinct_nominations": 2543,
+            "word_ties": 3087
+          },
+          "totals": {
+            "complete": 0,
+            "content": 6,
+            "cycle": 0,
+            "evidence": 2174,
+            "exact": 9,
+            "later": 9,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1841,
+              "changed_sentence": 2199,
+              "content_gained": 1,
+              "content_lost": 3,
+              "evidence_gained": 225,
+              "evidence_lost": 671,
+              "exact_gained": 1,
+              "exact_lost": 3,
+              "stories_better": 1,
+              "stories_worse": 3
+            },
+            "live": {
+              "changed_reply": 1035,
+              "changed_sentence": 1259,
+              "content_gained": 0,
+              "content_lost": 2,
+              "evidence_gained": 152,
+              "evidence_lost": 277,
+              "exact_gained": 0,
+              "exact_lost": 2,
+              "stories_better": 0,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 2039,
+            "decisions": 7983,
+            "different_selectors": 2906,
+            "sentences": 144029,
+            "two_distinct_nominations": 2489,
+            "word_ties": 3219
+          },
+          "totals": {
+            "complete": 0,
+            "content": 4,
+            "cycle": 0,
+            "evidence": 2049,
+            "exact": 7,
+            "later": 7,
+            "new": 1,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 2215,
+              "changed_sentence": 2648,
+              "content_gained": 4,
+              "content_lost": 3,
+              "evidence_gained": 368,
+              "evidence_lost": 657,
+              "exact_gained": 4,
+              "exact_lost": 3,
+              "stories_better": 4,
+              "stories_worse": 3
+            },
+            "live": {
+              "changed_reply": 1399,
+              "changed_sentence": 1705,
+              "content_gained": 4,
+              "content_lost": 3,
+              "evidence_gained": 331,
+              "evidence_lost": 299,
+              "exact_gained": 4,
+              "exact_lost": 3,
+              "stories_better": 4,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 1535,
+              "changed_sentence": 1855,
+              "content_gained": 5,
+              "content_lost": 2,
+              "evidence_gained": 412,
+              "evidence_lost": 255,
+              "exact_gained": 5,
+              "exact_lost": 2,
+              "stories_better": 5,
+              "stories_worse": 2
+            }
+          },
+          "replay": {
+            "attention_ties": 1500,
+            "decisions": 7983,
+            "different_selectors": 2902,
+            "sentences": 144029,
+            "two_distinct_nominations": 2484,
+            "word_ties": 3088
+          },
+          "totals": {
+            "complete": 0,
+            "content": 7,
+            "cycle": 0,
+            "evidence": 2206,
+            "exact": 10,
+            "later": 10,
+            "new": 2,
+            "new_pair": 1,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 500
+          }
+        }
+      },
+      "sign": 1,
+      "source": "gutenberg",
+      "story": 53,
+      "turn": 818
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 24,
+        "bytes": 612,
+        "opening": 10,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 3,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 997,
+              "changed_sentence": 1022,
+              "content_gained": 2,
+              "content_lost": 3,
+              "evidence_gained": 17,
+              "evidence_lost": 31,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 3599,
+            "decisions": 7983,
+            "different_selectors": 2612,
+            "sentences": 144029,
+            "two_distinct_nominations": 2187,
+            "word_ties": 2603
+          },
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 148,
+            "exact": 26,
+            "later": 21,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 459
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 997,
+              "changed_sentence": 1022,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 31,
+              "evidence_lost": 17,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 997,
+              "changed_sentence": 1022,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 31,
+              "evidence_lost": 17,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 3399,
+            "decisions": 7983,
+            "different_selectors": 2611,
+            "sentences": 144029,
+            "two_distinct_nominations": 2186,
+            "word_ties": 2840
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 162,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 463
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 997,
+              "changed_sentence": 1022,
+              "content_gained": 2,
+              "content_lost": 3,
+              "evidence_gained": 17,
+              "evidence_lost": 31,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 3599,
+            "decisions": 7983,
+            "different_selectors": 2612,
+            "sentences": 144029,
+            "two_distinct_nominations": 2187,
+            "word_ties": 2603
+          },
+          "totals": {
+            "complete": 0,
+            "content": 22,
+            "cycle": 0,
+            "evidence": 148,
+            "exact": 26,
+            "later": 21,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 459
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1171,
+              "changed_sentence": 1195,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 43,
+              "evidence_lost": 23,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            },
+            "live": {
+              "changed_reply": 386,
+              "changed_sentence": 389,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 17,
+              "evidence_lost": 11,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1171,
+              "changed_sentence": 1195,
+              "content_gained": 3,
+              "content_lost": 2,
+              "evidence_gained": 43,
+              "evidence_lost": 23,
+              "exact_gained": 3,
+              "exact_lost": 3,
+              "stories_better": 3,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 3365,
+            "decisions": 7983,
+            "different_selectors": 2611,
+            "sentences": 144029,
+            "two_distinct_nominations": 2186,
+            "word_ties": 2874
+          },
+          "totals": {
+            "complete": 0,
+            "content": 23,
+            "cycle": 0,
+            "evidence": 168,
+            "exact": 26,
+            "later": 21,
+            "new": 8,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 463
+          }
+        }
+      },
+      "sign": 0,
+      "source": "gutenberg",
+      "story": 58,
+      "turn": 875
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 356,
+        "opening": 18,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 1,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2735,
+            "sentences": 144029,
+            "two_distinct_nominations": 2312,
+            "word_ties": 2992
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2735,
+            "sentences": 144029,
+            "two_distinct_nominations": 2312,
+            "word_ties": 2992
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2735,
+            "sentences": 144029,
+            "two_distinct_nominations": 2312,
+            "word_ties": 2992
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2735,
+            "sentences": 144029,
+            "two_distinct_nominations": 2312,
+            "word_ties": 2992
+          },
+          "totals": {
+            "complete": 0,
+            "content": 33,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 33,
+            "later": 25,
+            "new": 7,
+            "new_pair": 0,
+            "pair": 1,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 443
+          }
+        }
+      },
+      "sign": 0,
+      "source": "mctest",
+      "story": 70,
+      "turn": 1043
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 164,
+        "opening": 6,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 2,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2724,
+            "sentences": 144029,
+            "two_distinct_nominations": 2298,
+            "word_ties": 150
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2724,
+            "sentences": 144029,
+            "two_distinct_nominations": 2298,
+            "word_ties": 150
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2724,
+            "sentences": 144029,
+            "two_distinct_nominations": 2298,
+            "word_ties": 150
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2724,
+            "sentences": 144029,
+            "two_distinct_nominations": 2298,
+            "word_ties": 150
+          },
+          "totals": {
+            "complete": 0,
+            "content": 21,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 21,
+            "later": 15,
+            "new": 2,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "source": "mctest",
+      "story": 87,
+      "turn": 1283
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 10,
+        "bytes": 420,
+        "opening": 12,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 9,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 3,
+              "content_lost": 7,
+              "evidence_gained": 50,
+              "evidence_lost": 126,
+              "exact_gained": 3,
+              "exact_lost": 7,
+              "stories_better": 3,
+              "stories_worse": 7
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 4664,
+            "decisions": 7983,
+            "different_selectors": 2660,
+            "sentences": 144029,
+            "two_distinct_nominations": 2235,
+            "word_ties": 1615
+          },
+          "totals": {
+            "complete": 0,
+            "content": 20,
+            "cycle": 0,
+            "evidence": 392,
+            "exact": 20,
+            "later": 18,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 487
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 126,
+              "evidence_lost": 50,
+              "exact_gained": 7,
+              "exact_lost": 3,
+              "stories_better": 7,
+              "stories_worse": 3
+            },
+            "original": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 126,
+              "evidence_lost": 50,
+              "exact_gained": 7,
+              "exact_lost": 3,
+              "stories_better": 7,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 4015,
+            "decisions": 7983,
+            "different_selectors": 2693,
+            "sentences": 144029,
+            "two_distinct_nominations": 2268,
+            "word_ties": 1663
+          },
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 3,
+              "content_lost": 7,
+              "evidence_gained": 50,
+              "evidence_lost": 126,
+              "exact_gained": 3,
+              "exact_lost": 7,
+              "stories_better": 3,
+              "stories_worse": 7
+            }
+          },
+          "replay": {
+            "attention_ties": 4664,
+            "decisions": 7983,
+            "different_selectors": 2660,
+            "sentences": 144029,
+            "two_distinct_nominations": 2235,
+            "word_ties": 1615
+          },
+          "totals": {
+            "complete": 0,
+            "content": 20,
+            "cycle": 0,
+            "evidence": 392,
+            "exact": 20,
+            "later": 18,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 487
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 126,
+              "evidence_lost": 50,
+              "exact_gained": 7,
+              "exact_lost": 3,
+              "stories_better": 7,
+              "stories_worse": 3
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 1396,
+              "changed_sentence": 1428,
+              "content_gained": 7,
+              "content_lost": 3,
+              "evidence_gained": 126,
+              "evidence_lost": 50,
+              "exact_gained": 7,
+              "exact_lost": 3,
+              "stories_better": 7,
+              "stories_worse": 3
+            }
+          },
+          "replay": {
+            "attention_ties": 4015,
+            "decisions": 7983,
+            "different_selectors": 2693,
+            "sentences": 144029,
+            "two_distinct_nominations": 2268,
+            "word_ties": 1663
+          },
+          "totals": {
+            "complete": 0,
+            "content": 24,
+            "cycle": 0,
+            "evidence": 468,
+            "exact": 24,
+            "later": 22,
+            "new": 4,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 421
+          }
+        }
+      },
+      "sign": 0,
+      "source": "mctest",
+      "story": 88,
+      "turn": 1305
+    },
+    {
+      "model": {
+        "answers": 0,
+        "attention": 0,
+        "bytes": 68,
+        "opening": 0,
+        "pooled": [],
+        "words": 0
+      },
+      "question": 1,
+      "results": {
+        "lexical": {
+          "against": {
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "live": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "original": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        },
+        "split": {
+          "against": {
+            "lexical": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "live": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            },
+            "original": {
+              "changed_reply": 0,
+              "changed_sentence": 0,
+              "content_gained": 0,
+              "content_lost": 0,
+              "evidence_gained": 0,
+              "evidence_lost": 0,
+              "exact_gained": 0,
+              "exact_lost": 0,
+              "stories_better": 0,
+              "stories_worse": 0
+            }
+          },
+          "replay": {
+            "attention_ties": 7983,
+            "decisions": 7983,
+            "different_selectors": 2709,
+            "sentences": 144029,
+            "two_distinct_nominations": 2289,
+            "word_ties": 7983
+          },
+          "totals": {
+            "complete": 0,
+            "content": 54,
+            "cycle": 0,
+            "evidence": 885,
+            "exact": 54,
+            "later": 30,
+            "new": 15,
+            "new_pair": 0,
+            "pair": 0,
+            "recalled": 0,
+            "turns": 7983,
+            "varied": 0
+          }
+        }
+      },
+      "sign": 0,
+      "source": "mctest",
+      "story": 105,
+      "turn": 1557
+    }
+  ],
+  "inputs": {
+    "counts": {
+      "negative": 1523,
+      "other": 13070,
+      "positive": 5708,
+      "unchanged": 4380
+    },
+    "lessons": [
+      {
+        "question": 2,
+        "sign": 1,
+        "source": "wikipedia",
+        "story": 1,
+        "turn": 2
+      },
+      {
+        "question": 7,
+        "sign": 1,
+        "source": "race",
+        "story": 17,
+        "turn": 248
+      },
+      {
+        "question": 6,
+        "sign": 0,
+        "source": "race",
+        "story": 18,
+        "turn": 260
+      },
+      {
+        "question": 17,
+        "sign": 1,
+        "source": "race",
+        "story": 20,
+        "turn": 301
+      },
+      {
+        "question": 14,
+        "sign": 0,
+        "source": "wikipedia",
+        "story": 21,
+        "turn": 317
+      },
+      {
+        "question": 5,
+        "sign": -1,
+        "source": "race",
+        "story": 26,
+        "turn": 394
+      },
+      {
+        "question": 3,
+        "sign": 1,
+        "source": "wikipedia",
+        "story": 28,
+        "turn": 418
+      },
+      {
+        "question": 1,
+        "sign": 0,
+        "source": "wikipedia",
+        "story": 29,
+        "turn": 437
+      },
+      {
+        "question": 1,
+        "sign": 0,
+        "source": "wikipedia",
+        "story": 33,
+        "turn": 490
+      },
+      {
+        "question": 2,
+        "sign": 0,
+        "source": "cnn",
+        "story": 34,
+        "turn": 503
+      },
+      {
+        "question": 3,
+        "sign": 0,
+        "source": "race",
+        "story": 36,
+        "turn": 547
+      },
+      {
+        "question": 2,
+        "sign": 1,
+        "source": "cnn",
+        "story": 37,
+        "turn": 564
+      },
+      {
+        "question": 15,
+        "sign": 0,
+        "source": "mctest",
+        "story": 38,
+        "turn": 594
+      },
+      {
+        "question": 4,
+        "sign": 0,
+        "source": "cnn",
+        "story": 40,
+        "turn": 624
+      },
+      {
+        "question": 2,
+        "sign": 0,
+        "source": "cnn",
+        "story": 41,
+        "turn": 642
+      },
+      {
+        "question": 11,
+        "sign": 0,
+        "source": "wikipedia",
+        "story": 43,
+        "turn": 692
+      },
+      {
+        "question": 1,
+        "sign": 1,
+        "source": "gutenberg",
+        "story": 44,
+        "turn": 702
+      },
+      {
+        "question": 2,
+        "sign": 0,
+        "source": "cnn",
+        "story": 45,
+        "turn": 716
+      },
+      {
+        "question": 1,
+        "sign": 1,
+        "source": "gutenberg",
+        "story": 47,
+        "turn": 736
+      },
+      {
+        "question": 2,
+        "sign": 1,
+        "source": "gutenberg",
+        "story": 52,
+        "turn": 798
+      },
+      {
+        "question": 7,
+        "sign": 1,
+        "source": "gutenberg",
+        "story": 53,
+        "turn": 818
+      },
+      {
+        "question": 3,
+        "sign": 0,
+        "source": "gutenberg",
+        "story": 58,
+        "turn": 875
+      },
+      {
+        "question": 1,
+        "sign": 0,
+        "source": "mctest",
+        "story": 70,
+        "turn": 1043
+      },
+      {
+        "question": 2,
+        "sign": 0,
+        "source": "mctest",
+        "story": 87,
+        "turn": 1283
+      },
+      {
+        "question": 9,
+        "sign": 0,
+        "source": "mctest",
+        "story": 88,
+        "turn": 1305
+      },
+      {
+        "question": 1,
+        "sign": 0,
+        "source": "mctest",
+        "story": 105,
+        "turn": 1557
+      }
+    ],
+    "parent": "5194d748f031d76b1a926ad2019fee0f55e3bdac09449e622009998a40a20878",
+    "sources": {
+      "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/VIEWS.md": "902ce7d61d79a29e4ffa4e763f9a19336705f6a3192280123a94176e14bbdde8",
+      "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/crosscheck.py": "4328cf92c59c18cfc13d0481e32e683a8e9b2f742d0fbb457d39fe1904661dfa",
+      "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/run_views.py": "818464bb67503f8634e3962fdb201d3ce0cf87dc6ec997937e02228524f15675",
+      "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/score_access.py": "3172879c8941c0a9ba64f26aaad37db1d4321b6d9369a6c4b824d742b2da6448",
+      "research/cog-to-cogs/integration/dialogue/direct/minimum/handset/access/views.cpp": "4cbcf44835f091b264aaac292e5af1cf8ba831b35077014d4d806cb94e1f478a"
+    }
+  },
+  "passes": 106,
+  "receipt": {
+    "cleanup": "253732a29ff002a3b14ac79231bb49aa31b05a43b07fa96d282d7a2ab87f0827",
+    "files": 210,
+    "frozen": "6941c9de37c86dd4deed88c5c1000a4a709db1473f5d7104db591c9d7ecc36ae",
+    "recorded": "457a444134e268e0c32aaf4fe44ba0ca89d54f4da61e7618c8457356189b1605",
+    "removed": 240,
+    "setup": "fa591ed1705515ea0c93d953f1d53195354b651b6a23d4c43f24a328ec2d476f"
+  },
+  "scorer": "23219c4ce8b85cf98e17caa38c2d8c9398b6aaf06bb5762db7382cd8523a710c",
+  "turns": 846198
+}

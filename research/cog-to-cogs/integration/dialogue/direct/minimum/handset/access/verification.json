@@ -1,0 +1,18 @@
+{
+  "files": 228,
+  "lessons": 25,
+  "lookup": {
+    "features.h": "6e64a86ad155a34f41f74b30a80fc88f059dc8e3783f915416c351a3e6f565bd",
+    "literal.cpp": "ef457d618ed5e78ae378fc26a04f5e5f2a018d6798ffdc8fb02561a58f23355e"
+  },
+  "parent": {
+    "cleanup": "8edab82a5fec8fe02c7228e10518f471f46a340bc47835bfc335b360dabb3952",
+    "files": 228,
+    "frozen": "18b6b89ec884eb13d632d3a501d5ff1df9cfd482326cc069d8c4f51f1d69376f",
+    "recorded": "173bd2e4c92eda9c2d73b348e0c5617ff785399d0301ea0acca32eb6c6ace441",
+    "removed": 258,
+    "setup": "e73045ba7a9b32b5d1638ab4c599f8217c08f1ec94dbb8e773293091587bbdfb"
+  },
+  "passes": 85,
+  "source": "4328cf92c59c18cfc13d0481e32e683a8e9b2f742d0fbb457d39fe1904661dfa"
+}

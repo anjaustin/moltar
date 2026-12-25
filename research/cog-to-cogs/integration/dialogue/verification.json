@@ -1,0 +1,319 @@
+{
+  "bank": {
+    "letters": {
+      "address_counts": 374606,
+      "classes": [
+        166
+      ],
+      "events": 421414,
+      "votes": 578212
+    },
+    "source": "660bafd6c1ec83f1a3da26bef340eba98850adde36fb796d9fa7af9fafef2804",
+    "training": "262372dad29df93dc07091289bd39be5d057f2ff47910270b0effa2dcb327fbe",
+    "words": {
+      "address_counts": 7878634,
+      "classes": [
+        382,
+        707
+      ],
+      "events": 4535659,
+      "votes": 15400203
+    }
+  },
+  "broad": {
+    "coqa": {
+      "broad.bin": "590b41b75d1e80bbb1dcff888b5567ae583930f7873bd99aebe97b8e1566fc3a",
+      "cases.bin": "ea60b8a3ae7cf6d57ff44975572a30d16482329f25f155cedcd9841d097f7cb4"
+    },
+    "wiki": {
+      "broad.bin": "5a4ec2237b834defe993831daba1fb21682058e82b02fc766b3b2d5f6509c95b",
+      "cases.bin": "5f6be7b0e2f72bef6309d8bf2241e9a33c2615de26b81e94436268c2fd9b5336"
+    }
+  },
+  "controls": 9,
+  "diagnostics": {
+    "openings": {
+      "affected_turns": 86,
+      "changed": [
+        {
+          "saved": -0.39855083832130866,
+          "story": 324,
+          "turn": 11
+        },
+        {
+          "saved": -0.6261057878743387,
+          "story": 412,
+          "turn": 12
+        }
+      ],
+      "first_saved": -1.0246566261956473,
+      "later_saved": 8.712602678293923
+    },
+    "overlap": {
+      "distinct_train": 6605,
+      "distinct_validation": 499,
+      "shared_answer": 2,
+      "shared_dialogues": 0,
+      "shared_question": 5,
+      "shared_stories": 35,
+      "shared_story_turns": 572
+    },
+    "seeds": {
+      "1": {
+        "conversation_48": [
+          {
+            "annotated": 8,
+            "exact": false,
+            "free": 8,
+            "reference_history": 8,
+            "turn": 10,
+            "units": 10
+          },
+          {
+            "annotated": 9,
+            "exact": false,
+            "free": 8,
+            "reference_history": 9,
+            "turn": 14,
+            "units": 10
+          }
+        ],
+        "counts": {
+          "answer_in_sentence": 1943,
+          "both_markers": 2006,
+          "markers": 2656,
+          "matched_in_sentence": 4,
+          "matched_with_marker": 0
+        },
+        "first_marker": {
+          "corpus_base_@A": 6,
+          "corpus_suffix_@A": 637,
+          "corpus_suffix_@Q": 1916,
+          "private_base_@A": 22,
+          "private_base_@Q": 24,
+          "private_suffix_@A": 17,
+          "private_suffix_@Q": 34
+        },
+        "free": {
+          "conflicting": 20,
+          "prefixes": 7959,
+          "unavoidable_misses": 23
+        },
+        "reference_history": {
+          "conflicting": 14,
+          "prefixes": 7969,
+          "unavoidable_misses": 14
+        }
+      },
+      "2": {
+        "conversation_48": [
+          {
+            "annotated": 8,
+            "exact": false,
+            "free": 8,
+            "reference_history": 8,
+            "turn": 10,
+            "units": 3
+          },
+          {
+            "annotated": 9,
+            "exact": false,
+            "free": 8,
+            "reference_history": 9,
+            "turn": 14,
+            "units": 3
+          }
+        ],
+        "counts": {
+          "answer_in_sentence": 1935,
+          "both_markers": 1968,
+          "markers": 2647,
+          "matched_in_sentence": 3,
+          "matched_with_marker": 0
+        },
+        "first_marker": {
+          "corpus_base_@A": 7,
+          "corpus_suffix_@A": 645,
+          "corpus_suffix_@Q": 1876,
+          "private_base_@A": 31,
+          "private_base_@Q": 30,
+          "private_suffix_@A": 26,
+          "private_suffix_@Q": 32
+        },
+        "free": {
+          "conflicting": 21,
+          "prefixes": 7960,
+          "unavoidable_misses": 23
+        },
+        "reference_history": {
+          "conflicting": 14,
+          "prefixes": 7969,
+          "unavoidable_misses": 14
+        }
+      },
+      "3": {
+        "conversation_48": [
+          {
+            "annotated": 8,
+            "exact": false,
+            "free": 8,
+            "reference_history": 8,
+            "turn": 10,
+            "units": 1
+          },
+          {
+            "annotated": 9,
+            "exact": false,
+            "free": 8,
+            "reference_history": 9,
+            "turn": 14,
+            "units": 1
+          }
+        ],
+        "counts": {
+          "answer_in_sentence": 1948,
+          "both_markers": 1986,
+          "markers": 2689,
+          "matched_in_sentence": 5,
+          "matched_with_marker": 0
+        },
+        "first_marker": {
+          "corpus_base_@A": 6,
+          "corpus_suffix_@A": 669,
+          "corpus_suffix_@Q": 1903,
+          "private_base_@A": 23,
+          "private_base_@Q": 25,
+          "private_suffix_@A": 23,
+          "private_suffix_@Q": 40
+        },
+        "free": {
+          "conflicting": 16,
+          "prefixes": 7964,
+          "unavoidable_misses": 19
+        },
+        "reference_history": {
+          "conflicting": 14,
+          "prefixes": 7969,
+          "unavoidable_misses": 14
+        }
+      },
+      "4": {
+        "conversation_48": [
+          {
+            "annotated": 8,
+            "exact": false,
+            "free": 8,
+            "reference_history": 8,
+            "turn": 10,
+            "units": 6
+          },
+          {
+            "annotated": 9,
+            "exact": false,
+            "free": 8,
+            "reference_history": 9,
+            "turn": 14,
+            "units": 6
+          }
+        ],
+        "counts": {
+          "answer_in_sentence": 1921,
+          "both_markers": 2021,
+          "markers": 2710,
+          "matched_in_sentence": 6,
+          "matched_with_marker": 0
+        },
+        "first_marker": {
+          "corpus_base_@A": 8,
+          "corpus_suffix_@A": 654,
+          "corpus_suffix_@Q": 1941,
+          "private_base_@A": 23,
+          "private_base_@Q": 26,
+          "private_suffix_@A": 20,
+          "private_suffix_@Q": 38
+        },
+        "free": {
+          "conflicting": 22,
+          "prefixes": 7958,
+          "unavoidable_misses": 25
+        },
+        "reference_history": {
+          "conflicting": 14,
+          "prefixes": 7969,
+          "unavoidable_misses": 14
+        }
+      }
+    }
+  },
+  "literal": 16,
+  "matched": {
+    "coqa": 14,
+    "handoff": 8,
+    "prompt": 8
+  },
+  "message": {
+    "and_taps": 1,
+    "copies": 10,
+    "sites": 16,
+    "ticks": 20,
+    "xor_taps": 4
+  },
+  "observations": "8de7f28ed11c5e1f07dbf447d8733ef32c086d7716045637a7dc58ff329002dc",
+  "primary_replay": {
+    "coqa": {
+      "distinct_initial_types": 15951,
+      "first_changed": 2,
+      "first_eligible": 212,
+      "first_in_prefix": 3147,
+      "first_in_set": 2,
+      "first_seen_after_marker": 7235,
+      "first_words": 7983,
+      "free_decisions": 168658,
+      "free_responses": 7983,
+      "initial_corpus_base": 311,
+      "initial_corpus_base_exact": 0,
+      "initial_includes_passage_or_reset": 528,
+      "initial_includes_passage_or_reset_exact": 10,
+      "initial_marker": 325,
+      "initial_marker_exact": 11,
+      "initial_private": 102,
+      "initial_private_exact": 0,
+      "initial_punctuation": 2978,
+      "initial_punctuation_exact": 67,
+      "initial_question_word": 3712,
+      "initial_question_word_exact": 256,
+      "initial_spelling": 27,
+      "initial_spelling_exact": 0,
+      "largest_relative_error": 1.5543122344752192e-15,
+      "observations": 30865
+    },
+    "wiki": {
+      "free_decisions": 475564,
+      "free_responses": 3786,
+      "largest_relative_error": 2.6645352591003757e-15,
+      "observations": 222572
+    }
+  },
+  "results": "372687335ba71f94a8b7e5bfda55bb9e6c487ff56d7f32de568ed30d7391e4b3",
+  "sources": {
+    "research/cog-to-cogs/integration/dialogue/credit.py": "08a3ddefc52d03247ff24bffcf2f3a619c5fd5b05c8064e298f7bbe50954a02c",
+    "research/cog-to-cogs/integration/dialogue/diagnose.py": "b5e3f7b42bc65127df5f970f2e1d9def42fb20e714f8e295e6fd9f79911a40fd",
+    "research/cog-to-cogs/integration/dialogue/recheck.py": "8ba5febf93b194a37b5e1d4243a7a8939a37325b51da4e3f447e664f6fba851d",
+    "research/cog-to-cogs/integration/dialogue/verify_run.py": "a0ee8cbe4a1c1f6aabc03b0a27cbdecdc402f0d701f28ec366d6e0b76278b132",
+    "research/cog-to-cogs/integration/dialogue/wire.py": "e6529b050cb3642ad88686e4be14491fc68fa6f598beaa0227a4b00e69184462"
+  },
+  "totals": {
+    "coqa_complete": 0,
+    "coqa_end": 223524,
+    "wiki_body_exact": 0,
+    "wiki_end": 60576
+  },
+  "training_roles": {
+    "later": 25858,
+    "later_immediate": 1096,
+    "opening": 3944,
+    "opening_immediate": 190,
+    "prefix": 309777,
+    "prefix_immediate": 30732
+  }
+}
