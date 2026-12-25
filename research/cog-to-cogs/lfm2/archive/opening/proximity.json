@@ -1,0 +1,26 @@
+{
+  "code": "d3ee39e7d9359b940150eceded3b136b1849439084a9331c7092c2a50a156648",
+  "counts": {
+    "order": {
+      "cases": 300,
+      "no_proposal": 0,
+      "same_exact_address": 300
+    },
+    "repetition": {
+      "cases": 800,
+      "no_proposal": 0,
+      "same_exact_address": 800
+    },
+    "route": {
+      "cases": 384,
+      "no_proposal": 324,
+      "same_exact_address": 0
+    },
+    "time": {
+      "cases": 384,
+      "no_proposal": 0,
+      "same_exact_address": 384
+    }
+  },
+  "parent": "ff8db433515ae16ef41e9e3a12a9dca33252cb3bc8b769ecdd7dde42f565721f"
+}

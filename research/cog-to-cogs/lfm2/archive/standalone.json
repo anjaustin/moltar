@@ -1,0 +1,128 @@
+{
+  "checks": {
+    "deep_sea": {
+      "alternating": [
+        25,
+        210000,
+        0,
+        21
+      ],
+      "cost": [
+        209696,
+        210000,
+        21,
+        21
+      ],
+      "isolated": [
+        0,
+        210000,
+        0,
+        21
+      ],
+      "linked": [
+        190956,
+        210000,
+        21,
+        21
+      ],
+      "swapped": [
+        0,
+        210000,
+        0,
+        21
+      ]
+    },
+    "discovery": [
+      [
+        28534,
+        2186,
+        26348
+      ],
+      [
+        28534,
+        0,
+        28534
+      ]
+    ],
+    "hidden": {
+      "both_transferred": 6696,
+      "changed_on_agreement": 0,
+      "different_bits_agree": 14184,
+      "different_bits_diverge": 6696,
+      "lost_correct_on_agreement": 0
+    },
+    "memory_len": {
+      "cut": [
+        116472,
+        230000,
+        0,
+        23
+      ],
+      "erase": [
+        121408,
+        230000,
+        1,
+        23
+      ],
+      "given": [
+        230000,
+        230000,
+        23,
+        23
+      ],
+      "learn": [
+        229977,
+        230000,
+        23,
+        23
+      ]
+    },
+    "pathways": {
+      "exchanged": {
+        "contradiction": 20902,
+        "exact": 28250
+      },
+      "forget_hidden": {
+        "cycle": 31872,
+        "exact": 17280
+      },
+      "forget_known": {
+        "cycle": 1588,
+        "exact": 6604
+      },
+      "hidden": {
+        "exact": 49152
+      },
+      "known": {
+        "exact": 8192
+      },
+      "no_map": {
+        "contradiction": 38160,
+        "exact": 3072,
+        "silent": 7920
+      },
+      "other": {
+        "exact": 18464,
+        "silent": 30688
+      },
+      "reuse": {
+        "exact": 49152
+      }
+    },
+    "sets": [
+      16,
+      30288,
+      0,
+      1706.5385495702874
+    ]
+  },
+  "sources": {
+    "deep_sea/results.json": "45d52ea64946f4610569a67fa8c109232fb575c9f510c32823bdd02984af2cc6",
+    "hidden-consequence/results.json": "9c2803d18bac7a3b57aece08cb5795f3dc5125724b1a074619d699cf6f8ce99c",
+    "memory_len/results.json": "26f359dbb4059b753d8eb461f99f71cb2f3d8d7e6e5e2fc5b28cf1c79c157b60",
+    "pathways/results.json": "b579576d4d94ab504c3cfda9e63e49f4a5f7214df801d8ce2ed773fede9e8dd2",
+    "semantic/feedback/results.json": "95fddc39bbb19a522a593a8b86a1c8931634499624a7889574b3cc88f254059e",
+    "sets/results.json": "db4fba6c2dd2d4313f4eeed1d46c98c6246afb970b35b98b64acd5eba2ccfeef",
+    "state-discovery/results.json": "467f2b5b40fbdfc0881e909bafa9a335694fb5c4b1cdf399fee1cd806bd4ae99"
+  }
+}

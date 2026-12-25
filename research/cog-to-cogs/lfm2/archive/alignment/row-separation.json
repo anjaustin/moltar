@@ -1,0 +1,65 @@
+{
+  "counts": {
+    "order": {
+      "native": 300,
+      "pad": 300,
+      "pad flipped unpadded to correct": 248,
+      "pad flipped unpadded to wrong": 0,
+      "question": 76,
+      "tied_native": 0,
+      "tied_pad": 0,
+      "tied_question": 0,
+      "tied_unpadded": 0,
+      "tied_window": 0,
+      "turns": 300,
+      "unpadded": 52,
+      "window": 0
+    },
+    "repetition": {
+      "native": 800,
+      "pad": 800,
+      "pad flipped unpadded to correct": 366,
+      "pad flipped unpadded to wrong": 0,
+      "question": 406,
+      "tied_native": 0,
+      "tied_pad": 0,
+      "tied_question": 0,
+      "tied_unpadded": 0,
+      "tied_window": 0,
+      "turns": 800,
+      "unpadded": 434,
+      "window": 63
+    },
+    "route": {
+      "native": 324,
+      "pad": 184,
+      "pad flipped unpadded to correct": 0,
+      "pad flipped unpadded to wrong": 60,
+      "question": 384,
+      "tied_native": 0,
+      "tied_pad": 0,
+      "tied_question": 0,
+      "tied_unpadded": 0,
+      "tied_window": 0,
+      "turns": 384,
+      "unpadded": 384,
+      "window": 384
+    },
+    "time": {
+      "native": 384,
+      "pad": 384,
+      "pad flipped unpadded to correct": 376,
+      "pad flipped unpadded to wrong": 0,
+      "question": 40,
+      "tied_native": 0,
+      "tied_pad": 0,
+      "tied_question": 0,
+      "tied_unpadded": 0,
+      "tied_window": 0,
+      "turns": 384,
+      "unpadded": 8,
+      "window": 0
+    }
+  },
+  "traces": "2bdb5282af802aa3c873b16f264820c6144d7cdec0732b048d62b602798f577a"
+}

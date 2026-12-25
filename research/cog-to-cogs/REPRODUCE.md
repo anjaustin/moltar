@@ -150,6 +150,8 @@ The [handset follow-up](integration/dialogue/direct/minimum/handset/README.md#re
 
 The [history experiments](integration/dialogue/direct/minimum/handset/access/README.md#reproduce) restore access to first-turn votes, compare the current question with accumulated evidence on the Moto, and replay both histories separately with one-bit switches on the host.
 
+The [frozen LFM2 experiments](lfm2/README.md#reproduce) connect the CoQA readers to the generator and ColBERT. Run `python3 -IBS research/cog-to-cogs/lfm2/recount.py` for the portable comparison of complete replies, timing and whole-answer selection. Full capture verification needs the local model and evidence archives.
+
 The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting into a fresh directory:
 
 | Run | Archive | Entries | SHA-256 |

@@ -1,0 +1,71 @@
+{
+  "capture": "dd532fca6af14ec522b465cdd4e42671ccfbba43c49f1ee722db0e42e72f2d5c",
+  "results": {
+    "follow": {
+      "better_overlap": 15,
+      "changed": 66,
+      "changed_ids": 66,
+      "content": 464,
+      "correct_content": 5,
+      "end": 500,
+      "exact": 5,
+      "f1": 0.23782577088556198,
+      "gain": 0,
+      "hits": 107,
+      "invalid_utf8": 0,
+      "loss": 0,
+      "n": 500,
+      "worse_overlap": 36
+    },
+    "full": {
+      "better_overlap": 0,
+      "changed": 0,
+      "changed_ids": 0,
+      "content": 464,
+      "correct_content": 5,
+      "end": 500,
+      "exact": 5,
+      "f1": 0.24411111306316172,
+      "gain": 0,
+      "hits": 0,
+      "invalid_utf8": 0,
+      "loss": 0,
+      "n": 500,
+      "worse_overlap": 0
+    },
+    "next": {
+      "better_overlap": 6,
+      "changed": 38,
+      "changed_ids": 38,
+      "content": 464,
+      "correct_content": 5,
+      "end": 500,
+      "exact": 5,
+      "f1": 0.23903097994566483,
+      "gain": 0,
+      "hits": 78,
+      "invalid_utf8": 0,
+      "loss": 0,
+      "n": 500,
+      "worse_overlap": 24
+    },
+    "synchronized_space": {
+      "better_overlap": 2,
+      "changed": 6,
+      "changed_ids": 6,
+      "content": 464,
+      "correct_content": 5,
+      "end": 500,
+      "exact": 5,
+      "f1": 0.24438932611018463,
+      "gain": 0,
+      "hits": 20,
+      "invalid_utf8": 0,
+      "loss": 0,
+      "n": 500,
+      "worse_overlap": 3
+    }
+  },
+  "samples": "16691d3bb9f49209507b7a9a57f6b47c3ca570e99b5a58b025cc8f0d9806f026",
+  "source": "2a6de3eacd7dab0723df4bb73b43d7122756b1e26f7ae1c176fbc58bee63ce76"
+}

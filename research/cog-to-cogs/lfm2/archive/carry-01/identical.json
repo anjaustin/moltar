@@ -1,0 +1,42 @@
+{
+  "code": "9f97192d0b9f240240d84ee5f3d82799d12a75a28c2af9136dddcd492d709a13",
+  "counts": {
+    "all": {
+      "changed_winner": 2,
+      "correct_winner_both": 2,
+      "keys_sign_depends_on_others": 41,
+      "moved_toward_reversal": 39,
+      "n": 50,
+      "positive_convolution": 36,
+      "positive_generated_key": 8,
+      "positive_generated_kv": 31,
+      "positive_generated_value": 34,
+      "positive_prompt": 39
+    },
+    "confirmed": {
+      "changed_winner": 2,
+      "correct_winner_both": 2,
+      "keys_sign_depends_on_others": 26,
+      "moved_toward_reversal": 26,
+      "n": 32,
+      "positive_convolution": 25,
+      "positive_generated_key": 4,
+      "positive_generated_kv": 20,
+      "positive_generated_value": 24,
+      "positive_prompt": 26
+    },
+    "same": {
+      "changed_winner": 0,
+      "correct_winner_both": 0,
+      "keys_sign_depends_on_others": 12,
+      "moved_toward_reversal": 15,
+      "n": 15,
+      "positive_convolution": 13,
+      "positive_generated_key": 0,
+      "positive_generated_kv": 10,
+      "positive_generated_value": 14,
+      "positive_prompt": 14
+    }
+  },
+  "parent": "ccce08077e45d810f19bff0c113ae94c1aa2c4be7dcc481c877ddc458c65463a"
+}

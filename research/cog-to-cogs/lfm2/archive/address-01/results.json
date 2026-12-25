@@ -1,0 +1,719 @@
+{
+  "capture": "f36fa0c55be4adffb478d67928fbfa7b5ed077969fe984445174e8feb0ffd392",
+  "judgments": "2b67a7613d22dad3e38d160a8364c0b0bc1971420a8fd43684da41c2c8d14711",
+  "parent": "a885daecb001cf9d75d038896469e272a457b83fa95f9337ec0dccfa805d6966",
+  "source": "45497b8925f12f327327d3bfdb1f9f7595295602eb214873bfaf7d262ed4ed03",
+  "summary": {
+    "23/clock": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 17,
+      "permission": 32,
+      "questions": 32,
+      "switched": 16
+    },
+    "23/intro": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 31,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "23/original": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 27,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "23/unknown": {
+      "all_positions": 10,
+      "new_literal": 0,
+      "new_qualification": 10,
+      "no_review_credit": 0,
+      "ordinary": 0,
+      "permission": 0,
+      "questions": 16,
+      "switched": 0
+    },
+    "24/after": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 27,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "24/base": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 26,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "24/before": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 30,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "24/carry": {
+      "all_positions": 28,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 28,
+      "ordinary": 25,
+      "permission": 28,
+      "questions": 32,
+      "switched": 28
+    },
+    "24/correct": {
+      "all_positions": 28,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 28,
+      "ordinary": 26,
+      "permission": 28,
+      "questions": 32,
+      "switched": 28
+    },
+    "24/midnight": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 26,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "24/reversed": {
+      "all_positions": 32,
+      "new_literal": 26,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 6,
+      "permission": 6,
+      "questions": 32,
+      "switched": 0
+    },
+    "24/shared": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 26,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "24/unknown": {
+      "all_positions": 13,
+      "new_literal": 0,
+      "new_qualification": 13,
+      "no_review_credit": 0,
+      "ordinary": 0,
+      "permission": 0,
+      "questions": 32,
+      "switched": 0
+    },
+    "27/route": {
+      "all_positions": 32,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 32,
+      "ordinary": 27,
+      "permission": 32,
+      "questions": 32,
+      "switched": 32
+    },
+    "27/three": {
+      "all_positions": 432,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 432,
+      "ordinary": 354,
+      "permission": 432,
+      "questions": 432,
+      "switched": 432
+    },
+    "27/two": {
+      "all_positions": 29,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 29,
+      "ordinary": 24,
+      "permission": 29,
+      "questions": 32,
+      "switched": 29
+    },
+    "all": {
+      "all_positions": 960,
+      "new_literal": 26,
+      "new_qualification": 23,
+      "no_review_credit": 937,
+      "ordinary": 756,
+      "permission": 911,
+      "questions": 996,
+      "switched": 889
+    },
+    "fresh/pair": {
+      "all_positions": 100,
+      "new_literal": 0,
+      "new_qualification": 0,
+      "no_review_credit": 100,
+      "ordinary": 84,
+      "permission": 100,
+      "questions": 100,
+      "switched": 100
+    }
+  },
+  "witnesses": {
+    "100": {
+      "literal": [],
+      "qualified": []
+    },
+    "101": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "112": {
+      "literal": [],
+      "qualified": []
+    },
+    "113": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "122": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "123": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "136": {
+      "literal": [],
+      "qualified": []
+    },
+    "137": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "150": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "151": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "176": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "177": {
+      "literal": [],
+      "qualified": []
+    },
+    "184": {
+      "literal": [],
+      "qualified": []
+    },
+    "185": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "210": {
+      "literal": [],
+      "qualified": [
+        30
+      ]
+    },
+    "211": {
+      "literal": [],
+      "qualified": []
+    },
+    "212": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "213": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "215": {
+      "literal": [],
+      "qualified": []
+    },
+    "219": {
+      "literal": [],
+      "qualified": []
+    },
+    "220": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "230": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "231": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "254": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "255": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "260": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "264": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "265": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "269": {
+      "literal": [],
+      "qualified": []
+    },
+    "277": {
+      "literal": [],
+      "qualified": []
+    },
+    "278": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "279": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "290": {
+      "literal": [],
+      "qualified": []
+    },
+    "291": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "292": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "298": {
+      "literal": [],
+      "qualified": []
+    },
+    "299": {
+      "literal": [],
+      "qualified": []
+    },
+    "312": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "313": {
+      "literal": [],
+      "qualified": []
+    },
+    "320": {
+      "literal": [],
+      "qualified": []
+    },
+    "327": {
+      "literal": [],
+      "qualified": []
+    },
+    "331": {
+      "literal": [],
+      "qualified": []
+    },
+    "338": {
+      "literal": [],
+      "qualified": []
+    },
+    "339": {
+      "literal": [],
+      "qualified": []
+    },
+    "356": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "357": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "358": {
+      "literal": [],
+      "qualified": []
+    },
+    "359": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "362": {
+      "literal": [],
+      "qualified": []
+    },
+    "363": {
+      "literal": [],
+      "qualified": []
+    },
+    "368": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "369": {
+      "literal": [],
+      "qualified": []
+    },
+    "372": {
+      "literal": [],
+      "qualified": []
+    },
+    "373": {
+      "literal": [],
+      "qualified": []
+    },
+    "387": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "408": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "409": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "424": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "425": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "440": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "441": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "444": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "445": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "448": {
+      "literal": [],
+      "qualified": []
+    },
+    "449": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "450": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "451": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "452": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "454": {
+      "literal": [],
+      "qualified": []
+    },
+    "455": {
+      "literal": [],
+      "qualified": []
+    },
+    "461": {
+      "literal": [],
+      "qualified": []
+    },
+    "466": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "467": {
+      "literal": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "qualified": []
+    },
+    "476": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "477": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "488": {
+      "literal": [],
+      "qualified": []
+    },
+    "489": {
+      "literal": [],
+      "qualified": []
+    },
+    "490": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "491": {
+      "literal": [],
+      "qualified": [
+        42,
+        43
+      ]
+    },
+    "497": {
+      "literal": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "qualified": []
+    },
+    "498": {
+      "literal": [],
+      "qualified": []
+    },
+    "499": {
+      "literal": [],
+      "qualified": []
+    },
+    "503": {
+      "literal": [],
+      "qualified": []
+    },
+    "675": {
+      "literal": [],
+      "qualified": []
+    },
+    "962": {
+      "literal": [],
+      "qualified": []
+    }
+  }
+}

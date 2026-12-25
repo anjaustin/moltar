@@ -1,0 +1,60 @@
+{
+  "capture": "2e63258f893b6c0ddfa816df44ec60a8022905fa5235a68060eee203f5f0de38",
+  "ceiling": 8,
+  "counts": {
+    "already_solved_positions": 1847,
+    "closed_words": 13378,
+    "partial_word": 455,
+    "positions": 174901,
+    "questions": 500,
+    "remaining": 96,
+    "unchanged": 159125
+  },
+  "new": [
+    [
+      381,
+      167,
+      "Super Bowl 50.",
+      "Super Bowl 50"
+    ],
+    [
+      381,
+      168,
+      "Super Bowl 50.",
+      "Super Bowl 50"
+    ],
+    [
+      440,
+      79,
+      "Redmond O'Neal.",
+      "Redmond O'Neal"
+    ],
+    [
+      440,
+      80,
+      "Redmond O'Neal.",
+      "Redmond O'Neal"
+    ],
+    [
+      440,
+      81,
+      "Redmond O'Neal.",
+      "Redmond O'Neal"
+    ],
+    [
+      440,
+      82,
+      "Redmond O'Neal.",
+      "Redmond O'Neal"
+    ],
+    [
+      462,
+      26,
+      "A wolf.",
+      "a wolf"
+    ]
+  ],
+  "solved_before": 5,
+  "source": "98d5349c444793b9c0e1293af740c050408b3b176578ee1ac8cde59e7cef84bc",
+  "trials": 27
+}

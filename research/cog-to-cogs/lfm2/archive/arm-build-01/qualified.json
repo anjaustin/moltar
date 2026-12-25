@@ -1,0 +1,53 @@
+{
+  "cases": {
+    "matched_triples": 16,
+    "ordinary_correct": 13,
+    "ordinary_reversed": 3,
+    "ordinary_unknown": 0,
+    "same_address": 16,
+    "same_base": 5,
+    "same_changes": 14,
+    "same_hits": 5,
+    "same_scores": 0,
+    "same_selected": 16,
+    "same_switched": 5,
+    "same_two_address": 16,
+    "same_two_base": 9,
+    "same_two_changes": 14,
+    "same_two_hits": 9,
+    "same_two_scores": 16,
+    "same_two_selected": 16,
+    "same_two_switched": 9,
+    "switched_correct": 14,
+    "switched_reversed": 0,
+    "switched_unknown": 0
+  },
+  "code": "edd619f4fdd472a73fb6f276ab6093e8f049d10574c8812eb474a0f137168da3",
+  "limits": {
+    "both_answers": {
+      "at_most_correct": 28,
+      "at_most_unambiguous": 13,
+      "distinct": 28,
+      "incompatible": 15,
+      "minimum_failures": 20,
+      "turns": 48
+    },
+    "qualified": {
+      "at_most_correct": 48,
+      "at_most_unambiguous": 48,
+      "distinct": 48,
+      "incompatible": 0,
+      "minimum_failures": 0,
+      "turns": 48
+    },
+    "reduced": {
+      "at_most_correct": 16,
+      "at_most_unambiguous": 0,
+      "distinct": 16,
+      "incompatible": 16,
+      "minimum_failures": 32,
+      "turns": 48
+    }
+  },
+  "parent": "9eb93ddb1b2b4b3b1878e6063505e672cbbc03820ea0505ce0d7fe37eb7f6db1"
+}

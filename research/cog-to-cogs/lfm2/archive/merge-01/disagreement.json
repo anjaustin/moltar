@@ -1,0 +1,87 @@
+{
+  "code": "0c40825ee213d8a4b4c2ef29a6435c87f4258f674ee0a15885518e81a66a154c",
+  "layout": {
+    "and_taps": 3,
+    "copies": 12,
+    "sites": 18,
+    "ticks": 12,
+    "xor_taps": 3
+  },
+  "modes": {
+    "current": {
+      "changed_from_early": 2,
+      "correct": 1732,
+      "gain_vs_early": 0,
+      "gain_vs_full": 308,
+      "loss_vs_early": 1,
+      "loss_vs_full": 4,
+      "questions": 1868
+    },
+    "distinct_next": {
+      "changed_from_early": 1,
+      "correct": 1732,
+      "gain_vs_early": 0,
+      "gain_vs_full": 307,
+      "loss_vs_early": 1,
+      "loss_vs_full": 3,
+      "questions": 1868
+    },
+    "early": {
+      "changed_from_early": 0,
+      "correct": 1733,
+      "gain_vs_early": 0,
+      "gain_vs_full": 308,
+      "loss_vs_early": 0,
+      "loss_vs_full": 3,
+      "questions": 1868
+    },
+    "edit": {
+      "changed_from_early": 60,
+      "correct": 1675,
+      "gain_vs_early": 0,
+      "gain_vs_full": 308,
+      "loss_vs_early": 58,
+      "loss_vs_full": 61,
+      "questions": 1868
+    },
+    "predecessor": {
+      "changed_from_early": 1,
+      "correct": 1732,
+      "gain_vs_early": 0,
+      "gain_vs_full": 307,
+      "loss_vs_early": 1,
+      "loss_vs_full": 3,
+      "questions": 1868
+    }
+  },
+  "parent": "a99027c952719ee8a2de06512f4f8c22ca4ecc17ca28d61468ad0fd02d59f28b",
+  "queries": {
+    "all": {
+      "focused_prefills": 1811,
+      "gen_steps_including_end": 18585,
+      "prefill_ids_if_always": 181828,
+      "prefill_ids_on_demand": 176235,
+      "questions": 1868,
+      "second_requests": 5481,
+      "second_steps_with_prefix": 9587
+    },
+    "destination": {
+      "focused_prefills": 327,
+      "gen_steps_including_end": 3530,
+      "prefill_ids_if_always": 36396,
+      "prefill_ids_on_demand": 30803,
+      "questions": 384,
+      "second_requests": 745,
+      "second_steps_with_prefix": 2467
+    },
+    "time": {
+      "focused_prefills": 1484,
+      "gen_steps_including_end": 15055,
+      "prefill_ids_if_always": 145432,
+      "prefill_ids_on_demand": 145432,
+      "questions": 1484,
+      "second_requests": 4736,
+      "second_steps_with_prefix": 7120
+    }
+  }
+}
