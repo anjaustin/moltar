@@ -1,0 +1,30 @@
+key|publisher|title|url|supports
+V01|Liquid AI via Hugging Face|LFM2-350M-GGUF tree at 8fdc9d5|https://huggingface.co/api/models/LiquidAI/LFM2-350M-GGUF/tree/8fdc9d526b7ed346b19257551b05816c7912ecc2|Pinned generation Q4_0 object size 219306944 B and LFS SHA-256
+V02|Liquid AI via Hugging Face|LFM2-ColBERT-350M-GGUF tree at fb69df0|https://huggingface.co/api/models/LiquidAI/LFM2-ColBERT-350M-GGUF/tree/fb69df0f183f45d48f8775bd4170e9f0522c9f6e|Pinned retrieval Q4_0 object size 218404448 B and LFS SHA-256
+V03|Liquid AI|LFM Open License v1.0 for generation revision 8fdc9d5|https://huggingface.co/LiquidAI/LFM2-350M-GGUF/raw/8fdc9d526b7ed346b19257551b05816c7912ecc2/LICENSE|Definitions and sections 4 and 5 on redistribution and commercial use
+V04|Liquid AI|LFM Open License v1.0 for retrieval revision fb69df0|https://huggingface.co/LiquidAI/LFM2-ColBERT-350M-GGUF/raw/fb69df0f183f45d48f8775bd4170e9f0522c9f6e/LICENSE|Commercial-use threshold and qualifications for pinned ColBERT artifact
+V05|SQLite|SQLite FTS5 Extension|https://sqlite.org/fts5.html|Full-text query syntax, tokenizers, ranking, snippets and highlighting
+V06|SQLite|SQLite Copyright|https://sqlite.org/copyright.html|SQLite public-domain dedication
+V07|MaintainX|Working Offline|https://help.getmaintainx.com/offline-mode|Offline mobile work orders on Basic and higher, initial cache and sync, restrictions
+V08|MaintainX|Pricing|https://www.getmaintainx.com/pricing|Basic at zero dollars per user per month and limits on procedures
+V09|MaintainX|About MaintainX Assist|https://help.getmaintainx.com/maintainx-assist|Enterprise AI manual search and work order features, no inference about offline availability
+V10|Microsoft|Best practices and limitations for the offline profile|https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/best-practices-limitations-offline-profile|2026-09-17 Field Service offline data and limits on knowledge articles and SharePoint
+V11|Microsoft|Work offline and update offline data|https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/work-offline|2026-11-04 Field Service profile setup, sync and exception for new mobile experience
+V12|Microsoft|Dynamics 365 Field Service pricing|https://www.microsoft.com/en-us/dynamics-365/products/field-service/pricing|US advertised annual billing and suite scope including dispatch
+V13|ODK|ODK Collect|https://docs.getodk.org/collect-intro/|Android offline forms, constraints, logic and barcode collection
+V14|KoboToolbox|Setting up the KoboCollect app|https://support.kobotoolbox.org/kobocollect_on_android_latest.html|2026-12-12 free Android offline client, setup and upload requirements
+V15|Kiwix|Kiwix Reader|https://get.kiwix.org/en/solutions/applications/kiwix-reader/|Free offline reading of compressed ZIM archives
+V16|Learning Equality|About Kolibri|https://learningequality.org/kolibri/|Free offline-first learning platform
+V17|Organic Maps|Organic Maps: Offline Hike, Bike, Trails and Navigation|https://organicmaps.app/|Free offline GPS navigation and route planning
+V18|ForeFlight|What is the Pack feature?|https://support.foreflight.com/hc/en-us/articles/203029349-What-is-the-Pack-feature|2024-11-05 route-specific downloads, all subscriptions, secondary tool
+V19|Google|Translation with ML Kit|https://developers.google.com/ml-kit/language/translation|On-device translation in more than 50 languages and quality limitations
+V20|Google|Overview of the ML Kit GenAI APIs|https://developers.google.com/ml-kit/genai|2026-12-14 shared Gemini Nano model, no incremental per-call server cost, device support
+V21|Google|LiteRT-LM Overview|https://developers.google.com/edge/litert-lm/overview|Alternative local Android runtimes, chat and embedding models, experimental AI Edge Gallery
+V22|OpenAI|GPT-6 Luna Model|https://developers.openai.com/api/docs/models/gpt-6-luna|Standard short-context text rates per million tokens, cache pricing and batch alternatives
+V23|Merck Manuals|Mobile Apps|https://www.merckmanuals.com/professional/resourcespages/mobileapps|April 2026 free digital reference without registration and internet-dependent features
+V24|Inter-American Development Bank|Technology and Child Development: Evidence from the One Laptop per Child Program|https://publications.iadb.org/en/technology-and-child-development-evidence-one-laptop-child-program|February 2012 randomized evaluation in rural Peru and limits of access as an outcome
+V25|Mitchell et al., BMC Medical Informatics and Decision Making|Using electronic technology to improve clinical care: before-after cluster trial of IMCI in Tanzania|https://link.springer.com/article/10.1186/1472-6947-13-95|2013-08-27 paper and electronic visit durations, adherence and design limits
+V26|Mintplex Labs|AnythingLLM Mobile introduction|https://docs.anythingllm.com/mobile/overview|Free Android offline GGUF inference and document retrieval with reranking and citations
+V27|Intel|Handheld User Documentation Assistant|https://docs.openedgeplatform.intel.com/dev/edge-ai-suites/ai-suite-federal-and-aerospace/handheld-multi-modal-application/documentation-assistant/index.html|Reference application for local manuals, citations and original pages on Core Ultra handhelds
+V28|webAI|webAI Frontline|https://webai.com/platform/webai-frontline|Vendor offers offline cited manual search on iPad without per-question charges
+V29|Check AI|Fieldbook: Your manuals, answering offline|https://check-ai.com/fieldbook|Vendor pilot offering for shared local Wi-Fi appliance, specialist-reviewed answers and per-pilot pricing

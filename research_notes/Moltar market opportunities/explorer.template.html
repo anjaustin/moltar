@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Moltar market opportunities · Offline research catalog</title>
+<style>
+:root{--paper:#f6f7f4;--ink:#132f40;--dark:#102b39;--sea:#00695e;--mist:#e1f1eb;--line:#d2dfdd;--gray:#465f68;--mid:#31556a;--accent:#b76731;--warm:#fff1da;--red:#872f25;--radius:13px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button,a,summary,select{touch-action:manipulation}
+button,select,summary{cursor:pointer}
+button{background:white;border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-size:.9rem;font-weight:650}
+button:hover{background:var(--mist);color:var(--sea)}
+input,select{display:block;width:100%;min-width:0;border:1px solid #a3b9ba;border-radius:8px;padding:10px 11px;background:white;min-height:45px;font-size:1rem}
+select{font-size:.93rem}
+a{color:#00625c;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#074b81}
+:focus-visible{outline:3px solid #c37520;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(2.25rem,4.6vw,3.6rem);line-height:1.09}
+h2{font-size:clamp(1.65rem,3vw,2.1rem);line-height:1.18}
+h3{font-size:1.04rem;line-height:1.4}
+.skip{position:absolute;left:5%;top:-100px;padding:1em;background:white;z-index:10}.skip:focus{top:10px}
+.wrap{width:min(1240px,93%);margin:auto}
+.bar{background:var(--dark);color:white}
+.top,.stamp,.modes,.actions,.brand,.between,.meta,.resultline,.links,.util{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.between,.resultline{justify-content:space-between}
+.top{padding:16px 0}
+.brand{font-weight:720;letter-spacing:.05em;font-size:1.16rem}
+.mark{display:inline-flex;gap:4px;transform:skew(-18deg);align-items:end;justify-content:center;width:31px}
+.mark i{display:block;width:6px;height:22px;background:#89e0be}.mark i:nth-child(2){height:14px}.mark i:last-child{height:26px}
+.mini,dt,.label,.stamp,.field>span{font-size:.76rem;letter-spacing:.075em;font-weight:700;text-transform:uppercase}
+.stamp{gap:8px;color:#c9ddd9;letter-spacing:.055em;font-size:.71rem}
+.dot{width:7px;height:7px;background:#89dfba;border-radius:50%}
+.actions button{background:transparent;color:#fcfffe;border-color:#65818a}
+.actions button:last-child{background:#b1edce;color:#093b34;border-color:transparent}
+.actions button:hover{background:white;color:var(--dark)}
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding:31px 0 25px}
+.intro{font-size:1.02rem;max-width:780px;margin-top:12px;color:var(--gray)}
+.figs{display:flex;gap:27px;align-items:baseline;margin-bottom:3px}
+.figure{border-left:1px solid #acc8c1;padding-left:18px}
+.figure strong{display:block;font:500 2.1rem/1.1 Georgia,serif;color:var(--sea);font-variant-numeric:tabular-nums}
+.figure span{font-size:.8rem;font-weight:600;color:var(--gray)}
+.modes{gap:20px;border-bottom:1px solid #b7cecb;margin-bottom:22px;flex-wrap:nowrap}
+.modes button{padding:10px 4px 12px;border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;font-weight:600;font-size:1rem;color:var(--gray)}
+.modes button[aria-pressed=true]{border-color:var(--sea);color:var(--sea)}
+.layout{display:grid;grid-template-columns:259px minmax(0,1fr);gap:23px;align-items:start}
+.layout>*{min-width:0}
+.rail,.record,.block,.empty,dialog{border:1px solid var(--line);background:white;border-radius:var(--radius)}
+.rail{padding:19px;position:sticky;top:12px;max-height:calc(100vh - 25px);overflow:auto}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.rail summary,.fold>summary{font-weight:700;font-size:1.06rem;display:flex;align-items:center;justify-content:space-between}
+.rail summary:after,.fold>summary:after{content:"+";color:var(--sea);font-size:1.25rem}
+.rail details[open]>summary:after,.fold[open]>summary:after{content:"−"}
+.field{display:block;margin:14px 0 0;min-width:0}
+.field>span{display:block;letter-spacing:.04em;margin-bottom:5px;color:var(--gray)}
+.aside-note{padding-top:17px;margin-top:19px;border-top:1px solid var(--line);font-size:.86rem;color:var(--gray)}
+.aside-note b{display:block;color:var(--ink);margin-bottom:5px}
+.textbtn{padding:5px 1px;background:none;border:none;color:var(--sea);text-decoration:underline;text-underline-offset:3px;border-radius:2px}
+.actionbtn{background:var(--sea);color:white;border-color:var(--sea)}
+.search{position:relative;display:block;width:100%}
+.search:before{content:"";display:block;position:absolute;left:17px;top:15px;width:12px;height:12px;border:2px solid var(--sea);border-radius:50%}
+.search:after{content:"";position:absolute;left:30px;top:30px;width:8px;height:2px;background:var(--sea);transform:rotate(45deg)}
+.search input{padding:12px 14px 12px 48px;height:50px}
+.resultline{padding:10px 0;gap:9px}
+.count{font-size:.94rem;color:var(--gray);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.util{gap:8px}.util button{font-size:.84rem;padding:8px 11px}
+.util button[aria-pressed=true]{background:var(--sea);color:#fff}
+.list{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.record{overflow:clip;scroll-margin-top:14px}
+.record:focus-within{outline:2px solid #9a611d;outline-offset:2px}
+.record[open]{border-color:#438b80;box-shadow:0 5px 22px #07382b09}
+.record>summary{display:grid;grid-template-columns:60px minmax(0,1fr) 26px;gap:12px;align-items:start;padding:17px 18px;line-height:1.42}
+.record>summary:hover,.record[open]>summary{background:#f4faf8}
+.code{font:700 .86rem/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.015em;color:var(--sea)}
+.record>summary .code{padding-top:2px}
+.title{display:block;font-weight:680;font-size:1.055rem;color:var(--dark)}
+.sub{display:block;font-size:.88rem;margin-top:4px;color:var(--gray)}
+.meta{gap:7px;margin-top:9px;font-size:.78rem;line-height:1.3}
+.tag{display:inline-block;padding:4px 8px;border-radius:6px;font-weight:640;color:#324f5e;background:#eaf0f2}
+.Experiment{color:#005046;background:#cef2df}.Partner{color:#774807;background:#ffedca}.Removed{color:var(--red);background:#ffe5dd}
+.Resolve{color:#59368f;background:#edeafa}.Extend{color:#753a13;background:#ffe5cd}.Adjacent{color:#774807;background:#fff1d7}
+.bare{color:var(--gray);margin-left:1px}
+.toggle{align-self:center;width:26px;height:26px;background:var(--mist);border-radius:50%;display:grid;place-items:center;color:var(--sea);font-size:1.15rem;font-weight:600}
+.toggle:before{content:"+"}.record[open] .toggle:before{content:"−"}
+.body{padding:20px 24px 23px;border-top:1px solid var(--line);font-size:.95rem}
+.body dl,.block dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.body dl>div,.block dl>div,.source>*{min-width:0}
+.wide{grid-column:1/-1}
+dt,.label{color:var(--sea);margin-bottom:4px;letter-spacing:.045em}
+.choice,.warning{margin:0 0 17px;background:#eaf5f1;padding:13px 15px;border-radius:7px}
+.warning{background:var(--warm);margin:17px 0 0}
+.warning b{color:#804213}
+.fold{margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.fold>summary{font-size:.94rem;color:var(--sea);gap:8px}
+.fold[open]>summary{margin-bottom:13px}
+.source{display:grid;grid-template-columns:43px minmax(0,1fr);gap:9px;padding:11px 0;font-size:.9rem}
+.source+.source{border-top:1px solid var(--line)}
+.source a{font-weight:650}
+.source p{margin-top:4px}
+.micro{font-size:.83rem;color:var(--gray)}
+.links{gap:10px;font-size:.9rem;margin-top:17px}
+.links a{font-weight:650}
+.empty{padding:36px 24px;text-align:center}
+.empty p{margin:9px 0 15px;color:var(--gray)}
+.block{padding:22px}.block h3{font-size:1.2rem;margin-bottom:14px}
+.section-intro{color:var(--gray);max-width:800px;margin:10px 0 20px}
+#sourceList{gap:0;padding:0 22px;border-radius:var(--radius);background:white;border:1px solid var(--line)}
+#sourceList .source{padding:17px 0;font-size:.97rem}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+dialog{width:min(665px,94vw);max-height:90dvh;padding:0;color:var(--ink);box-shadow:0 22px 95px #071d2680}
+dialog::backdrop{background:#092634a8}
+.dialoghead{padding:20px 25px;position:sticky;top:0;background:var(--dark);color:white;z-index:1}
+.dialoghead h2{font-size:1.72rem}
+.dialogbody{padding:22px 25px}
+.dialogbody h3{margin:18px 0 6px}
+.dialogbody p+p{margin-top:10px}
+#ratios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 12px}
+.ceiling{background:#e6f5ee;border-radius:9px;padding:14px;color:var(--sea)}
+.ceiling strong{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.ceiling span{font-size:.84rem}
+#message{color:var(--sea);font-weight:630}
+#message.error{color:var(--red)}
+.rule{margin:18px 0;border:none;border-top:1px solid var(--line)}
+.end{padding:26px 0 32px;margin-top:30px;border-top:1px solid #cbd9d7}
+@media(max-width:960px){
+ .mast{grid-template-columns:1fr;gap:13px}.figs{gap:21px}.figure{padding-left:12px}.figure:first-child{padding:0;border:0}.figure strong{font-size:1.65rem}
+ .layout{grid-template-columns:221px minmax(0,1fr);gap:14px}.rail{padding:14px}.record>summary{grid-template-columns:51px minmax(0,1fr) 25px;gap:8px;padding:15px}
+ .body dl{grid-template-columns:1fr}.body{padding:17px}.actions{gap:9px}
+}
+@media(max-width:760px){
+ .wrap{width:92%}.top{gap:9px;padding:12px 0}.brand{font-size:1rem;gap:7px}.stamp{display:none}.actions button{font-size:.84rem;padding:8px 11px;min-height:41px}
+ .mast{padding:22px 0 14px;gap:14px}.intro{font-size:.96rem;margin-top:9px}.modes{margin-bottom:15px;gap:15px}.modes button{font-size:.95rem}
+ .layout{display:flex;flex-direction:column;gap:12px;align-items:stretch}.rail{position:static;max-height:none;overflow:visible;padding:11px 16px}.aside-note{display:none}
+ .rail summary{min-height:29px;font-size:1rem}.rail select{font-size:1rem}.record>summary{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:7px 8px;padding:15px}
+ .record>summary .code{grid-column:1;grid-row:1;padding:0}.record>summary .titlebox{grid-column:1/-1;grid-row:2}
+ .record .toggle{grid-row:1;grid-column:2}.title{font-size:1.02rem}
+ .resultline{padding:9px 0;gap:6px}.util{gap:7px}.util button{padding:7px 9px;min-height:38px}
+ .block dl,.columns{grid-template-columns:1fr}.block{padding:16px}.source{grid-template-columns:35px minmax(0,1fr)}
+ .dialoghead,.dialogbody{padding:17px}.dialoghead h2{font-size:1.43rem}.dialoghead .between{gap:8px}
+ .ceiling{padding:10px}.ceiling strong{font-size:1rem}.figure span{font-size:.78rem}
+ .source .micro{font-size:.81rem}#sourceList{padding:0 14px}.meta{gap:6px}.search input{font-size:1rem}
+}
+@media(max-width:380px){.modes{gap:7px;justify-content:space-between}.modes button{font-size:.86rem;padding-inline:0}.brand{letter-spacing:.02em}.actions{gap:5px}.actions button{padding:7px 8px}.figs{gap:11px}.figure{padding-left:9px}.figure span{font-size:.72rem}.dialoghead h2{font-size:1.3rem}}
+@media print{.bar,.rail,.modes,.search,.util,.toggle,.end button{display:none!important}.layout{display:block}.record,.block{break-inside:avoid}.wrap{width:100%}body{background:white;font-size:11pt}.record{overflow:visible}.mast{padding:0 0 12px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the catalog</a>
+<header class="bar"><div class="wrap top">
+ <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>MOLTAR <span class="stamp"><span class="dot"></span>Offline research catalog</span></div>
+ <div class="actions"><button id="guideBtn">Guide</button><button id="ratioBtn">Ratio test</button></div>
+</div></header>
+<main class="wrap" id="main">
+ <div class="mast">
+  <div><h1>Market opportunities</h1><p class="intro">Where could local search help a person find the right record? Start with repair notes, invoice support and lidar requirements. <strong>Every gain is unproven.</strong></p></div>
+  <div class="figs" aria-label="Coverage"><div class="figure"><strong>285</strong><span>Proposals</span></div><div class="figure"><strong>19</strong><span>Sectors</span></div><div class="figure"><strong>449</strong><span>Distinct URLs</span></div></div>
+ </div>
+ <nav class="modes" aria-label="Catalog views">
+  <button data-view="apps" aria-pressed="true">Applications</button>
+  <button data-view="deploy" aria-pressed="false">Deployment</button>
+  <button data-view="sources" aria-pressed="false">Sources</button>
+ </nav>
+ <noscript>Enable JavaScript for offline search, or open the companion workbook.</noscript>
+ <section id="apps" aria-label="Applications">
+  <div class="layout">
+   <aside class="rail">
+    <details id="filters" open><summary>Filters <span id="filterN"></span></summary>
+     <label class="field"><span>Review status</span><select id="status"><option value="">All proposals</option><option value="reviewed">All 20 reviewed</option><option value="Experiment">Experiment · 3</option><option value="Partner">Partner · 7</option><option value="Removed">Removed · 10</option><option value="Catalog">Catalog · 265</option></select></label>
+     <label class="field"><span>Sector</span><select id="sector"><option value="">All sectors</option></select></label>
+     <label class="field"><span>Implementation path</span><select id="path"><option value="">All paths</option></select></label>
+     <label class="field"><span>Workflow evidence</span><select id="fit"><option value="">Both grades</option></select></label>
+     <label class="field"><span>Primary lever</span><select id="lever"><option value="">All levers</option></select></label>
+    </details>
+    <div class="aside-note"><b>Read the evidence narrowly.</b>Direct and Adjacent describe workflow documentation. Search requires a human check. Resolve is a separate prototype; Extend requires development.</div>
+    <div class="aside-note"><b>10× is a test hurdle.</b>Compare the same unit and service level against a qualified control. <button class="textbtn" id="inlineRatio">Check a baseline</button></div>
+   </aside>
+   <div>
+    <label class="search"><input id="q" type="search" aria-label="Search applications" placeholder="Search ID, task, buyer or source key" autocomplete="off"></label>
+    <div class="resultline">
+     <span id="count" class="count" role="status"></span>
+     <div class="util"><button id="first" aria-pressed="false">3 experiments</button><button id="reviewed" aria-pressed="false">20 reviewed</button><button id="reset">Reset all</button></div>
+    </div>
+    <div id="empty" class="empty" hidden><h2>No matching proposals</h2><p>Clear the search or change a filter to see more.</p><button id="clear" class="actionbtn">Show all applications</button></div>
+    <div id="cards" class="list"></div>
+   </div>
+  </div>
+ </section>
+ <section id="deploy" hidden>
+  <h2>What leaves the kit?</h2>
+  <p class="section-intro">One proposal per sector. Check who can install it, what the existing tool already does and which item the buyer can actually retire. Only the Moto G Power 5G (2023) has a recorded Moltar handset test here.</p>
+  <div class="list" id="sectorList"></div>
+ </section>
+ <section id="sources" hidden>
+  <h2>Reference library</h2>
+  <p class="section-intro">489 keys point to 449 distinct URLs. Entries preserve the scope of each citation. Sources document a workflow, comparator or technical constraint. Opening a publisher’s site requires a connection.</p>
+  <label class="search"><input id="sourceQ" type="search" aria-label="Search the source library" placeholder="Search key, publisher, title, URL or application" autocomplete="off"></label>
+  <div class="resultline"><span class="count" id="sourceCount" role="status"></span><button id="clearSources">Reset sources</button></div>
+  <div id="emptySources" class="empty" hidden><h3>No sources match this search.</h3></div>
+  <div id="sourceList" class="list"></div>
+ </section>
+ <div class="end between micro"><div>Research edition · 20 December 2026<br>Credit: T. Josserand-Austin and Moltar contributors. Works offline. External links open only on request.</div><button id="top">Back to top ↑</button></div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="dialoghead between"><h2 id="guideTitle">Reading the catalog</h2><button data-close>Close</button></div>
+ <div class="dialogbody">
+  <p>Open an application to see the proposed buyer, comparison, checks and sources. Combine filters to narrow the list. The review covered 20 nominations in detail. The other 265 had a title and metric screen with selected checks.</p>
+  <h3>What has been measured?</h3>
+  <p>On 32 prespecified fixture questions, Moltar ranked 30 targets first and a retrospective host SQLite FTS5 control ranked 29 first. Both found all 32 in five. No worker completed a timed field job in this comparison.</p>
+  <p>The 152 bytes cover fused scorer coefficients and bias. Both pinned model files total 437,711,392 bytes. On the phone, a warm score took 165 µs at the median after initial ranking. Factual transfer answers tied at 15/24 with and without filtering. Leave scoring observational.</p>
+  <p>The separate resolver matched four recorded streams on 9,273 constructed structured cases. It receives the confirmed key and approved facts. Field energy, sustained heat, installed cost and buyer value remain unknown.</p>
+  <p class="micro">Internal evidence: PERFORMANCE.md; research/colbert/experiment/README.md; journal/moltar_turbo.md; Value and Technical reviews. External model references T01 and T02.</p>
+  <div id="terms"></div>
+ </div>
+</dialog>
+<dialog id="ratio" aria-labelledby="ratioTitle">
+ <div class="dialoghead between"><h2 id="ratioTitle">Test a claimed multiple</h2><button data-close>Close</button></div>
+ <div class="dialogbody">
+  <p>Enter a measured baseline from the best qualified alternative. Each ceiling divides that baseline by the stated multiple. Use the same unit, statistic, case mix and quality standard in both arms.</p>
+  <label class="field"><span>Measure for both arms</span><select id="unit"><option value="s">Seconds per accepted job</option><option value="min">Minutes per accepted job</option><option value="USD">US dollars per accepted job</option><option value="s / step">Seconds per verified step</option><option value="B">Bytes for equivalent coverage</option><option value="J">Joules per accepted job</option></select></label>
+  <div class="columns">
+   <label class="field"><span>Baseline</span><input type="text" inputmode="decimal" id="base" maxlength="24" autocomplete="off" aria-describedby="hint"></label>
+   <label class="field"><span>Moltar · optional</span><input type="text" inputmode="decimal" id="local" maxlength="24" autocomplete="off" aria-describedby="hint"></label>
+  </div>
+  <p class="micro" style="margin-top:8px" id="hint">Use positive numbers and a decimal point. Changing units clears both entries. Inputs stay on this page.</p>
+  <div id="calc" aria-live="polite" aria-atomic="true"><div id="ratios"></div><p id="message"></p></div>
+  <hr class="rule">
+  <p class="micro">For each accepted-job measure divide the total across all attempts by independently accepted completions. Count review, failures and retries. A zero baseline or no completions leaves the multiple undefined. A step ratio cannot establish a job ratio or a financial return.</p>
+  <button id="clearCalc" style="margin-top:15px">Clear entries</button>
+ </div>
+</dialog>
+<script id="records" type="application/json">___DATA___</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("records").textContent);
+const esc=t=>String(t).replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const sources=new Map(data.sources.map(r=>[r.key,r])), sectors=new Map(data.sectors.map(s=>[s.sector,s]));
+const norm=t=>String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const tokens=t=>norm(t).split(/\s+/).filter(Boolean);
+const fields=["status","sector","path","fit","lever"];
+const expandText=(name,t,wide=false)=>`<div class="${wide?"wide":""}"><dt>${esc(name)}</dt><dd>${esc(t)}</dd></div>`;
+const label=(text,style="")=>`<span class="tag ${esc(style)}">${esc(text)}</span>`;
+const choices={Experiment:"Experiment",Partner:"Partner discussion",Removed:"Removed from shortlist",Catalog:"Catalog"};
+const byId=new Map(data.apps.map(r=>[r.id,r]));
+const sourceMarkup=(s,detail=false)=>`<div class="source" data-source="${s.key}"><span class="code">${s.key}</span><div>
+ <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>
+ <p class="micro">${esc(s.publisher)}${detail?" · "+esc(s.group):""}</p><p>${esc(s.supports)}</p>
+ ${detail?`<p class="micro">${esc(s.used)}${s.aliases?" · Same URL: "+esc(s.aliases):""}</p>`:""}</div></div>`;
+const cites=refs=>refs.split(",").map(k=>sourceMarkup(sources.get(k))).join("");
+const deployment=s=>`<dl>${expandText("Proposed host and channel",s.host)}${expandText("Example and possible removal",s.opportunity)}${expandText("Cheapest control and what stays",s.counterexample)}${expandText("Verify in the field",s.measure)}</dl>`;
+const appMarkup=r=>`<details class="record" id="${r.id}">
+ <summary><span class="code">${r.id}</span><span class="titlebox">
+ <span class="title">${esc(r.application)}</span>
+ <span class="sub">${esc(r.sector)} · ${esc(r.buyer)}</span>
+ <span class="meta">${r.status==="Catalog"?"":label(choices[r.status],r.status)}${label(r.path,r.path)}${label(r.fit,r.fit)}<span class="bare">${esc(r.lever)}</span></span>
+ </span><span aria-hidden="true" class="toggle"></span></summary>
+ <div class="body">
+ ${r.reason?`<p class="choice"><b>${esc(choices[r.status])}.</b> ${esc(r.reason)}</p>`:""}
+ <dl>${expandText("Why it could help",r.advantage)}${expandText("Current workflow and controls",r.baseline)}
+ ${expandText("Required inputs",r.source_data)}${expandText("Implementation · "+r.path,data.route[r.path])}
+ ${expandText("Measure to test",r.metric)}${expandText("Screening hurdle",r.target+". Match scope and quality. Count failures and review.")}
+ ${r.guard?expandText("Additional checks and limits",r.guard,true):""}</dl>
+ <p class="warning"><b>Reason to stop · </b>${esc(r.reject)}</p>
+ ${r.related?`<div class="links">Shared test design ${r.related.split(", ").map(id=>`<a href="#${id}">${id}</a>`).join("")}</div>`:""}
+ <details class="fold refs"><summary>Sources · ${esc(r.refs.replaceAll(",",", "))}</summary>${cites(r.refs)}</details>
+ <details class="fold"><summary>Sector example · ${esc(r.sector)}</summary>${deployment(sectors.get(r.sector))}<p class="micro" style="margin-top:12px">Sector sources: ${esc(sectors.get(r.sector).refs)}</p></details>
+ </div></details>`;
+function populate(){
+ for(const field of fields.slice(1)){
+  const vals=[...new Set(data.apps.map(r=>r[field]))];
+  if(field==="sector"||field==="lever")vals.sort();
+  for(const v of vals)$(field).add(new Option(v,v));
+ }
+ $("cards").innerHTML=data.apps.map(appMarkup).join("");
+ $("sourceList").innerHTML=data.sources.map(s=>sourceMarkup(s,true)).join("");
+ $("sectorList").innerHTML=data.sectors.map((s,i)=>`<article class="block"><p class="code">${esc(s.range)}</p><h3>${esc(s.sector)}</h3>${deployment(s)}
+ <div class="links"><button data-index="${i}">See sector applications</button></div><details class="fold"><summary>Sources · ${esc(s.refs.replaceAll(",",", "))}</summary>${cites(s.refs)}</details></article>`).join("");
+ $("terms").innerHTML=[...new Set(data.legend.map(g=>g[0]))].map(t=>`<h3>${esc(t)}</h3>`+data.legend.filter(g=>g[0]===t).map(g=>`<p><b>${esc(g[1])}.</b> ${esc(g[2])}</p>`).join("")).join("");
+ $("filters").open=!matchMedia("(max-width:760px)").matches;
+}
+populate();
+const appDocs=data.apps.map(r=>[r,$(r.id),norm(Object.entries(r).filter(([k])=>k!=="related").map(([,v])=>v).join(" "))]);
+const sourceDocs=data.sources.map((r,i)=>[$("sourceList").children[i],norm(Object.values(r).join(" "))]);
+function cleanHash(){if(location.hash)history.replaceState(null,"",location.href.split("#")[0])}
+function update(){
+ const t=tokens($("q").value),active=fields.filter(f=>$(f).value);
+ let n=0;
+ for(const [r,el,txt] of appDocs){
+  const show=active.every(f=>$(f).value==="reviewed"?r.status!=="Catalog":r[f]===$(f).value)&&t.every(word=>txt.includes(word));
+  el.hidden=!show;
+  if(show)n++;
+ }
+ $("count").innerHTML=`<b>${n}</b> of ${data.apps.length} applications`;
+ $("filterN").textContent=active.length?"("+active.length+")":"";
+ $("empty").hidden=!!n;
+ $("first").setAttribute("aria-pressed",String($("status").value==="Experiment"));
+ $("reviewed").setAttribute("aria-pressed",String($("status").value==="reviewed"));
+}
+function searchSources(){
+ const t=tokens($("sourceQ").value);let n=0;
+ for(const [el,txt] of sourceDocs){
+  el.hidden=!t.every(word=>txt.includes(word));if(!el.hidden)n++;
+ }
+ $("sourceCount").innerHTML=`<b>${n}</b> of ${sourceDocs.length} source keys`;
+ $("emptySources").hidden=!!n;$("sourceList").hidden=!n;
+}
+function reset(v=""){
+ cleanHash();$("q").value="";for(const f of fields)$(f).value="";
+ $("status").value=v;
+ document.querySelectorAll("#cards details[open]").forEach(d=>d.open=false);
+ update();
+}
+function view(name){
+ document.querySelectorAll("[data-view]").forEach(btn=>{
+  const active=btn.dataset.view===name;btn.setAttribute("aria-pressed",String(active));
+  $(btn.dataset.view).hidden=!active;
+ });
+}
+function link(){
+ const id=location.hash.slice(1).toUpperCase();
+ if(!byId.has(id))return;
+ view("apps");
+ for(const f of fields)$(f).value="";
+ $("q").value=id;update();$(id).open=true;
+ $(id).querySelector("summary").focus({preventScroll:true});$(id).scrollIntoView({block:"start"});
+}
+for(const f of fields)$(f).addEventListener("change",()=>{cleanHash();update()});
+$("q").addEventListener("input",()=>{cleanHash();update()});
+for(const b of ["clear","reset"])$(b).onclick=()=>{reset();$("q").focus()};
+for(const [b,v] of [["first","Experiment"],["reviewed","reviewed"]])$(b).onclick=()=>reset($("status").value===v?"":v);
+$("sourceQ").addEventListener("input",searchSources);
+$("clearSources").onclick=()=>{$("sourceQ").value="";searchSources();$("sourceQ").focus()};
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{cleanHash();view(b.dataset.view)});
+document.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>{
+ view("apps");reset();$("sector").value=data.sectors[+b.dataset.index].sector;update();$("q").focus();$("apps").scrollIntoView();
+});
+$("top").onclick=()=>{window.scrollTo(0,0);document.querySelector("[data-view][aria-pressed=true]").focus({preventScroll:true})};
+window.addEventListener("hashchange",link);
+update();searchSources();link();
+for(const b of ["ratioBtn","inlineRatio"])$(b).onclick=()=>{$("ratio").showModal();$("base").focus()};
+$("guideBtn").onclick=()=>$("guide").showModal();
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+// Decimal shifts keep the ceiling exact even for very small entered costs.
+function shift(x,n){
+ const [whole,fraction=""]=x.split("."),digits=(whole||"0").padStart(n+1,"0");
+ const left=digits.slice(0,-n).replace(/^0+(?=\d)/,""),right=(digits.slice(-n)+fraction).replace(/0+$/,"");
+ return left.replace(/\B(?=(\d{3})+(?!\d))/g,",")+(right?"."+right:"");
+}
+function calc(){
+ const b=$("base").value.trim(),m=$("local").value.trim(),unit=$("unit").value;
+ const ok=x=>/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(x)&&Number(x)>0;
+ const valid=ok(b);
+ $("ratios").innerHTML=["10","100","1,000"].map((t,i)=>`<div class="ceiling"><span>${t}× ceiling</span><strong>${valid?shift(b,i+1):"—"}</strong><span>${esc(unit)}</span></div>`).join("");
+ const msg=$("message");
+ msg.className="";
+ if(!b&&!m){msg.textContent="Enter a baseline to calculate ceilings.";return}
+ if(!valid||(m&&!ok(m))){msg.className="error";msg.textContent="Use a positive baseline and positive comparison value. Zero has no usable ratio.";return}
+ if(!m){msg.textContent="These are maximum values for the chosen measure, conditional on equal quality.";return}
+ const factor=Number(b)/Number(m);
+ // Classify boundary cases using integer decimal mantissas, independent of display rounding.
+ const mant=x=>BigInt(x.replace(".",""))*10n**BigInt(24-(x.split(".")[1]||"").length);
+ const passed=[10,100,1000].filter(k=>mant(b)>=BigInt(k)*mant(m));
+ const display=factor.toLocaleString("en-US",{maximumSignificantDigits:6});
+ msg.textContent="Baseline ÷ Moltar ≈ "+display+"×. "+(passed.length?"Highest arithmetic hurdle met: "+passed.at(-1).toLocaleString("en-US")+"×.":"Below all three hurdles.")+" Quality and uncertainty still need testing.";
+}
+function clearCalc(){$("base").value="";$("local").value="";calc()}
+for(const id of ["base","local"])$(id).oninput=calc;
+$("unit").onchange=clearCalc;$("clearCalc").onclick=()=>{clearCalc();$("base").focus()};calc();
+</script>
+</body>
+</html>

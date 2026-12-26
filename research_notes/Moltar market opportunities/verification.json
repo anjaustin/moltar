@@ -1,0 +1,334 @@
+{
+  "date": "20 December 2026",
+  "applications": 285,
+  "ids": [
+    "M001",
+    "M285"
+  ],
+  "unique_normalized_titles": 285,
+  "unique_normalized_metrics": 285,
+  "sectors": 19,
+  "per_sector": {
+    "Equipment service": 15,
+    "Vehicle and fleet repair": 15,
+    "Factory operations": 15,
+    "Industrial quality": 15,
+    "Electricity and renewables": 15,
+    "Water and telecom": 15,
+    "Design and construction": 15,
+    "Property and facilities": 15,
+    "Freight and logistics": 15,
+    "Transport services": 15,
+    "Rural and land business": 15,
+    "Environment and parks": 15,
+    "Provider administration": 15,
+    "Health plans and care services": 15,
+    "Learning and culture": 15,
+    "Civic and nonprofit services": 15,
+    "Retail and product support": 15,
+    "Hospitality and venues": 15,
+    "Professional services": 15
+  },
+  "workflow": {
+    "Direct": 237,
+    "Adjacent": 48
+  },
+  "paths": {
+    "Search": 260,
+    "Resolve": 13,
+    "Extend": 12
+  },
+  "levers": {
+    "Offline": 64,
+    "Versions": 58,
+    "Evidence": 135,
+    "Privacy": 27,
+    "Footprint": 1
+  },
+  "review": {
+    "Experiment": 3,
+    "Catalog": 265,
+    "Removed": 10,
+    "Partner": 7
+  },
+  "review_workflow": {
+    "Direct": 14,
+    "Adjacent": 6
+  },
+  "reviewed_ids": [
+    "M001",
+    "M090",
+    "M175",
+    "M057",
+    "M075",
+    "M098",
+    "M127",
+    "M158",
+    "M218",
+    "M282",
+    "M027",
+    "M032",
+    "M106",
+    "M139",
+    "M188",
+    "M207",
+    "M229",
+    "M249",
+    "M269",
+    "M283"
+  ],
+  "untested_hurdles": {
+    "10× proposed; untested": 285
+  },
+  "source_keys": 489,
+  "unique_exact_urls": 449,
+  "keys_linked_from_applications": 378,
+  "unique_urls_linked_from_applications": 377,
+  "references": "All application and deployment keys resolved in the register. No live HTTP checks.",
+  "workbook": {
+    "Applications": {
+      "data_rows": 285,
+      "filter": "A4:Q289",
+      "frozen": "C5",
+      "max_height_pt": 178.0
+    },
+    "Shortlist": {
+      "data_rows": 20,
+      "filter": "A4:K24",
+      "frozen": "C5",
+      "max_height_pt": 178.0
+    },
+    "Deployment": {
+      "data_rows": 19,
+      "filter": "A4:G23",
+      "frozen": "C5",
+      "max_height_pt": 79.0
+    },
+    "Sources": {
+      "data_rows": 489,
+      "filter": "A4:H493",
+      "frozen": "B5",
+      "max_height_pt": 95.5
+    },
+    "Legend": {
+      "data_rows": 30,
+      "filter": "A4:C34",
+      "frozen": "B5",
+      "max_height_pt": 79.0
+    },
+    "formulas": 0,
+    "errors": 0,
+    "modes": [
+      "standard",
+      "data_only"
+    ],
+    "checked": "All data cells, source hyperlinks, table filters, panes and wrap allowances"
+  },
+  "publication": {
+    "documents": 7,
+    "links": {
+      "registered_external_links_and_project_credit": 32,
+      "relative_links": 98
+    },
+    "all_reviewed_ids_in_report": true,
+    "checks": "Published HTML data equals reviewed records; paper totals, benchmark figures, relative links and external citation URLs checked. No remote access."
+  },
+  "threshold_arithmetic": {
+    "embedding_file_ratio": 11.380873429782113,
+    "including_models_and_original_text": 1.0151111443653478,
+    "M094_minimum_control_B_encoder_only_at_10x": 2184044480,
+    "whole_job_ratio_if_one_percent_accelerated_1000x": 1.0100908071635641,
+    "hurdles": [
+      10,
+      100,
+      1000
+    ],
+    "median_HTTP_minimum_baseline_s": [
+      41.33,
+      413.3,
+      4133.0
+    ],
+    "M217_analogue_mean_ceiling_s": [
+      4.95,
+      0.495,
+      0.0495
+    ],
+    "minimum_independent_incumbent_errors_zero_retained": [
+      29,
+      299,
+      2995
+    ]
+  },
+  "host_fts5": {
+    "sqlite_version": "3.51.0",
+    "unicode61": {
+      "knowledge": {
+        "logical_database_B": 73728,
+        "INITIAL": {
+          "n": 20,
+          "first": 13,
+          "top5": 18,
+          "missed_first_ids": [
+            31,
+            35,
+            32,
+            2,
+            17,
+            [
+              21,
+              22
+            ],
+            47
+          ]
+        },
+        "FOLLOWUP": {
+          "n": 32,
+          "first": 28,
+          "top5": 32,
+          "missed_first_ids": [
+            20,
+            40,
+            42,
+            43
+          ]
+        }
+      },
+      "separate": {
+        "logical_database_B": 24576,
+        "FRESH": {
+          "n": 8,
+          "first": 6,
+          "top5": 7,
+          "missed_first_ids": [
+            1,
+            7
+          ]
+        }
+      }
+    },
+    "porter unicode61": {
+      "knowledge": {
+        "logical_database_B": 73728,
+        "INITIAL": {
+          "n": 20,
+          "first": 11,
+          "top5": 18,
+          "missed_first_ids": [
+            31,
+            35,
+            32,
+            2,
+            17,
+            21,
+            [
+              21,
+              22
+            ],
+            27,
+            47
+          ]
+        },
+        "FOLLOWUP": {
+          "n": 32,
+          "first": 29,
+          "top5": 32,
+          "missed_first_ids": [
+            20,
+            40,
+            43
+          ]
+        }
+      },
+      "separate": {
+        "logical_database_B": 24576,
+        "FRESH": {
+          "n": 8,
+          "first": 7,
+          "top5": 7,
+          "missed_first_ids": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "browser": {
+    "app_content_and_scoped_links": 285,
+    "deployment_content_and_links": 19,
+    "library_links": 489,
+    "horizontal_overflow_px": {
+      "768": 0,
+      "390": 0,
+      "320": 0
+    },
+    "desktop_width": 1366,
+    "checks": "Status, sector, path, workflow, lever, combined search, zero matches, reset, source search, navigation, five report deep links, related ID, disclosures, calculator blank/invalid/zero/decimal/thresholds/unit reset, dialogs and Escape.",
+    "chromium": "136.0.7103.25",
+    "network_requests": 0,
+    "page_errors": 0
+  },
+  "recorded_experiment": {
+    "scope": "Recalculated from archived output. No new Android inference, field trials or power tests.",
+    "bundle_sha256": "f072b072a1d428099c1a0f39867df798f8576a24475bf68831dbd4f3270f8e6e",
+    "evidence_sha256": "5a4c98c2bd357d650f2ed658d9a386c41aea8655b0f55a6ae151b3ec4aacc56a",
+    "resolver": {
+      "identical_streams": 4,
+      "lines_per_stream": 9273,
+      "sha256": "ad6c32fc2f18631bcfd1def806dd37a29fdd84bf02b7f8f974f8cbd90b2f6849"
+    },
+    "matching_routes_of_100": 100,
+    "matching_bodies_of_300": 297,
+    "scorer": {
+      "doubles_including_bias": 19,
+      "coefficient_bytes": 152,
+      "warm_trials": 101,
+      "median_us": 165.0,
+      "binary_reused": {
+        "correct": 312,
+        "rows": 336,
+        "accepted_supported": 148,
+        "accepted_missing": 4,
+        "both": 144,
+        "pairs": 168
+      },
+      "binary_reserve": {
+        "correct": 16,
+        "rows": 24,
+        "accepted_supported": 6,
+        "accepted_missing": 2,
+        "both": 4,
+        "pairs": 12
+      }
+    },
+    "separate_ordinary_median_peaks_MiB": {
+      "retriever": 403.54,
+      "parent": 493.69
+    },
+    "challenge_exact_of_60": {
+      "off": 32,
+      "filter": 50,
+      "rule": 52,
+      "full_linear": 52,
+      "projection": 50
+    },
+    "transfer": {
+      "off": {
+        "supported_of_12": 7,
+        "missing_of_12": 8,
+        "factual_of_24": 15,
+        "exact_of_24": 13,
+        "median_ms": 1345.595,
+        "decoder_skips": 0
+      },
+      "filter": {
+        "supported_of_12": 3,
+        "missing_of_12": 12,
+        "factual_of_24": 15,
+        "exact_of_24": 15,
+        "median_ms": 1087.528,
+        "decoder_skips": 12
+      }
+    },
+    "two_model_files_B": 437711392
+  }
+}

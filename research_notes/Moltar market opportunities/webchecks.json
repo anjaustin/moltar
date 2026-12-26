@@ -1,0 +1,15 @@
+{
+  "app_content_and_scoped_links": 285,
+  "deployment_content_and_links": 19,
+  "library_links": 489,
+  "horizontal_overflow_px": {
+    "768": 0,
+    "390": 0,
+    "320": 0
+  },
+  "desktop_width": 1366,
+  "checks": "Status, sector, path, workflow, lever, combined search, zero matches, reset, source search, navigation, five report deep links, related ID, disclosures, calculator blank/invalid/zero/decimal/thresholds/unit reset, dialogs and Escape.",
+  "chromium": "136.0.7103.25",
+  "network_requests": 0,
+  "page_errors": 0
+}

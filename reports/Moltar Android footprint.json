@@ -1,0 +1,4629 @@
+{
+  "summary": {
+    "standard": {
+      "files": 17,
+      "logical_bytes": 645615575,
+      "installed_MiB": 616.3515625
+    },
+    "compact": {
+      "search": {
+        "files": 7,
+        "logical_bytes": 223614832,
+        "installed_MiB": 213.48046875
+      },
+      "chat": {
+        "files": 8,
+        "logical_bytes": 224600840,
+        "installed_MiB": 214.421875
+      },
+      "both": {
+        "files": 10,
+        "logical_bytes": 443038360,
+        "installed_MiB": 422.953125
+      }
+    },
+    "models_bytes": 437711392,
+    "compact_both_nonmodel_bytes": 5326968,
+    "standard_minus_compact_both_installed_MiB": 193.3984375,
+    "index_50_passages": {
+      "files": 102,
+      "logical_bytes": 662071,
+      "installed_MiB": 0.92578125
+    },
+    "standard_memory": {
+      "ordinary": {
+        "measure": "sampled peak PSS of agent and retriever together",
+        "median_MiB": 903.4462890625,
+        "per_run_MiB": [
+          903.4462890625,
+          904.283203125,
+          903.203125
+        ]
+      },
+      "shadow": {
+        "measure": "sampled peak PSS of agent and retriever together",
+        "median_MiB": 904.0712890625,
+        "per_run_MiB": [
+          902.0546875,
+          904.0712890625,
+          909.5537109375
+        ]
+      },
+      "chat": {
+        "measure": "agent peak RSS",
+        "median_MiB": 493.88671875,
+        "per_run_MiB": [
+          493.88671875,
+          493.7265625,
+          494.11328125
+        ]
+      }
+    },
+    "compact_memory": {
+      "both": {
+        "measure": "sampled peak PSS of agent and retriever together",
+        "median_MiB": 902.1748046875,
+        "per_run_MiB": [
+          901.8037109375,
+          902.2109375,
+          902.1748046875
+        ]
+      },
+      "chat": {
+        "measure": "agent peak RSS",
+        "median_MiB": 493.89453125,
+        "per_run_MiB": [
+          493.8984375,
+          493.70703125,
+          493.89453125
+        ]
+      },
+      "search": {
+        "measure": "standalone evidence query peak RSS",
+        "median_MiB": 402.25,
+        "per_run_MiB": [
+          404.0,
+          402.25,
+          402.1953125
+        ]
+      }
+    }
+  },
+  "method": [
+    "Date: 2026-12-20. Moto G Power 5G (2023), Android 14, shell UID 2000, taskset c0. Android services running. No settings changed.",
+    "Current local sources with evidence scoring, make android, NDK r27c API 33 arm64-v8a, CMake 3.31.6, Release. Same toolchain and libraries for the HEAD comparison. Three native executable sizes include all changes from HEAD. The standalone Go resolver was built separately and excluded.",
+    "Fresh deploy_to_device.sh install verified by SHA-256. Installed sizes use du -sk on each directory before adding content; logical bytes use stat. Each directory accounted for 4 KiB beyond allocation of its files. The generation_only subset is computed from the deployment list.",
+    "Compact packages are temporary experiments: llvm-strip --strip-unneeded on copies of the respective executables and five shared libraries. Omitted upstream CLI utilities, libmtmd and both launchers. Models unchanged. Both = agent, server and retriever. Chat = agent and server. Search = native retriever. No APK, index, sessions, update staging or source texts counted.",
+    "Compact checks: server dynamically linked and printed usage; no HTTP traffic tested. CLI matched the standard package on two fixed questions per configuration (three runs each), including passage IDs and generated text. Search-only ingested one 10-passage document and matched the original evidence output on a five-hit query against the separate 50-passage index. Output parity does not establish factual accuracy.",
+    "RAM: 3 interleaved repeats per mode. Ordinary = automatic retrieval, shadow = optional scoring with unchanged prompt, chat = --no-rag. Two questions per fresh CLI, context 3072, 32-token limit per reply, two threads, temperature 0, conversation memory enabled. See raw responses and samples. Search-only ran /system/bin/time -v taskset c0 ./moltar_rag_native evidence on the second question with five results, one process per trial.",
+    "PSS apportions shared memory. Per sample the observer on CPUs 0-1 read /proc/PID/smaps_rollup sequentially for the agent and its verified direct retrieval child, then paused 5 ms. Each row includes both monotonic timestamps in microseconds. The paired total is calculated within each sample; the per-run maximum is taken across both turns. Sequential reads can miss short peaks. Other apps, the observer and OS overhead are excluded. Process RSS uses VmHWM after the second turn or time -v for search-only. These are workload measurements, not device requirements. Energy was not measured."
+  ],
+  "comparison": {
+    "head": "eb11543f2c1ea265bd39bb96c89fc51f87faa5c8",
+    "llama_cpp": "2cce9fddb7064da34bf69a8539cebd8032713011",
+    "ndk": "27.2.12479018",
+    "baseline": {
+      "moltar-agent": {
+        "bytes": 55688,
+        "sha256": "6fd15658288fd692887b61d9e914c2deebd7c4fad3225dcd72fb1823ba60eb19"
+      },
+      "moltar-server": {
+        "bytes": 73000,
+        "sha256": "53fd4cb7c01d31efedcb3603df9a39a550615176b2a9bb50a5bd8537cac18ae3"
+      },
+      "moltar_rag_native": {
+        "bytes": 29352,
+        "sha256": "9af982e85b606c961a7b823248b27121a7ec70ef31ba306e303861d544c0f7e8"
+      }
+    },
+    "worktree": {
+      "moltar-agent": {
+        "bytes": 58368,
+        "sha256": "26b35ad9786bdfe6507d87708236069810090d0cdf0a3b02e194bcfc015da986"
+      },
+      "moltar-server": {
+        "bytes": 75536,
+        "sha256": "b205a3514d4ebe7da7f92d6097b4e2123ff63dfc1765a07e5533605af97882a7"
+      },
+      "moltar_rag_native": {
+        "bytes": 38328,
+        "sha256": "d5df26056b5cfb5e14980217d6b1345a601589c7ff123c3abee67c5801beb862"
+      }
+    },
+    "differences_bytes": {
+      "moltar-agent": 2680,
+      "moltar-server": 2536,
+      "moltar_rag_native": 8976
+    },
+    "total_difference_bytes": 14192,
+    "separate_android_go_resolver": {
+      "bytes": 2855927,
+      "sha256": "5e42952dfb8d7c6076ec677e6e0b64076fdf589821d2cc94168499516c91ef32"
+    }
+  },
+  "standard_install": {
+    "state": {
+      "model": "moto g power 5G - 2023",
+      "android": "14",
+      "governor": "sugov_ext",
+      "thermal": "Thermal Status: 0",
+      "memtotal": "MemTotal:        3683980 kB"
+    },
+    "device_dir_du_kib": 631144,
+    "files": {
+      "LFM2-350M-Q4_0.gguf": {
+        "bytes": 219306944,
+        "allocated_bytes": 219525120,
+        "sha256": "8e3ebc1c608dc8683adf8c3b3e6a40e2f4eab22aa33b908bff2ac03a1c16d796"
+      },
+      "LFM2-ColBERT-350M-Q4_0.gguf": {
+        "bytes": 218404448,
+        "allocated_bytes": 218624000,
+        "sha256": "82e64c8fbd047a5ac7187be5f7d11bddc122c190a7bfcbd8bbfece42bc8fa5e7"
+      },
+      "libc++_shared.so": {
+        "bytes": 1794776,
+        "allocated_bytes": 1798144,
+        "sha256": "f9992c4ba6b7c5a716e3a202fceb1ce029d6a2b0605838ac6b3219f489dd7970"
+      },
+      "libggml-base.so": {
+        "bytes": 4546056,
+        "allocated_bytes": 4550656,
+        "sha256": "47754dc6426f0187ea3ba4f9133f292e09b8717c408ad84e7cd29fc547e03722"
+      },
+      "libggml-cpu.so": {
+        "bytes": 4672648,
+        "allocated_bytes": 4677632,
+        "sha256": "f9e834a4221ddb96a39e2a02330a0140dc510e459c92d1dad5b75af4f7fe215c"
+      },
+      "libggml.so": {
+        "bytes": 530080,
+        "allocated_bytes": 532480,
+        "sha256": "b53eaba68ed18a4853e85f2dbb956de6ec004778b59568c3a51f5b46533df13e"
+      },
+      "libllama.so": {
+        "bytes": 31621400,
+        "allocated_bytes": 31657984,
+        "sha256": "3c1df24e8dbdaca1e3065fcb7f4a6ddc686eb002942d1a49d4f0eb78b59562fe"
+      },
+      "libmtmd.so": {
+        "bytes": 8297440,
+        "allocated_bytes": 8306688,
+        "sha256": "5995ca525ea90467667b2f16d3eb765fd79a68b24326a1ce349d6ba3e728ec0c"
+      },
+      "llama-bench": {
+        "bytes": 6407208,
+        "allocated_bytes": 6414336,
+        "sha256": "b74018958753151b7384332ce26a42ad2075572f825f3de5f17c695085e9befe"
+      },
+      "llama-cli": {
+        "bytes": 81852424,
+        "allocated_bytes": 81936384,
+        "sha256": "138df21db7aba99998b883618ad82771028386c05d1e39179bf9f677fa4f3f68"
+      },
+      "llama-embedding": {
+        "bytes": 64574216,
+        "allocated_bytes": 64643072,
+        "sha256": "bbd49dcf69ecb22f4092f1e9f480feeb441f23ba6bbc02cd0be5c40f4f1db53b"
+      },
+      "llama-tokenize": {
+        "bytes": 3427760,
+        "allocated_bytes": 3428352,
+        "sha256": "ae6eb0b1f675741336dfa82182a01dcfa06206157459c8f0b39c86589b82c510"
+      },
+      "moltar-agent": {
+        "bytes": 58368,
+        "allocated_bytes": 61440,
+        "sha256": "26b35ad9786bdfe6507d87708236069810090d0cdf0a3b02e194bcfc015da986"
+      },
+      "moltar-server": {
+        "bytes": 75536,
+        "allocated_bytes": 77824,
+        "sha256": "b205a3514d4ebe7da7f92d6097b4e2123ff63dfc1765a07e5533605af97882a7"
+      },
+      "moltar_boot.sh": {
+        "bytes": 718,
+        "allocated_bytes": 4096,
+        "sha256": "b486ad7e05b76daaa9dc821d23a01ac1d1d857f205dad8c7c081799b5374166e"
+      },
+      "moltar_rag.sh": {
+        "bytes": 7225,
+        "allocated_bytes": 8192,
+        "sha256": "15cf91453bcb4a6e2d06e6177a08073b16ad2b88d1ea199ecec6e6d6e47c79cf"
+      },
+      "moltar_rag_native": {
+        "bytes": 38328,
+        "allocated_bytes": 40960,
+        "sha256": "d5df26056b5cfb5e14980217d6b1345a601589c7ff123c3abee67c5801beb862"
+      }
+    },
+    "sizes": {
+      "full": {
+        "bytes": 645615575,
+        "allocated_bytes": 646287360
+      },
+      "generation_only": {
+        "bytes": 427211127,
+        "allocated_bytes": 427663360
+      },
+      "models": {
+        "bytes": 437711392,
+        "allocated_bytes": 438149120
+      },
+      "nonmodels": {
+        "bytes": 207904183,
+        "allocated_bytes": 208138240
+      },
+      "moltar_executables": {
+        "bytes": 172232,
+        "allocated_bytes": 180224
+      },
+      "shared_libraries": {
+        "bytes": 51462400,
+        "allocated_bytes": 51523584
+      },
+      "upstream_tools": {
+        "bytes": 156261608,
+        "allocated_bytes": 156422144
+      },
+      "launchers": {
+        "bytes": 7943,
+        "allocated_bytes": 12288
+      }
+    },
+    "subsets": {
+      "full": [
+        "LFM2-350M-Q4_0.gguf",
+        "LFM2-ColBERT-350M-Q4_0.gguf",
+        "libc++_shared.so",
+        "libggml-base.so",
+        "libggml-cpu.so",
+        "libggml.so",
+        "libllama.so",
+        "libmtmd.so",
+        "llama-bench",
+        "llama-cli",
+        "llama-embedding",
+        "llama-tokenize",
+        "moltar-agent",
+        "moltar-server",
+        "moltar_boot.sh",
+        "moltar_rag.sh",
+        "moltar_rag_native"
+      ],
+      "generation_only": [
+        "LFM2-350M-Q4_0.gguf",
+        "libc++_shared.so",
+        "libggml-base.so",
+        "libggml-cpu.so",
+        "libggml.so",
+        "libllama.so",
+        "libmtmd.so",
+        "llama-bench",
+        "llama-cli",
+        "llama-embedding",
+        "llama-tokenize",
+        "moltar-agent",
+        "moltar-server",
+        "moltar_boot.sh",
+        "moltar_rag.sh",
+        "moltar_rag_native"
+      ],
+      "models": [
+        "LFM2-350M-Q4_0.gguf",
+        "LFM2-ColBERT-350M-Q4_0.gguf"
+      ],
+      "nonmodels": [
+        "libc++_shared.so",
+        "libggml-base.so",
+        "libggml-cpu.so",
+        "libggml.so",
+        "libllama.so",
+        "libmtmd.so",
+        "llama-bench",
+        "llama-cli",
+        "llama-embedding",
+        "llama-tokenize",
+        "moltar-agent",
+        "moltar-server",
+        "moltar_boot.sh",
+        "moltar_rag.sh",
+        "moltar_rag_native"
+      ],
+      "moltar_executables": [
+        "moltar-agent",
+        "moltar-server",
+        "moltar_rag_native"
+      ],
+      "shared_libraries": [
+        "libllama.so",
+        "libggml.so",
+        "libggml-base.so",
+        "libggml-cpu.so",
+        "libmtmd.so",
+        "libc++_shared.so"
+      ],
+      "upstream_tools": [
+        "llama-bench",
+        "llama-cli",
+        "llama-embedding",
+        "llama-tokenize"
+      ],
+      "launchers": [
+        "moltar_boot.sh",
+        "moltar_rag.sh"
+      ]
+    }
+  },
+  "index": {
+    "files": {
+      "rag_index/chunk_0.emb": {
+        "bytes": 11032,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_0.txt": {
+        "bytes": 505,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_1.emb": {
+        "bytes": 14360,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_1.txt": {
+        "bytes": 523,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_10.emb": {
+        "bytes": 13848,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_10.txt": {
+        "bytes": 495,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_11.emb": {
+        "bytes": 11416,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_11.txt": {
+        "bytes": 422,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_12.emb": {
+        "bytes": 12824,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_12.txt": {
+        "bytes": 476,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_13.emb": {
+        "bytes": 13848,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_13.txt": {
+        "bytes": 455,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_14.emb": {
+        "bytes": 15384,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_14.txt": {
+        "bytes": 549,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_15.emb": {
+        "bytes": 12312,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_15.txt": {
+        "bytes": 427,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_16.emb": {
+        "bytes": 13720,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_16.txt": {
+        "bytes": 506,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_17.emb": {
+        "bytes": 17048,
+        "allocated_bytes": 20480
+      },
+      "rag_index/chunk_17.txt": {
+        "bytes": 443,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_18.emb": {
+        "bytes": 11928,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_18.txt": {
+        "bytes": 474,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_19.emb": {
+        "bytes": 12696,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_19.txt": {
+        "bytes": 560,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_2.emb": {
+        "bytes": 14872,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_2.txt": {
+        "bytes": 557,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_20.emb": {
+        "bytes": 13464,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_20.txt": {
+        "bytes": 502,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_21.emb": {
+        "bytes": 13208,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_21.txt": {
+        "bytes": 434,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_22.emb": {
+        "bytes": 12056,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_22.txt": {
+        "bytes": 420,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_23.emb": {
+        "bytes": 12568,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_23.txt": {
+        "bytes": 486,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_24.emb": {
+        "bytes": 11160,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_24.txt": {
+        "bytes": 419,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_25.emb": {
+        "bytes": 12440,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_25.txt": {
+        "bytes": 525,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_26.emb": {
+        "bytes": 14616,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_26.txt": {
+        "bytes": 590,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_27.emb": {
+        "bytes": 14104,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_27.txt": {
+        "bytes": 594,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_28.emb": {
+        "bytes": 16792,
+        "allocated_bytes": 20480
+      },
+      "rag_index/chunk_28.txt": {
+        "bytes": 579,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_29.emb": {
+        "bytes": 16664,
+        "allocated_bytes": 20480
+      },
+      "rag_index/chunk_29.txt": {
+        "bytes": 586,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_3.emb": {
+        "bytes": 11800,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_3.txt": {
+        "bytes": 465,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_30.emb": {
+        "bytes": 13208,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_30.txt": {
+        "bytes": 378,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_31.emb": {
+        "bytes": 9752,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_31.txt": {
+        "bytes": 338,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_32.emb": {
+        "bytes": 8984,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_32.txt": {
+        "bytes": 357,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_33.emb": {
+        "bytes": 11160,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_33.txt": {
+        "bytes": 363,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_34.emb": {
+        "bytes": 9624,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_34.txt": {
+        "bytes": 352,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_35.emb": {
+        "bytes": 9880,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_35.txt": {
+        "bytes": 415,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_36.emb": {
+        "bytes": 11288,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_36.txt": {
+        "bytes": 360,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_37.emb": {
+        "bytes": 8856,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_37.txt": {
+        "bytes": 296,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_38.emb": {
+        "bytes": 7064,
+        "allocated_bytes": 8192
+      },
+      "rag_index/chunk_38.txt": {
+        "bytes": 295,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_39.emb": {
+        "bytes": 10648,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_39.txt": {
+        "bytes": 317,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_4.emb": {
+        "bytes": 12696,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_4.txt": {
+        "bytes": 460,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_40.emb": {
+        "bytes": 13208,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_40.txt": {
+        "bytes": 524,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_41.emb": {
+        "bytes": 13720,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_41.txt": {
+        "bytes": 534,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_42.emb": {
+        "bytes": 14232,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_42.txt": {
+        "bytes": 555,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_43.emb": {
+        "bytes": 13720,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_43.txt": {
+        "bytes": 542,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_44.emb": {
+        "bytes": 15768,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_44.txt": {
+        "bytes": 552,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_45.emb": {
+        "bytes": 13592,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_45.txt": {
+        "bytes": 510,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_46.emb": {
+        "bytes": 12312,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_46.txt": {
+        "bytes": 577,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_47.emb": {
+        "bytes": 14104,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_47.txt": {
+        "bytes": 602,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_48.emb": {
+        "bytes": 13208,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_48.txt": {
+        "bytes": 485,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_49.emb": {
+        "bytes": 13464,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_49.txt": {
+        "bytes": 551,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_5.emb": {
+        "bytes": 11800,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_5.txt": {
+        "bytes": 489,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_6.emb": {
+        "bytes": 10008,
+        "allocated_bytes": 12288
+      },
+      "rag_index/chunk_6.txt": {
+        "bytes": 514,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_7.emb": {
+        "bytes": 14744,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_7.txt": {
+        "bytes": 529,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_8.emb": {
+        "bytes": 13720,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_8.txt": {
+        "bytes": 520,
+        "allocated_bytes": 4096
+      },
+      "rag_index/chunk_9.emb": {
+        "bytes": 13208,
+        "allocated_bytes": 16384
+      },
+      "rag_index/chunk_9.txt": {
+        "bytes": 533,
+        "allocated_bytes": 4096
+      },
+      "rag_index/manifest.txt": {
+        "bytes": 3,
+        "allocated_bytes": 4096
+      },
+      "rag_index/.ingest.lock": {
+        "bytes": 0,
+        "allocated_bytes": 0
+      }
+    },
+    "total": {
+      "bytes": 662071,
+      "allocated_bytes": 966656
+    },
+    "embedding": {
+      "bytes": 638128,
+      "allocated_bytes": 757760
+    },
+    "source_hashes": {
+      "android_linux.txt": "0667d7fb41e24f5e86fe53c700c7c435f7b95ddab814fa95b3fd8ffb9dab69d6",
+      "arm_architecture.txt": "3adee515e4fcb256f2eecffc8b234d4b41b3d708f35103ea2259314e2b09d730",
+      "llm_quantization.txt": "adf3e3dda8bb032e8aead018b7d08daebea4906e561f519e35907e814e8b51de",
+      "moltar.txt": "04143ebf12d4abea0e8c49608160d9fdec04826bf603f94c34efac23a1c2bef7",
+      "vector_search.txt": "ce93c79e135aef8bcfb1d85ed78c4dd5c146cdad3e96f2c14ccf576a656fc7b1"
+    },
+    "du_kib": 948
+  },
+  "compact_install": {
+    "search": {
+      "files": {
+        "LFM2-ColBERT-350M-Q4_0.gguf": {
+          "bytes": 218404448,
+          "allocated_bytes": 218624000,
+          "sha256": "82e64c8fbd047a5ac7187be5f7d11bddc122c190a7bfcbd8bbfece42bc8fa5e7"
+        },
+        "libc++_shared.so": {
+          "bytes": 1292904,
+          "allocated_bytes": 1294336,
+          "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4"
+        },
+        "libggml-base.so": {
+          "bytes": 699728,
+          "allocated_bytes": 700416,
+          "sha256": "7de5d66032566332323cad8927e269b3d117d444bbf2be7e7548f2d12f0d07da"
+        },
+        "libggml-cpu.so": {
+          "bytes": 842664,
+          "allocated_bytes": 843776,
+          "sha256": "a2ac072423cb32b6d61bcad12323deff1e278f72f4772b325e8b274ef640abc2"
+        },
+        "libggml.so": {
+          "bytes": 59080,
+          "allocated_bytes": 61440,
+          "sha256": "b1a67a0c9937b3aa0293ee63f7d672d0e36016a1ba8539094aba3684faaf3381"
+        },
+        "libllama.so": {
+          "bytes": 2282936,
+          "allocated_bytes": 2285568,
+          "sha256": "6605ad4f7de4ffa3147b953eaef35d0231a4037ea000ba5aa5a9507e0cd874e8"
+        },
+        "moltar_rag_native": {
+          "bytes": 33072,
+          "allocated_bytes": 36864,
+          "sha256": "d646136d94180effe67c0c705bf65e26954b2e644b9a9b9b7769ea668492c709"
+        }
+      },
+      "size": {
+        "bytes": 223614832,
+        "allocated_bytes": 223846400
+      },
+      "du_kib": 218604,
+      "evidence": "1|29837618|15|-1619\n2|29787823|17|-4349\n3|29732649|4|2198\n4|29628469|30|2104\n5|29608037|33|-5490",
+      "ingest": "0|103|378\n1|76|338\n2|70|357\n3|87|363\n4|75|352\n5|77|415\n6|88|360\n7|69|296\n8|55|295\n9|83|317"
+    },
+    "chat": {
+      "files": {
+        "LFM2-350M-Q4_0.gguf": {
+          "bytes": 219306944,
+          "allocated_bytes": 219525120,
+          "sha256": "8e3ebc1c608dc8683adf8c3b3e6a40e2f4eab22aa33b908bff2ac03a1c16d796"
+        },
+        "libc++_shared.so": {
+          "bytes": 1292904,
+          "allocated_bytes": 1294336,
+          "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4"
+        },
+        "libggml-base.so": {
+          "bytes": 699728,
+          "allocated_bytes": 700416,
+          "sha256": "7de5d66032566332323cad8927e269b3d117d444bbf2be7e7548f2d12f0d07da"
+        },
+        "libggml-cpu.so": {
+          "bytes": 842664,
+          "allocated_bytes": 843776,
+          "sha256": "a2ac072423cb32b6d61bcad12323deff1e278f72f4772b325e8b274ef640abc2"
+        },
+        "libggml.so": {
+          "bytes": 59080,
+          "allocated_bytes": 61440,
+          "sha256": "b1a67a0c9937b3aa0293ee63f7d672d0e36016a1ba8539094aba3684faaf3381"
+        },
+        "libllama.so": {
+          "bytes": 2282936,
+          "allocated_bytes": 2285568,
+          "sha256": "6605ad4f7de4ffa3147b953eaef35d0231a4037ea000ba5aa5a9507e0cd874e8"
+        },
+        "moltar-agent": {
+          "bytes": 50592,
+          "allocated_bytes": 53248,
+          "sha256": "2554a5a4b3a8378b920c46f349421aa83c7fbe68c64cf027635a921af5758bd6"
+        },
+        "moltar-server": {
+          "bytes": 65992,
+          "allocated_bytes": 69632,
+          "sha256": "3a5d8c739d74db157e975830918d6c149ba90b043b9db885cac2c601be441aea"
+        }
+      },
+      "size": {
+        "bytes": 224600840,
+        "allocated_bytes": 224833536
+      },
+      "du_kib": 219568,
+      "answer": "The Dimensity 930 has 6 big cores.",
+      "server_link_check": "usage only; no listener started"
+    },
+    "both": {
+      "files": {
+        "LFM2-350M-Q4_0.gguf": {
+          "bytes": 219306944,
+          "allocated_bytes": 219525120,
+          "sha256": "8e3ebc1c608dc8683adf8c3b3e6a40e2f4eab22aa33b908bff2ac03a1c16d796"
+        },
+        "LFM2-ColBERT-350M-Q4_0.gguf": {
+          "bytes": 218404448,
+          "allocated_bytes": 218624000,
+          "sha256": "82e64c8fbd047a5ac7187be5f7d11bddc122c190a7bfcbd8bbfece42bc8fa5e7"
+        },
+        "libc++_shared.so": {
+          "bytes": 1292904,
+          "allocated_bytes": 1294336,
+          "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4"
+        },
+        "libggml-base.so": {
+          "bytes": 699728,
+          "allocated_bytes": 700416,
+          "sha256": "7de5d66032566332323cad8927e269b3d117d444bbf2be7e7548f2d12f0d07da"
+        },
+        "libggml-cpu.so": {
+          "bytes": 842664,
+          "allocated_bytes": 843776,
+          "sha256": "a2ac072423cb32b6d61bcad12323deff1e278f72f4772b325e8b274ef640abc2"
+        },
+        "libggml.so": {
+          "bytes": 59080,
+          "allocated_bytes": 61440,
+          "sha256": "b1a67a0c9937b3aa0293ee63f7d672d0e36016a1ba8539094aba3684faaf3381"
+        },
+        "libllama.so": {
+          "bytes": 2282936,
+          "allocated_bytes": 2285568,
+          "sha256": "6605ad4f7de4ffa3147b953eaef35d0231a4037ea000ba5aa5a9507e0cd874e8"
+        },
+        "moltar-agent": {
+          "bytes": 50592,
+          "allocated_bytes": 53248,
+          "sha256": "2554a5a4b3a8378b920c46f349421aa83c7fbe68c64cf027635a921af5758bd6"
+        },
+        "moltar-server": {
+          "bytes": 65992,
+          "allocated_bytes": 69632,
+          "sha256": "3a5d8c739d74db157e975830918d6c149ba90b043b9db885cac2c601be441aea"
+        },
+        "moltar_rag_native": {
+          "bytes": 33072,
+          "allocated_bytes": 36864,
+          "sha256": "d646136d94180effe67c0c705bf65e26954b2e644b9a9b9b7769ea668492c709"
+        }
+      },
+      "size": {
+        "bytes": 443038360,
+        "allocated_bytes": 443494400
+      },
+      "du_kib": 433104,
+      "answer": "The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.",
+      "server_link_check": "usage only; no listener started"
+    }
+  },
+  "compact_dependencies": {
+    "moltar-agent": [
+      "libllama.so",
+      "libggml.so",
+      "libggml-base.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "moltar-server": [
+      "libllama.so",
+      "libggml.so",
+      "libggml-base.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "moltar_rag_native": [
+      "libllama.so",
+      "libggml.so",
+      "libggml-base.so",
+      "libm.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "libllama.so": [
+      "libggml.so",
+      "libggml-cpu.so",
+      "libggml-base.so",
+      "libm.so",
+      "libc++_shared.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "libggml.so": [
+      "libggml-cpu.so",
+      "libggml-base.so",
+      "libm.so",
+      "libc++_shared.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "libggml-base.so": [
+      "libm.so",
+      "libdl.so",
+      "libc++_shared.so",
+      "libc.so"
+    ],
+    "libggml-cpu.so": [
+      "libggml-base.so",
+      "libm.so",
+      "libc++_shared.so",
+      "libdl.so",
+      "libc.so"
+    ],
+    "libc++_shared.so": [
+      "libc.so",
+      "libm.so",
+      "libdl.so"
+    ]
+  },
+  "standard_samples": {
+    "before": {
+      "model": "moto g power 5G - 2023",
+      "android": "14",
+      "governor": "sugov_ext",
+      "thermal": "Thermal Status: 0",
+      "memtotal": "MemTotal:        3683980 kB"
+    },
+    "columns": [
+      "monotonic_us_start",
+      "monotonic_us_end",
+      "generator_rss_kib",
+      "generator_pss_kib",
+      "generator_swap_pss_kib",
+      "retriever_rss_kib",
+      "retriever_pss_kib",
+      "retriever_swap_pss_kib"
+    ],
+    "runs": [
+      {
+        "mode": "chat",
+        "trial": 0,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --no-rag",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "Moltar: ADB stands for Advanced Distribution Broker API. It is a protocol for managing and distributing applications across a network of servers. It allows applications to interact with[moltar] Turn 1 stored (62 tokens, 32 generated, length); passages=0; history=\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 498744,
+              "VmRSS": 498740,
+              "Rss": 498740,
+              "Pss": 496613,
+              "SwapPss": 0
+            },
+            "samples": []
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "Moltar: The Dimensity 930 has 8 cores.[moltar] Turn 2 stored (116 tokens, 10 generated, stop); passages=0; history=0\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 505740,
+              "VmRSS": 505736,
+              "Rss": 505736,
+              "Pss": 503609,
+              "SwapPss": 0
+            },
+            "samples": []
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485212,
+          "VmRSS": 485212,
+          "Rss": 485312,
+          "Pss": 483186,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 505740
+      },
+      {
+        "mode": "ordinary",
+        "trial": 0,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 ",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3208 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528560,
+              "VmRSS": 528556,
+              "Rss": 528556,
+              "Pss": 526413,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202737176986,
+                202737205009,
+                485276,
+                481980,
+                0,
+                5544,
+                2273,
+                0
+              ],
+              [
+                202737210434,
+                202737235847,
+                485276,
+                481780,
+                0,
+                10492,
+                6980,
+                0
+              ],
+              [
+                202737241077,
+                202737268285,
+                485276,
+                481748,
+                0,
+                12044,
+                8500,
+                0
+              ],
+              [
+                202737273470,
+                202737296228,
+                485276,
+                481748,
+                0,
+                16896,
+                13352,
+                0
+              ],
+              [
+                202737301437,
+                202737324954,
+                485276,
+                481748,
+                0,
+                23584,
+                20040,
+                0
+              ],
+              [
+                202737330153,
+                202737356312,
+                485276,
+                481720,
+                0,
+                26424,
+                22852,
+                0
+              ],
+              [
+                202737361496,
+                202737393324,
+                485276,
+                481720,
+                0,
+                28228,
+                24560,
+                0
+              ],
+              [
+                202737398689,
+                202737440518,
+                485276,
+                481606,
+                0,
+                272252,
+                268566,
+                0
+              ],
+              [
+                202737445805,
+                202737489073,
+                485276,
+                481606,
+                0,
+                325688,
+                322002,
+                0
+              ],
+              [
+                202737494405,
+                202737538869,
+                485276,
+                481606,
+                0,
+                375328,
+                371642,
+                0
+              ],
+              [
+                202737544413,
+                202737596543,
+                485276,
+                481474,
+                0,
+                397984,
+                394166,
+                0
+              ],
+              [
+                202737602003,
+                202737658618,
+                485276,
+                481474,
+                0,
+                399360,
+                395542,
+                0
+              ],
+              [
+                202737664128,
+                202737720210,
+                485276,
+                481474,
+                0,
+                399488,
+                395670,
+                0
+              ],
+              [
+                202737725403,
+                202737776186,
+                485276,
+                481474,
+                0,
+                401008,
+                397190,
+                0
+              ],
+              [
+                202737781476,
+                202737833613,
+                485276,
+                481474,
+                0,
+                403300,
+                399482,
+                0
+              ],
+              [
+                202737839115,
+                202737884388,
+                485276,
+                481474,
+                0,
+                234744,
+                230926,
+                0
+              ],
+              [
+                202737889663,
+                202737921697,
+                485276,
+                481474,
+                0,
+                22348,
+                18530,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 880956,
+            "pair_peak_rss_kib": 888576
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 3019 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528616,
+              "VmRSS": 528596,
+              "Rss": 528596,
+              "Pss": 526447,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202740862105,
+                202740890611,
+                528560,
+                525195,
+                0,
+                5404,
+                2175,
+                0
+              ],
+              [
+                202740895861,
+                202740923070,
+                528560,
+                524969,
+                0,
+                9844,
+                6352,
+                0
+              ],
+              [
+                202740928294,
+                202740959810,
+                528560,
+                524942,
+                0,
+                11212,
+                7635,
+                0
+              ],
+              [
+                202740965172,
+                202740990470,
+                528560,
+                524942,
+                0,
+                16784,
+                13207,
+                0
+              ],
+              [
+                202740995850,
+                202741022325,
+                528560,
+                524942,
+                0,
+                23720,
+                20143,
+                0
+              ],
+              [
+                202741027660,
+                202741057173,
+                528560,
+                524890,
+                0,
+                26348,
+                22719,
+                0
+              ],
+              [
+                202741062531,
+                202741107466,
+                528560,
+                524792,
+                0,
+                241524,
+                237797,
+                0
+              ],
+              [
+                202741112586,
+                202741158130,
+                528560,
+                524792,
+                0,
+                293576,
+                289849,
+                0
+              ],
+              [
+                202741163771,
+                202741211417,
+                528560,
+                524792,
+                0,
+                363792,
+                360065,
+                0
+              ],
+              [
+                202741216835,
+                202741271667,
+                528560,
+                524506,
+                0,
+                399304,
+                395289,
+                0
+              ],
+              [
+                202741276887,
+                202741337680,
+                528560,
+                524504,
+                0,
+                399312,
+                395297,
+                0
+              ],
+              [
+                202741343317,
+                202741400730,
+                528560,
+                524472,
+                0,
+                399888,
+                395841,
+                0
+              ],
+              [
+                202741406209,
+                202741461531,
+                528560,
+                524472,
+                0,
+                401628,
+                397581,
+                0
+              ],
+              [
+                202741466888,
+                202741523211,
+                528560,
+                524472,
+                0,
+                404704,
+                400657,
+                0
+              ],
+              [
+                202741528670,
+                202741564847,
+                528560,
+                524472,
+                0,
+                26248,
+                22201,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 925129,
+            "pair_peak_rss_kib": 933264
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485096,
+          "VmRSS": 485096,
+          "Rss": 485196,
+          "Pss": 483047,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 528616,
+        "peak_pair_pss_kib": 925129
+      },
+      {
+        "mode": "shadow",
+        "trial": 0,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --evidence shadow",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3228 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n[moltar] evidence={\"mode\":\"shadow\",\"decision\":\"bypass\",\"candidates\":[]}\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528536,
+              "VmRSS": 528532,
+              "Rss": 528532,
+              "Pss": 526432,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202746143555,
+                202746170286,
+                485376,
+                482042,
+                0,
+                5536,
+                2193,
+                0
+              ],
+              [
+                202746175554,
+                202746200785,
+                485376,
+                481864,
+                0,
+                9924,
+                6366,
+                0
+              ],
+              [
+                202746206200,
+                202746232889,
+                485376,
+                481864,
+                0,
+                11116,
+                7558,
+                0
+              ],
+              [
+                202746238087,
+                202746261052,
+                485376,
+                481832,
+                0,
+                16048,
+                12458,
+                0
+              ],
+              [
+                202746266239,
+                202746290917,
+                485376,
+                481832,
+                0,
+                22404,
+                18814,
+                0
+              ],
+              [
+                202746296391,
+                202746326761,
+                485376,
+                481832,
+                0,
+                26240,
+                22650,
+                0
+              ],
+              [
+                202746332081,
+                202746359316,
+                485376,
+                481832,
+                0,
+                27788,
+                24198,
+                0
+              ],
+              [
+                202746364533,
+                202746408857,
+                485376,
+                481750,
+                0,
+                266688,
+                263016,
+                0
+              ],
+              [
+                202746414135,
+                202746462565,
+                485376,
+                481750,
+                0,
+                339268,
+                335596,
+                0
+              ],
+              [
+                202746467905,
+                202746519583,
+                485376,
+                481626,
+                0,
+                396840,
+                393012,
+                0
+              ],
+              [
+                202746524809,
+                202746581224,
+                485376,
+                481594,
+                0,
+                399136,
+                395308,
+                0
+              ],
+              [
+                202746586498,
+                202746642108,
+                485376,
+                481594,
+                0,
+                399136,
+                395308,
+                0
+              ],
+              [
+                202746647647,
+                202746698398,
+                485376,
+                481576,
+                0,
+                400024,
+                396178,
+                0
+              ],
+              [
+                202746703799,
+                202746755990,
+                485376,
+                481576,
+                0,
+                401736,
+                397890,
+                0
+              ],
+              [
+                202746761716,
+                202746818391,
+                485376,
+                481576,
+                0,
+                404704,
+                400858,
+                0
+              ],
+              [
+                202746823673,
+                202746857344,
+                485376,
+                481576,
+                0,
+                23872,
+                20026,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 882434,
+            "pair_peak_rss_kib": 890080
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 3651 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n[moltar] evidence={\"mode\":\"shadow\",\"decision\":\"observe\",\"candidates\":[[15,-1619],[17,-4349],[4,2198],[30,2104],[33,-5490]]}\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528596,
+              "VmRSS": 528576,
+              "Rss": 528576,
+              "Pss": 526473,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202749771194,
+                202749799247,
+                528532,
+                525179,
+                0,
+                5560,
+                2205,
+                0
+              ],
+              [
+                202749804645,
+                202749831969,
+                528532,
+                525008,
+                0,
+                8132,
+                4552,
+                0
+              ],
+              [
+                202749837471,
+                202749867131,
+                528532,
+                525008,
+                0,
+                10748,
+                7168,
+                0
+              ],
+              [
+                202749872604,
+                202749899536,
+                528532,
+                524976,
+                0,
+                16072,
+                12460,
+                0
+              ],
+              [
+                202749904737,
+                202749930907,
+                528532,
+                524976,
+                0,
+                22632,
+                19020,
+                0
+              ],
+              [
+                202749936290,
+                202749963651,
+                528532,
+                524976,
+                0,
+                26260,
+                22648,
+                0
+              ],
+              [
+                202749968912,
+                202749998766,
+                528532,
+                524976,
+                0,
+                27800,
+                24188,
+                0
+              ],
+              [
+                202750004078,
+                202750050715,
+                528532,
+                524870,
+                0,
+                268860,
+                265142,
+                0
+              ],
+              [
+                202750056201,
+                202750105103,
+                528532,
+                524870,
+                0,
+                343084,
+                339366,
+                0
+              ],
+              [
+                202750110818,
+                202750161919,
+                528532,
+                524580,
+                0,
+                397868,
+                393860,
+                0
+              ],
+              [
+                202750167321,
+                202750224386,
+                528532,
+                524580,
+                0,
+                399064,
+                395056,
+                0
+              ],
+              [
+                202750229926,
+                202750284723,
+                528532,
+                524580,
+                0,
+                399192,
+                395120,
+                0
+              ],
+              [
+                202750290071,
+                202750342281,
+                528532,
+                524516,
+                0,
+                400800,
+                396728,
+                0
+              ],
+              [
+                202750347794,
+                202750401023,
+                528532,
+                524516,
+                0,
+                403260,
+                399188,
+                0
+              ],
+              [
+                202750406222,
+                202750451537,
+                528532,
+                524516,
+                0,
+                234388,
+                230316,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 923704,
+            "pair_peak_rss_kib": 931792
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485184,
+          "VmRSS": 485184,
+          "Rss": 485280,
+          "Pss": 483180,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 528596,
+        "peak_pair_pss_kib": 923704
+      },
+      {
+        "mode": "ordinary",
+        "trial": 1,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 ",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3035 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528800,
+              "VmRSS": 528796,
+              "Rss": 528796,
+              "Pss": 526664,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202755069197,
+                202755097956,
+                485604,
+                482294,
+                0,
+                5392,
+                2165,
+                0
+              ],
+              [
+                202755103372,
+                202755130702,
+                485604,
+                482093,
+                0,
+                9216,
+                5752,
+                0
+              ],
+              [
+                202755136145,
+                202755163660,
+                485604,
+                482029,
+                0,
+                10780,
+                7252,
+                0
+              ],
+              [
+                202755168853,
+                202755193286,
+                485604,
+                481997,
+                0,
+                15380,
+                11820,
+                0
+              ],
+              [
+                202755198686,
+                202755222862,
+                485604,
+                481997,
+                0,
+                22124,
+                18564,
+                0
+              ],
+              [
+                202755228263,
+                202755253937,
+                485604,
+                481997,
+                0,
+                26292,
+                22732,
+                0
+              ],
+              [
+                202755259484,
+                202755290109,
+                485604,
+                481997,
+                0,
+                27836,
+                24276,
+                0
+              ],
+              [
+                202755295654,
+                202755339686,
+                485604,
+                481865,
+                0,
+                263312,
+                259620,
+                0
+              ],
+              [
+                202755344989,
+                202755391197,
+                485604,
+                481865,
+                0,
+                334100,
+                330408,
+                0
+              ],
+              [
+                202755396499,
+                202755447818,
+                485604,
+                481865,
+                0,
+                391652,
+                387934,
+                0
+              ],
+              [
+                202755452950,
+                202755509950,
+                485604,
+                481803,
+                0,
+                399044,
+                395290,
+                0
+              ],
+              [
+                202755515104,
+                202755571971,
+                485604,
+                481803,
+                0,
+                399044,
+                395290,
+                0
+              ],
+              [
+                202755577433,
+                202755630577,
+                485604,
+                481795,
+                0,
+                399812,
+                396050,
+                0
+              ],
+              [
+                202755636254,
+                202755692090,
+                485604,
+                481795,
+                0,
+                401644,
+                397882,
+                0
+              ],
+              [
+                202755697268,
+                202755752290,
+                485604,
+                481795,
+                0,
+                404636,
+                400874,
+                0
+              ],
+              [
+                202755757499,
+                202755791040,
+                485604,
+                481795,
+                0,
+                26064,
+                22302,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 882669,
+            "pair_peak_rss_kib": 890240
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 2872 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528848,
+              "VmRSS": 528824,
+              "Rss": 528824,
+              "Pss": 526697,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202758693198,
+                202758721385,
+                528804,
+                525470,
+                0,
+                5420,
+                2138,
+                0
+              ],
+              [
+                202758726851,
+                202758754573,
+                528804,
+                525273,
+                0,
+                9828,
+                6297,
+                0
+              ],
+              [
+                202758759994,
+                202758790313,
+                528804,
+                525241,
+                0,
+                11036,
+                7473,
+                0
+              ],
+              [
+                202758795699,
+                202758820533,
+                528804,
+                525241,
+                0,
+                16656,
+                13093,
+                0
+              ],
+              [
+                202758825729,
+                202758851501,
+                528804,
+                525241,
+                0,
+                23544,
+                19981,
+                0
+              ],
+              [
+                202758856956,
+                202758886863,
+                528804,
+                525177,
+                0,
+                26280,
+                22653,
+                0
+              ],
+              [
+                202758892360,
+                202758938140,
+                528804,
+                525029,
+                0,
+                241536,
+                237761,
+                0
+              ],
+              [
+                202758943686,
+                202758990022,
+                528804,
+                525029,
+                0,
+                296368,
+                292593,
+                0
+              ],
+              [
+                202758995443,
+                202759043586,
+                528804,
+                525029,
+                0,
+                369552,
+                365777,
+                0
+              ],
+              [
+                202759048908,
+                202759101750,
+                528804,
+                524711,
+                0,
+                399372,
+                395279,
+                0
+              ],
+              [
+                202759107286,
+                202759164846,
+                528804,
+                524711,
+                0,
+                399380,
+                395287,
+                0
+              ],
+              [
+                202759170548,
+                202759226401,
+                528804,
+                524647,
+                0,
+                400024,
+                395867,
+                0
+              ],
+              [
+                202759231818,
+                202759303069,
+                528804,
+                524647,
+                0,
+                402528,
+                398371,
+                0
+              ],
+              [
+                202759308594,
+                202759363755,
+                528804,
+                524647,
+                0,
+                405496,
+                401339,
+                0
+              ],
+              [
+                202759368975,
+                202759404233,
+                528804,
+                524647,
+                0,
+                22204,
+                18047,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 925986,
+            "pair_peak_rss_kib": 934300
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485464,
+          "VmRSS": 485464,
+          "Rss": 485504,
+          "Pss": 483380,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 528848,
+        "peak_pair_pss_kib": 925986
+      },
+      {
+        "mode": "shadow",
+        "trial": 1,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --evidence shadow",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3182 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n[moltar] evidence={\"mode\":\"shadow\",\"decision\":\"bypass\",\"candidates\":[]}\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528608,
+              "VmRSS": 528604,
+              "Rss": 528604,
+              "Pss": 526443,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202764017177,
+                202764046328,
+                485520,
+                482162,
+                0,
+                5472,
+                2207,
+                0
+              ],
+              [
+                202764051926,
+                202764076735,
+                485520,
+                481972,
+                0,
+                8380,
+                4881,
+                0
+              ],
+              [
+                202764081939,
+                202764107880,
+                485520,
+                481972,
+                0,
+                10676,
+                7177,
+                0
+              ],
+              [
+                202764113036,
+                202764138942,
+                485520,
+                481940,
+                0,
+                15292,
+                11761,
+                0
+              ],
+              [
+                202764144190,
+                202764167975,
+                485520,
+                481940,
+                0,
+                22068,
+                18537,
+                0
+              ],
+              [
+                202764173097,
+                202764199385,
+                485520,
+                481888,
+                0,
+                26312,
+                22729,
+                0
+              ],
+              [
+                202764204620,
+                202764231705,
+                485520,
+                481888,
+                0,
+                27864,
+                24281,
+                0
+              ],
+              [
+                202764237035,
+                202764279123,
+                485520,
+                481734,
+                0,
+                255404,
+                251667,
+                0
+              ],
+              [
+                202764284391,
+                202764329867,
+                485520,
+                481734,
+                0,
+                323760,
+                320023,
+                0
+              ],
+              [
+                202764335317,
+                202764386106,
+                485520,
+                481734,
+                0,
+                398392,
+                394595,
+                0
+              ],
+              [
+                202764391530,
+                202764446696,
+                485520,
+                481606,
+                0,
+                399344,
+                395479,
+                0
+              ],
+              [
+                202764452268,
+                202764507949,
+                485520,
+                481606,
+                0,
+                399344,
+                395479,
+                0
+              ],
+              [
+                202764513166,
+                202764564975,
+                485520,
+                481606,
+                0,
+                400100,
+                396235,
+                0
+              ],
+              [
+                202764570467,
+                202764621952,
+                485520,
+                481606,
+                0,
+                401768,
+                397903,
+                0
+              ],
+              [
+                202764627310,
+                202764678936,
+                485520,
+                481606,
+                0,
+                404636,
+                400771,
+                0
+              ],
+              [
+                202764684597,
+                202764719261,
+                485520,
+                481606,
+                0,
+                26268,
+                22403,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 882377,
+            "pair_peak_rss_kib": 890156
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 3665 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n[moltar] evidence={\"mode\":\"shadow\",\"decision\":\"observe\",\"candidates\":[[15,-1619],[17,-4349],[4,2198],[30,2104],[33,-5490]]}\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528656,
+              "VmRSS": 528640,
+              "Rss": 528640,
+              "Pss": 526479,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202767649968,
+                202767678483,
+                528608,
+                525283,
+                0,
+                5464,
+                2195,
+                0
+              ],
+              [
+                202767683890,
+                202767713204,
+                528608,
+                525072,
+                0,
+                10516,
+                6989,
+                0
+              ],
+              [
+                202767718423,
+                202767748665,
+                528608,
+                525040,
+                0,
+                12888,
+                9329,
+                0
+              ],
+              [
+                202767753831,
+                202767778989,
+                528608,
+                525040,
+                0,
+                20124,
+                16565,
+                0
+              ],
+              [
+                202767784242,
+                202767811353,
+                528608,
+                524976,
+                0,
+                26344,
+                22721,
+                0
+              ],
+              [
+                202767816800,
+                202767846285,
+                528608,
+                524976,
+                0,
+                27892,
+                24269,
+                0
+              ],
+              [
+                202767851568,
+                202767902215,
+                528608,
+                524824,
+                0,
+                249512,
+                245737,
+                0
+              ],
+              [
+                202767907656,
+                202767953869,
+                528608,
+                524824,
+                0,
+                318784,
+                315009,
+                0
+              ],
+              [
+                202767959420,
+                202768010352,
+                528608,
+                524824,
+                0,
+                391976,
+                388161,
+                0
+              ],
+              [
+                202768015764,
+                202768070934,
+                528608,
+                524564,
+                0,
+                399376,
+                395341,
+                0
+              ],
+              [
+                202768076209,
+                202768132712,
+                528608,
+                524564,
+                0,
+                399376,
+                395341,
+                0
+              ],
+              [
+                202768138209,
+                202768191873,
+                528608,
+                524532,
+                0,
+                400284,
+                396217,
+                0
+              ],
+              [
+                202768197369,
+                202768254872,
+                528608,
+                524532,
+                0,
+                402324,
+                398257,
+                0
+              ],
+              [
+                202768260355,
+                202768316938,
+                528608,
+                524532,
+                0,
+                405304,
+                401237,
+                0
+              ],
+              [
+                202768322469,
+                202768358159,
+                528608,
+                524532,
+                0,
+                22128,
+                18061,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 925769,
+            "pair_peak_rss_kib": 933912
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485388,
+          "VmRSS": 485388,
+          "Rss": 485424,
+          "Pss": 483265,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 528656,
+        "peak_pair_pss_kib": 925769
+      },
+      {
+        "mode": "chat",
+        "trial": 1,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --no-rag",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "Moltar: ADB stands for Advanced Distribution Broker API. It is a protocol for managing and distributing applications across a network of servers. It allows applications to interact with[moltar] Turn 1 stored (62 tokens, 32 generated, length); passages=0; history=\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 498576,
+              "VmRSS": 498572,
+              "Rss": 498572,
+              "Pss": 496453,
+              "SwapPss": 0
+            },
+            "samples": []
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "Moltar: The Dimensity 930 has 8 cores.[moltar] Turn 2 stored (116 tokens, 10 generated, stop); passages=0; history=0\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 505576,
+              "VmRSS": 505572,
+              "Rss": 505572,
+              "Pss": 503453,
+              "SwapPss": 0
+            },
+            "samples": []
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485120,
+          "VmRSS": 485120,
+          "Rss": 485156,
+          "Pss": 483037,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 505576
+      },
+      {
+        "mode": "shadow",
+        "trial": 2,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --evidence shadow",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3270 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n[moltar] evidence={\"mode\":\"shadow\",\"decision\":\"bypass\",\"candidates\":[]}\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528796,
+              "VmRSS": 528792,
+              "Rss": 528792,
+              "Pss": 526666,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202775398182,
+                202775424852,
+                485520,
+                482235,
+                0,
+                5332,
+                2119,
+                0
+              ],
+              [
+                202775430272,
+                202775455105,
+                485520,
+                482043,
+                0,
+                10080,
+                6623,
+                0
+              ],
+              [
+                202775460540,
+                202775492117,
+                485520,
+                482008,
+                0,
+                12440,
+                8899,
+                0
+              ],
+              [
+                202775497271,
+                202775523325,
+                485520,
+                482008,
+                0,
+                19784,
+                16243,
+                0
+              ],
+              [
+                202775528655,
+                202775552976,
+                485520,
+                482008,
+                0,
+                23880,
+                20339,
+                0
+              ],
+              [
+                202775558159,
+                202775584921,
+                485520,
+                481948,
+                0,
+                26288,
+                22687,
+                0
+              ],
+              [
+                202775590279,
+                202775633796,
+                485520,
+                481794,
+                0,
+                241524,
+                237769,
+                0
+              ],
+              [
+                202775639332,
+                202775683217,
+                485520,
+                481794,
+                0,
+                290780,
+                287025,
+                0
+              ],
+              [
+                202775688527,
+                202775735831,
+                485520,
+                481794,
+                0,
+                362000,
+                358245,
+                0
+              ],
+              [
+                202775741046,
+                202775791341,
+                485520,
+                481686,
+                0,
+                399308,
+                395445,
+                0
+              ],
+              [
+                202775796926,
+                202775852837,
+                485520,
+                481686,
+                0,
+                399316,
+                395453,
+                0
+              ],
+              [
+                202775858076,
+                202775911582,
+                485520,
+                481656,
+                0,
+                399560,
+                395667,
+                0
+              ],
+              [
+                202775917150,
+                202775971495,
+                485520,
+                481656,
+                0,
+                401192,
+                397299,
+                0
+              ],
+              [
+                202775977006,
+                202776028547,
+                485520,
+                481656,
+                0,
+                403856,
+                399963,
+                0
+              ],
+              [
+                202776033768,
+                202776064902,
+                485520,
+                481656,
+                0,
+                25968,
+                22075,
+                0
+              ],
+              [
+                202776070189,
+                202776102734,
+                485520,
+                481656,
+                0,
+                21456,
+                17563,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 881619,
+            "pair_peak_rss_kib": 889376
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 3651 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n[moltar] evidence={\"mode\":\"shadow\",\"decision\":\"observe\",\"candidates\":[[15,-1619],[17,-4349],[4,2198],[30,2104],[33,-5490]]}\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528860,
+              "VmRSS": 528844,
+              "Rss": 528844,
+              "Pss": 526718,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202779021041,
+                202779049122,
+                528804,
+                525457,
+                0,
+                5564,
+                2246,
+                0
+              ],
+              [
+                202779054352,
+                202779082077,
+                528804,
+                525193,
+                0,
+                10428,
+                6802,
+                0
+              ],
+              [
+                202779087370,
+                202779116955,
+                528804,
+                525161,
+                0,
+                12536,
+                8878,
+                0
+              ],
+              [
+                202779122177,
+                202779147598,
+                528804,
+                525161,
+                0,
+                19764,
+                16106,
+                0
+              ],
+              [
+                202779152814,
+                202779178600,
+                528804,
+                525161,
+                0,
+                26396,
+                22738,
+                0
+              ],
+              [
+                202779184097,
+                202779211818,
+                528804,
+                525161,
+                0,
+                27940,
+                24282,
+                0
+              ],
+              [
+                202779217310,
+                202779266030,
+                528804,
+                525033,
+                0,
+                246756,
+                242970,
+                0
+              ],
+              [
+                202779271620,
+                202779318265,
+                528804,
+                525033,
+                0,
+                320048,
+                316262,
+                0
+              ],
+              [
+                202779323745,
+                202779375039,
+                528804,
+                525033,
+                0,
+                395240,
+                391422,
+                0
+              ],
+              [
+                202779380382,
+                202779436168,
+                528804,
+                524745,
+                0,
+                399236,
+                395162,
+                0
+              ],
+              [
+                202779441480,
+                202779498468,
+                528804,
+                524745,
+                0,
+                399236,
+                395162,
+                0
+              ],
+              [
+                202779504118,
+                202779556393,
+                528804,
+                524713,
+                0,
+                400132,
+                396026,
+                0
+              ],
+              [
+                202779561796,
+                202779618951,
+                528804,
+                524713,
+                0,
+                402132,
+                398026,
+                0
+              ],
+              [
+                202779624480,
+                202779695975,
+                528804,
+                524713,
+                0,
+                410776,
+                406670,
+                0
+              ],
+              [
+                202779701541,
+                202779742130,
+                528804,
+                524713,
+                0,
+                22092,
+                17986,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 931383,
+            "pair_peak_rss_kib": 939580
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485312,
+          "VmRSS": 485312,
+          "Rss": 485416,
+          "Pss": 483287,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 528860,
+        "peak_pair_pss_kib": 931383
+      },
+      {
+        "mode": "chat",
+        "trial": 2,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --no-rag",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "Moltar: ADB stands for Advanced Distribution Broker API. It is a protocol for managing and distributing applications across a network of servers. It allows applications to interact with[moltar] Turn 1 stored (62 tokens, 32 generated, length); passages=0; history=\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 498988,
+              "VmRSS": 498984,
+              "Rss": 498984,
+              "Pss": 496841,
+              "SwapPss": 0
+            },
+            "samples": []
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "Moltar: The Dimensity 930 has 8 cores.[moltar] Turn 2 stored (116 tokens, 10 generated, stop); passages=0; history=0\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 505972,
+              "VmRSS": 505968,
+              "Rss": 505968,
+              "Pss": 503819,
+              "SwapPss": 0
+            },
+            "samples": []
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485444,
+          "VmRSS": 485444,
+          "Rss": 485484,
+          "Pss": 483340,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 505972
+      },
+      {
+        "mode": "ordinary",
+        "trial": 2,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 ",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 2997 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528676,
+              "VmRSS": 528672,
+              "Rss": 528672,
+              "Pss": 526530,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202786721109,
+                202786750204,
+                485472,
+                482193,
+                0,
+                5344,
+                2134,
+                0
+              ],
+              [
+                202786755749,
+                202786780554,
+                485472,
+                481966,
+                0,
+                8308,
+                4824,
+                0
+              ],
+              [
+                202786785739,
+                202786813663,
+                485472,
+                481962,
+                0,
+                11048,
+                7508,
+                0
+              ],
+              [
+                202786819248,
+                202786843172,
+                485472,
+                481930,
+                0,
+                15532,
+                11960,
+                0
+              ],
+              [
+                202786848379,
+                202786872182,
+                485472,
+                481930,
+                0,
+                22236,
+                18664,
+                0
+              ],
+              [
+                202786877552,
+                202786903528,
+                485472,
+                481894,
+                0,
+                26296,
+                22688,
+                0
+              ],
+              [
+                202786908710,
+                202786936649,
+                485472,
+                481894,
+                0,
+                27840,
+                24232,
+                0
+              ],
+              [
+                202786941957,
+                202786985783,
+                485472,
+                481764,
+                0,
+                259740,
+                256002,
+                0
+              ],
+              [
+                202786991251,
+                202787036640,
+                485472,
+                481764,
+                0,
+                329300,
+                325562,
+                0
+              ],
+              [
+                202787041983,
+                202787095242,
+                485472,
+                481764,
+                0,
+                396900,
+                393098,
+                0
+              ],
+              [
+                202787100689,
+                202787160172,
+                485472,
+                481668,
+                0,
+                399356,
+                395522,
+                0
+              ],
+              [
+                202787165612,
+                202787221071,
+                485472,
+                481668,
+                0,
+                399356,
+                395522,
+                0
+              ],
+              [
+                202787226317,
+                202787278754,
+                485472,
+                481650,
+                0,
+                400048,
+                396196,
+                0
+              ],
+              [
+                202787284290,
+                202787335737,
+                485472,
+                481650,
+                0,
+                401688,
+                397836,
+                0
+              ],
+              [
+                202787340950,
+                202787393027,
+                485472,
+                481650,
+                0,
+                404556,
+                400704,
+                0
+              ],
+              [
+                202787398605,
+                202787432632,
+                485472,
+                481650,
+                0,
+                26256,
+                22404,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 882354,
+            "pair_peak_rss_kib": 890028
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 2969 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 528740,
+              "VmRSS": 528720,
+              "Rss": 528720,
+              "Pss": 526582,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202790341585,
+                202790369737,
+                528688,
+                525344,
+                0,
+                5388,
+                2133,
+                0
+              ],
+              [
+                202790375085,
+                202790401471,
+                528688,
+                525109,
+                0,
+                8380,
+                4836,
+                0
+              ],
+              [
+                202790406650,
+                202790435170,
+                528688,
+                525105,
+                0,
+                11128,
+                7527,
+                0
+              ],
+              [
+                202790440659,
+                202790465736,
+                528688,
+                525075,
+                0,
+                16064,
+                12433,
+                0
+              ],
+              [
+                202790471145,
+                202790496876,
+                528688,
+                525075,
+                0,
+                23224,
+                19593,
+                0
+              ],
+              [
+                202790502061,
+                202790532396,
+                528688,
+                525015,
+                0,
+                26388,
+                22697,
+                0
+              ],
+              [
+                202790537593,
+                202790581642,
+                528688,
+                524917,
+                0,
+                241568,
+                237779,
+                0
+              ],
+              [
+                202790587043,
+                202790631882,
+                528688,
+                524917,
+                0,
+                294820,
+                291031,
+                0
+              ],
+              [
+                202790637092,
+                202790686635,
+                528688,
+                524917,
+                0,
+                367608,
+                363819,
+                0
+              ],
+              [
+                202790691994,
+                202790744725,
+                528688,
+                524597,
+                0,
+                399360,
+                395251,
+                0
+              ],
+              [
+                202790749990,
+                202790806973,
+                528688,
+                524597,
+                0,
+                399368,
+                395259,
+                0
+              ],
+              [
+                202790812512,
+                202790866537,
+                528688,
+                524565,
+                0,
+                399892,
+                395751,
+                0
+              ],
+              [
+                202790872120,
+                202790926117,
+                528688,
+                524565,
+                0,
+                401588,
+                397447,
+                0
+              ],
+              [
+                202790931673,
+                202790984619,
+                528688,
+                524565,
+                0,
+                404456,
+                400315,
+                0
+              ],
+              [
+                202790989836,
+                202791023943,
+                528688,
+                524565,
+                0,
+                26204,
+                22063,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 924880,
+            "pair_peak_rss_kib": 933144
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485288,
+          "VmRSS": 485288,
+          "Rss": 485392,
+          "Pss": 483250,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 528740,
+        "peak_pair_pss_kib": 924880
+      }
+    ],
+    "after": {
+      "model": "moto g power 5G - 2023",
+      "android": "14",
+      "governor": "sugov_ext",
+      "thermal": "Thermal Status: 0",
+      "memtotal": "MemTotal:        3683980 kB"
+    }
+  },
+  "compact_samples": {
+    "before": {
+      "model": "moto g power 5G - 2023",
+      "android": "14",
+      "governor": "sugov_ext",
+      "thermal": "Thermal Status: 0",
+      "memtotal": "MemTotal:        3683980 kB"
+    },
+    "runs": [
+      {
+        "mode": "chat",
+        "trial": 0,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --no-rag",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "Moltar: ADB stands for Advanced Distribution Broker API. It is a protocol for managing and distributing applications across a network of servers. It allows applications to interact with[moltar] Turn 1 stored (62 tokens, 32 generated, length); passages=0; history=\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 498752,
+              "VmRSS": 498748,
+              "Rss": 498748,
+              "Pss": 496671,
+              "SwapPss": 0
+            },
+            "samples": []
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "Moltar: The Dimensity 930 has 8 cores.[moltar] Turn 2 stored (116 tokens, 10 generated, stop); passages=0; history=0\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 505752,
+              "VmRSS": 505748,
+              "Rss": 505748,
+              "Pss": 503670,
+              "SwapPss": 0
+            },
+            "samples": []
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485308,
+          "VmRSS": 485308,
+          "Rss": 485348,
+          "Pss": 483270,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 505752
+      },
+      {
+        "mode": "ordinary",
+        "trial": 0,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 ",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3066 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 527908,
+              "VmRSS": 527904,
+              "Rss": 527904,
+              "Pss": 525746,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202947119305,
+                202947137297,
+                484832,
+                481517,
+                0,
+                7388,
+                4178,
+                0
+              ],
+              [
+                202947142652,
+                202947163180,
+                484832,
+                481487,
+                0,
+                10528,
+                7229,
+                0
+              ],
+              [
+                202947168378,
+                202947188230,
+                484832,
+                481455,
+                0,
+                11508,
+                8177,
+                0
+              ],
+              [
+                202947193430,
+                202947210457,
+                484832,
+                481455,
+                0,
+                15472,
+                12141,
+                0
+              ],
+              [
+                202947215677,
+                202947233374,
+                484832,
+                481455,
+                0,
+                21552,
+                18221,
+                0
+              ],
+              [
+                202947238776,
+                202947257334,
+                484832,
+                481455,
+                0,
+                25660,
+                22329,
+                0
+              ],
+              [
+                202947262591,
+                202947281261,
+                484832,
+                481455,
+                0,
+                25660,
+                22329,
+                0
+              ],
+              [
+                202947286552,
+                202947308296,
+                484832,
+                481455,
+                0,
+                27204,
+                23873,
+                0
+              ],
+              [
+                202947313591,
+                202947348893,
+                484832,
+                481384,
+                0,
+                259740,
+                256335,
+                0
+              ],
+              [
+                202947354104,
+                202947388854,
+                484832,
+                481384,
+                0,
+                312776,
+                309371,
+                0
+              ],
+              [
+                202947394397,
+                202947429010,
+                484832,
+                481384,
+                0,
+                365840,
+                362439,
+                0
+              ],
+              [
+                202947434236,
+                202947469414,
+                484824,
+                481308,
+                0,
+                396052,
+                392579,
+                0
+              ],
+              [
+                202947474811,
+                202947508908,
+                484824,
+                481308,
+                0,
+                396396,
+                392919,
+                0
+              ],
+              [
+                202947514376,
+                202947554984,
+                484824,
+                481304,
+                0,
+                398372,
+                394895,
+                0
+              ],
+              [
+                202947560279,
+                202947604246,
+                484824,
+                481304,
+                0,
+                398380,
+                394903,
+                0
+              ],
+              [
+                202947609470,
+                202947654098,
+                484824,
+                481304,
+                0,
+                398380,
+                394903,
+                0
+              ],
+              [
+                202947659448,
+                202947699244,
+                484824,
+                481302,
+                0,
+                399184,
+                395705,
+                0
+              ],
+              [
+                202947704390,
+                202947744116,
+                484824,
+                481302,
+                0,
+                400452,
+                396973,
+                0
+              ],
+              [
+                202947749277,
+                202947788912,
+                484824,
+                481302,
+                0,
+                402464,
+                398985,
+                0
+              ],
+              [
+                202947794186,
+                202947835960,
+                484824,
+                481302,
+                0,
+                404740,
+                401261,
+                0
+              ],
+              [
+                202947841138,
+                202947865435,
+                484824,
+                481302,
+                0,
+                25088,
+                21609,
+                0
+              ],
+              [
+                202947870714,
+                202947893672,
+                484824,
+                481302,
+                0,
+                21372,
+                17893,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 882563,
+            "pair_peak_rss_kib": 889564
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 10545 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 527960,
+              "VmRSS": 527940,
+              "Rss": 527944,
+              "Pss": 525789,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202950824195,
+                202950845317,
+                527908,
+                524780,
+                0,
+                4820,
+                1862,
+                0
+              ],
+              [
+                202950850593,
+                202950872618,
+                527908,
+                524559,
+                0,
+                10044,
+                6830,
+                0
+              ],
+              [
+                202950877799,
+                202950901122,
+                527908,
+                524527,
+                0,
+                11296,
+                8050,
+                0
+              ],
+              [
+                202950906314,
+                202950925554,
+                527908,
+                524527,
+                0,
+                15368,
+                12122,
+                0
+              ],
+              [
+                202950930970,
+                202950950636,
+                527908,
+                524527,
+                0,
+                22016,
+                18770,
+                0
+              ],
+              [
+                202950956093,
+                202950978477,
+                527908,
+                524527,
+                0,
+                25556,
+                22310,
+                0
+              ],
+              [
+                202950983866,
+                202951004809,
+                527908,
+                524527,
+                0,
+                27108,
+                23862,
+                0
+              ],
+              [
+                202951009985,
+                202951047060,
+                527908,
+                524411,
+                0,
+                240720,
+                237358,
+                0
+              ],
+              [
+                202951052609,
+                202951089148,
+                527908,
+                524411,
+                0,
+                282888,
+                279526,
+                0
+              ],
+              [
+                202951094556,
+                202951132141,
+                527908,
+                524411,
+                0,
+                339596,
+                336234,
+                0
+              ],
+              [
+                202951137438,
+                202951175160,
+                527904,
+                524410,
+                0,
+                396888,
+                393509,
+                0
+              ],
+              [
+                202951180398,
+                202951224579,
+                527904,
+                524310,
+                0,
+                396420,
+                392845,
+                0
+              ],
+              [
+                202951229757,
+                202951278220,
+                527904,
+                524194,
+                0,
+                398284,
+                394709,
+                0
+              ],
+              [
+                202951283615,
+                202951335302,
+                527904,
+                524194,
+                0,
+                398284,
+                394709,
+                0
+              ],
+              [
+                202951340481,
+                202951384158,
+                527904,
+                524164,
+                0,
+                399104,
+                395499,
+                0
+              ],
+              [
+                202951389289,
+                202951433457,
+                527904,
+                524164,
+                0,
+                400508,
+                396903,
+                0
+              ],
+              [
+                202951438583,
+                202951482120,
+                527904,
+                524164,
+                0,
+                402888,
+                399283,
+                0
+              ],
+              [
+                202951487226,
+                202951524601,
+                527904,
+                524164,
+                0,
+                233600,
+                229995,
+                0
+              ],
+              [
+                202951529847,
+                202951555445,
+                527904,
+                524164,
+                0,
+                21060,
+                17455,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 923447,
+            "pair_peak_rss_kib": 930792
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 484704,
+          "VmRSS": 484704,
+          "Rss": 484744,
+          "Pss": 482594,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 527960,
+        "peak_pair_pss_kib": 923447
+      },
+      {
+        "mode": "chat",
+        "trial": 1,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --no-rag",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "Moltar: ADB stands for Advanced Distribution Broker API. It is a protocol for managing and distributing applications across a network of servers. It allows applications to interact with[moltar] Turn 1 stored (62 tokens, 32 generated, length); passages=0; history=\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 498580,
+              "VmRSS": 498576,
+              "Rss": 498576,
+              "Pss": 496519,
+              "SwapPss": 0
+            },
+            "samples": []
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "Moltar: The Dimensity 930 has 8 cores.[moltar] Turn 2 stored (116 tokens, 10 generated, stop); passages=0; history=0\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 505556,
+              "VmRSS": 505552,
+              "Rss": 505552,
+              "Pss": 503495,
+              "SwapPss": 0
+            },
+            "samples": []
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485056,
+          "VmRSS": 485056,
+          "Rss": 485128,
+          "Pss": 483071,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 505556
+      },
+      {
+        "mode": "ordinary",
+        "trial": 1,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 ",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3036 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 527876,
+              "VmRSS": 527872,
+              "Rss": 527872,
+              "Pss": 525760,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202958623636,
+                202958648985,
+                484796,
+                481688,
+                0,
+                4976,
+                1891,
+                0
+              ],
+              [
+                202958654250,
+                202958680098,
+                484796,
+                481503,
+                0,
+                8560,
+                5254,
+                0
+              ],
+              [
+                202958685204,
+                202958711748,
+                484796,
+                481503,
+                0,
+                10136,
+                6830,
+                0
+              ],
+              [
+                202958716890,
+                202958742228,
+                484796,
+                481471,
+                0,
+                14700,
+                11362,
+                0
+              ],
+              [
+                202958747614,
+                202958771474,
+                484796,
+                481471,
+                0,
+                21516,
+                18178,
+                0
+              ],
+              [
+                202958776628,
+                202958803620,
+                484796,
+                481427,
+                0,
+                25744,
+                22362,
+                0
+              ],
+              [
+                202958808819,
+                202958836496,
+                484796,
+                481427,
+                0,
+                27288,
+                23906,
+                0
+              ],
+              [
+                202958841695,
+                202958885532,
+                484796,
+                481331,
+                0,
+                258760,
+                255282,
+                0
+              ],
+              [
+                202958891107,
+                202958938150,
+                484796,
+                481331,
+                0,
+                331264,
+                327786,
+                0
+              ],
+              [
+                202958943662,
+                202958998359,
+                484796,
+                481331,
+                0,
+                391048,
+                387516,
+                0
+              ],
+              [
+                202959003848,
+                202959059588,
+                484796,
+                481245,
+                0,
+                398536,
+                394972,
+                0
+              ],
+              [
+                202959064877,
+                202959121144,
+                484796,
+                481245,
+                0,
+                398536,
+                394972,
+                0
+              ],
+              [
+                202959126723,
+                202959179532,
+                484796,
+                481245,
+                0,
+                399244,
+                395680,
+                0
+              ],
+              [
+                202959184729,
+                202959233358,
+                484796,
+                481245,
+                0,
+                400816,
+                397252,
+                0
+              ],
+              [
+                202959238829,
+                202959290149,
+                484796,
+                481245,
+                0,
+                403592,
+                400028,
+                0
+              ],
+              [
+                202959295616,
+                202959327628,
+                484796,
+                481245,
+                0,
+                25352,
+                21788,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 881273,
+            "pair_peak_rss_kib": 888388
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 3002 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 527928,
+              "VmRSS": 527908,
+              "Rss": 527908,
+              "Pss": 525797,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202962265214,
+                202962292692,
+                527876,
+                524758,
+                0,
+                4960,
+                1890,
+                0
+              ],
+              [
+                202962297961,
+                202962325385,
+                527876,
+                524566,
+                0,
+                9340,
+                6033,
+                0
+              ],
+              [
+                202962330901,
+                202962361431,
+                527876,
+                524566,
+                0,
+                11356,
+                7990,
+                0
+              ],
+              [
+                202962366782,
+                202962391708,
+                527876,
+                524534,
+                0,
+                15724,
+                12326,
+                0
+              ],
+              [
+                202962397167,
+                202962425271,
+                527876,
+                524534,
+                0,
+                23164,
+                19766,
+                0
+              ],
+              [
+                202962430614,
+                202962459937,
+                527876,
+                524498,
+                0,
+                25788,
+                22354,
+                0
+              ],
+              [
+                202962465285,
+                202962511616,
+                527876,
+                524376,
+                0,
+                240968,
+                237408,
+                0
+              ],
+              [
+                202962516907,
+                202962561645,
+                527876,
+                524372,
+                0,
+                293596,
+                290036,
+                0
+              ],
+              [
+                202962567175,
+                202962615568,
+                527876,
+                524372,
+                0,
+                364788,
+                361228,
+                0
+              ],
+              [
+                202962620793,
+                202962672490,
+                527876,
+                524122,
+                0,
+                398568,
+                394758,
+                0
+              ],
+              [
+                202962677931,
+                202962734714,
+                527876,
+                524122,
+                0,
+                398576,
+                394766,
+                0
+              ],
+              [
+                202962740309,
+                202962794637,
+                527876,
+                524074,
+                0,
+                399052,
+                395194,
+                0
+              ],
+              [
+                202962800192,
+                202962857667,
+                527876,
+                524074,
+                0,
+                400820,
+                396962,
+                0
+              ],
+              [
+                202962863165,
+                202962915399,
+                527876,
+                524074,
+                0,
+                403648,
+                399790,
+                0
+              ],
+              [
+                202962920914,
+                202962958423,
+                527876,
+                524074,
+                0,
+                25488,
+                21630,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 923864,
+            "pair_peak_rss_kib": 931524
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 484664,
+          "VmRSS": 484664,
+          "Rss": 484700,
+          "Pss": 482590,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 527928,
+        "peak_pair_pss_kib": 923864
+      },
+      {
+        "mode": "ordinary",
+        "trial": 2,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 ",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "moltar_rag: searched 50 chunks in 3064 us (32 query tokens, cosine MaxSim)\nMoltar: ADB stands for Android Debug Bridge.[moltar] Turn 1 stored (551 tokens, 8 generated, stop); passages=5; history=; chunks=8,39,38,0,9\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 527772,
+              "VmRSS": 527768,
+              "Rss": 527768,
+              "Pss": 525655,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202968484991,
+                202968510083,
+                484708,
+                481648,
+                0,
+                4848,
+                1842,
+                0
+              ],
+              [
+                202968515353,
+                202968543628,
+                484708,
+                481468,
+                0,
+                7716,
+                4500,
+                0
+              ],
+              [
+                202968548856,
+                202968577124,
+                484708,
+                481465,
+                0,
+                10460,
+                7190,
+                0
+              ],
+              [
+                202968582339,
+                202968606361,
+                484708,
+                481437,
+                0,
+                14996,
+                11698,
+                0
+              ],
+              [
+                202968611739,
+                202968635905,
+                484708,
+                481437,
+                0,
+                21748,
+                18450,
+                0
+              ],
+              [
+                202968641113,
+                202968667530,
+                484708,
+                481391,
+                0,
+                25688,
+                22344,
+                0
+              ],
+              [
+                202968672771,
+                202968700404,
+                484708,
+                481391,
+                0,
+                27228,
+                23884,
+                0
+              ],
+              [
+                202968705730,
+                202968752509,
+                484708,
+                481303,
+                0,
+                264196,
+                260764,
+                0
+              ],
+              [
+                202968757900,
+                202968802899,
+                484708,
+                481303,
+                0,
+                331540,
+                328108,
+                0
+              ],
+              [
+                202968808140,
+                202968858599,
+                484708,
+                481303,
+                0,
+                396208,
+                392734,
+                0
+              ],
+              [
+                202968863938,
+                202968922492,
+                484708,
+                481211,
+                0,
+                398476,
+                394952,
+                0
+              ],
+              [
+                202968928098,
+                202968984219,
+                484708,
+                481211,
+                0,
+                398476,
+                394952,
+                0
+              ],
+              [
+                202968989464,
+                202969040498,
+                484708,
+                481195,
+                0,
+                399388,
+                395848,
+                0
+              ],
+              [
+                202969045681,
+                202969097095,
+                484708,
+                481195,
+                0,
+                401112,
+                397572,
+                0
+              ],
+              [
+                202969102289,
+                202969154725,
+                484708,
+                481195,
+                0,
+                403984,
+                400444,
+                0
+              ],
+              [
+                202969160139,
+                202969193210,
+                484708,
+                481195,
+                0,
+                25492,
+                21952,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 881639,
+            "pair_peak_rss_kib": 888692
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "moltar_rag: searched 50 chunks in 3092 us (32 query tokens, cosine MaxSim)\nMoltar: The Dimensity 930 has 2 big cores (A78) and 6 little cores (A55) in a big.LITTLE configuration.[moltar] Turn 2 stored (664 tokens, 32 generated, length); passages=5; history=0; chunks=15,17,4,30,33\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 527836,
+              "VmRSS": 527820,
+              "Rss": 527820,
+              "Pss": 525707,
+              "SwapPss": 0
+            },
+            "samples": [
+              [
+                202972133157,
+                202972160554,
+                527776,
+                524706,
+                0,
+                4868,
+                1850,
+                0
+              ],
+              [
+                202972165955,
+                202972195862,
+                527776,
+                524532,
+                0,
+                9220,
+                5987,
+                0
+              ],
+              [
+                202972201226,
+                202972230723,
+                527776,
+                524532,
+                0,
+                10600,
+                7311,
+                0
+              ],
+              [
+                202972236148,
+                202972261473,
+                527776,
+                524476,
+                0,
+                15796,
+                12507,
+                0
+              ],
+              [
+                202972266791,
+                202972292197,
+                527776,
+                524476,
+                0,
+                22752,
+                19463,
+                0
+              ],
+              [
+                202972297388,
+                202972326587,
+                527776,
+                524438,
+                0,
+                25688,
+                22361,
+                0
+              ],
+              [
+                202972331852,
+                202972364117,
+                527776,
+                524318,
+                0,
+                79812,
+                76365,
+                0
+              ],
+              [
+                202972369320,
+                202972415913,
+                527776,
+                524314,
+                0,
+                283356,
+                279905,
+                0
+              ],
+              [
+                202972421143,
+                202972470738,
+                527776,
+                524314,
+                0,
+                357736,
+                354285,
+                0
+              ],
+              [
+                202972476220,
+                202972528174,
+                527776,
+                524122,
+                0,
+                398444,
+                394801,
+                0
+              ],
+              [
+                202972533486,
+                202972590558,
+                527776,
+                524122,
+                0,
+                398452,
+                394809,
+                0
+              ],
+              [
+                202972596143,
+                202972650532,
+                527776,
+                524074,
+                0,
+                398820,
+                395129,
+                0
+              ],
+              [
+                202972656210,
+                202972715181,
+                527776,
+                524074,
+                0,
+                400640,
+                396949,
+                0
+              ],
+              [
+                202972720385,
+                202972772889,
+                527776,
+                524074,
+                0,
+                403444,
+                399753,
+                0
+              ],
+              [
+                202972778038,
+                202972812681,
+                527776,
+                524074,
+                0,
+                25288,
+                21597,
+                0
+              ]
+            ],
+            "pair_peak_pss_kib": 923827,
+            "pair_peak_rss_kib": 931220
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 484512,
+          "VmRSS": 484512,
+          "Rss": 484612,
+          "Pss": 482499,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 527836,
+        "peak_pair_pss_kib": 923827
+      },
+      {
+        "mode": "chat",
+        "trial": 2,
+        "command": "taskset c0 ./moltar-agent LFM2-350M-Q4_0.gguf -c 3072 -t 2 -n 32 --temp 0 --no-rag",
+        "turns": [
+          {
+            "question": "What does ADB stand for?",
+            "response": "Moltar: ADB stands for Advanced Distribution Broker API. It is a protocol for managing and distributing applications across a network of servers. It allows applications to interact with[moltar] Turn 1 stored (62 tokens, 32 generated, length); passages=0; history=\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 498760,
+              "VmRSS": 498756,
+              "Rss": 498756,
+              "Pss": 496626,
+              "SwapPss": 0
+            },
+            "samples": []
+          },
+          {
+            "question": "How many big cores does the Dimensity 930 have?",
+            "response": "Moltar: The Dimensity 930 has 8 cores.[moltar] Turn 2 stored (116 tokens, 10 generated, stop); passages=0; history=0\n\n\nYou:",
+            "after_kib": {
+              "VmHWM": 505748,
+              "VmRSS": 505744,
+              "Rss": 505744,
+              "Pss": 503612,
+              "SwapPss": 0
+            },
+            "samples": []
+          }
+        ],
+        "initial_kib": {
+          "VmHWM": 485344,
+          "VmRSS": 485344,
+          "Rss": 485384,
+          "Pss": 483253,
+          "SwapPss": 0
+        },
+        "parent_hwm_kib": 505748
+      }
+    ],
+    "ranker": [
+      {
+        "trial": 0,
+        "max_rss_kib": 413696,
+        "result": "1|29837618|15|-1619\n2|29787823|17|-4349\n3|29732649|4|2198\n4|29628469|30|2104\n5|29608037|33|-5490"
+      },
+      {
+        "trial": 1,
+        "max_rss_kib": 411904,
+        "result": "1|29837618|15|-1619\n2|29787823|17|-4349\n3|29732649|4|2198\n4|29628469|30|2104\n5|29608037|33|-5490"
+      },
+      {
+        "trial": 2,
+        "max_rss_kib": 411848,
+        "result": "1|29837618|15|-1619\n2|29787823|17|-4349\n3|29732649|4|2198\n4|29628469|30|2104\n5|29608037|33|-5490"
+      }
+    ],
+    "after": {
+      "model": "moto g power 5G - 2023",
+      "android": "14",
+      "governor": "sugov_ext",
+      "thermal": "Thermal Status: 0",
+      "memtotal": "MemTotal:        3683980 kB"
+    },
+    "columns": [
+      "monotonic_us_start",
+      "monotonic_us_end",
+      "generator_rss_kib",
+      "generator_pss_kib",
+      "generator_swap_pss_kib",
+      "retriever_rss_kib",
+      "retriever_pss_kib",
+      "retriever_swap_pss_kib"
+    ]
+  },
+  "sampler_c": "#include <stdio.h>\n#include <stdlib.h>\n#include <time.h>\n#include <unistd.h>\n\ntypedef struct { long rss, pss, swap; } memory;\nstatic long long micros(void) {\n    struct timespec now;\n    clock_gettime(CLOCK_MONOTONIC, &now);\n    return (long long)now.tv_sec*1000000 + now.tv_nsec/1000;\n}\n\nstatic int child_of(int pid,int parent) {\n    char file[80], buf[256];\n    snprintf(file,sizeof(file),\"/proc/%d/status\",pid);\n    FILE *fp=fopen(file,\"r\");\n    if (!fp) return 0;\n    int ppid=0;\n    while (fgets(buf,sizeof(buf),fp) && sscanf(buf,\"PPid: %d\",&ppid)!=1) {}\n    fclose(fp);\n    return ppid==parent;\n}\n\nstatic int sample(int pid, memory *m) {\n    char file[80], buf[256];\n    snprintf(file,sizeof(file),\"/proc/%d/smaps_rollup\",pid);\n    FILE *fp=fopen(file,\"r\");\n    if (!fp) return 0;\n    *m=(memory){-1,-1,-1};\n    while (fgets(buf,sizeof(buf),fp)) {\n        if (sscanf(buf,\"Rss: %ld\",&m->rss)==1) continue;\n        if (sscanf(buf,\"Pss: %ld\",&m->pss)==1) continue;\n        if (sscanf(buf,\"SwapPss: %ld\",&m->swap)==1) break;\n    }\n    fclose(fp);\n    return m->rss>0 && m->pss>0;\n}\n\nint main(int argc,char **argv) {\n    if (argc<3) return 1;\n    int p=atoi(argv[1]), q=0;\n    for(int i=2;i<argc;i++) if(child_of(atoi(argv[i]),p)) q=atoi(argv[i]);\n    if (p<=1||q<=1) return 2;\n    memory a,b;\n    int i=0;\n    for(;i<600;i++) {\n        long long t=micros();\n        if(!sample(p,&a)||!sample(q,&b)||!child_of(q,p))break;\n        printf(\"%lld %lld %ld %ld %ld %ld %ld %ld\\n\",t,micros(),a.rss,a.pss,a.swap,b.rss,b.pss,b.swap);\n        usleep(5000);\n    }\n    return i>0 ? 0 : 3;\n}\n"
+}
