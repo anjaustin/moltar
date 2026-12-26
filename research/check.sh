@@ -164,3 +164,22 @@ for mode in native scalar; do
     make -C research/memory "${flags[@]}" OUT="$work/$mode/memory" test
     echo "PASS: $mode"
 done
+
+# Model-free Python research suites, including the live C reader panel.
+mkdir -p "$work/verification"
+make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
+    OUT="$work/verification" "$work/verification/fact-tool"
+for suite in research/cog-to-cogs research/cog-to-cogs/bedrock research/cog-to-cogs/binding \
+    research/cog-to-cogs/bsuite_redteam research/cog-to-cogs/challenge research/cog-to-cogs/correction \
+    research/cog-to-cogs/coverage research/cog-to-cogs/deep_sea research/cog-to-cogs/generation \
+    research/cog-to-cogs/july research/cog-to-cogs/june research/cog-to-cogs/language \
+    research/cog-to-cogs/memory_len research/cog-to-cogs/orientation research/cog-to-cogs/pathways \
+    research/cog-to-cogs/predictive_audit research/cog-to-cogs/relations research/cog-to-cogs/retention \
+    research/cog-to-cogs/semantic research/cog-to-cogs/semantic/context research/cog-to-cogs/semantic/feedback \
+    research/cog-to-cogs/semantic/fidelity research/cog-to-cogs/semantic/identity \
+    research/cog-to-cogs/semantic/redteam research/cog-to-cogs/slots research/cog-to-cogs/transfer \
+    research/cog-to-cogs/verification; do
+    MOLTAR_FACT_TOOL="$work/verification/fact-tool" \
+        python3 -IB -m unittest discover -s "$suite"
+done
+echo 'PASS: model-free Python research suites'

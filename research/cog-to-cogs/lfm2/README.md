@@ -14,6 +14,9 @@ On a separate SQuAD Adversarial challenge, the frozen combination
 answered both versions correctly on 189/787 pairs, up from 137 for the
 prior selector. A distracting sentence broke 113 correct answers.
 Using the passage only to filter the phrase candidates scored 197 pairs.
+Raw CoQA and SQuAD texts and generated drafts remain in the local `build/`
+recordings and are not distributed; the checked-in ledgers contain indices,
+marks, prompt hashes and other aggregate records.
 
 The [independent MEM experiment](evidence/README.md) made all 64
 previously unreachable answers available. It ranked 12 first and

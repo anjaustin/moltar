@@ -17,7 +17,6 @@ set -eu
 S=research/cog-to-cogs/verification
 python3 -IB "$S/audit.py"
 python3 -B "$S/integrity.py"
-python3 -IB -m unittest discover -s "$S"
 T=$(mktemp -d "${TMPDIR:-/tmp}/moltar-verification-tests.XXXXXXXX")
 cc -O2 -std=c11 -Wall -Wextra -Werror "$S/boundaries.c" research/memory/facts.c -o "$T/bounds"
 "$T/bounds"
@@ -27,10 +26,13 @@ UBSAN_OPTIONS=halt_on_error=1 "$T/bounds-san"
 make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
   OUT="$T" "$T/fact-tool" "$T/test_facts"
 "$T/test_facts"
-python3 -IB "$S/regression.py" "$T/fact-tool"
+MOLTAR_FACT_TOOL="$T/fact-tool" python3 -IB -m unittest discover -s "$S"
 ```
 
-The historical regression script uses the saved corpora. Earlier evidence
+The [live reader test](test_reader.py) checks the current C reader on all
+116 frozen cases. The historical [regression.py](regression.py) expectations
+belong to the trial-1 reader sources; the current adapter is
+[transfer/regression.py](../transfer/regression.py). Earlier evidence
 archives use their own snapshots of shared source and documentation. Leave
 them unchanged. For the new full local record, verify the SHA-256 companion
 of `build/cog-to-cogs/verification-evidence.zip` before extracting into a

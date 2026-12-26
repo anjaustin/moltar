@@ -76,7 +76,9 @@ including `direct-02`, `lfm2-reader-01`, the two training captures and
 hashes are machine-specific. `LAB` refers to that original model
 directory. Keep all source recordings read-only and choose fresh
 destinations for every run. No text, weights or native executables
-are distributed with these records.
+are distributed with these records. Raw CoQA questions, passages and
+drafts, and external prompts and drafts, remain in the private local
+recordings under `build/cog-to-cogs/` and are intentionally not tracked.
 
 The input file is [AddOneSent validation](https://huggingface.co/datasets/stanfordnlp/squad_adversarial/resolve/0eb158aad5fd6cf738033016948d2fd7d30bed8a/AddOneSent/squad_adversarial-validation.parquet),
 SHA-256 `017fd323d1fa0ceaf17899fcc019b14bd6cca88e28a7285cc664a2b21c3a9072`.

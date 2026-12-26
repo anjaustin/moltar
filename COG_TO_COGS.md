@@ -20,6 +20,8 @@
 
 Passing both panels still left errors. For example, suppose a lake has one fish in total, some red fish and some large fish. The two groups do not overlap. The second checker could repeat the total of one. [Testing every assignment of eight objects](research/cog-to-cogs/coverage/limits/README.md) exposed the missed contradiction and six missed deductions. The revised checker now reports the conflict. When the total changes to two, it can establish that one fish is red.
 
+**Frozen LFM2 and CoQA:** On the 500 first CoQA questions, choosing between trained reader answers with LFM2's complete draft raised exact matches from 117 to 131; [phrase selection](research/cog-to-cogs/lfm2/README.md) reached 189 and a [red-team recount](research/cog-to-cogs/lfm2/redteam/README.md) reproduced it from raw records. A separate SQuAD-Adversarial test answered both versions correctly on 189/787 pairs, up from 137. The CoQA panels had been exposed during development, so these are development comparisons rather than held-out estimates. Raw third-party text and drafts are not redistributed; the repository keeps aggregate records and hashes, and the local recordings remain under `build/`.
+
 ## A rule the model could repeat
 
 Here is an [actual exchange](research/cog-to-cogs/bedrock/observed/questions.jsonl#L43) with both facts in the prompt:

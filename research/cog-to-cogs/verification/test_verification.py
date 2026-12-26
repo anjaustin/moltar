@@ -1,4 +1,8 @@
-"""Model-free integrity and regression checks for the engineering trial."""
+"""Model-free integrity and regression checks for the frozen engineering trial.
+
+These checks preserve the trial-1 bytes; test_reader.py separately calls the
+current C reader when MOLTAR_FACT_TOOL is supplied.
+"""
 from contextlib import redirect_stdout
 from copy import deepcopy
 import io

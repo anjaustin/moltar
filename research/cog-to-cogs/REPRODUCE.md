@@ -41,7 +41,7 @@ PY
 S=research/cog-to-cogs
 python3 -IB "$S/relations/audit.py"
 python3 -IB "$S/challenge/recount_challenge.py"
-for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea" "$S/bsuite_redteam" "$S/predictive_audit"; do
+for suite in "$S" "$S/bedrock" "$S/slots" "$S/june" "$S/july" "$S/language" "$S/orientation" "$S/relations" "$S/challenge" "$S/verification" "$S/coverage" "$S/transfer" "$S/binding" "$S/semantic" "$S/semantic/identity" "$S/semantic/context" "$S/semantic/redteam" "$S/semantic/fidelity" "$S/semantic/feedback" "$S/generation" "$S/retention" "$S/correction" "$S/pathways" "$S/memory_len" "$S/deep_sea" "$S/bsuite_redteam" "$S/predictive_audit"; do
     python3 -IB -m unittest discover -s "$suite" || exit 1
 done
 ```

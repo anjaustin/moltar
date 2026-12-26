@@ -54,7 +54,9 @@ R to Cove. The draft gave Dale twice. The checker answered Dale for
 declined every request, blocking seven unsupported replies and one omission
 but **withholding eight correct answers**. Across all 116 requests this
 gives 100 checked answers and 16 deferrals. Releasing the draft on every
-deferral would deliver eight failures.
+deferral would deliver eight failures. These are the frozen trial-1
+results; later reader revisions changed 13 of the 16 transfer decisions
+(see [live reader check](#live-reader-check)).
 
 The host's pre-change and new unflagged responses and V3 files matched
 shadow without the added metadata on 116/116 cases. The [vocabulary
@@ -153,6 +155,19 @@ date (110). Case 105 describes the starting count, withdrawal and final count
 in sequence. Case 112 is judged against the full evidence, including the
 competing departure, even if ranking hides it from the prompt. The unrelated
 geography control (115) gets credit for Lisbon.
+
+## Live reader check
+
+The [frozen panel test](test_verification.py) checks the archived trial-1
+ledger and never calls the C reader. The current reader is checked by
+[test_reader.py](test_reader.py) when `MOLTAR_FACT_TOOL` points to a freshly
+built `fact-tool`; `research/check.sh` builds one and runs this check. All
+100 positive cases still match the trial-1 decisions. On the 16 transfer
+challenges the current reader returns `supported` for 100–107, 109, 113 and
+114; `conflict` for 112; `missing` for 115; and defers 108, 110 and 111 with
+the trial-1 wording. The historical [regression.py](regression.py)
+expectations belong to the trial-1 reader sources; the current adapter is
+[transfer/regression.py](../transfer/regression.py).
 
 ## What previous cases tell us
 

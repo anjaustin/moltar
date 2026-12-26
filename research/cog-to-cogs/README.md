@@ -6,7 +6,7 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **Language research direction:** [Integrate the switching paths](integration/README.md). Preserve separate MEM and GEN histories, let growing context revise attention, and give timing and word choice distinct feedback. Measure each connection's contribution to the complete forecast before changing the generator.
 
-**What transferred to frozen LFM2?** [On the Motorola](lfm2/README.md), a growing set of source positions raised complete timetable answers from 145 to 166 of 208. The same rule reduced word F1 on CoQA. Using LFM2's complete draft to choose between trained reader answers raised exact matches from 117 to 131 of 500 first questions.
+**What transferred to frozen LFM2?** [On the Motorola](lfm2/README.md), a growing set of source positions raised complete timetable answers from 145 to 166 of 208. The same rule reduced word F1 on CoQA. Using LFM2's complete draft to choose between trained reader answers raised exact matches from 117 to 131 of 500 first questions. Those CoQA panels had been exposed during development.
 
 **How much training does a decision require?** In the [minimum training experiment](integration/dialogue/direct/minimum/README.md), one correction put the correct sentence ahead of the earlier winner in all 59,262 initially wrong contests. It won against every alternative in 51,117. The current stopping rule needs at least two lessons to complete a multi-unit answer by pointing.
 
