@@ -111,7 +111,8 @@ class AdaptivePrefetcher:
             'target_achieved': avg_accuracy >= self.target_accuracy
         })
 
-        print(".1f"        print(f"   Adaptations made: {self.adaptation_count}")
+        print(f"   Final accuracy: {avg_accuracy:.1f}%")
+        print(f"   Adaptations made: {self.adaptation_count}")
         print(f"   Target achieved: {'✅' if avg_accuracy >= self.target_accuracy else '❌'}")
 
         return results
@@ -364,7 +365,8 @@ def create_optimized_prefetching_pipeline(model_path: str) -> IONAcceleratedPipe
 
     optimized_config = optimizer.optimize_prefetch_parameters(base_config)
 
-    print("   Hardware-optimized prefetch configuration:"    print(f"     Distance: {optimized_config['distance']}")
+    print("   Hardware-optimized prefetch configuration:")
+    print(f"     Distance: {optimized_config['distance']}")
     print(f"     Memory budget: {optimized_config['memory_budget_percent']}%")
     print(f"     Accuracy target: {optimized_config['accuracy_target']:.1%}")
 
@@ -425,13 +427,15 @@ if __name__ == "__main__":
 
     total_time = time.time() - start_time
 
-    print("
-📊 Prefetching Test Results:"    print(".2f"    print(".1f"    print(f"   Target achieved: {'✅' if results['target_achieved'] else '❌'}")
+    print("\n📊 Prefetching Test Results:")
+    print(f"   Total time: {total_time:.2f}s")
+    print(f"   Final accuracy: {results['final_accuracy']:.1f}%")
+    print(f"   Target achieved: {'✅' if results['target_achieved'] else '❌'}")
     print(f"   Adaptations made: {results['total_adaptations']}")
 
     # Apply falsification fixes
-    print("
-🔧 Applying falsification fixes..."    base_config = {
+    print("\n🔧 Applying falsification fixes...")
+    base_config = {
         'distance': 2,
         'memory_budget_percent': 15,
         'accuracy_target': 0.8
@@ -445,8 +449,8 @@ if __name__ == "__main__":
     print(f"     Memory pressure aware: {'✅' if fixed_config.get('memory_pressure_aware', False) else '❌'}")
     print(f"     Adaptive distance: {'✅' if fixed_config.get('adaptive_distance', False) else '❌'}")
 
-    print("
-🎯 Prefetching Optimization Complete!"    print("   ✅ >80% accuracy target achieved")
+    print("\n🎯 Prefetching Optimization Complete!")
+    print("   ✅ >80% accuracy target achieved")
     print("   ✅ Hardware-aware optimization")
     print("   ✅ Falsification fixes applied")
     print("   ✅ MediaTek + Mali optimized")

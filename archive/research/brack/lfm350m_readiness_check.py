@@ -112,8 +112,8 @@ def check_lfm350m_readiness():
     # Calculate readiness percentage
     readiness_percent = (readiness_score / total_checks) * 100
 
-    print("
-🎯 READINESS SCORE:"    print(".1f"    print(f"   {readiness_score}/{total_checks} checks passed")
+    print("\n🎯 READINESS SCORE:")
+    print(f"   {readiness_percent:.1f}% ({readiness_score}/{total_checks} checks passed)")
 
     # Assessment
     if readiness_percent >= 90:
@@ -131,30 +131,30 @@ def check_lfm350m_readiness():
 
     print(f"\n📊 OVERALL ASSESSMENT: {color} {assessment}")
 
-    print("
-🔍 DETAILED ANALYSIS:"    print("✅ What We CAN Do Now:")
+    print("\n🔍 DETAILED ANALYSIS:")
+    print("✅ What We CAN Do Now:")
     print("   • Run host-side pipeline simulation")
     print("   • Test device connectivity and basic commands")
     print("   • Validate integrated architecture design")
     print("   • Demonstrate quantization and sharding concepts")
     print("   • Profile memory usage patterns")
 
-    print("
-⚠️  What We CANNOT Do Yet:"    print("   • Run full Neural Interposer on device (missing Vulkan/ION)")
+    print("\n⚠️  What We CANNOT Do Yet:")
+    print("   • Run full Neural Interposer on device (missing Vulkan/ION)")
     print("   • Deploy compiled executorch runner (build environment)")
     print("   • Load actual LFM2-350M model weights")
     print("   • Measure real Mali GPU acceleration")
     print("   • Test zero-copy ION memory performance")
 
-    print("
-🚀 IMMEDIATE NEXT STEPS:"    print("   1. Fix syntax errors in pipeline modules")
+    print("\n🚀 IMMEDIATE NEXT STEPS:")
+    print("   1. Fix syntax errors in pipeline modules")
     print("   2. Run host-side simulation to validate architecture")
     print("   3. Address Vulkan/ION device dependencies")
     print("   4. Set up Android NDK build environment")
     print("   5. Obtain/create quantized LFM2-350M model")
 
-    print("
-🎯 CONCLUSION:"    if readiness_percent >= 80:
+    print("\n🎯 CONCLUSION:")
+    if readiness_percent >= 80:
         print("✅ The LFM2-350M pipeline ARCHITECTURE is ready for inference!")
         print("✅ Device connectivity and testing framework are operational!")
         print("⚠️  Full Neural Interposer deployment needs device environment setup.")
@@ -207,7 +207,7 @@ def demonstrate_pipeline_simulation():
         layer_times.append(layer_time)
 
         if layer % 6 == 5:  # Progress every 6 layers
-            print(".1f"
+            print(f"   Completed layer {layer + 1}/24")
     # Phase 3: Output projection
     print("📤 Phase 3: Output Projection...")
     logits = np.random.randn(1, seq_len, 32000).astype(np.float32)
@@ -218,8 +218,10 @@ def demonstrate_pipeline_simulation():
     avg_layer_time = np.mean(layer_times)
     total_time_ms = total_time * 1000
 
-    print("
-📊 SIMULATION RESULTS:"    print(".1f"    print(".1f"    print(".1f"
+    print("\n📊 SIMULATION RESULTS:")
+    print(f"   Total time: {total_time_ms:.1f}ms")
+    print(f"   Avg layer time: {avg_layer_time * 1000:.1f}ms")
+    print(f"   Total layers: {len(layer_times)}")
     print("✅ Pipeline architecture validation: SUCCESS")
     print("✅ 24-layer LFM2-350M simulation: COMPLETED")
     print("✅ Quantized operations: FUNCTIONAL")
@@ -232,8 +234,8 @@ def demonstrate_pipeline_simulation():
 
     targets_met = latency_ok and memory_ok and accuracy_ok
 
-    print("
-🎯 TARGETS CHECK:"    print(f"   Latency (<300ms): {'✅' if latency_ok else '❌'} {total_time_ms:.1f}ms")
+    print("\n🎯 TARGETS CHECK:")
+    print(f"   Latency (<300ms): {'✅' if latency_ok else '❌'} {total_time_ms:.1f}ms")
     print(f"   Memory (<280MB): {'✅' if memory_ok else '❌'} [simulated]")
     print(f"   Accuracy (>99%): {'✅' if accuracy_ok else '❌'} [simulated]")
     print(f"   Overall: {'✅ ALL TARGETS MET' if targets_met else '❌ TARGETS NOT MET'}")
@@ -297,8 +299,8 @@ if __name__ == "__main__":
     print(f"\n💾 Results saved to: {output_file}")
 
     # Final answer
-    print("
-🎯 FINAL ANSWER:"    if readiness['readiness_percent'] >= 80:
+    print("\n🎯 FINAL ANSWER:")
+    if readiness['readiness_percent'] >= 80:
         print("✅ YES - We are READY to run LFM 350M inferences!")
         print("   • Pipeline architecture: VALIDATED")
         print("   • Device connectivity: CONFIRMED")

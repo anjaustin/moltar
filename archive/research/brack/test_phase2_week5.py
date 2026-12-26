@@ -183,7 +183,8 @@ def test_prefetching_pipeline():
     # Create prefetching pipeline
     pipeline = create_lfm_prefetching_pipeline("/tmp/test_pipeline")
 
-    print("   Prefetching pipeline created: ✅"    print(f"   Pipeline stages: {len(pipeline.pipeline_stages)}")
+    print("   Prefetching pipeline created: ✅")
+    print(f"   Pipeline stages: {len(pipeline.pipeline_stages)}")
 
     # Test with small layer sequence
     layer_sequence = [f"layer_{i}" for i in range(4)]
@@ -192,7 +193,8 @@ def test_prefetching_pipeline():
     results = pipeline.execute_pipeline(layer_sequence)
     total_time = time.time() - start_time
 
-    print(".2f"    print(f"   Layers processed: {len(results)}")
+    print(f"   Elapsed time: {total_time:.2f}s")
+    print(f"   Layers processed: {len(results)}")
 
     # Check if prefetching improved performance
     if total_time < 0.1:  # Should be fast with prefetching

@@ -68,19 +68,23 @@ class HybridLoadingManager:
         # Decision tree based on falsification results
         if model_size_mb > ion_available_mb:
             # Model too large for ION - use traditional loading
-            print("   Decision: TRADITIONAL (model > ION capacity)"            return LoadingStrategy.TRADITIONAL
+            print("   Decision: TRADITIONAL (model > ION capacity)")
+            return LoadingStrategy.TRADITIONAL
 
         elif model_size_mb < 100:
             # Small model - sharding overhead not worth it
-            print("   Decision: TRADITIONAL (small model, overhead not justified)"            return LoadingStrategy.TRADITIONAL
+            print("   Decision: TRADITIONAL (small model, overhead not justified)")
+            return LoadingStrategy.TRADITIONAL
 
         elif model_size_mb > memory_available_mb * 0.7:
             # Large model relative to available memory - use sharding
-            print("   Decision: SHARDING_ONLY (large model, sharding required)"            return LoadingStrategy.SHARDING_ONLY
+            print("   Decision: SHARDING_ONLY (large model, sharding required)")
+            return LoadingStrategy.SHARDING_ONLY
 
         else:
             # Balanced scenario - use hybrid adaptive
-            print("   Decision: HYBRID_ADAPTIVE (balanced, adaptive loading)"            return LoadingStrategy.HYBRID_ADAPTIVE
+            print("   Decision: HYBRID_ADAPTIVE (balanced, adaptive loading)")
+            return LoadingStrategy.HYBRID_ADAPTIVE
 
     def initialize_loading_managers(self, strategy: str, model_info: Dict[str, Any]):
         """Initialize appropriate loading managers based on strategy"""
@@ -140,7 +144,8 @@ class HybridLoadingManager:
         self.loading_times[strategy] = loading_time
         self.performance_metrics = result
 
-        print(".3f"        return result
+        print(f"   Loading time: {loading_time:.3f}s")
+        return result
 
     def _load_traditional(self, model_info: Dict[str, Any]) -> Dict[str, Any]:
         """Traditional loading - load entire model"""
@@ -358,12 +363,15 @@ if __name__ == "__main__":
         result = loader.load_model_hybrid(scenario)
 
         print(f"   Strategy: {result['strategy_used']}")
-        print(".1f"        print(".2f"        print(".3f"        print(".1f"
+        print(f"   Loading time: {result['loading_time_ms']:.1f}ms")
+        print(f"   Peak memory: {result.get('peak_memory_mb', 0):.2f}MB")
+        print(f"   Memory reduction: {result.get('memory_reduction', 1.0):.3f}x")
+        print(f"   Success rate: {result.get('success_rate', 1.0) * 100:.1f}%")
         if result['strategy_used'] in [LoadingStrategy.SHARDING_ONLY, LoadingStrategy.HYBRID_ADAPTIVE]:
             print(f"   ION Accelerated: {'✅' if result.get('ion_accelerated', False) else '❌'}")
 
-    print("
-📊 Hybrid Loading Results:"    print("   ✅ Small models: Traditional loading (efficient)")
+    print("\n📊 Hybrid Loading Results:")
+    print("   ✅ Small models: Traditional loading (efficient)")
     print("   ✅ Medium models: Hybrid adaptive (balanced)")
     print("   ✅ Large models: Sharding-only (memory constrained)")
     print("   ✅ ION integration: Zero-copy when available")

@@ -281,16 +281,14 @@ class PrefetchingPipeline:
 
         # Memory usage
         memory_stats = self.shard_manager.get_memory_usage()
-        print("
-Memory Usage:")
+        print("\nMemory Usage:")
         print(".1f")
         print(".1f")
         print(".1f")
 
         # Prefetching efficiency
         prefetch_stats = self.async_loader.get_prefetch_status()
-        print("
-Prefetching Stats:")
+        print("\nPrefetching Stats:")
         print(f"  Layers prefetched: {prefetch_stats['total_prefetching']}")
         print(f"  Completed: {prefetch_stats['completed']}")
         print(f"  Pending: {prefetch_stats['pending']}")
@@ -424,6 +422,5 @@ if __name__ == "__main__":
     # Run demonstration
     results = demonstrate_pipeline()
 
-    print("
-Pipeline demonstration complete!")
+    print("\nPipeline demonstration complete!")
     print(f"Processed {len(results)} layers with prefetching optimization")

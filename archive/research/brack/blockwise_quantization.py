@@ -360,7 +360,7 @@ def quantize_lfm_model(model_path: str, output_path: str,
     # Calculate original model size
     original_params = sum(p.numel() for p in model.parameters())
     original_size_mb = original_params * 4 / (1024 * 1024)  # FP32 = 4 bytes
-    print(".1f"
+    print(f"  Original model size: {original_size_mb:.1f}MB")
     # Create quantization configuration
     from quantization_utils import create_lfm_quantization_config
     quant_config = create_lfm_quantization_config(target_memory_mb)
@@ -405,8 +405,8 @@ def quantize_lfm_model(model_path: str, output_path: str,
         }
     }
 
-    print("
-Quantization Complete!"    print(f"  Original size: {original_size_mb:.1f}MB")
+    print("\nQuantization Complete!")
+    print(f"  Original size: {original_size_mb:.1f}MB")
     print(f"  Quantized size: {quantized_size_mb:.1f}MB")
     print(f"  Compression ratio: {compression_ratio:.1f}x")
     print(f"  Target achieved: {quantized_size_mb <= target_memory_mb}")

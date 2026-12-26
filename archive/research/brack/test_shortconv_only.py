@@ -135,7 +135,7 @@ if __name__ == "__main__":
 
         print("\n📱 Ready for device deployment:")
         print(f"   Model: {model_path}")
-        print("   Test command: ./executorch_runner --model_path shortconv_test_model.pte"
+        print("   Test command: ./executorch_runner --model_path shortconv_test_model.pte")
         print("\n🎉 ShortConv test preparation complete!")
 
     except Exception as e:

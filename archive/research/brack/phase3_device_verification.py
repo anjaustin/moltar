@@ -426,7 +426,8 @@ class Phase3DeviceVerifier:
             # Check against target
             memory_results['target_met'] = memory_results['peak_memory_mb'] < config['target_memory_mb']
 
-            print(".1f"            print(".1f"
+            print(f"   Peak memory: {memory_results['peak_memory_mb']:.1f}MB")
+            print(f"   Average memory: {memory_results.get('average_memory_mb', memory_results['peak_memory_mb']):.1f}MB")
             if not memory_results['target_met']:
                 excess = memory_results['peak_memory_mb'] - config['target_memory_mb']
                 memory_results['falsification_findings'].append({

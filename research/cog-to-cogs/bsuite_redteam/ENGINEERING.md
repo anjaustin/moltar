@@ -169,8 +169,10 @@ distinct token pieces.
 
 On a separate direct replay with all sources, the current reader matched
 the expected answer and reason on the first 100 trial 1 cases. Its
-records differed from the historical reader in 11 of the 16 additional
-cases. Reversing just the documents changed no answer or reason across
+records differed from the historical reader in 13 of the 16 additional
+cases: 11 became supported replacements, one a conflict qualification and
+one a missing-information qualification; three retained the trial 1 source
+deferral. Reversing just the documents changed no answer or reason across
 the 116. Reversing the user history as well changed four answers to
 conflicts (90, 91, 94, 95). Each contains a subsequent update. Reversing
 their chronology changes the evidence.

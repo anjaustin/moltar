@@ -461,7 +461,7 @@ class LFM2Pipeline:
         embed_start = time.time()
         hidden_states = self.embeddings.forward(input_ids)
         embed_time = time.time() - embed_start
-        print(".1f"
+        print(f"   Embeddings: {embed_time * 1000:.1f}ms")
         # Phase 2: Transformer layers
         layer_times = []
         for layer_idx in range(self.config.num_layers):
@@ -476,17 +476,20 @@ class LFM2Pipeline:
             layer_time = time.time() - layer_start
             layer_times.append(layer_time)
 
-            print(".1f"
+            print(f"   Layer {layer_idx}: {layer_time * 1000:.1f}ms")
         # Phase 3: Output projection
         output_start = time.time()
         logits = self.output_projection.forward(hidden_states)
         output_time = time.time() - output_start
-        print(".1f"
+        print(f"   Output projection: {output_time * 1000:.1f}ms")
         # Memory monitoring results
         memory_metrics = self.memory_monitor.stop_monitoring()
 
-        print("📊 Inference Summary:"        print(".1f"        print(".1f"        print(f"   Peak memory: {memory_metrics['peak_memory_mb']:.1f}MB")
-        print(".1f"
+        print("📊 Inference Summary:")
+        print(f"   Embed time: {embed_time * 1000:.1f}ms")
+        print(f"   Layer time: {sum(layer_times) * 1000:.1f}ms")
+        print(f"   Peak memory: {memory_metrics['peak_memory_mb']:.1f}MB")
+        print(f"   Output time: {output_time * 1000:.1f}ms")
         return logits
 
     def benchmark(self, seq_lengths: List[int] = [128, 256, 512, 1024],
@@ -546,7 +549,10 @@ class LFM2Pipeline:
 
             results['results'][seq_len] = seq_results
 
-            print("   Results:"            print(".1f"            print(".1f"            print(".1f"
+            print("   Results:")
+            print(f"     Avg inference: {seq_results['avg_inference_time_ms']:.1f}ms")
+            print(f"     Avg memory: {seq_results['avg_memory_usage_mb']:.1f}MB")
+            print(f"     Std inference: {seq_results['std_inference_time_ms']:.1f}ms")
         # Overall summary
         all_times = [r['avg_inference_time_ms'] for r in results['results'].values()]
         all_memories = [r['avg_memory_usage_mb'] for r in results['results'].values()]
@@ -559,8 +565,10 @@ class LFM2Pipeline:
             'accuracy_placeholder': 'Needs full implementation for validation'
         }
 
-        print("
-🎯 Benchmark Summary:"        print(".1f"        print(".1f"        print(f"   Performance target (<300ms): {'✅' if results['summary']['performance_target_met'] else '❌'}")
+        print("\n🎯 Benchmark Summary:")
+        print(f"   Average inference: {results['summary']['overall_avg_inference_ms']:.1f}ms")
+        print(f"   Average memory: {results['summary']['overall_avg_memory_mb']:.1f}MB")
+        print(f"   Performance target (<300ms): {'✅' if results['summary']['performance_target_met'] else '❌'}")
         print(f"   Memory target (<280MB): {'✅' if results['summary']['memory_target_met'] else '❌'}")
 
         return results
@@ -581,8 +589,8 @@ if __name__ == "__main__":
     # Run benchmark
     benchmark_results = pipeline.benchmark(seq_lengths=[128, 256], num_runs=2)
 
-    print("
-🎉 Phase 3 Week 7 Complete!"    print("   ✅ Complete LFM2-350M pipeline implemented")
+    print("\n🎉 Phase 3 Week 7 Complete!")
+    print("   ✅ Complete LFM2-350M pipeline implemented")
     print("   ✅ 24-layer transformer with quantization")
     print("   ✅ Layer sharding and on-demand loading")
     print("   ✅ Neural Interposer integration ready")
@@ -592,15 +600,14 @@ if __name__ == "__main__":
                benchmark_results['summary']['memory_target_met'])
 
     if success:
-        print("
-🎯 Targets Achieved:"        print("   ✅ <300ms end-to-end inference")
+        print("\n🎯 Targets Achieved:")
+        print("   ✅ <300ms end-to-end inference")
         print("   ✅ <280MB peak memory usage")
         print("   ✅ Quantization + sharding + acceleration integrated")
     else:
-        print("
-⚠️  Optimization needed for Phase 3 Week 8"        print("   🔧 Kernel optimization for Mali GPU")
+        print("\n⚠️  Optimization needed for Phase 3 Week 8")
+        print("   🔧 Kernel optimization for Mali GPU")
         print("   🔧 Memory access pattern optimization")
         print("   🔧 Power consumption optimization")
 
-    print("
-🚀 Ready for Phase 3 Week 8: Performance Optimization!"
+    print("\n🚀 Ready for Phase 3 Week 8: Performance Optimization!")

@@ -145,7 +145,8 @@ class ExecuTorchQuantizationSerializer:
         with open(metadata_path, 'w') as f:
             json.dump(asdict(model_metadata), f, indent=2, default=str)
 
-        print("Quantized model serialization complete:"        print(f"  Layers: {len(layer_metadata)}")
+        print("Quantized model serialization complete:")
+        print(f"  Layers: {len(layer_metadata)}")
         print(f"  Original size: {total_original_size / (1024*1024):.1f}MB")
         print(f"  Quantized size: {total_quantized_size / (1024*1024):.1f}MB")
         print(f"  Compression ratio: {overall_ratio:.1f}x")

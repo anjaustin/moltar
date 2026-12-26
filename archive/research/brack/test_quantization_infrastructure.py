@@ -126,7 +126,8 @@ def test_model_quantization():
     mse = torch.mean((orig_output - quant_output) ** 2).item()
     cos_sim = torch.cosine_similarity(orig_output.flatten(), quant_output.flatten(), dim=0).item()
 
-    print("  ✅ Inference comparison"    print(f"    MSE Loss: {mse:.6f}")
+    print("  ✅ Inference comparison")
+    print(f"    MSE Loss: {mse:.6f}")
     print(f"    Cosine Similarity: {cos_sim:.4f}")
 
     return quantized_layers
@@ -180,21 +181,24 @@ def test_metadata_format():
         accuracy_metrics={'test_metric': 0.95}
     )
 
-    print("  ✅ Model serialization successful"    print(f"    Output directory: {model_path}")
+    print("  ✅ Model serialization successful")
+    print(f"    Output directory: {model_path}")
 
     # Test loader
     loader = MobileOptimizedLoader(model_path)
 
     # Load metadata
     metadata = loader.load_model_metadata()
-    print("  ✅ Metadata loading successful"    print(f"    Layers: {len(metadata.layers)}")
+    print("  ✅ Metadata loading successful")
+    print(f"    Layers: {len(metadata.layers)}")
     print(f"    Compression ratio: {metadata.overall_compression_ratio:.1f}x")
 
     # Load a layer
     if metadata.layers:
         layer_name = metadata.layers[0].name
         quantized_tensor = loader.load_quantized_layer(layer_name)
-        print("  ✅ Layer loading successful"        print(f"    Layer: {layer_name}")
+        print("  ✅ Layer loading successful")
+        print(f"    Layer: {layer_name}")
         print(f"    Shape: {quantized_tensor.original_shape}")
 
     # Cleanup
@@ -218,7 +222,8 @@ def test_hardware_optimization():
     # Quantize with hardware optimization
     quantized_layers = hw_quantizer.quantize_for_mobile(model, calibration_data)
 
-    print("  ✅ Hardware-aware quantization successful"    print(f"    Layers optimized: {len(quantized_layers)}")
+    print("  ✅ Hardware-aware quantization successful")
+    print(f"    Layers optimized: {len(quantized_layers)}")
 
     # Check that layers were optimized
     total_compression = 0

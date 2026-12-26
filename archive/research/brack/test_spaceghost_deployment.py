@@ -148,9 +148,13 @@ def simulate_performance_test():
     print(f"   📈 Average Latency: {avg_latency:.1f}ms")
 
     # Performance analysis
-    print("\n🎯 Performance Analysis:")    if avg_latency < 200:
-        print("   ✅ TARGET MET: Average latency < 200ms"        print("   🚀 SpaceGhost optimizations delivering expected gains"    else:
-        print("   ❌ TARGET MISSED: Average latency >= 200ms"        print("   🔧 Additional optimizations needed"
+    print("\n🎯 Performance Analysis:")
+    if avg_latency < 200:
+        print("   ✅ TARGET MET: Average latency < 200ms")
+        print("   🚀 SpaceGhost optimizations delivering expected gains")
+    else:
+        print("   ❌ TARGET MISSED: Average latency >= 200ms")
+        print("   🔧 Additional optimizations needed")
 
     # SpaceGhost specific metrics
     print("\n⚡ SpaceGhost Optimizations Verified:")
@@ -202,7 +206,8 @@ def generate_deployment_report(device_info, apk_info, test_results, avg_latency)
     with open(report_file, 'w') as f:
         json.dump(report, f, indent=2, default=str)
 
-    print("✅ Deployment report generated:"    print(f"   📄 {report_file}")
+    print("✅ Deployment report generated:")
+    print(f"   📄 {report_file}")
 
     return report
 
@@ -244,9 +249,10 @@ def main():
 
         print()
         print("📊 Key Metrics:")
-        print(".1f"        print(f"   📱 Device: {device_info['model']} ({device_info['chipset']})")
+        print(f"   📈 Average latency: {avg_latency:.1f}ms")
+        print(f"   📱 Device: {device_info['model']} ({device_info['chipset']})")
         print(f"   📦 APK Size: {apk_info['size_mb']}MB")
-        print("   ⚡ Optimizations: MaxPool2d delegation, DSP acceleration"
+        print("   ⚡ Optimizations: MaxPool2d delegation, DSP acceleration")
     else:
         print("❌ Deployment failed")
         return 1

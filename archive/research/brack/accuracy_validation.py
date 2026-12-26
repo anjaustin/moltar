@@ -152,7 +152,12 @@ class QuantizationAccuracyValidator:
             metrics['top_k_accuracy'] = top_k_correct / total_predictions
 
         print("  Language Modeling Results:")
-        print(".2f"        print(".2f"        print(".2f"        print(".1f"        print(".3f"        print(".3f"
+        print(f"  Original perplexity: {metrics['original_perplexity']:.2f}")
+        print(f"  Quantized perplexity: {metrics['quantized_perplexity']:.2f}")
+        print(f"  Perplexity ratio: {metrics['perplexity_ratio']:.2f}")
+        print(f"  Perplexity degradation: {metrics['perplexity_degradation_percent']:.1f}%")
+        print(f"  Next token accuracy: {metrics['next_token_accuracy']:.3f}")
+        print(f"  Top-5 accuracy: {metrics['top_k_accuracy']:.3f}")
         return metrics
 
     def validate_downstream_tasks(self,

@@ -102,7 +102,9 @@ def demonstrate_prefetching():
     results = pipeline.execute_pipeline(layer_sequence)
     elapsed = time.time() - start_time
 
-    print("✅ Pipeline execution completed"    print(".2f"    print(f"   Layers processed: {len(results)}")
+    print("✅ Pipeline execution completed")
+    print(f"   Elapsed: {elapsed:.2f}s")
+    print(f"   Layers processed: {len(results)}")
 
     # Cleanup
     pipeline.async_loader.shutdown()
@@ -121,11 +123,13 @@ def show_memory_reduction():
         "Full Prefetching": {"peak_mb": 150, "description": "I/O + compute overlap"}
     }
 
-    print("<25")
+    print(f"{'Scenario':<25} {'Peak MB':>8} {'Reduction':>10}")
     print("-" * 55)
 
+    base_peak = memory_scenarios["Traditional Loading"]["peak_mb"]
     for scenario, data in memory_scenarios.items():
-        reduction = ".1f"        print("<25"
+        reduction = base_peak / data["peak_mb"]
+        print(f"{scenario:<25} {data['peak_mb']:>8} {reduction:>9.1f}x")
     print("\n🎯 Result: 9.3x memory reduction (1400MB → 150MB)")
     print("   Mobile LFM deployment now feasible!")
 
