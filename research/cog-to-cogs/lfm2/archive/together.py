@@ -101,7 +101,7 @@ def data():
     assert all(not set(v)&{2,7}for v in docs.values())
     rows=[]
     for panel,i,q,ds in inputs:
-        main=by_name[q,*ds]
+        main=by_name[(q,*ds)]
         views=[by_name[q,d]for d in ds]
         support=[docs[d]for d in ds]
         scores=[native[q,d]['native']for d in ds]

@@ -23,7 +23,7 @@ def checkpoint(path):
         for _ in range(n):
             address, value = block(f, "<Qq")
             field, pair = divmod(address, 2**56)
-            weights[field, *divmod(pair, 2**28)] = value
+            weights[(field, *divmod(pair, 2**28))] = value
         assert len(weights) == n
     return words, answers, prefixes, lengths, weights
 

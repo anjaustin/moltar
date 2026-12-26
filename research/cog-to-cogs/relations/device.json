@@ -1,0 +1,423 @@
+{
+  "timings": [
+    {
+      "i": 49,
+      "first": 542900500,
+      "stream": 645535625,
+      "json": 700439291,
+      "outside_stream": 1510933,
+      "outside_json": 2611214,
+      "differs": []
+    },
+    {
+      "i": 53,
+      "first": 523992625,
+      "stream": 661481417,
+      "json": 666147042,
+      "outside_stream": 2312263,
+      "outside_json": 3224273,
+      "differs": []
+    },
+    {
+      "i": 228,
+      "first": 534240708,
+      "stream": 706753000,
+      "json": 709632375,
+      "outside_stream": 2541231,
+      "outside_json": 2892683,
+      "differs": []
+    },
+    {
+      "i": 231,
+      "first": 547584292,
+      "stream": 720753250,
+      "json": 715725292,
+      "outside_stream": 3325173,
+      "outside_json": 2885215,
+      "differs": []
+    },
+    {
+      "i": 287,
+      "first": 544383292,
+      "stream": 717450625,
+      "json": 720534084,
+      "outside_stream": 2693086,
+      "outside_json": 3090468,
+      "differs": []
+    },
+    {
+      "i": 355,
+      "first": 542539416,
+      "stream": 698590625,
+      "json": 690065084,
+      "outside_stream": 2623549,
+      "outside_json": 3366238,
+      "differs": []
+    },
+    {
+      "i": 362,
+      "first": 530660417,
+      "stream": 676893083,
+      "json": 677514666,
+      "outside_stream": 2761929,
+      "outside_json": 3409743,
+      "differs": []
+    },
+    {
+      "i": 412,
+      "first": 537992833,
+      "stream": 696201666,
+      "json": 697508833,
+      "outside_stream": 2563896,
+      "outside_json": 2935295,
+      "differs": []
+    },
+    {
+      "i": 643,
+      "first": 555203000,
+      "stream": 693770084,
+      "json": 691308584,
+      "outside_stream": 3003315,
+      "outside_json": 5465199,
+      "differs": []
+    },
+    {
+      "i": 646,
+      "first": 548144083,
+      "stream": 716802417,
+      "json": 717853375,
+      "outside_stream": 3059648,
+      "outside_json": 3817067,
+      "differs": []
+    },
+    {
+      "i": 652,
+      "first": 541293000,
+      "stream": 679728792,
+      "json": 669679375,
+      "outside_stream": 3021099,
+      "outside_json": 3294144,
+      "differs": []
+    },
+    {
+      "i": 686,
+      "first": 533372708,
+      "stream": 671740000,
+      "json": 673011917,
+      "outside_stream": 2472385,
+      "outside_json": 5332532,
+      "differs": []
+    },
+    {
+      "i": 769,
+      "first": 545897792,
+      "stream": 649890708,
+      "json": 656213209,
+      "outside_stream": 2587708,
+      "outside_json": 2929593,
+      "differs": []
+    },
+    {
+      "i": 841,
+      "first": 544443208,
+      "stream": 681694250,
+      "json": 672074708,
+      "outside_stream": 2510866,
+      "outside_json": 2577708,
+      "differs": []
+    },
+    {
+      "i": 856,
+      "first": 534349667,
+      "stream": 667224542,
+      "json": 669364083,
+      "outside_stream": 2428235,
+      "outside_json": 3003390,
+      "differs": []
+    },
+    {
+      "i": 859,
+      "first": 525399084,
+      "stream": 658421084,
+      "json": 650827875,
+      "outside_stream": 2471546,
+      "outside_json": 3235260,
+      "differs": []
+    },
+    {
+      "i": 874,
+      "first": 533840333,
+      "stream": 649174583,
+      "json": 644803500,
+      "outside_stream": 2283737,
+      "outside_json": 3392038,
+      "differs": []
+    },
+    {
+      "i": 939,
+      "first": 541037750,
+      "stream": 689077292,
+      "json": 687916459,
+      "outside_stream": 2624445,
+      "outside_json": 3095844,
+      "differs": []
+    },
+    {
+      "i": 998,
+      "first": 540439083,
+      "stream": 672975083,
+      "json": 676934417,
+      "outside_stream": 2273545,
+      "outside_json": 3125802,
+      "differs": []
+    },
+    {
+      "i": 1072,
+      "first": 537795167,
+      "stream": 670671042,
+      "json": 673014792,
+      "outside_stream": 2695349,
+      "outside_json": 2934715,
+      "differs": []
+    },
+    {
+      "i": 1165,
+      "first": 521980333,
+      "stream": 655086250,
+      "json": 657520083,
+      "outside_stream": 2628789,
+      "outside_json": 3444467,
+      "differs": []
+    },
+    {
+      "i": 1193,
+      "first": 533760625,
+      "stream": 650951167,
+      "json": 650769000,
+      "outside_stream": 1898936,
+      "outside_json": 2973000,
+      "differs": []
+    },
+    {
+      "i": 1204,
+      "first": 542832000,
+      "stream": 688808000,
+      "json": 686594125,
+      "outside_stream": 3378692,
+      "outside_json": 3513202,
+      "differs": []
+    },
+    {
+      "i": 1211,
+      "first": 548224167,
+      "stream": 678702750,
+      "json": 666015292,
+      "outside_stream": 2741212,
+      "outside_json": 2733446,
+      "differs": []
+    },
+    {
+      "i": 1373,
+      "first": 543379250,
+      "stream": 640928333,
+      "json": 641928791,
+      "outside_stream": 2689026,
+      "outside_json": 5037791,
+      "differs": []
+    },
+    {
+      "i": 1421,
+      "first": 539726167,
+      "stream": 653449125,
+      "json": 652523459,
+      "outside_stream": 2914356,
+      "outside_json": 3563459,
+      "differs": []
+    },
+    {
+      "i": 1439,
+      "first": 536938208,
+      "stream": 650851417,
+      "json": 646664125,
+      "outside_stream": 3494494,
+      "outside_json": 3115740,
+      "differs": []
+    },
+    {
+      "i": 1443,
+      "first": 548637666,
+      "stream": 644699625,
+      "json": 640855375,
+      "outside_stream": 3212933,
+      "outside_json": 3024529,
+      "differs": []
+    },
+    {
+      "i": 1453,
+      "first": 533295625,
+      "stream": 646879333,
+      "json": 651082042,
+      "outside_stream": 2924872,
+      "outside_json": 2489042,
+      "differs": []
+    },
+    {
+      "i": 1466,
+      "first": 526529417,
+      "stream": 656826125,
+      "json": 658894250,
+      "outside_stream": 2820202,
+      "outside_json": 3030942,
+      "differs": []
+    },
+    {
+      "i": 1496,
+      "first": 523268625,
+      "stream": 654259125,
+      "json": 663188084,
+      "outside_stream": 2920125,
+      "outside_json": 3135699,
+      "differs": []
+    },
+    {
+      "i": 1541,
+      "first": 524125416,
+      "stream": 637708458,
+      "json": 648451292,
+      "outside_stream": 2420150,
+      "outside_json": 2626061,
+      "differs": []
+    }
+  ],
+  "cubes": [
+    {
+      "task": "time_K",
+      "same_ids": 32,
+      "same_scores": 31,
+      "median_ns": 651514923.0,
+      "same": false,
+      "transfers": true,
+      "controls": [
+        0
+      ],
+      "changes": [
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum": [
+        1
+      ],
+      "other": 0
+    },
+    {
+      "task": "time_M",
+      "same_ids": 32,
+      "same_scores": 32,
+      "median_ns": 643781231.0,
+      "same": true,
+      "transfers": true,
+      "controls": [],
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum": [
+        0
+      ],
+      "other": 0
+    },
+    {
+      "task": "first",
+      "same_ids": 32,
+      "same_scores": 32,
+      "median_ns": 667647307.5,
+      "same": false,
+      "transfers": true,
+      "controls": [],
+      "changes": [
+        16,
+        4,
+        2,
+        2,
+        2
+      ],
+      "minimum": [
+        1
+      ],
+      "other": 4
+    },
+    {
+      "task": "last",
+      "same_ids": 32,
+      "same_scores": 32,
+      "median_ns": 627757576.5,
+      "same": true,
+      "transfers": true,
+      "controls": [],
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum": [
+        0
+      ],
+      "other": 0
+    },
+    {
+      "task": "dest_first",
+      "same_ids": 32,
+      "same_scores": 30,
+      "median_ns": 688563807.5,
+      "same": true,
+      "transfers": true,
+      "controls": [],
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum": [
+        0
+      ],
+      "other": 0
+    },
+    {
+      "task": "dest_last",
+      "same_ids": 32,
+      "same_scores": 31,
+      "median_ns": 669881346.5,
+      "same": true,
+      "transfers": true,
+      "controls": [],
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum": [
+        0
+      ],
+      "other": 0
+    }
+  ],
+  "median_ns": {
+    "first": 538859500.0,
+    "stream": 668947792.0,
+    "json": 669521729.0,
+    "outside_stream": 2658907.5,
+    "outside_json": 3105792.0
+  }
+}
