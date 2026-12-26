@@ -19,7 +19,10 @@ import zipfile
 
 OUTER = "f072b072a1d428099c1a0f39867df798f8576a24475bf68831dbd4f3270f8e6e"
 INNER = "5a4c98c2bd357d650f2ed658d9a386c41aea8655b0f55a6ae151b3ec4aacc56a"
-LABELS = "4d21352b1782d03dd24c371d2751a13ad64d7a5be1002c836fa9e65c58fe0350"
+# Canonical JSON SHA-256 of the FOLLOWUP, INITIAL, and FRESH literals. Pinning the
+# parsed label data rather than the whole test file keeps runner-only edits from
+# invalidating this control; the literals are unchanged from the original study.
+LABELS = "da37051024bab097df46853ef0b12a9455bd9332586bbac1eac4dfd86799fa98"
 CORPUS = "e6032e0ba72a13c6c2381d5174ada946818891b1f25f0a9bb9d50dfc42ca9fe2"
 # LiquidAI pinned Q4_0 artifacts in Value_sources.psv V01, V02; not in ZIP.
 MODELS = {
@@ -128,9 +131,9 @@ def lexical(docs, questions, tokenizer):
 def fts():
     base = Path(__file__).resolve().parents[2] / "research" / "colbert"
     raw = (base / "test_retrieval.py").read_bytes()
-    check(raw, LABELS)
     tests = {n.targets[0].id: ast.literal_eval(n.value) for n in ast.parse(raw).body
              if isinstance(n, ast.Assign) and n.targets[0].id in ("FOLLOWUP", "INITIAL", "FRESH")}
+    check(json.dumps(tests, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(), LABELS)
     files = [p.read_bytes() for p in sorted((base/"knowledge").glob("*.txt"))]
     check(b"".join(files), CORPUS)
     docs = [p.decode().strip() for f in files for p in f.strip().split(b"\n\n")]

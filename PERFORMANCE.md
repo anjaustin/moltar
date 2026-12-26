@@ -2,7 +2,7 @@
 
 The results below describe the builds named in each section. Historical `-n` flags apply to those chat binaries. Current Moltar runs to the model's end token within the shared context; see [natural completion](research/cog-to-cogs/NATURAL_RESULTS.md). The upstream `llama-bench` workload flags are unchanged.
 
-The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline. The [encoder comparison](#reusing-the-colbert-encoder) uses `5613562`. The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `5867a15` with that revision. Earlier measurements compare the native remediation build with [`cc30e69`](https://github.com/anjaustin/moltar/tree/cc30e69016027a9bafcb2e1233fc6d954c2ddbf6) and precede the launcher changes and automatic index discovery. These studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
+The [HTTP streaming comparison](#streaming-http) uses `5825cfa` as its baseline. The [encoder comparison](#reusing-the-colbert-encoder) uses `de9820f`. The [December 2026 retest](#december-2026-audit-and-retest) compares the changes since `a8b8009` with that revision. Earlier measurements compare the native remediation build with [`ea753fb`](https://github.com/anjaustin/moltar/tree/ea753fb45f78d7ab3f70cbafa73299376e88099f) and precede the launcher changes and automatic index discovery. These studies used llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011` and the [same two Q4_0 checkpoints](README.md#checkpoints). Counts refer to the named fixtures.
 
 | System | Configuration |
 |---|---|
@@ -13,7 +13,7 @@ The [HTTP streaming comparison](#streaming-http) uses `4cf4fbd` as its baseline.
 
 [Product takeaway](COG_TO_COGS.md) · [Study log](research/cog-to-cogs/README.md#research-log) · [Protocols and reproduction](research/cog-to-cogs/REPRODUCE.md)
 
-The series began at `d92f57f` with the pinned checkpoints and llama.cpp revision above. The [M4 research build](research/cog-to-cogs/RESULTS.md#what-we-measured) used CMake 4.5.1, greedy CPU generation, two threads and 3,072 context positions. Studies 1–7 used historical builds. From study 8 onward generation ran to the model’s end token without a response-token setting. The [replication](research/cog-to-cogs/NATURAL_RESULTS.md#historical-replication) reproduced all 100 scored historical drafts byte for byte. All had already finished naturally.
+The series began at `9c64117` with the pinned checkpoints and llama.cpp revision above. The [M4 research build](research/cog-to-cogs/RESULTS.md#what-we-measured) used CMake 4.5.1, greedy CPU generation, two threads and 3,072 context positions. Studies 1–7 used historical builds. From study 8 onward generation ran to the model’s end token without a response-token setting. The [replication](research/cog-to-cogs/NATURAL_RESULTS.md#historical-replication) reproduced all 100 scored historical drafts byte for byte. All had already finished naturally.
 
 ### Checking a complete answer
 
@@ -161,7 +161,7 @@ The later comparisons measured **native calls on the M4 with fixed evidence**. I
 
 ### Two times, one destination
 
-The [new schedule series](research/cog-to-cogs/relations/README.md) used fresh builds on `990d972`, the same generation checkpoint and two fixed passages. Both departure times changed across setups. For the direct bus question, all 384 first-position vocabulary arrays agreed with an independent scalar projection (25,165,824 scores). Across 128 comparisons that moved one bus past the other, 66 margins moved in the correct direction. Both complete direct answers passed on zero of those comparisons.
+The [new schedule series](research/cog-to-cogs/relations/README.md) used fresh builds on `58ff4ee`, the same generation checkpoint and two fixed passages. Both departure times changed across setups. For the direct bus question, all 384 first-position vocabulary arrays agreed with an independent scalar projection (25,165,824 scores). Across 128 comparisons that moved one bus past the other, 66 margins moved in the correct direction. Both complete direct answers passed on zero of those comparisons.
 
 | Destination answers | Correct | Wrong | Omitted | Withheld |
 |---|---:|---:|---:|---:|
@@ -191,7 +191,7 @@ The phone matched the M4 on 159/160 complete requests and all 40 component decis
 
 ## Streaming HTTP
 
-**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the then-default output budget.** Complete answers took essentially the same time. We compared [`4cf4fbd`](https://github.com/anjaustin/moltar/tree/4cf4fbdbc6e4deb3acfa93b974191ab5a10e2489) on a fresh HTTP connection per request with [`de9669b`](https://github.com/anjaustin/moltar/tree/de9669b3789053ee4640c2fa237db119d990da7c) using [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
+**Streaming delivered the first text 970.43 ms earlier on average for warm requests at the then-default output budget.** Complete answers took essentially the same time. We compared [`5825cfa`](https://github.com/anjaustin/moltar/tree/5825cfa9a230e1b8dc50be0ad91b212c97157f6a) on a fresh HTTP connection per request with [`2ef2a47`](https://github.com/anjaustin/moltar/tree/2ef2a4702cc6eae94086a7cb998949281ab20805) using [`/api/chat/stream`](ARCHITECTURE.md#streaming-replies) over a reused connection on the Motorola. The reference Moltar executables matched the previous Android release byte for byte. Both sides used one fresh build of the pinned runtime and the same 101 verified index files.
 
 | Output budget | Warm pairs | Previous JSON | First streamed text | Stream complete | Text arrived earlier by |
 |---|---:|---:|---:|---:|---:|
@@ -226,11 +226,11 @@ On the host, 300 streamed replies reproduced the earlier challenge and transfer 
 
 Chromium's network events confirmed that two consecutive chats and three authenticated status calls shared one connection. We also interrupted two browser responses through a loopback proxy. Disconnecting after two deltas left zero turns. Withholding `done` after storage left one complete turn. Both times the browser cleared the provisional reply, refreshed the correct turn count and sent only one chat request.
 
-A follow-up host test withheld **all response headers** after the server completed a turn. Chromium 133 repeated the POST on a fresh connection. On `de9669b` one submission saved two turns on both the streaming and JSON paths. With single-use tickets, each retransmission returned 409 and each session contained one turn. Two deliberate submissions of identical text still saved two turns. In three eight-request concurrency tests, one, two and eight distinct tickets yielded one, two and eight stored turns respectively.
+A follow-up host test withheld **all response headers** after the server completed a turn. Chromium 133 repeated the POST on a fresh connection. On `2ef2a47` one submission saved two turns on both the streaming and JSON paths. With single-use tickets, each retransmission returned 409 and each session contained one turn. Two deliberate submissions of identical text still saved two turns. In three eight-request concurrency tests, one, two and eight distinct tickets yielded one, two and eight stored turns respectively.
 
 The updated host reproduced all 300 historical results and their delta counts using tickets, including 36 abstentions. Repeating each ticket on the other endpoint returned 409 in all 300 cases. Chromium accepted those same replies via streaming, ordinary JSON and JSON without `TextDecoder`. Tests also covered stale status, broken UTF-8, invalid source IDs, oversized answers and missing or repeated terminal records. The 64 retrieval rankings and scores were unchanged, and all 48 continuing-session questions retained the expected source and answer term. The Android framing, ticket and prompt tests passed as shell UID 2000.
 
-**Answer accuracy.** Both `4cf4fbd` and `de9669b` answered “How many cores does the Dimensity 930 have?” with six under ordinary retrieval. The [first passage](research/colbert/knowledge/arm_architecture.txt#L15) and [another retrieved passage](research/colbert/knowledge/moltar.txt#L1) describe two A78s and six A55s. On the Motorola, `/sys/devices/system/cpu/present` reported `0-7`; `/proc/cpuinfo` listed six `0xd05` and two `0xd41` CPUs.
+**Answer accuracy.** Both `5825cfa` and `2ef2a47` answered “How many cores does the Dimensity 930 have?” with six under ordinary retrieval. The [first passage](research/colbert/knowledge/arm_architecture.txt#L15) and [another retrieved passage](research/colbert/knowledge/moltar.txt#L1) describe two A78s and six A55s. On the Motorola, `/sys/devices/system/cpu/present` reported `0-7`; `/proc/cpuinfo` listed six `0xd05` and two `0xd41` CPUs.
 
 On the same frozen index, [adding the two explicit counts](ARCHITECTURE.md#counts-in-retrieved-text) increased the host prompt from 638 to 644 tokens and changed the answer to “The Dimensity 930 has 8 cores.” Passage IDs stayed `[17, 15, 4, 30, 33]`. Ordinary and shadow modes agreed. Within each setting, JSON and both stream framings produced identical final results. The CLI agreed. Reopening a V3 session with the old answer and asking again produced eight while preserving the original record. Guarded mode still abstained. With retrieval disabled, the model still incorrectly answered 18.
 
@@ -242,7 +242,7 @@ In 12 other development examples the requested numeral appeared in 8 original an
 
 ### Ticketed chat on the host
 
-We rebuilt `de9669b` on the M4 to establish a local reference for the [11 questions](#workload) at 512 tokens. The original host and Motorola builds agreed on all passage IDs, prompt lengths and finish reasons. Eight answers matched exactly. The answers about Magisk, activation quantization and retrieval-augmented generation diverged after 227, 242 and 360 shared characters respectively. We used the original M4 answers for the host comparisons.
+We rebuilt `2ef2a47` on the M4 to establish a local reference for the [11 questions](#workload) at 512 tokens. The original host and Motorola builds agreed on all passage IDs, prompt lengths and finish reasons. Eight answers matched exactly. The answers about Magisk, activation quantization and retrieval-augmented generation diverged after 227, 242 and 360 shared characters respectively. We used the original M4 answers for the host comparisons.
 
 We compared the two ticketed routes on the updated server using authenticated loopback requests and the same socket for both members of each pair. Each run asked all 11 questions in both orders after a separate warmup per order. We alternated which route went first and reversed that choice for each question in the second order. All 66 pairs matched the original host answers, including source IDs and prompt lengths. Three attempts to start a fresh handset inference run found the phone awake and unlocked, so these measurements apply only to the M4.
 
@@ -257,9 +257,9 @@ Values are means from POST submission through client parsing. We added runs 2 an
 
 The separate ticket request immediately before each chat took a median 0.566 ms across 132 calls. Including that request on both sides gave a mean first-text lead of 188.24 ms. In a status-only test with the normal index check, median time for a fresh connection was 0.356 ms without a ticket and 0.359 ms with one. On reused connections both rounded to 0.283 ms. Each condition included 540 observations after dropping the first request from each of 18 blocks of 31. The [reproduction commands](#reproduce-an-http-block) cover both timings.
 
-### Stress tests after 423240f
+### Stress tests after 828538d
 
-We rebuilt [`423240f`](https://github.com/anjaustin/moltar/tree/423240ffed52bef062b9e8e1281f72b30d15e35d) with the same checkpoints and pinned runtime. The stripped Android server matched the published SHA-256. We kept the retrieval corpus, ranking and inference settings fixed.
+We rebuilt [`828538d`](https://github.com/anjaustin/moltar/tree/828538d669721d6397a3e6ced22eb4355010d2d2) with the same checkpoints and pinned runtime. The stripped Android server matched the published SHA-256. We kept the retrieval corpus, ranking and inference settings fixed.
 
 **Lost headers and a full server.** A loopback proxy let the first POST finish, then dropped the downstream connection before forwarding headers. Chromium 133 repeated the POST. With all 16 upstream slots occupied on the second attempt, the two HTTP statuses were 200 and 503. The published page showed only `busy`, despite one saved turn. The updated page warns the user to check the turn count before resending. With a successful reload or 40 intervening ticket requests the retry returned 409. Each of the nine trials per build (three conditions × streaming, JSON and JSON without `TextDecoder`) saved exactly one turn.
 
@@ -275,7 +275,7 @@ We also ran 12 races per build with retrieval enabled. Each started with an unsa
 
 An earlier mixed run exceeded a 60-second client timeout. With a 240-second timeout, the longest requests in the completed runs took 46.54 s on the reference and 15.69 s on the update. Other model jobs were running on the host. These queueing times do not measure a change in inference speed.
 
-Each server granted eight persistent connections and closed a connection after its 32nd request. On `423240f` and the updated build respectively, idle eviction took 5,012 and 5,008 ms. An incomplete request returned HTTP 408 after 10,002 and 10,010 ms. On shutdown during a stream, both builds finished the active reply and saved it. We also reset eight streams per build after receiving between 1 and 96 deltas. All interrupted turns were absent from memory and their tickets were rejected on reuse.
+Each server granted eight persistent connections and closed a connection after its 32nd request. On `828538d` and the updated build respectively, idle eviction took 5,012 and 5,008 ms. An incomplete request returned HTTP 408 after 10,002 and 10,010 ms. On shutdown during a stream, both builds finished the active reply and saved it. We also reset eight streams per build after receiving between 1 and 96 deltas. All interrupted turns were absent from memory and their tickets were rejected on reuse.
 
 An earlier test required every successful ticket request to keep the connection open. It failed without recording the status or connection header. We then deliberately held one, four and eight persistent slots during three batches of eight ticket requests. Each build issued 24 tickets with HTTP 200, keeping 11 connections and closing 13. All 24 first submissions succeeded, including the 13 sent on new connections. All 24 replays returned 409.
 
@@ -297,7 +297,7 @@ We reopened copies of those three one-turn sessions on the reference, updated an
 
 **Adversarial counts.** We fixed 44 cases before testing and held 16 out of prompt development. Each case specified both the expected answer and whether the retrieved passages justified a two-group total. We tested the rule under every ordering of the passages (82 orderings). We also ran the ranker and generator on both chat routes. The table counts each question once. We read the complete replies against the fixture requirements: an unqualified answer fails when it omits a required condition, ignores a conflict or counts the wrong unit.
 
-| Cases | Correct note or omission, `423240f` | Updated | Correct reply, `423240f` | Updated |
+| Cases | Correct note or omission, `828538d` | Updated | Correct reply, `828538d` | Updated |
 |---|---:|---:|---:|---:|
 | Development | 12/28 | 28/28 | 5/28 | 8/28 |
 | Held out | 11/16 | 16/16 | 8/16 | 8/16 |
@@ -306,7 +306,7 @@ The updated rule withheld 21 unsupported notes. **Held-out answer accuracy did n
 
 In an additional comparison we placed an unrelated quantity beside a direct two-group statement. Showing the operands in the note improved complete answers from 6/8 to 7/8 on development cases and from 11/12 to 12/12 on separate transfer cases. One development case overlaps the first table. We counted a reply that correctly added two and ten lamps but then subtracted twelve from the number of doors and concluded “20 lamps” as a failure. These are small, selected tests of a narrow English pattern.
 
-**When the equation does not fit.** We repeated those 20 cases with the prompt allowance set separately for each question to the exact number of tokens used by `423240f` (107–116 tokens). Showing both operands needed six more tokens in every case. An intermediate build dropped the note altogether at these limits. It gave 8/20 correct answers, down from 17/20, including 36 lamps for groups of three and two. Falling back to the short total reproduced all 20 original results exactly, including the three errors. With more space, the full equation still gave 19/20.
+**When the equation does not fit.** We repeated those 20 cases with the prompt allowance set separately for each question to the exact number of tokens used by `828538d` (107–116 tokens). Showing both operands needed six more tokens in every case. An intermediate build dropped the note altogether at these limits. It gave 8/20 correct answers, down from 17/20, including 36 lamps for groups of three and two. Falling back to the short total reproduced all 20 original results exactly, including the three errors. With more space, the full equation still gave 19/20.
 
 **Ticketed chat on the Motorola.** We used the same [11 questions](#workload) in both orders on the updated server, with separate warmups and a 512-token output budget. For each question we reversed which route went first in the second block. Both routes used the same socket within each pair. All 44 replies, source IDs, prompt lengths and finish reasons matched the fresh Android reference. Both builds answered the separate core-count question with eight and the same five passage IDs. We excluded two attempts interrupted by display activation. Both orders in the final run passed the screen, lock, power and thermal checks.
 
@@ -321,7 +321,7 @@ The separate ticket request took a median 5.912 ms across 44 chats. With the nor
 
 Both Android builds saved exactly one turn when Chromium repeated a POST after lost headers on either route. On the final server, three rounds of eight competing requests with one, two and eight tickets stored one, two and eight turns respectively. All 11 survived reload and restart, with a byte-identical snapshot.
 
-After timing, we gave both Android builds the two-document example with three red pins, seven blue pins and twelve unrelated doors. With 110 tokens available both answered 20 pins. With 111 both answered 21. At 128, `423240f` still answered 21; the updated server used 117 prompt tokens and answered ten. Even at the same tight limit of 111, the M4 had answered 19, so we used separate controls for each platform.
+After timing, we gave both Android builds the two-document example with three red pins, seven blue pins and twelve unrelated doors. With 110 tokens available both answered 20 pins. With 111 both answered 21. At 128, `828538d` still answered 21; the updated server used 117 prompt tokens and answered ten. Even at the same tight limit of 111, the M4 had answered 19, so we used separate controls for each platform.
 
 **Ticketed chat on the M4.** We waited for the other stress jobs to finish before running the same 11 questions in both orders twice. The one-minute load average on the ten logical CPUs was 6.48 at the start and 4.91 at the end. Both routes used authenticated loopback connections. All 88 answers matched the rebuilt M4 reference, including the passage IDs, prompt lengths and finish reasons.
 
@@ -337,13 +337,13 @@ Ticket acquisition took a median 0.6475 ms over 88 calls. Including that call on
 
 **Did the update itself change speed?** The two runs differed enough to warrant a separate M4 comparison. We kept both versions loaded, sent one request at a time and alternated which version went first, holding the endpoint fixed. Each version went first 11 times per endpoint. All 44 pairs matched on the entire reply. The one-minute host load average went from 3.62 to 3.11.
 
-| Updated minus `423240f` | Mean difference | Median difference | Update earlier |
+| Updated minus `828538d` | Mean difference | Median difference | Update earlier |
 |---|---:|---:|---:|
 | JSON completion | +1.86 ms | +1.30 ms | 10/22 |
 | First streamed text | −7.45 ms | −0.57 ms | 11/22 |
 | Stream completion | −7.48 ms | −2.60 ms | 13/22 |
 
-These results do not establish a consistent speedup over `423240f`. Both versions already stream. The larger first-text leads above compare streaming with waiting for a complete JSON reply on the same build.
+These results do not establish a consistent speedup over `828538d`. Both versions already stream. The larger first-text leads above compare streaming with waiting for a complete JSON reply on the same build.
 
 ### Prompt processing trials
 
@@ -407,7 +407,7 @@ PY
 
 ## Reusing the ColBERT encoder
 
-We rebuilt [`5613562`](https://github.com/anjaustin/moltar/tree/5613562698a7171ab50c7bcbdf697ccc9ff3402c) and the new code for the phone above. The baseline Moltar executables matched the earlier Android release byte for byte. Both builds used the same freshly built shared libraries. The new chat path keeps the query encoder in a private process. The pinned CPU encoder also skips its unused vocabulary projection for queries and documents. The generator still processes the full prompt.
+We rebuilt [`de9820f`](https://github.com/anjaustin/moltar/tree/de9820f415a69ba408d51746a2d5b6ed98c5fef9) and the new code for the phone above. The baseline Moltar executables matched the earlier Android release byte for byte. Both builds used the same freshly built shared libraries. The new chat path keeps the query encoder in a private process. The pinned CPU encoder also skips its unused vocabulary projection for queries and documents. The generator still processes the full prompt.
 
 **Mean warm HTTP latency fell by 927.94 ms (19.66%).** The new build finished sooner in all 22 matched pairs. All 22 complete JSON replies matched, with five passages and 551–678 prompt tokens. These are measurements on one phone and 11 distinct questions, each asked in two orders.
 
@@ -470,7 +470,7 @@ PY
 
 ### Where the time went
 
-In the earlier 11-question profile of `5613562`, each retrieval spent an average of 475.27 ms loading ColBERT, 143.82 ms fingerprinting it and 77.77 ms closing it. Searching all 50 chunks took 3.70 ms. Keeping the encoder loaded avoids repeating the first three operations while retaining the complete search. In a separate trial with just that change, warm HTTP time fell from 4,664.89 to 3,939.72 ms across ten questions.
+In the earlier 11-question profile of `de9820f`, each retrieval spent an average of 475.27 ms loading ColBERT, 143.82 ms fingerprinting it and 77.77 ms closing it. Searching all 50 chunks took 3.70 ms. Keeping the encoder loaded avoids repeating the first three operations while retaining the complete search. In a separate trial with just that change, warm HTTP time fell from 4,664.89 to 3,939.72 ms across ten questions.
 
 A trace of the original CPU graph showed that it also computed vocabulary logits for all 32 query tokens. That multiplication averaged 173.34 ms per query. The dense projection supplying the token embeddings averaged 0.14 ms. The [optimized encoder](research/colbert/native_encoder.h) skips the vocabulary multiplication only when the checkpoint and CPU graph match its guards. Generation still computes logits normally.
 
@@ -518,7 +518,7 @@ A separate thread-pool trial on the earlier build averaged 3,742.92 ms warm vers
 
 ## December 2026 audit and retest
 
-On December 21 we rebuilt [`5867a15`](https://github.com/anjaustin/moltar/tree/5867a15affd6bf5049675412ce19b51108a7880c) and tested the updated code on the systems above. The following results are separate from the original [inference](#inference), [recall](#conversation-recall-and-answers) and [retrieval](#document-retrieval) comparisons.
+On December 21 we rebuilt [`a8b8009`](https://github.com/anjaustin/moltar/tree/a8b8009312aba7d6b08352123cd53a48e495fb60) and tested the updated code on the systems above. The following results are separate from the original [inference](#inference), [recall](#conversation-recall-and-answers) and [retrieval](#document-retrieval) comparisons.
 
 ### Continuing conversations
 

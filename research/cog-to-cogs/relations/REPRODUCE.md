@@ -19,7 +19,7 @@ python3 -IB research/cog-to-cogs/relations/bundle.py check
 
 The archive stands alone for offline checks. This verifies file hashes, prompt and reply bytes, observer agreement, V3 contents, score arrays and candidate products, activation records and masks, device receipts, timing arithmetic and the [information bound](COOPERATION.md#the-information-lost-at-the-interface). Re-executing model operations or rebuilding the scalar projection for all vocabulary entries requires the checkpoint. A local checkout with the original raw recordings can also use `bundle.py check build/cog-to-cogs/relations-evidence.zip`.
 
-The original records use runtime `990d9723819106fffd63dc90da1aa972c6e0b17c`. The table gives SHA-256 of each original prospective lock. Fresh locks include time and executable identities, so fresh collections will have different digests.
+The original records were collected at pre-rewrite runtime `990d9723819106fffd63dc90da1aa972c6e0b17c`, whose rewritten counterpart is `58ff4ee09684cf487049abfe9b268a8e9b1f99a1` (byte-identical `research/` sources; see [HISTORY_REWRITE.md](../../../HISTORY_REWRITE.md)). The table gives SHA-256 of each original prospective lock. Fresh locks include time and executable identities, so fresh collections will have different digests.
 
 | Study | Lock under `build/cog-to-cogs/relations/` | SHA-256 |
 |---|---|---|

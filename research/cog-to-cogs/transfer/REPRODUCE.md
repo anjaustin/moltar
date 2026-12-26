@@ -188,7 +188,7 @@ arguments only in a new copy without `build/cog-to-cogs/years`.
 ## New collection
 
 Use a separate copy of the project at parent
-`990d9723819106fffd63dc90da1aa972c6e0b17c`, with the pinned submodule,
+`58ff4ee09684cf487049abfe9b268a8e9b1f99a1`, with the pinned submodule,
 the two verified GGUFs and the original study 8 helper and imports. Overlay
 the desired source snapshot, including its `reserved/` records. Restore
 all native directories from that snapshot before building; the freeze

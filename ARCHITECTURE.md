@@ -23,7 +23,7 @@ For a component, the second description must also name the same kind of part. Wh
 
 The note can use leftover space and space occupied by previous exchanges with the identical question. Those exchanges can otherwise reintroduce an old arithmetic error. When the equation is too long, chat tries the shorter total. If either form fits, chat omits the repeated exchanges from this prompt and keeps them in the saved session. If a ranked passage or the short total would be cut short, chat uses its ordinary prompt. Retrieval order, scores, evidence selection and abstention are unchanged.
 
-This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [stress tests](PERFORMANCE.md#stress-tests-after-423240f) score the decision to add a note separately from the generated answer.
+This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [stress tests](PERFORMANCE.md#stress-tests-after-828538d) score the decision to add a note separately from the generated answer.
 
 ### Where factual checks fit
 

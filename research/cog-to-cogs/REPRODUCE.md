@@ -112,7 +112,7 @@ The [hidden-consequence](hidden-consequence/README.md) and [state discovery](sta
 
 To check the [33 original inputs and records](predictive.sha256) without a locked executable, use `python3 -IBS research/cog-to-cogs/replay_predictive.py --check`. The [predictive audit](predictive_audit/README.md#reproduction) tests complete observation trees, counts alternative minimum machines and changes each lesson separately. It has its own results and reproduction commands.
 
-The [application and device audit](predictive_audit/ENGINEERING.md#recheck-the-evidence) covers the separate host and handset regressions after `c4202c2`. Its summaries are in Git. Recounting those measurements requires the local recordings.
+The [application and device audit](predictive_audit/ENGINEERING.md#recheck-the-evidence) covers the separate host and handset regressions after `c10d500`. Its summaries are in Git. Recounting those measurements requires the local recordings.
 
 The [language and order experiments](language/AUDIT.md) use the archived switch simulator and five local text files. `python3 -IBS -m unittest discover -s research/cog-to-cogs/language -v` regenerates the complete recording and checks both studies in a fresh directory. No model, handset or previous build is needed.
 
@@ -297,7 +297,7 @@ set -e
 ROOT=$PWD
 mkdir -p build
 H=$(mktemp -d "$PWD/build/historical.XXXXXXXX")
-git archive d92f57f8995d8a21e0318cc8ba2ed17a4ff4408f research/memory research/colbert \
+git archive 9c641177c669e2f55d4047028c8cfe3e1f84d0f1 research/memory research/colbert \
   research/lcvdb research/evidence research/checkpoints.sh research/toolchain.mk | tar -xf - -C "$H"
 cp -R research/cog-to-cogs "$H/research/"
 ln -s "$ROOT/research/llama.cpp" "$H/research/llama.cpp"

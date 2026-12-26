@@ -6,7 +6,7 @@ Moltar runs a local chat agent and HTTP server on the Motorola Moto G Power 5G (
 
 On the tested Moto (`devonn`, Android 14, UID 2000), the designated passage ranked first **30/32** times and appeared in the first five **32/32** times. With two threads and Android running, the original published `llama-bench tg32` result was **64.64 tokens/s**. A [later paired test](PERFORMANCE.md#december-2026-audit-and-retest) measured **46.59** on the reference build and **46.60** on the updated build. See [Performance](PERFORMANCE.md) for the test conditions, generated answers and misses.
 
-Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto). [Historical experiments](archive/README.md) are outside the build and test paths.
+Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto). [Historical experiments](archive/README.md) are outside the build and test paths. Git history was rewritten on 2026-12-26 to strip firmware, checkpoint, and Qdrant blobs and redact device identifiers across all commits; see [history rewrite and provenance](HISTORY_REWRITE.md) for the commit map and frozen-record notes.
 
 ## Can I rely on the answer?
 
@@ -22,7 +22,7 @@ From the repository root, run model-free tests with Bash, Make, a C compiler and
 make check
 ```
 
-This builds in a disposable directory, tests the host and scalar kernels, simulates index failures and checks deployment prerequisites. To add host sanitizers:
+This builds in a disposable directory, tests the host and scalar kernels, simulates index failures, checks deployment prerequisites, and runs the model-free Python research suites (including the live C reader panel on the frozen trial-1 cases). To add host sanitizers:
 
 ```bash
 CFLAGS='-O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all' make check
@@ -148,4 +148,4 @@ python3 research/memory/test_chat.py --bin research/memory \
 
 Add `--stress` to send 528 requests in batches of 16 against a disposable session. Each ticket goes to both chat routes at once. The test counts conflicts and busy responses separately, requires one winner per ticket until the session fills, compares each snapshot with the accepted replies and verifies all 256 turns after restart. You can use `--stress` independently of `--browser`.
 
-The [stress test results](PERFORMANCE.md#stress-tests-after-423240f) also cover lost response headers, malformed streams, concurrent saves and reloads, and cases where the model gave the wrong answer even with the right passages.
+The [stress test results](PERFORMANCE.md#stress-tests-after-828538d) also cover lost response headers, malformed streams, concurrent saves and reloads, and cases where the model gave the wrong answer even with the right passages.

@@ -1,6 +1,6 @@
 # Moltar and determinism · RAW
 
-**Design brief.** Can a phone answer a question, identify the evidence for the answer, and reproduce that decision after a restart or on a different processor? The unit of analysis is a complete turn, including what the next turn can observe. This exploration follows the [Lincoln Manifold Method](https://github.com/anjaustin/lmm/blob/main/LMM.md). The inputs are the native Moltar implementation based on `eb11543`, the local evidence experiment, and its archived M4 and Moto G Power runs.
+**Design brief.** Can a phone answer a question, identify the evidence for the answer, and reproduce that decision after a restart or on a different processor? The unit of analysis is a complete turn, including what the next turn can observe. This exploration follows the [Lincoln Manifold Method](https://github.com/anjaustin/lmm/blob/main/LMM.md). The inputs are the native Moltar implementation based on `b4b5a6e`, the local evidence experiment, and its archived M4 and Moto G Power runs.
 
 ## Starting observations
 

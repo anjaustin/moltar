@@ -69,7 +69,8 @@ We built a complete pipeline to compile, patch, and load custom kernel modules o
 
 **Build command:**
 ```bash
-make -C /home/ztflynn/001/moltar/kernel-mtk M=/home/ztflynn/001/moltar/mdla_probe \
+KDIR=/path/to/kernel-mtk
+make -C "$KDIR" M="$PWD" \
   ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- \
   KCFLAGS="-msign-return-address=all -mbranch-protection=pac-ret+leaf -ffixed-x18 \
            -fsanitize=shadow-call-stack" \

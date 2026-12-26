@@ -2,7 +2,7 @@
 
 **20 December 2026 · [Results](ca_applications_synth.md) · [Derivations](ca_applications_reflect.md) · [Code](../research/ca_applications/)**
 
-All new executions were offline on the host. The one hardware analysis rereads an existing capture. The original experiments at [`1aec399`](https://github.com/anjaustin/moltar/commit/1aec399ea7ac83e155ff7a976fb57caf0716939b) are unchanged. Numbers below count logical events, switch transitions, bytes or test cases. They do not measure handset speed or energy.
+All new executions were offline on the host. The one hardware analysis rereads an existing capture. The original experiments at [`7fb7963`](https://github.com/anjaustin/moltar/commit/7fb796384c6ad7de5fd8ed6f21acd309a2ef0fcf) are unchanged. Numbers below count logical events, switch transitions, bytes or test cases. They do not measure handset speed or energy.
 
 ## Reproduce from the repository root
 

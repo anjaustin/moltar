@@ -1,4 +1,4 @@
-# Append to the d92f57f memory Makefile in a disposable historical source tree.
+# Append to the 9c64117 memory Makefile in a disposable historical source tree.
 $(OUT)/cog-trace: ../cog-to-cogs/trace.c chat.c chat.h $(CHAT_SRC) $(MEM_HEADERS) $(RAG_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LLAMA_INC) $(LDFLAGS) -pthread \
 		-o "$@" $< $(CHAT_SRC) $(LLAMA_LIBS) $(LDLIBS) -lm

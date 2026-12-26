@@ -10,7 +10,7 @@ The strongest example is a fixed input protocol under which a nine-cell grid ret
 
 #### Reproduction record, December 19, 2026
 
-I ran the three commands below from the repository root, off-device, with the original files. The working tree was on `main` at `df32ecac89ecb0a708563b8a15cbed223626b46b`; the routing, `ca_program_*` and AIE files were untracked, so that commit alone cannot reproduce the inputs. See the [file hashes below](#source-digests). Host: arm64 macOS 26.7.3, `/Library/Developer/CommandLineTools/usr/bin/python3` 3.9.6, optimization off. I set `PYTHONDONTWRITEBYTECODE=1` to avoid writing caches. Lean reported `4.23.0`, `arm64-apple-darwin23.6.0`, commit `50aaf682e9b74ab92880292a25c68baa1cc81c87`, Release. The commands assume that version of `lean` is on `PATH`.
+I ran the three commands below from the repository root, off-device, with the original files. The working tree was on `main` at `7ef50d293c374d8cf4ac374127e34dac5391362c`; the routing, `ca_program_*` and AIE files were untracked, so that commit alone cannot reproduce the inputs. See the [file hashes below](#source-digests). Host: arm64 macOS 26.7.3, `/Library/Developer/CommandLineTools/usr/bin/python3` 3.9.6, optimization off. I set `PYTHONDONTWRITEBYTECODE=1` to avoid writing caches. Lean reported `4.23.0`, `arm64-apple-darwin23.6.0`, commit `50aaf682e9b74ab92880292a25c68baa1cc81c87`, Release. The commands assume that version of `lean` is on `PATH`.
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1

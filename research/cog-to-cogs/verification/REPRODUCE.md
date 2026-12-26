@@ -69,7 +69,7 @@ The frozen score program, compact audit and integrity checks agreed.
 ## New measurements
 
 Use an isolated copy of the trial's source tree over parent
-`990d9723819106fffd63dc90da1aa972c6e0b17c`, with the
+`58ff4ee09684cf487049abfe9b268a8e9b1f99a1`, with the
 [pinned submodule and both verified checkpoints](../../../README.md#checkpoints).
 The original host used arm64 macOS, Apple clang, CMake 4.5.1, Ninja 1.13.0,
 Python 3.12 and NDK r27c. For phone collection this checkout needs the
@@ -77,6 +77,8 @@ original study 8 `build/cog-to-cogs/natural/device.py` (its SHA-256 is
 checked by `run.py`), its Python imports and local ADB. Use the same
 submodule for the pre-change server. `ANDROID_NDK` below must point at the
 verified r27c directory. All outputs go into a new laboratory.
+
+The source exports below use rewritten commit `58ff4ee09684cf487049abfe9b268a8e9b1f99a1` (pre-rewrite `990d9723819106fffd63dc90da1aa972c6e0b17c`); its `research/` tree is byte-identical to the original baseline. Frozen `run.py` is pinned by `../bsuite_redteam/audit.sha256`, so `run.py freeze` still asserts the pre-rewrite `HEAD` SHA-1 `990d9723819106fffd63dc90da1aa972c6e0b17c` and must run from an external pre-rewrite checkout (see [HISTORY_REWRITE.md](../../../HISTORY_REWRITE.md)).
 
 ```bash
 set -eu
@@ -109,7 +111,7 @@ make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
   TARGET=android ANDROID_NDK="$ANDROID_NDK" OUT="$A" LLAMA_LIB_DIR="$A" \
   CFLAGS="$F -march=armv8.2-a+dotprod+fp16" agent server "$A/test_facts" "$A/verified-server" "$A/fact-tool"
 mkdir "$LAB/original"
-git archive 990d9723819106fffd63dc90da1aa972c6e0b17c research/memory research/lcvdb \
+git archive 58ff4ee09684cf487049abfe9b268a8e9b1f99a1 research/memory research/lcvdb \
   research/colbert research/evidence research/toolchain.mk | tar -x -C "$LAB/original"
 ln -s "$PWD/research/llama.cpp" "$LAB/original/research/llama.cpp"
 make -C "$LAB/original/research/memory" OUT="$LAB/original/bin" LLAMA_LIB_DIR="$L" CFLAGS="$F" server

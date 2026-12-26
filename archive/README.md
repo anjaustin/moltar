@@ -4,7 +4,7 @@ This directory preserves the experiments, device records and prototypes that pre
 
 ## Cellular computing and MediaTek AIE
 
-The 167 files in `research/aie_file_input/` and the four `research/ca_*/` directories match the [original Moltar snapshot at `090bebb`](https://github.com/anjaustin/moltar/tree/090bebbf3a407e14bad2e50ebe7cebebf98599da) byte for byte. The [reports](reports/), [journals](journal/) and [research notes](research_notes/) retain their relative paths because the offline checks use them.
+The 167 files in `research/aie_file_input/` and the four `research/ca_*/` directories match the [original Moltar snapshot at `f7f59d8`](https://github.com/anjaustin/moltar/tree/f7f59d8b992f50d7b5ccd609ea6f53b17abb00db) byte for byte. The [reports](reports/), [journals](journal/) and [research notes](research_notes/) retain their relative paths because the offline checks use them.
 
 | Start here | Evidence |
 |------------|----------|
@@ -28,7 +28,7 @@ These checks use standard-library Python and saved captures. Keep build outputs 
 
 ### Project history
 
-[Moltar commit `1aec399`](https://github.com/anjaustin/moltar/commit/1aec399ea7ac83e155ff7a976fb57caf0716939b) introduced the routing and hardware experiments. The MediaTek AIE ran a prepared learning example and query in five frames at two logical ticks per frame. The host copied measured bits between frames. The PowerVR GPU ran feedback and parity learning in separate dispatches. Commit `090bebb` added applications, activity measurements and corrections.
+[Moltar commit `7fb7963`](https://github.com/anjaustin/moltar/commit/7fb796384c6ad7de5fd8ed6f21acd309a2ef0fcf) introduced the routing and hardware experiments. The MediaTek AIE ran a prepared learning example and query in five frames at two logical ticks per frame. The host copied measured bits between frames. The PowerVR GPU ran feedback and parity learning in separate dispatches. Commit `f7f59d8` added applications, activity measurements and corrections.
 
 On 20 December 2026, the architecture moved to Spacio Ghosto. Its [native C runtime](https://github.com/anjaustin/spacio-ghosto/blob/main/RUNTIME.md) includes ARM64 NEON, a scalar reference, OpenCL and a MediaTek AIE model and transport. See the [CLI and C examples](https://github.com/anjaustin/spacio-ghosto/blob/main/USAGE.md) and [verification record](https://github.com/anjaustin/spacio-ghosto/blob/main/journal/native_turbo.md). Run `make check` in the Spacio Ghosto checkout.
 
@@ -40,4 +40,4 @@ Follow-up experiments: [What does one site actually do?](journal/ca_changes_synt
 - [TriX](research/trix_lfm2_chip/), [fabric experiments](research/trix_fabric/), [integer matrix multiplication](research/int_matmul/), [GPU experiments](research/gles_gemv/) and [superseded LCVDB kernels](research/lcvdb/): standalone implementations and benchmarks.
 - [Hardware research](MOLTAR.md), [device scripts](scripts/README.md), [setup logs](logs/) and [documentation index](docs/INDEX.md): earlier deployment procedures and observations.
 
-Historical scripts may assume the original checkout layout, change device settings or require build products from earlier experiments. For that layout, see Moltar commit `449a0e8`. The active llama.cpp submodule and Android wrappers remain at the Moltar root. Firmware images, checkpoints and the optional Qdrant binary are local artifacts; older versions were tracked at `43cb9a4`.
+Historical scripts may assume the original checkout layout, change device settings or require build products from earlier experiments. For that layout, see Moltar commit `6854ef6`. The active llama.cpp submodule and Android wrappers remain at the Moltar root. Firmware images, checkpoints and the optional Qdrant binary are local artifacts and are not tracked in this repository; earlier history that tracked them was rewritten on 2026-12-26 (see [HISTORY_REWRITE.md](../HISTORY_REWRITE.md)).

@@ -1,6 +1,6 @@
 # P0: Evidence, representation and answer selection
 
-Baseline: Moltar `d92f57f`, [pinned models](../../README.md#checkpoints), llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011`. Freeze this protocol and the [families](families.json) before generating the first study reply. Record any departure and keep the original measurements.
+Baseline: Moltar `9c64117`, [pinned models](../../README.md#checkpoints), llama.cpp `2cce9fddb7064da34bf69a8539cebd8032713011`. Freeze this protocol and the [families](families.json) before generating the first study reply. Record any departure and keep the original measurements.
 
 **Question.** When an irrelevant number changes the answer, what changed in the evidence, the model's preference at the same point in a sentence, and the claims it actually made? A model can prefer a correct continuation under one prefix and still produce an incorrect free response. Test these separately.
 

@@ -6,7 +6,7 @@ obj-m += mdla_read.o
 # with the final mdla_read.ko output.
 mdla_read-objs := cfi_stub.o mdla_read_main.o
 
-KDIR := /home/ztflynn/001/moltar/kernel-mtk
+KDIR ?= /path/to/kernel-mtk
 ARCH := arm64
 CROSS_COMPILE := aarch64-linux-gnu-
 

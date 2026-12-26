@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rewrite Git history to strip firmware, boot, Magisk, `research/qdrant`, and `.pt` checkpoint blobs and to redact device MAC, pre-ICCID, serial, and author-specific home paths in all commits. Reconcile non-frozen commit links and document the old-to-new commit map and untouched prospective locks in [history rewrite and provenance](HISTORY_REWRITE.md). Historical commits named below this entry use rewritten SHA-1 prefixes.
+- Run the model-free Python research suites and the live C reader panel ([`test_reader.py`](research/cog-to-cogs/verification/test_reader.py)) in `make check` (`research/check.sh`), repair syntax errors in archived Python experiments, track the journal, reports, market research notes, and previously ignored reproducibility records, and align the market workbook row heights and FTS5 label-literal pin so `verify_market.py` passes.
 - Let the model [finish naturally](ARCHITECTURE.md#a-turn) in the Moltar agent and server. Remove `-n` from launch commands. Context exhaustion (422) and reply storage overflow (507) fail the turn without storing a partial answer. Streaming clients should discard provisional text on a terminal error.
 - Document [Cog to Cogs](COG_TO_COGS.md): where the frozen 350M model misapplies facts, what a count solver contributed and why agreement between answers cannot establish correctness. Record [answer quality and delivery costs](PERFORMANCE.md#cog-to-cogs). Experimental answer correction remains outside ordinary chat.
 - Warn about uncertain submissions if a retry meets a busy server. Reject partial HTTP responses, duplicate JSON keys and inconsistent terminal records in the web chat. Add an optional [concurrent session test](README.md#real-model-tests).
@@ -25,7 +27,7 @@
 - Moved cellular and AIE studies, earlier prototypes, device setup scripts and research records to the [archive](archive/README.md). Cellular development continues in [Spacio Ghosto](https://github.com/anjaustin/spacio-ghosto).
 - Kept the pinned llama.cpp submodule, working memory, document retrieval, agent, HTTP server and Android build tools at their existing paths. Historical paths below refer to the layout at the time of each change.
 
-## 44ac2ab — Knowledge base expansion (2026-02-09)
+## c54bf30 — Knowledge base expansion (2026-02-09)
 
 ### Added
 - **4 new knowledge documents** in `research/colbert/knowledge/`:
@@ -42,7 +44,7 @@
 - MaxSim search at 50 chunks: **~92 ms** (under 100 ms target)
 - Cross-domain retrieval verified: distinctive queries retrieve correct domain chunks
 
-## 7cda8d5 — HTTP server + web chat UI (2026-02-09)
+## f7e670d — HTTP server + web chat UI (2026-02-09)
 
 ### Added
 - **`moltar-server`** (`research/memory/moltar-server.c`) — single-threaded HTTP server embedding the full three-layer memory agent (LFM2 inference + LCVDB working memory + ColBERT RAG + session persistence) in one 37 KB binary
@@ -63,7 +65,7 @@
 - `GET /` serves 3050 bytes of web UI HTML
 - Follow-up chat demonstrates working memory (references prior turn)
 
-## d7a6320 — Knowledge ingestion pipeline (2026-02-09)
+## 607a035 — Knowledge ingestion pipeline (2026-02-09)
 
 ### Added
 - **`moltar_rag ingest`** command in `moltar_rag.c` — reads text file, splits by paragraph (double newline), min 80 chars, max 1600 chars with word-boundary splitting, appends to existing index, updates manifest
@@ -74,14 +76,14 @@
 - Append mode preserves existing index
 - `/learn` from agent adds chunk 10, RAG search finds it ranked #1 for distinctive query
 
-## 5f31b55 — Code hardening (2026-02-09)
+## 348bb40 — Code hardening (2026-02-09)
 
 ### Fixed
 - **Heap-allocated `per_token` array** in `moltar_rag.c` — was 64 KB on stack, now `malloc`'d with error handling + `free`
 - **`strncpy` → `snprintf`** in `moltar-agent.c` — 5 call sites now guarantee null-termination
 - **`posix_memalign` error checking** — both calls in `moltar-agent.c` now bail cleanly on failure
 
-## 65810c4 — Comprehensive documentation update (2026-02-09)
+## e5bc381 — Comprehensive documentation update (2026-02-09)
 
 ### Changed
 - Updated all 5 core docs (README.md, PRD.md, ARCHITECTURE.md, PERFORMANCE.md, CHANGELOG.md)
@@ -89,7 +91,7 @@
 - Corrected RAG latency tables (standalone ~2s vs agent ~10-14s with model swap)
 - 285 insertions across 5 files
 
-## 7445fc1 — Persistent session memory (2026-02-09)
+## 020c2bc — Persistent session memory (2026-02-09)
 
 ### Added
 - **Persistent session memory** (`moltar-agent.c`) — save/load LCVDB state + turn text across agent restarts
@@ -103,7 +105,7 @@
 - Turn counter continues across sessions (1→2 in session 1, 3 in session 2)
 - Auto-save on exit confirmed: `[moltar] Session saved: 2 turns -> /data/local/tmp/session.bin`
 
-## 2623788 — Background LFM2 model prefetch (2026-02-09)
+## a427fda — Background LFM2 model prefetch (2026-02-09)
 
 ### Added
 - **Background prefetch** in `rag_retrieve()` — after ColBERT embedding subprocess exits, starts `cat model.gguf > /dev/null &` to fault LFM2 pages back into page cache while MaxSim search runs
@@ -116,14 +118,14 @@
 - RAG-enabled query latency: ~13.6 s with Android running (model swap I/O partially hidden)
 - Without RAG: ~5.6 s
 
-## b35b22c — Query sanitization (2026-02-09)
+## ca1ccf8 — Query sanitization (2026-02-09)
 
 ### Fixed
 - **Shell injection vulnerability** in `moltar-agent.c` — user query was passed directly into `system()` via `-p "%s"`. Shell metacharacters (`"`, `$`, `` ` ``, `\`) could break the command or cause injection.
 - **Fix**: Query written to temp file (`/data/local/tmp/rag_query_agent.txt`), passed via `-f <file>` to `llama-embedding`. No user input ever touches the shell command string.
 - Tested with `"`, `$HOME`, `` `whoami` `` in query — works correctly.
 
-## 224a215 — Variance-weighted mean-centered MaxSim (2026-02-09)
+## 06b1a6b — Variance-weighted mean-centered MaxSim (2026-02-09)
 
 ### Added
 - **Variance-weighted MaxSim** in `moltar_rag.c` — fixes RAG retrieval quality on small corpora
@@ -139,13 +141,13 @@
 - GPU query (want chunk 6): #4 → #3
 - Agent now answers "21 tokens per second" (correct) instead of hallucinating
 
-## af767fd — Documentation update for ColBERT RAG (2026-02-09)
+## 3a595de — Documentation update for ColBERT RAG (2026-02-09)
 
 ### Changed
 - **PRD.md** — marked ColBERT RAG integration as DONE, added end-to-end latency breakdown table (10.5s total), updated completed milestones
 - **ARCHITECTURE.md** — added subprocess architecture section, ColBERT RAG pipeline diagram, model prefetch description, `--rag` flag documentation
 
-## e65a47d — ColBERT RAG integration in moltar-agent (2026-02-09)
+## 94e9c89 — ColBERT RAG integration in moltar-agent (2026-02-09)
 
 ### Added
 - **ColBERT RAG in moltar-agent** — knowledge retrieval via subprocess calls to `llama-embedding` and `moltar_rag`
@@ -160,7 +162,7 @@
 - Working memory + RAG coexistence confirmed
 - End-to-end latency: ~10.5 s (ColBERT embed ~0.9s + MaxSim ~15ms + model swap ~4-5s + prompt ~2.4s + generation ~2.9s)
 
-## 763ee59 — moltar-agent: three-layer memory integration (2026-02-09)
+## 1f64590 — moltar-agent: three-layer memory integration (2026-02-09)
 
 ### Added
 - **`moltar-agent`** (`research/memory/moltar-agent.c`) — multi-turn LLM with three-layer memory
@@ -233,7 +235,7 @@
 
 ---
 
-## dea7fb2 — GPU probe + OpenCL benchmark (2026-02-08)
+## 48ab070 — GPU probe + OpenCL benchmark (2026-02-08)
 
 ### Added
 - `gpu_probe.c` — OpenCL device query for PowerVR BXM-8-256
@@ -244,7 +246,7 @@
 ### Measured
 - GPU dispatch overhead: ~40 us (too slow for standalone VDB, useful for async)
 
-## befeaa5 — int16 overflow fix + NEON search (2026-02-07)
+## c82df21 — int16 overflow fix + NEON search (2026-02-07)
 
 ### Fixed
 - **int16 overflow in NEON dot products** — SMULL+SMLAL accumulating 3 chunks into int16 can exceed +/-32767. Fixed all 7 dot product sites in `distance.S` and `build.S` by widening to int32 via SADDLP/SADALP after each chunk.
@@ -256,7 +258,7 @@
 ### Measured
 - N=256: 18,870 ns/query, 53K QPS, 99.6% recall@5
 
-## 3184ced — HNSW diversity heuristic + search fixes (2026-02-07)
+## 0545218 — HNSW diversity heuristic + search fixes (2026-02-07)
 
 ### Added
 - **HNSW diversity heuristic** in `build.S` — Algorithm 4 extended heuristic: collect 2*M candidates, sort by score, keep candidate C only if `dot(query, C) > dot(S, C)` for all selected S
@@ -265,7 +267,7 @@
 ### Fixed
 - Search under-exploration at larger N
 
-## 75829b8 — Q8_0 RS kernel + VDB foundation (2026-02-06)
+## 012603a — Q8_0 RS kernel + VDB foundation (2026-02-06)
 
 ### Added
 - **Q8_0 Row-Scaled kernel** — `block_q8_0x4_rs` (128 bytes), NEON DOTPROD GEMV
@@ -275,7 +277,7 @@
 ### Measured
 - LFM2-350M Q8_0: 40.9 tok/s (corrected after cache fix)
 
-## 0db4425 — Graph dispatch + fast-forward (2026-02-06)
+## 03605b7 — Graph dispatch + fast-forward (2026-02-06)
 
 ### Added
 - **Graph dispatch fast path** — bypass scheduler overhead for simple graphs
@@ -286,7 +288,7 @@
 ### Measured
 - LFM2-350M Q4_0: 56.8 -> 58.3 tok/s (+2.6%)
 
-## 89b555e — Barrier-skip optimization (2026-02-05)
+## 862447c — Barrier-skip optimization (2026-02-05)
 
 ### Added
 - Skip pthread barriers when only 1 thread has work
@@ -294,7 +296,7 @@
 ### Measured
 - LFM2-350M Q4_0: 56.0 -> 56.8 tok/s (+1.4%)
 
-## bd3dad3 — GEMM dispatch (2026-02-05)
+## 84200a8 — GEMM dispatch (2026-02-05)
 
 ### Added
 - **GEMM kernel** — 4 activation rows processed simultaneously with weight reuse
@@ -303,7 +305,7 @@
 ### Measured
 - LFM2-350M Q4_0 pp32: 304 tok/s (3x over sequential GEMV)
 
-## 0614203 — Row-Scaled Q4_0 (2026-02-04)
+## 3571b6a — Row-Scaled Q4_0 (2026-02-04)
 
 ### Added
 - **Row-Scaled Q4_0 format** (`block_q4_0x4_rs`) — 64-byte cache-line-aligned blocks
@@ -314,7 +316,7 @@
 ### Measured
 - LFM2-350M Q4_0: 55.8 tok/s (baseline for optimization series)
 
-## 69c0a5b — DRAM bandwidth discovery (2026-02-04)
+## 7993f7d — DRAM bandwidth discovery (2026-02-04)
 
 ### Discovered
 - **Android framework consumes ~4 GB/s DRAM bandwidth** — SurfaceFlinger, SystemUI, etc.

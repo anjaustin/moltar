@@ -95,7 +95,7 @@ Starting in [study 9](MANIFOLD.md), the Lincoln Manifold Method helped organize 
 
 ## The failure that started the project
 
-In the [stress tests](../../PERFORMANCE.md#stress-tests-after-423240f), both chat routes returned the same answer to this question:
+In the [stress tests](../../PERFORMANCE.md#stress-tests-after-828538d), both chat routes returned the same answer to this question:
 
 > **Passage 1:** The Arch combines 2 violet lamps with 10 orange lamps.
 >
@@ -135,9 +135,9 @@ Points 4–6 repeat as the model generates tokens. A verifier at point 7 can pre
 
 ## Research log
 
-### 2026-12-21 — Baseline at `d92f57f`
+### 2026-12-21 — Baseline at `9c64117`
 
-The [adversarial count tests](../../PERFORMANCE.md#stress-tests-after-423240f) scored two decisions separately:
+The [adversarial count tests](../../PERFORMANCE.md#stress-tests-after-828538d) scored two decisions separately:
 
 | Measure | Development | Held out |
 |---|---:|---:|

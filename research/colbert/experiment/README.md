@@ -65,7 +65,7 @@ The optional targets accept `MOLTAR_DATA_DIR`. `make check` exercises alignment,
 
 ## Measurements
 
-Base: `eb11543`, pinned llama.cpp `2cce9fd`, Q4_0 checkpoints. Host: Apple M4, CPU encoding and decoding. Handset: Moto G Power 5G (2023), Android 14 shell, CPU mask `c0`. The phone encoded its own documents and queries. These are small controlled tests. The examples repeat subjects and templates, so rows within a test are related.
+Base: `b4b5a6e`, pinned llama.cpp `2cce9fd`, Q4_0 checkpoints. Host: Apple M4, CPU encoding and decoding. Handset: Moto G Power 5G (2023), Android 14 shell, CPU mask `c0`. The phone encoded its own documents and queries. These are small controlled tests. The examples repeat subjects and templates, so rows within a test are related.
 
 ### Does the passage support the question?
 
@@ -159,7 +159,7 @@ These are the original extraction measurements. See [the audit](REDTEAM.md) for 
 
 The CLI links the scorer statically. On Android it ran in a fresh directory with only that executable. Both the executable and the shared library import only `libc`, `libm` and `libdl` on this target. A separate Android client with one hard-coded vector, the scorer and the policy used 8,384 bytes and reproduced the expected margin and selection on the phone.
 
-The linked Android agent, server and retriever grew by a combined 5,784 bytes relative to the earlier experiment, or 19,976 bytes relative to `eb11543`. These comparisons use unstripped files and the same NDK and runtime libraries. The earlier builds reproduced their recorded hashes. Neither frontend needs a separately installed copy of the library.
+The linked Android agent, server and retriever grew by a combined 5,784 bytes relative to the earlier experiment, or 19,976 bytes relative to `b4b5a6e`. These comparisons use unstripped files and the same NDK and runtime libraries. The earlier builds reproduced their recorded hashes. Neither frontend needs a separately installed copy of the library.
 
 | Median per call, shared library | Apple M4 | Moto G Power 5G (2023) |
 |---|---:|---:|
