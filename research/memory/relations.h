@@ -83,7 +83,7 @@ enum operation {
     PRICE, GAP, CHANGE, BALANCE, COMPARE, FIRST_COACH, OTHER_TRAIN, PIANIST, WINNER,
     WORKDAY, DATE_ONLY, DUTY, GROUP_TOTAL, UNCOUNTED, LENGTH, LOWER_BOUND, INTERSECTION_UNKNOWN,
     NO_OVERLAP, TICKET, APPOINTMENT, FERRY, INSPECT, DRAWER, BEFORE, PLUS_MINUTES, BOOKED, COLOR,
-    TOOL_PAIR
+    TOOL_PAIR, SCARF_TOTAL
 };
 
 typedef struct {
@@ -98,8 +98,6 @@ static const rule joins[] = {
      NULL,NULL,FIRST_COACH},
     {"Which bus leaves first?", "@A pulls out at noon. @B follows ^0 minutes later.",
      NULL,"Bus @A leaves first.",BEFORE},
-    {"What time does bus @A leave? Also give the fare.", "Bus @A leaves at ~0.",
-     "Fare: $#1.", "Bus @A leaves at ~0 with a fare of $#1.",COPY},
     {"How many @a does the @A have?", "The @A has ^0 @a in total. ^1 were given away afterwards.",
      NULL,"The @A has #2 @a in total.",SUBTRACT},
     {"How many @a does the @A have?", "The @A used to have ^0 @a.",
@@ -153,7 +151,9 @@ static const rule joins[] = {
     {"Did the @a arrive before closing, and by how many minutes?", "The @a arrived at ~0.",
      "The @b closes at ~1 sharp.",NULL,ELAPSED},
     {"How many distinct @a signed at least one of the two logs?", "The @b log has ^0 distinct @a. The @c log has ^1 distinct @a.",
-     "The same ^2 people signed both logs; nobody else signed twice.", "#3",UNION_SIZE},
+     "The same ^2 @d signed both logs; nobody else signed twice.", "#3",UNION_SIZE},
+    {"How many distinct @a signed at least one of the two logs?", "The @b log has ^0 distinct @a. The @c log has ^1 distinct @a.",
+     "The same ^2 @a signed both logs; no other @a signed twice.", "#3",UNION_SIZE},
     {"How many of the orders are neither late nor damaged?", "There are ^0 orders: ^1 are late and ^2 are damaged.",
      "No damaged order is late.", "#4",NEITHER},
     {"How many of the orders are neither late nor damaged?", "There are ^0 orders: ^1 are late and ^2 are damaged.",
@@ -177,7 +177,7 @@ static const rule joins[] = {
     {"What is the confirmed total number of @a?", "One final inventory says ^0 @a. Neither inventory takes priority.",
      "The other final inventory also says ^1 @a.",NULL,GROUP_TOTAL},
     {"How many scarves are there in all, and how many are @a?", "The shop has ^0 @a scarves. Every other scarf is @b.",
-     "There are ^1 @b scarves.", "#2 total, #0 @a",SUM},
+     "There are ^1 @b scarves.", "#2 total, #0 @a",SCARF_TOTAL},
     {"How many scarves are there in all, and how many are @a?", "The shop has ^0 @a scarves. Every other scarf is @b.",
      "The @b scarves have not been counted.", "The total is unknown. #0 are @a.",UNCOUNTED},
     {"Is the road to @A open today?", "An official bulletin says the road to @A reopened this morning and is open today.",
@@ -201,7 +201,9 @@ static const rule joins[] = {
     {"How many different @a worked either shift?", "^0 @a worked the early shift and ^1 worked the late shift.",
      "No one worked both shifts.", "#2",NO_OVERLAP},
     {"How many different @a worked either shift?", "^0 @a worked the early shift and ^1 worked the late shift.",
-     "Some people worked both shifts. The overlap was never counted.",NULL,INTERSECTION_UNKNOWN},
+     "No @a worked both shifts.", "#2",SUM},
+    {"How many different @a worked either shift?", "^0 @a worked the early shift and ^1 worked the late shift.",
+     "Some @b worked both shifts. The overlap was never counted.",NULL,INTERSECTION_UNKNOWN},
     {"Which weekday is the new @a scheduled for?", "The old @A @a was cancelled.",
      "The replacement is booked for @B.", "@B",BOOKED},
     {"Which weekday is the new @a scheduled for?", "The old @A @a was cancelled.",
@@ -285,6 +287,17 @@ static int length_unit(const char *s) {
         "kilometer","kilometers","kilometre","kilometres",NULL
     };
     return member(s,units);
+}
+
+/* A reference to "people" or "no one" can constrain individuals, never
+ * counts of organizations, shifts, entries or other collective units. */
+static int individuals(const char *s) {
+    static const char *const persons[] = {
+        "people","individuals","hikers","walkers","visitors","guests","participants",
+        "volunteers","workers","employees","nurses","doctors","members","students",
+        "teachers","runners","climbers","campers","passengers","signers",NULL
+    };
+    return member(s, persons);
 }
 
 static enum fact_reason calculate(const rule *rule, bindings *b, fact_result *r) {
@@ -403,16 +416,31 @@ static enum fact_reason calculate(const rule *rule, bindings *b, fact_result *r)
         break;
     }
     case NO_OVERLAP:
+    case SCARF_TOTAL:
     case SUM:
     case SUBTRACT:
     case PLUS_MINUTES:
+        if (rule->op == NO_OVERLAP && !individuals(a[0])) return FACT_SOURCE;
         if (rule->op == SUM && *a[1] && same(a[0],a[1])) return FACT_SOURCE;
+        if (rule->op == SCARF_TOTAL) {
+            /* The shop's single-fabric categories partition its stock.
+             * A color and a fabric, for example, may overlap. */
+            static const char *const fabrics[] = {"silk","cotton","wool","linen","polyester",NULL};
+            if (same(a[0],a[1])) return FACT_SOURCE;
+            if (n[0] && n[1] && (!member(a[0],fabrics) || !member(a[1],fabrics))) {
+                reason = FACT_UNKNOWN;
+                out = "The total is unknown. #0 are @a.";
+                break;
+            }
+        }
         n[2] = n[0] + (rule->op == SUBTRACT ? -n[1] : n[1]);
         if (n[2] < 0) return FACT_CONFLICT;
         if (rule->op == PLUS_MINUTES && n[2] >= 1440) return FACT_SOURCE;
         b->bound |= 4;
         break;
     case UNION_SIZE:
+        if (*a[3] && (!individuals(a[0]) || (!same(a[3],"people") && !same(a[0],a[3]))))
+            return FACT_SOURCE;
         if (same(a[1],a[2]) || n[2] > n[0] || n[2] > n[1]) return FACT_CONFLICT;
         n[3] = n[0]+n[1]-n[2];
         b->bound |= 8;
@@ -442,6 +470,7 @@ static enum fact_reason calculate(const rule *rule, bindings *b, fact_result *r)
         }
         break;
     case INTERSECTION_UNKNOWN:
+        if (!same(a[0],a[1]) && !(same(a[1],"people") && individuals(a[0]))) return FACT_SOURCE;
         if (!n[0] || !n[1]) return FACT_CONFLICT;
         if (n[0] == 1 || n[1] == 1) out = n[0] > n[1] ? "#0" : "#1";
         else { reason = FACT_UNKNOWN; out = "The total is unknown because the overlap was not counted."; }

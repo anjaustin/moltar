@@ -30,7 +30,12 @@ MOLTAR_FACT_TOOL="$T/fact-tool" python3 -IB -m unittest discover -s "$S"
 ```
 
 The [live reader test](test_reader.py) checks the current C reader on all
-116 frozen cases. The historical [regression.py](regression.py) expectations
+116 frozen cases. For the scored 100 it verifies the complete answer,
+reason, draft decision and citation mask with the original prompt evidence
+in both passage orders. It also checks the full history when recall
+excluded earlier cabin assignments. For an end-to-end CLI replay with
+both checkpoints, see [both scored panels](../coverage/REPRODUCE.md#current-host-with-both-models).
+The historical [regression.py](regression.py) expectations
 belong to the trial-1 reader sources; the current adapter is
 [transfer/regression.py](../transfer/regression.py). Earlier evidence
 archives use their own snapshots of shared source and documentation. Leave

@@ -18,6 +18,7 @@ UBSAN_OPTIONS=halt_on_error=1 "$T/check-san"
 make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
   OUT="$T" "$T/fact-tool"
 python3 -IB "$S/reader.py" "$T/fact-tool"
+MOLTAR_FACT_TOOL="$T/fact-tool" python3 -IB -m unittest discover -s "$S"
 cc -std=c11 -O2 -Wall -Wextra -Werror "$S/partial.c" research/memory/facts.c -o "$T/partial"
 "$T/partial" diagnose
 ```
@@ -25,11 +26,36 @@ cc -std=c11 -O2 -Wall -Wextra -Werror "$S/partial.c" research/memory/facts.c -o 
 The [second reader](recount.py) checks the compact panel, rankings, draft
 keys, results, sources, selections and timings. It uses the original
 semantic judgments. The [tests](test_coverage.py) include corrupt records.
-The full trace test skips when the local archive is absent.
-The last command prints the results of the additional partial-count test
-even when there are failures. With the original second-trial source it
-reports one missed contradiction and six missed deductions. Omit `diagnose`
-to require zero errors.
+With `MOLTAR_FACT_TOOL` set, they also compare answers, reasons, decisions
+and citations on the 100 original prompts with the passages in both
+orders. The full trace test skips when the local archive is absent.
+The last command prints errors even when there are failures. The original
+combined-question test found one missed contradiction and six missed
+deductions in the trial-2 reader. The current enumeration adds separate
+subgroup and total questions. Omit `diagnose` to require zero errors.
+
+## Current host with both models
+
+The [host replay](live_panels.py) runs the current strict CLI on the
+100 scored questions from each of the first two trials. It uses the
+[pinned checkpoints](../../../README.md#checkpoints) and the two original
+`indexes.json` and `inputs/` trees under `build/cog-to-cogs/verification/`
+and `build/cog-to-cogs/coverage/`. From the checkout root:
+
+```bash
+make host
+python3 -IBS research/cog-to-cogs/coverage/live_panels.py
+```
+
+`--models DIR` overrides `MOLTAR_DATA_DIR` (default `data`); `--host DIR`
+selects a separate built checkout. The replay checks the model and ledger
+hashes, uses disposable copies of the indexed passages and session seeds,
+and checks the copies against the manifests before and after the run.
+Each answer, decision, reason, citation list and V3 snapshot must match
+the original host record. This check excludes the separate challenges
+and leaves the archived grades unchanged.
+
+## Original records
 
 Verify the companion SHA-256 of `build/cog-to-cogs/coverage-evidence.zip`
 before extracting into a new directory. In `moltar-coverage/` run:

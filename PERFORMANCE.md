@@ -15,6 +15,53 @@ The [HTTP streaming comparison](#streaming-http) uses `5825cfa` as its baseline.
 
 The series began at `9c64117` with the pinned checkpoints and llama.cpp revision above. The [M4 research build](research/cog-to-cogs/RESULTS.md#what-we-measured) used CMake 4.5.1, greedy CPU generation, two threads and 3,072 context positions. Studies 1–7 used historical builds. From study 8 onward generation ran to the model’s end token without a response-token setting. The [replication](research/cog-to-cogs/NATURAL_RESULTS.md#historical-replication) reproduced all 100 scored historical drafts byte for byte. All had already finished naturally.
 
+### Four-panel release replay
+
+With the [current sources](research/cog-to-cogs/transfer/README.md#current-delivery-checks),
+both systems matched 399/400 historical strict replies and 199/200 pairs.
+The reader kept 40 drafts, replaced 330, qualified 29 and deferred once.
+The deferral was [mixed case 86](research/cog-to-cogs/transfer/answers.jsonl#L87):
+neither passage identifies the road. All 45 additional transfer cases
+matched their earlier records. Across the panels, controls and repeats,
+the devices agreed on all 468 HTTP replies and 460 saved V3 snapshots.
+
+Median milliseconds from POST to the first parsed nonempty text and
+to the complete parsed response, including stream validation. Each
+case started a new server. Chat reused the connection that issued the
+ticket. The times exclude startup, ticket issuance, explicit save,
+reload and shutdown. The phone times include ADB forwarding. Strict
+streams sent one text event after the draft finished and was checked.
+
+| First strict stream | Cases | M4 first text | M4 complete | Motorola first text | Motorola complete |
+|---|---:|---:|---:|---:|---:|
+| Verification | 100 | 932.195 | 932.244 | 1,370.788 | 1,370.833 |
+| Coverage, cabin questions | 32 | 727.452 | 727.497 | 12,548.604 | 12,548.668 |
+| Coverage, remaining questions | 68 | 1,740.771 | 1,740.818 | 3,243.279 | 3,243.318 |
+| Mixed, excluding 86 | 99 | 2,160.016 | 2,160.066 | 1,526.434 | 1,526.457 |
+| Movement | 100 | 1,165.596 | 1,165.648 | 1,338.264 | 1,338.298 |
+| Additional transfer cases | 45 | 993.332 | 993.389 | 1,449.745 | 1,449.767 |
+
+The 32 cabin requests retained the original three threads and 2,048
+context positions. The other 412 first streams used two threads and
+3,072 positions. Their median phone completion was 1,416.991 ms.
+See the [matched thread comparison](research/cog-to-cogs/coverage/threads/README.md)
+for the effect of changing the thread count on the same requests.
+
+Mixed case 86 and seven new strict controls used JSON first, followed
+by a streamed repeat after saving and reloading. Median JSON completion
+was 1,054.985 ms on the M4 and 1,538.787 ms on the phone. Median first
+text and completion on the repeats were 758.226 and 758.269 ms on the
+M4, 960.968 and 961.008 ms on the phone. These requests changed both
+history and encoder state. All 16 CLI turns on each device matched HTTP
+including decisions, citations and session bytes.
+
+The M4 used Apple Clang 21 and CMake 3.31.10 with concurrent tests.
+The phone ran as shell UID 2000 on CPUs 6–7 with Android services
+running. Thermal status was zero before all 456 cases; battery
+temperature ranged from 28 to 31 °C. These uninstrumented runs measure
+delivery under load. They do not isolate verifier cost or establish a
+speedup. [Recount both devices offline](research/cog-to-cogs/transfer/REPRODUCE.md#verify-the-four-panel-replay).
+
 ### Checking a complete answer
 
 [Engineering trial 1](research/cog-to-cogs/verification/README.md) used a new server per request, real native ColBERT retrieval on indexed cases and restored V3 history on memory cases. The same 100 questions ran on each path. The model gave 53 complete supported answers, 46 unsupported replies and one omission per system. The source reader alone and strict delivery each matched all 100 expected answers and qualifications. All 16 additional challenges were declined, including eight correct drafts. These are same-author fixtures.
@@ -81,7 +128,7 @@ Across all 32 original and updated cabin cases at the default two threads, media
 
 In the original trials the [expanded reader](research/cog-to-cogs/transfer/README.md) and strict chat each passed 100/100 and 50/50 pairs on each of two panels per device. The natural model passed 46/100 on the exposed mixture and 39/100 on the reserved stories and controlled changes. These were two-thread CPU runs, with 3,072 context positions and no response-token limit. The handset ran as shell UID 2000 on CPUs 6–7. Earlier and revised builds have separate evidence records.
 
-The [current reader](research/cog-to-cogs/transfer/REPRODUCE.md#current-host-with-both-models) requires a named road and defers on mixed case 86. Both the M4 and the Motorola matched 99/100 mixed answers and 100/100 movement answers on each turn. All 45 additional controls matched. In the [current handset replay](research/cog-to-cogs/transfer/README.md#repeated-questions-on-the-current-build), median first-request JSON completion took 1,331 ms for mixed questions and 1,242 ms for movement. Repeating after a V3 reload took 930 ms and 829 ms respectively through the streaming endpoint. History and encoder state changed between requests, so these times do not isolate the cost of streaming.
+The [current reader](research/cog-to-cogs/transfer/REPRODUCE.md#current-host-with-both-models) requires a named road and defers on mixed case 86. Both the M4 and the Motorola matched 99/100 mixed answers and 100/100 movement answers on each turn in the [earlier repeat test](research/cog-to-cogs/transfer/README.md#earlier-repeat-test). All 45 additional controls matched. Median first-request JSON completion on the Motorola took 1,331 ms for mixed questions and 1,242 ms for movement. Repeating after a V3 reload took 930 ms and 829 ms respectively through the streaming endpoint. History and encoder state changed between requests, so these times do not isolate the cost of streaming.
 
 The following tables describe the archived builds.
 
@@ -224,7 +271,27 @@ Reusing the connection and worker cut median time with the cached count by 90.48
 
 ### Correctness checks
 
-On the Motorola, the native framing test passed. The status diagnostic checked authorization on reused sockets, the eight persistent slots, closure after 32 requests and idle eviction after 5.023 seconds.
+**Current release.** Both optimized and ASan/UBSan builds passed
+`make check` on the M4, including native and scalar kernels and 385
+Python tests across 27 suites. The two `make check-model` runs used
+the same pinned checkpoints with CPU inference. The default checkout
+and isolated release frontends produced the same chat test results,
+retrieval IDs and scores. All 48 continuing questions recalled the
+expected user statement and included the target word.
+
+The [browser test](research/memory/test_chat.py#L108-L241)
+rejected a `length` finish on streaming and JSON, handled a lost response
+and ignored a stale status. The 528-request session test saved 256 turns,
+returned 271 conflicts and one busy response, reused 263 connections and
+checked 33 snapshots plus a restart. With a real index writer blocking
+each of the two search paths and ingestion, status and save completed
+before the writer released its lock. A separate ThreadSanitizer run
+with fixed model outputs exercised those three waits, 144 saved turns
+and 48 concurrent ingests without a server diagnostic. The
+[release archive](research/cog-to-cogs/transfer/REPRODUCE.md#verify-the-four-panel-replay)
+keeps that diagnostic separate from the pinned-model tests.
+
+**Earlier streaming trials.** On the Motorola, the native framing test passed. The status diagnostic checked authorization on reused sockets, the eight persistent slots, closure after 32 requests and idle eviction after 5.023 seconds.
 
 On the host, 300 streamed replies reproduced the earlier challenge and transfer JSON results, including all 36 explicit abstentions. All 64 retrieval rankings and scores matched. Two 512-token replies and a separate three-turn conversation with retrieval and evidence scoring reproduced their saved V3 sessions byte for byte. Chromium displayed seven provisional updates on a real response and cleared partial text after a forced decode failure. A separate sanitizer test passed 65,535-byte replies through both connection modes, including UTF-8 characters split across writes and a payload requiring six bytes of JSON escaping per input byte.
 
@@ -307,6 +374,8 @@ We reopened copies of those three one-turn sessions on the reference, updated an
 | Held out | 11/16 | 16/16 | 8/16 | 8/16 |
 
 The updated rule withheld 21 unsupported notes. **Held-out answer accuracy did not improve.** Both builds got all six supported two-group totals and only two of the ten remaining cases right. For example, given groups of four and two tiles alongside an explicit count of 20, the original reply picked six and the updated one said 22. Neither reported the conflict. The model also counted four sheets as tiles. In the separate experimental `guarded` mode, all 44 replies were `UNKNOWN`, including all ten cases with a supported two-group total.
+
+**Current ordinary chat.** After tightening the [count rule](research/memory/group_count.h), the M4 reproduced the exact text of all 44 updated replies on both JSON and streaming, with both checkpoints pinned, two threads, a 3,072-token context and memory off. Matching the full reply hashes to the original judgments gives **16/44** correct. A separate [four-case test](research/memory/test_chat.py#L328-L350) checks a subset, two explicit totals and a competing count in a module description. Both Atlas examples with a stated total of 27 now return 27. These narrow fixes leave the conflicting tile count above unresolved.
 
 In an additional comparison we placed an unrelated quantity beside a direct two-group statement. Showing the operands in the note improved complete answers from 6/8 to 7/8 on development cases and from 11/12 to 12/12 on separate transfer cases. One development case overlaps the first table. We counted a reply that correctly added two and ten lamps but then subtracted twelve from the number of doors and concluded “20 lamps” as a failure. These are small, selected tests of a narrow English pattern.
 
@@ -537,6 +606,8 @@ The [chat test](research/memory/test_chat.py) keeps the entire session across re
 The updated builds selected only the requested source on all 48 questions. No updated reply repeated the old value. Both builds gave the bare target on 22 of 24 one-word requests. The other two replies said “In the pantry”. With five unrelated passages present, the separate 16-cabin control still recalled 16/16 sources and generated 15/16 names: the model replied “Vela” for Ben instead of “Ash”.
 
 A separate host test filled 16 sessions with 64 statements, 64 questions, 64 revisions and 64 repeated questions, shuffling each round independently. It reopened each session after every round and queried all 64 subjects. The original selector returned the designated source alone on 1,024 of 4,096 lookups; the updated selector did so on 4,096 of 4,096. All 16 final V3 files matched across builds byte for byte. This test stored a fixed acknowledgment and measured selection alone.
+
+**Following an old value through an update.** In a later ordinary CLI check on the M4, “Our parrot is named Juniper.” was followed by “Update: Our parrot is named Rowan.” After a restart, asking whether the parrot is named Juniper selected the update alone. The reply correctly denied the old name but then misstated the question. Branching from the same saved update, “Was our parrot previously named Juniper?” selected the original statement alone. The model still answered “No, Juniper was not previously named Juniper.” The [recall test](research/memory/test_session.c#L139-L160) checks source selection. This example used two threads, a 3,072-token context, greedy generation to completion and no retrieval.
 
 ### Recall time and memory
 

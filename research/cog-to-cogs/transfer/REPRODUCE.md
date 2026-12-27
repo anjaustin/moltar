@@ -16,7 +16,9 @@ The unit tests check all 245 cases per device, including source IDs,
 withheld drafts, the independent Portugal request and 16 mutations.
 Tests requiring the raw observations skip without the local records.
 `make check` also builds `fact-tool` and runs `test_repeat.py` on the
-first 200 frozen inputs without the local records. The current reader
+first 200 frozen inputs without the local records. It compares the first
+answer with repeats both immediately and after `Thanks!` in both passage
+orders, including the exact citation mask. The current reader
 defers on case 86 because the affirmative bulletin omits the destination.
 The archived reader approved it. A separate test names Vale or Oslo and
 checks both matching and swapped destinations. The adapter below checks
@@ -124,9 +126,58 @@ checks alone.
 The replay expects historical agreement on every case except 86, which
 must defer without citations. It never changes the original grades.
 
-## Check the current delivery records offline
+## Verify the four-panel replay
 
-The local `remediation-evidence.zip` under `build/cog-to-cogs/` contains
+The local `delivery-regression-evidence.zip` covers the
+[current delivery checks](README.md#current-delivery-checks). Run from
+the repository root with assertions enabled. This offline recount
+requires no checkpoints, device, network or original index directories.
+The ZIP has 1,207 entries, 1,610,444 bytes and SHA-256
+`3f56b42d34da791a4dba9717aaeac047015a8ebe515514b4b4b2f36a02248793`.
+
+```bash
+set -eu
+D=$(mktemp -d "${TMPDIR:-/tmp}/moltar-regression.XXXXXXXX")
+(cd build/cog-to-cogs && shasum -a 256 -c delivery-regression-evidence.zip.sha256)
+unzip -q build/cog-to-cogs/delivery-regression-evidence.zip -d "$D"
+python3 -IBS "$D/recount_delivery.py"
+python3 -IBS "$D/ledgers/draft_recount.py"
+```
+
+The archive contains both release captures and the original collectors.
+Use `recount_delivery.py` for scoring. It checks the extracted inventory,
+rebuilds the previous and current source manifests, maps the three
+archived index manifests to the staged files and reads each saved V3
+conversation. It checks the 22 new embeddings against the handset
+cleanup receipt and each device against its own ledger. The second
+script separately recounts the [archived drafts](../README.md#when-the-evidence-changes).
+Cases 0–99 are verification, 100–199 coverage and 200–444 transfer. The only
+expected historical difference is 286 (mixed 86). Controls 500–506
+use strict verification; 507–510 use ordinary chat. The collector
+mistakenly required both passages as citations for 505. The recount
+requires just the named bulletin on each turn, including the CLI.
+
+`release-repeat.json` is a summary of the separate host repeat test.
+The host and phone directories contain the individual HTTP observations
+from the four-panel replay. `ordinary-release/` holds a separate 44-case
+host test with archived reply hashes and judgments. `ordinary-recall.json`
+records selected turns and complete replies from a separate CLI session
+test. The recount compares the default checkout and isolated host builds
+using `check-model-current.log` and `models-release.log`. Their chat
+results, ranked IDs and scores must match. The frontend executables
+have different file hashes; their compiled code sections matched.
+
+The before/after probes in `audit/` use fixed model outputs.
+The optional `audit/check_threads.py` builds a server
+with ThreadSanitizer. Run that script from a checkout with the pinned
+llama.cpp headers and a compiler supporting `-fsanitize=thread`.
+For fresh host inference use the
+[first two panels](../coverage/REPRODUCE.md#current-host-with-both-models)
+and [transfer replay](#current-host-with-both-models).
+
+## Check the earlier repeat records offline
+
+The earlier `remediation-evidence.zip` under `build/cog-to-cogs/` contains
 the host and Motorola recordings, the source patch, test logs and a
 standalone recount. Use a new directory, with Python assertions enabled:
 

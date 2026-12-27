@@ -66,6 +66,42 @@ static void competing_counts(void) {
 }
 
 static void typed_answers(void) {
+    const char *logs = "How many distinct companies signed at least one of the two logs?";
+    const char *companies = "The ridge log has 15 distinct companies. The lake log has 9 distinct companies.";
+    const char *people = "The same 3 people signed both logs; nobody else signed twice.";
+    check(logs, companies, people, FACT_SOURCE, NULL);
+    check(logs, companies, "The same 3 companies signed both logs; no other companies signed twice.",
+          FACT_SUPPORTED, "21");
+    check("How many distinct hikers signed at least one of the two logs?",
+          "The ridge log has 15 distinct hikers. The lake log has 9 distinct hikers.", people,
+          FACT_SUPPORTED, "21");
+    const char *shifts = "How many different teams worked either shift?";
+    const char *teams = "Ten teams worked the early shift and eight worked the late shift.";
+    check(shifts, teams, "No one worked both shifts.", FACT_SOURCE, NULL);
+    check(shifts, teams, "Some people worked both shifts. The overlap was never counted.", FACT_SOURCE, NULL);
+    check(shifts, teams, "No teams worked both shifts.", FACT_SUPPORTED, "18");
+    check(shifts, teams, "Some teams worked both shifts. The overlap was never counted.",
+          FACT_UNKNOWN, "The total is unknown because the overlap was not counted.");
+    check(shifts, teams, "Some workers worked both shifts. The overlap was never counted.", FACT_SOURCE, NULL);
+    check("How many different workers worked either shift?",
+          "Ten workers worked the early shift and eight worked the late shift.",
+          "No one worked both shifts.", FACT_SUPPORTED, "18");
+    check("How many scarves are there in all, and how many are red?",
+          "The shop has 6 red scarves. Every other scarf is cotton.", "There are 9 cotton scarves.",
+          FACT_UNKNOWN, "The total is unknown. 6 are red.");
+    check("How many scarves are there in all, and how many are red?",
+          "The shop has 6 red scarves. Every other scarf is cotton.", "There are 0 cotton scarves.",
+          FACT_SUPPORTED, "6 total, 6 red");
+    const char *medic = "Who is the medic on the Fox crew?";
+    check(medic, "The medic on the Fox crew is TBA.", NULL, FACT_SOURCE, NULL);
+    check(medic, "The medic on the Fox crew is Tbc.", NULL, FACT_SOURCE, NULL);
+    check(medic, "The medic on the Fox crew is Vacant.", NULL, FACT_SOURCE, NULL);
+    check(medic, "The medic on the Fox crew is Anonymous.", "The medic on the Fox crew is Noor.", FACT_SOURCE, NULL);
+    check(medic, "The medic on the Fox crew is Unfilled.", NULL, FACT_SOURCE, NULL);
+    check(medic, "The medic on the Fox crew is Unnamed.", NULL, FACT_SOURCE, NULL);
+    check(medic, "The medic on the Fox crew is Vacantini.", NULL, FACT_SUPPORTED, "Vacantini");
+    check("How many vacant rooms does the Hotel have?", "The Hotel has 3 vacant rooms.", NULL,
+          FACT_SUPPORTED, "The Hotel has 3 vacant rooms.");
     const char *tools = "Which two tools did Ada check out?";
     const char *other = "Lee returned a saw and a chisel at 1 pm.";
     check(tools, "Ada signed for a sandwich and a banana at noon.", NULL, FACT_SOURCE, NULL);
@@ -113,6 +149,13 @@ static void history_questions(void) {
     assert(fact_history_safe(q, "Give me the room and the floor for the pottery class.", NULL, 0));
     assert(!fact_history_safe(q, "Sandra moved to the park. Where is Sandra?", NULL, 0));
     assert(!fact_history_safe(q, "Where is Sandra? Sandra moved.", NULL, 0));
+    assert(fact_history_safe(q, "Thanks!", NULL, 0));
+    assert(fact_history_safe(q, " thank YOU. ", NULL, 0));
+    assert(!fact_history_safe(q, "Thanks! Sandra moved to the garden.", NULL, 0));
+    assert(!fact_history_safe(q, "OK.\nCorrection: Sandra moved.", NULL, 0));
+    src[0].text = "Thanks!";
+    fact_check(q, src, 4, 1, &r);
+    assert(r.reason == FACT_SUPPORTED && r.sources == 4 && !strcmp(r.text, "office"));
     fact_check(q, src, 2, 1, &r);
     assert(r.reason == FACT_MISSING && !r.sources);
     src[1].history = 0; /* A question inside a document is still unparsed evidence. */
@@ -128,8 +171,62 @@ static void history_questions(void) {
     assert(r.reason == FACT_SUPPORTED && r.sources == 11 && !strcmp(r.text, "Bus B leaves first."));
 }
 
+static void partial_fares(void) {
+    const char *q = "What time does bus Q leave? Also give the fare.";
+    const char *time = "Bus Q leaves at 14:17.";
+    const char *fare = "Fare: $3.";
+    check(q, time, NULL, FACT_MISSING, "Bus Q leaves at 14:17. The fare is missing from the evidence.");
+    check(q, fare, NULL, FACT_MISSING,
+          "The departure time for bus Q is missing from the evidence. The listed fare is $3.");
+    check(q, time, fare, FACT_SUPPORTED, "Bus Q leaves at 14:17 with a fare of $3.");
+    check(q, "On today's schedule Q leaves at 14:17 and R at 14:18.", fare, FACT_UNKNOWN,
+          "Bus Q leaves at 14:17. The fare for bus Q cannot be determined.");
+    check(q, "Bus X leaves at 14:17.", fare, FACT_SOURCE, NULL);
+    check(q, time, "Fare: $3. This is unconfirmed.", FACT_SOURCE, NULL);
+    fact_source docs[] = {{time,0}, {fare,0}, {"Fare: $4.",0}};
+    fact_result r;
+    fact_check(q, docs, 3, 1, &r);
+    assert(r.reason == FACT_CONFLICT && r.sources == 7 &&
+           !strcmp(r.text, "Bus Q leaves at 14:17. The sources conflict about the fare."));
+    docs[2].text = "Bus Q leaves at 14:18.";
+    fact_check(q, docs, 3, 1, &r);
+    assert(r.reason == FACT_CONFLICT && r.sources == 7 &&
+           !strcmp(r.text, "The departure time for bus Q is disputed. The listed fare is $3."));
+    fact_check(q, docs, 1, 0, &r);
+    assert(r.reason == FACT_INCOMPLETE && !r.sources);
+    fact_check(q, docs, 1, 1, &r);
+    assert(r.reason == FACT_MISSING && r.sources == 1);
+}
+
+static void corrected_counts(void) {
+    const char *q = "How many red hats does the Hall have?";
+    const char *cover = "The red and tall groups cover all hats at the Hall. The groups are disjoint.";
+    check(q, "The Hall has 3 hats in total. The Hall has 2 red hats and 2 tall hats.", cover,
+          FACT_CONFLICT, "The reports conflict about the total number of hats. The Hall has 2 red hats.");
+    for (int total = 0; total <= 8; ++total) {
+        for (int tall = 0; tall <= total; ++tall) {
+            char original[120], edit[160], expected[80];
+            snprintf(original, sizeof(original), "The Hall has %d hats in total. The Hall has %d tall hats.", total, tall);
+            snprintf(edit, sizeof(edit), "Correction for the Hall: both counts are obsolete. "
+                     "The final total is %d, including %d that are tall.", total, tall);
+            snprintf(expected, sizeof(expected), "The Hall has %d red hats.", total-tall);
+            check(q, original, cover, FACT_SUPPORTED, expected);
+            fact_source docs[] = {{"The Hall has 2 red hats and 2 tall hats.",0}, {cover,0}, {edit,0}};
+            for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) {
+                if (i == j) continue;
+                fact_source order[] = {docs[i], docs[j], docs[3-i-j]};
+                fact_result r;
+                fact_check(q, order, 3, 1, &r);
+                assert(r.reason == FACT_SUPPORTED && r.sources == 7 && !strcmp(r.text, expected));
+            }
+        }
+    }
+}
+
 int main(void) {
     competing_counts();
+    corrected_counts();
+    partial_fares();
     typed_answers();
     history_questions();
     const char *q = "Which bus leaves first and where does it go?";

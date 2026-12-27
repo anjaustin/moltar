@@ -30,6 +30,9 @@ typedef struct {
     int  n_chunks;
     int  per_query;
     struct rag_worker *worker;
+    /* The server may release its session lock during search. The caller
+     * retains exclusive ownership of the ranker and configuration. */
+    void (*search_wait)(int waiting);
 } rag_config_t;
 
 typedef struct {
@@ -225,8 +228,10 @@ static inline int rag_retrieve(rag_config_t *cfg, const char *query,
                                rag_hits_t *out, const char *model_path) {
     out->count = out->total = out->inspected = 0;
     if (!cfg->enabled) return 0;
+    if (cfg->search_wait) cfg->search_wait(1);
     int result = cfg->per_query || strcmp(cfg->embedding_bin, "native") ?
                  rag_once(cfg, query, out) : rag_worker_query(cfg, query, out);
+    if (cfg->search_wait) cfg->search_wait(0);
     if (!result) rag_prefetch_model(model_path);
     else out->count = out->total = out->inspected = 0;
     /* A timed-out child may have been waiting for a writer. Don't block

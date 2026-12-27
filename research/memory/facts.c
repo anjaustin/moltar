@@ -62,7 +62,8 @@ static int reserved(const char *s) {
         "it", "nowhere", "undecided", "someone", "pending", "unavailable", "unclear", "unsure",
         "unassigned", "unidentified", "unresolved", "uncertain", "withheld", "undisclosed",
         "blank", "null", "unlisted", "redacted", "they", "he", "she", "anyone", "somewhere",
-        "either", "neither", "now", "there", "who", "what", "where", "when", "which"
+        "either", "neither", "now", "there", "who", "what", "where", "when", "which",
+        "tba", "tbc"
     };
     word lower;
     size_t n = strlen(s);
@@ -71,6 +72,10 @@ static int reserved(const char *s) {
         lower[i] = s[i] >= 'A' && s[i] <= 'Z' ? s[i] + ('a'-'A') : s[i];
     for (size_t i = 0; i < sizeof(words)/sizeof(*words); ++i)
         if (same(lower,words[i])) return 1;
+    /* These can be real attributes ("vacant rooms"), but cannot
+     * establish a proper name such as the medic assigned to a crew. */
+    if (*s >= 'A' && *s <= 'Z' && (same(lower,"vacant") || same(lower,"unfilled") ||
+        same(lower,"unnamed") || same(lower,"anonymous"))) return 1;
     return 0;
 }
 
@@ -92,13 +97,16 @@ enum request {
 typedef struct {
     enum request type;
     word subject, unit, group, options[2];
-    int last, total, short_name;
+    int last, total, short_name, fare;
 } query;
 
 static query parse_question(const char *s) {
     fields f;
     query q = {0};
-    if (match(s, "What time does bus @ leave?", &f) || match(s, "When does bus @ depart?", &f))
+    if (match(s, "What time does bus @ leave? Also give the fare.", &f)) {
+        q.type = TIME;
+        q.fare = 1;
+    } else if (match(s, "What time does bus @ leave?", &f) || match(s, "When does bus @ depart?", &f))
         q.type = TIME;
     else if (match(s, "What is the destination of bus @?", &f) || match(s, "Where does bus @ go?", &f))
         q.type = ROUTE;
@@ -184,6 +192,8 @@ typedef struct {
     bus buses[8];
     assignment records[16 * 3];
     int size, used;
+    number fare;
+    unsigned fares;
 } timetable;
 
 static bus *lookup(timetable *t, const char *label) {
@@ -312,6 +322,36 @@ static enum fact_reason departure(const query *q, timetable *t, fact_result *r) 
             chosen = b;
             tied = 0;
         } else if (chosen->time.value == b->time.value) tied = 1;
+    }
+    if (q->fare) {
+        /* An unlabelled fare can accompany a single service only. Keep
+         * the established field even if the other is absent or disputed. */
+        if (t->fares && t->size && !count) return FACT_SOURCE;
+        int ambiguous = t->fares && t->size > 1;
+        r->sources |= t->fares;
+        if (chosen && !ambiguous && !t->fare.conflict && t->fare.known) {
+            int m = chosen->time.value;
+            snprintf(r->text, sizeof(r->text), "Bus %s leaves at %02d:%02d with a fare of $%d.",
+                     q->subject, m/60, m%60, t->fare.value);
+            return FACT_SUPPORTED;
+        }
+        char time[128], fare[100];
+        if (chosen) {
+            int m = chosen->time.value;
+            snprintf(time, sizeof(time), "Bus %s leaves at %02d:%02d.", q->subject, m/60, m%60);
+        } else snprintf(time, sizeof(time), "The departure time for bus %s %s.", q->subject,
+                        conflict ? "is disputed" : unknown ? "is unknown" : "is missing from the evidence");
+        if (ambiguous) {
+            for (int i = 0; i < t->size; ++i)
+                r->sources |= t->buses[i].times | t->buses[i].routes;
+            snprintf(fare, sizeof(fare), "The fare for bus %s cannot be determined.", q->subject);
+            unknown = 1;
+        } else if (t->fare.conflict) strcpy(fare, "The sources conflict about the fare.");
+        else if (t->fare.known) snprintf(fare, sizeof(fare), "The listed fare is $%d.", t->fare.value);
+        else strcpy(fare, "The fare is missing from the evidence.");
+        snprintf(r->text, sizeof(r->text), "%s %s", time, fare);
+        if (conflict || (!ambiguous && t->fare.conflict)) return FACT_CONFLICT;
+        return unknown ? FACT_UNKNOWN : FACT_MISSING;
     }
     if (conflict) return FACT_CONFLICT;
     if (unknown) return FACT_UNKNOWN;
@@ -515,18 +555,20 @@ static enum fact_reason quantity(const query *q, inventory *a, fact_result *r) {
             a->overlap.conflict || (a->overlap.known && a->overlap.value) ||
             a->group[0].conflict || a->group[1].conflict ||
             (!same(a->revised_label, a->label[0]) && !same(a->revised_label, a->label[1]))) return FACT_SOURCE;
-        total = a->revised_total;
-        if (same(q->group, a->revised_label)) part = a->revised_count;
-        if (a->revised_count.conflict || total.conflict) return FACT_CONFLICT;
-    } else {
-        if (!reconcile_counts(a)) return FACT_CONFLICT;
-        total = a->total;
+        if (a->revised_count.conflict || a->revised_total.conflict) return FACT_CONFLICT;
+        /* Withdraw both amounts. The labels and independent partition
+         * constraints still apply to the revised inventory. */
+        a->total = a->revised_total;
         for (int i = 0; i < 2; ++i)
-            if (*q->group && same(a->label[i], q->group)) part = a->group[i];
+            a->group[i] = same(a->label[i], a->revised_label) ? a->revised_count : (number){0};
     }
+    if (!reconcile_counts(a)) return FACT_CONFLICT;
+    total = a->total;
+    for (int i = 0; i < 2; ++i)
+        if (*q->group && same(a->label[i], q->group)) part = a->group[i];
     if (total.known && !total.conflict && !total.value && !part.conflict) part.known = 1;
     enum fact_reason reason = FACT_SUPPORTED;
-    if (q->total) {
+    if (q->total || total.conflict) {
         if (total.conflict) {
             reason = FACT_CONFLICT;
             snprintf(r->text, sizeof(r->text), "The reports conflict about the total number of %s.", q->unit);
@@ -696,15 +738,30 @@ int fact_irrelevant(const char *question, const char *passage) {
     return q.type != UNSUPPORTED && match(passage, "The ticket office opens at ~.", &f);
 }
 
-/* Recognize only whole requests. A statement followed by a question must
- * still be examined, whether or not recall packed it into this prompt. */
+/* Recognize only whole requests or standalone acknowledgments. Keep the
+ * same boundary for packed and omitted history. Never skip a suffix. */
+static int acknowledgement(const char *s) {
+    s += strspn(s, " \t\r\n");
+    size_t len = strcspn(s, ".!\t\r\n");
+    if (len >= sizeof(word)) return 0;
+    word text;
+    for (size_t i = 0; i < len; ++i)
+        text[i] = s[i] >= 'A' && s[i] <= 'Z' ? s[i] + ('a'-'A') : s[i];
+    text[len] = 0;
+    s += len;
+    if (*s == '.' || *s == '!') ++s;
+    return !s[strspn(s, " \t\r\n")] &&
+           (same(text,"thanks") || same(text,"thank you") || same(text,"ok") ||
+            same(text,"okay") || same(text,"got it"));
+}
+
 static int known_request(const char *s) {
     fact_result unused = {0};
     return parse_question(s).type || relations(s, NULL, 0, &unused) == FACT_MISSING;
 }
 
 int fact_history_safe(const char *question, const char *omitted, const fact_source *later, int count) {
-    if (known_request(omitted)) return 1;
+    if (acknowledgement(omitted) || known_request(omitted)) return 1;
     query q = parse_question(question);
     fields f;
     int update;
@@ -724,7 +781,14 @@ static enum fact_reason derive(const query *q, const fact_source *src, int count
         int rc;
         if (q->type == COUNT) rc = stock(q, &a, src[i].text);
         else if (q->type >= TOUR) rc = read_lookup(q, &l, src[i]);
-        else rc = schedule(&t, src[i].text, 1u << i);
+        else {
+            fields f;
+            if (q->fare && match(src[i].text, "Fare: $#.", &f)) {
+                add(&t.fare, f.n[0]);
+                t.fares |= 1u << i;
+                rc = 1;
+            } else rc = schedule(&t, src[i].text, 1u << i);
+        }
         if (!rc) return FACT_SOURCE;
         if (rc == 1) r->sources |= 1u << i;
     }
@@ -764,7 +828,7 @@ void fact_check(const char *question, const fact_source *src, int count, int com
         fact_source evidence[16];
         int original[16], n = 0;
         for (int i = 0; i < count; ++i) {
-            if (src[i].history && known_request(src[i].text)) continue;
+            if (src[i].history && (acknowledgement(src[i].text) || known_request(src[i].text))) continue;
             original[n] = i;
             evidence[n++] = src[i];
         }

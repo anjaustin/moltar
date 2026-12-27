@@ -22,7 +22,7 @@ From the repository root, run model-free tests with Bash, Make, a C compiler and
 make check
 ```
 
-This builds in a disposable directory, tests the host and scalar kernels, simulates index failures, checks deployment prerequisites, and runs the model-free Python research suites (including the live C reader panel on the frozen trial-1 cases). To add host sanitizers:
+This builds in a disposable directory, tests the host and scalar kernels, simulates index failures, checks deployment prerequisites, and runs the model-free Python research suites. It checks the current C reader on the first two frozen panels and the [mixed and movement questions](research/cog-to-cogs/transfer/REPRODUCE.md), including repeats and both passage orders. To add host sanitizers:
 
 ```bash
 CFLAGS='-O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all' make check

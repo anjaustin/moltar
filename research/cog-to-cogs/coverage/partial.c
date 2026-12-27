@@ -50,14 +50,14 @@ int main(int argc, char **argv) {
                     int values = possible[n][x+2][y+2][z+1];
                     int kind = !values ? 0 : (values & (values-1)) ? 2 : 1;
                     ++counts[kind];
-                    char expected[200];
+                    char expected[200], total[80], part[100];
+                    snprintf(total, sizeof(total), "The Hall has %d hats in total.", n);
                     if (kind == 1) {
                         int value = 0;
                         while (!(values & (1 << value))) ++value;
-                        snprintf(expected, sizeof(expected), "The Hall has %d hats in total. The Hall has %d red hats.", n, value);
-                    } else if (kind == 2) {
-                        snprintf(expected, sizeof(expected), "The Hall has %d hats in total. The number of red hats cannot be determined.", n);
-                    }
+                        snprintf(part, sizeof(part), "The Hall has %d red hats.", value);
+                    } else strcpy(part, "The number of red hats cannot be determined.");
+                    snprintf(expected, sizeof(expected), "%s %s", total, part);
                     int wrong = 0;
                     fact_result first;
                     for (int flip = 0; flip <= 1; ++flip) {
@@ -70,6 +70,17 @@ int main(int argc, char **argv) {
                         if (!kind) wrong |= result.reason != FACT_CONFLICT;
                         else wrong |= result.reason != (kind == 1 ? FACT_SUPPORTED : FACT_UNKNOWN)
                                       || strcmp(result.text, expected);
+                        /* An impossible inventory must also be disclosed
+                         * when the question asks for just one field. */
+                        fact_check("How many red hats does the Hall have?", src, 2, 1, &result);
+                        assert(result.sources == 3);
+                        if (!kind) wrong |= result.reason != FACT_CONFLICT || !strstr(result.text, "conflict");
+                        else wrong |= result.reason != (kind == 1 ? FACT_SUPPORTED : FACT_UNKNOWN)
+                                      || strcmp(result.text, part);
+                        fact_check("How many hats does the Hall have?", src, 2, 1, &result);
+                        assert(result.sources == 3);
+                        if (!kind) wrong |= result.reason != FACT_CONFLICT || !strstr(result.text, "conflict");
+                        else wrong |= result.reason != FACT_SUPPORTED || strcmp(result.text, total);
                     }
                     if (wrong) {
                         if (!errors[kind]) printf("first mismatch: %s %s -> %s\n", stock, rule, first.text);

@@ -28,6 +28,7 @@ research/memory/test_project
 /research/memory/cog-natural
 /research/memory/test_http_stream
 /research/memory/test_facts
+/research/memory/test_partial
 /research/memory/cog-trace
 /research/memory/cog-probe
 /research/memory/cog-server

@@ -43,9 +43,27 @@ exhaustive groups. It does not cover arbitrary English, additional
 groups, or the authority of an outside source. The single-word unit is
 copied literally, so a plural noun can remain plural with the number one.
 
+The table uses questions asking for the total and red count together.
+Asking only for the red count exposed a separate error: 780 of the 9,531
+impossible reports received an unqualified answer. `make check` now asks
+all three questions (both counts, red alone, total alone) for every report
+in each order. All 65,340 checks passed on the M4 and the Moto G Power
+5G (2023). An impossible report must disclose a conflict even when the
+requested count is available.
+
+The [correction test](../../../memory/test_facts.c) withdraws both old
+counts and gives a new total and tall count for an exhaustive, disjoint
+pair. The earlier reader recovered the red count on 1/45 inputs. The
+current reader recovers it for all 45, in all six orders of the three
+records on each device. These are native reader tests. We also checked
+two examples through strict chat on both devices: the contradictory
+three-hat report and the correction to eight hats including three tall
+hats. The first disclosed the conflict and preserved the reported red
+count. The second returned five red hats.
+
 ## Delivery on the M4 and Motorola
 
-The [16 strict streams](results.jsonl) matched the expected complete
+In the original limits trial the [16 strict streams](results.jsonl) matched the expected complete
 answers and decisions on both systems, including both sides of all eight
 pairs. Ten supplied counts, three reported conflicts, two qualified an
 unknown subgroup and one declined a correction with an independently
@@ -95,9 +113,15 @@ cc -O2 -std=c11 -Wall -Wextra -Werror "$S/tests.c" research/memory/facts.c -o "$
 "$D/test_facts"
 make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
   OUT="$D" "$D/fact-tool"
-python3 -IB "$S/replay.py" "$D/fact-tool"
+MOLTAR_FACT_TOOL="$D/fact-tool" python3 -IB -m unittest discover -s "$S/../../verification"
+MOLTAR_FACT_TOOL="$D/fact-tool" python3 -IB -m unittest discover -s "$S/.."
 python3 -IB "$S/trace.py"
 ```
+
+The historical [reader replay](replay.py) requires the reader in the
+limits archive: it compares all 116 trial-1 decisions, including deferrals
+on language the current reader now understands. For a current host run
+with retrieval and generation, see [both scored panels](../REPRODUCE.md#current-host-with-both-models).
 
 The secondary archive `build/cog-to-cogs/coverage-limits-evidence.zip`
 has its own SHA-256 companion. Verify it before extracting. From the

@@ -74,6 +74,16 @@ def check_cli(folder):
     assert run("--guarded", q, no, yes)["selected"] == 1
     assert run("--guarded", q, yes, "The pass costs 13 dollars.")["decision"] == "abstain"
     assert run("--guarded", q, yes + " That statement is false.")["decision"] == "abstain"
+    for text, decision in (("The weight of the crate is 3 kg.", "select"),
+                           ("The weight on the crate is 3 kg.", "abstain"),
+                           ("The crate is on a 3 kg weight.", "abstain")):
+        guarded = run("--guarded", "How heavy is the crate?", text)
+        assert guarded["margins"] == [6089] and guarded["decision"] == decision
+    for relation in ("of", "on", "in"):
+        for source in ("of", "on", "in"):
+            result = run("--guarded", f"What is the weight {relation} the crate?",
+                         f"The weight {source} the crate is 3 kg.")
+            assert result["decision"] == ("select" if source == relation else "abstain")
     # Same lexical features in both directions. Only the ordered claim can pass.
     count = "How many managers supervise engineers?"
     for text, decision in (("4 managers supervise engineers.", "select"),

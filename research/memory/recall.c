@@ -126,7 +126,7 @@ void recall_index(session_t *s, unsigned id) {
     }
 }
 
-/* Be conservative about removing equally specific matches. Require a
+/* Be conservative about replacing statements. Require a
  * repeated statement with at most one changed word after a shared topic.
  * E.g. a change to the blue bike needn't affect the red bike. */
 static int replaces(const char *update, const char *older) {
@@ -142,8 +142,43 @@ static int replaces(const char *update, const char *older) {
         if (!update || !older) return !update && !older && subject;
         if (a != b) {
             if (!subject || ++changes > 1) return 0;
+        } else if (changes) {
+            /* "The office door is red" and "The office wall is red"
+             * differ in the subject, despite sharing a topic and value. */
+            size_t n = (size_t)(update-start);
+            static const char *const predicates[] = {"is", "are", "was", "were", "has", "have"};
+            for (size_t i = 0; i < sizeof(predicates)/sizeof(*predicates); ++i)
+                if (strlen(predicates[i]) == n && !strncasecmp(start, predicates[i], n)) return 0;
         } else if (!function_word(start, update)) subject = 1;
     }
+}
+
+static int historical(const char *input) {
+    uint64_t key;
+    while (input && *input && *input != '?') {
+        if (!word((unsigned char)*input)) { ++input; continue; }
+        const char *start = input;
+        input = next_term(input, &key);
+        size_t len = (size_t)(input-start);
+        static const char *const words[] = {
+            "previous", "previously", "former", "original", "originally", "before", "used"
+        };
+        for (size_t i = 0; i < sizeof(words)/sizeof(*words); ++i)
+            if (len == strlen(words[i]) && !strncasecmp(start, words[i], len)) return 1;
+    }
+    return 0;
+}
+
+static int eligible(const session_t *s, int id) {
+    const turn_t *t = &s->turns[id];
+    if (!t->valid || (s->topo[id].flags & LCVDB_FLAG_DELETED)) return 0;
+    /* Even an ordinary lexical match must not promote a pronoun referring
+     * to one of several questions to a fact about the first one. */
+    if (t->kind == DIRECT_CORRECTION && id && s->turns[id-1].kind == QUESTION) {
+        const char *mark = strchr(s->turns[id-1].user, '?');
+        if (mark && strchr(mark+1, '?')) return 0;
+    }
+    return 1;
 }
 
 #define MAX_TERMS ((MAX_USER_BYTES+1)/2)
@@ -193,13 +228,34 @@ int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int
                 scores[j*64 + __builtin_ctzll(bits)] += weight;
         }
     }
+    /* Keep the score and its matching terms together for subset pruning.
+     * An old value may be the only distinguishing search term. Transfer
+     * its relevance to the live statement, even across a chain of edits. */
+    int origin[MAX_TURNS];
+    for (int id = 0; id < n; ++id) origin[id] = id;
+    if (!historical(input)) {
+        for (int id = 1; id < n; ++id) {
+            if (s->turns[id].kind < REVISION || !eligible(s, id)) continue;
+            const char *edit = revision(s->turns[id].user);
+            int direct = s->turns[id].kind == DIRECT_CORRECTION;
+            for (int j = direct ? id-1 : 0; j < id; ++j) {
+                if (!scores[j] || s->turns[j].kind == QUESTION || !eligible(s, j) ||
+                    (direct != (s->turns[j].kind == DIRECT_CORRECTION)) ||
+                    !replaces(edit, s->turns[j].user)) continue;
+                if (scores[id] < scores[j]) {
+                    scores[id] = scores[j];
+                    origin[id] = origin[j];
+                }
+                scores[j] = 0;
+            }
+        }
+    }
     /* A shared topic has zero IDF. Remember the latest statement in case
      * only the questions have distinguishing terms. */
     int latest = -1;
     if (common) {
         for (int id = n-1; id >= 0; --id) {
-            if (!s->turns[id].valid || s->turns[id].kind == QUESTION ||
-                (s->topo[id].flags & LCVDB_FLAG_DELETED)) continue;
+            if (!eligible(s, id) || s->turns[id].kind == QUESTION) continue;
             latest = id;
             break;
         }
@@ -211,11 +267,11 @@ int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int
     for (int id = n-1; id >= 0; --id) {
         const turn_t *t = &s->turns[id];
         if (!scores[id] && t->kind != DIRECT_CORRECTION) continue;
-        if (!t->valid || (s->topo[id].flags & LCVDB_FLAG_DELETED)) continue;
+        if (!eligible(s, id)) continue;
         if (t->kind == DIRECT_CORRECTION && mark && !statements && id && id >= latest &&
             s->turns[id-1].kind == QUESTION && s->turns[id-1].valid &&
             !(s->topo[id-1].flags & LCVDB_FLAG_DELETED) &&
-            !strncasecmp(s->turns[id-1].user, input, (size_t)(mark-input+1))) {
+            !strcasecmp(s->turns[id-1].user, input)) {
             ids[0] = id;
             *matched = 1;
             return 1;
@@ -252,21 +308,19 @@ int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int
         ids[count++] = best;
         double best_score = scores[best];
         scores[best] = 0;
-        /* Skip strict subsets and explicit revisions of the same fact. */
-        const char *edit = s->turns[best].kind >= REVISION ? revision(s->turns[best].user) : NULL;
-        if (match_count > 1 || edit) {
+        /* Skip strict subsets. */
+        if (match_count > 1) {
             uint64_t other[MAX_TURNS/64] = {0};
+            int source = origin[best];
             for (int i = 0; i < match_count; ++i) {
                 const uint64_t *bits = matches[i]->matches;
-                if ((bits[best/64] >> (best%64)) & 1) continue;
+                if ((bits[source/64] >> (source%64)) & 1) continue;
                 for (int j = 0; j < MAX_TURNS/64; ++j) other[j] |= bits[j];
             }
             for (int i = 0; i < available; ++i) {
-                int id = candidates[i];
-                if (!scores[id] || ((other[id/64] >> (id%64)) & 1)) continue;
-                if (scores[id] < best_score ||
-                    (edit && id < best && replaces(edit, s->turns[id].user)))
-                    scores[id] = 0;
+                int id = candidates[i], from = origin[id];
+                if (!scores[id] || ((other[from/64] >> (from%64)) & 1)) continue;
+                if (scores[id] < best_score) scores[id] = 0;
             }
         }
     }
@@ -274,7 +328,7 @@ int recall_rank(const session_t *s, const char *input, int ids[MAX_HISTORY], int
     *matched = count;
     if (!count) {
         for (int id = n-1; id >= 0; --id) {
-            if (!s->turns[id].valid || (s->topo[id].flags & LCVDB_FLAG_DELETED)) continue;
+            if (!eligible(s, id)) continue;
             ids[count++] = id;
             break;
         }

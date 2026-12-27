@@ -14,7 +14,7 @@ RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
 CHAT_SRC = $(SESSION_SRC) facts.c rag_worker.c ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
-TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream $(OUT)/test_facts
+TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream $(OUT)/test_facts $(OUT)/test_partial
 all: agent server $(TESTS)
 agent: $(OUT)/moltar-agent
 server: $(OUT)/moltar-server
@@ -30,6 +30,9 @@ $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h group_count.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
 $(OUT)/test_facts: test_facts.c facts.c $(FACT_HEADERS) | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c,$^) $(LDLIBS)
+
+$(OUT)/test_partial: ../cog-to-cogs/coverage/partial.c facts.c $(FACT_HEADERS) | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $(filter %.c,$^) $(LDLIBS)
 
 HTTP_HEADERS = http_stream.h http_ticket.h api_json.h
@@ -74,6 +77,7 @@ test: $(TESTS)
 	$(RUN) "$(OUT)/test_rag_client"
 	$(RUN) "$(OUT)/test_http_stream"
 	$(RUN) "$(OUT)/test_facts"
+	$(RUN) "$(OUT)/test_partial"
 
 clean:
 	rm -f $(foreach program,$(TESTS),"$(program)") "$(OUT)/test_chat" \

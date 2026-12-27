@@ -2,7 +2,9 @@
 from contextlib import redirect_stdout
 from copy import deepcopy
 import io
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -37,6 +39,25 @@ class TestCoverage(unittest.TestCase):
             a, b = self.cases[i:i+2]
             self.assertEqual(a["family"], b["family"])
             self.assertNotEqual(a["expected"], b["expected"])
+
+    @unittest.skipUnless(os.environ.get("MOLTAR_FACT_TOOL"), "set MOLTAR_FACT_TOOL to a built fact-tool")
+    def test_current_reader(self):
+        # Use only the evidence packed in the original prompt. Live chat
+        # separately checks the rest of the index and omitted user turns.
+        for i, case in enumerate(self.cases[:100]):
+            host = self.rows[i]["host"]
+            reply = host["reply"]
+            check = reply["verification"]
+            history = reply["history_ids"]
+            for order in (reply["passage_ids"], reply["passage_ids"][::-1]):
+                with self.subTest(i=i, order=order):
+                    args = [os.environ["MOLTAR_FACT_TOOL"], case["question"], host["draft"]]
+                    args.extend("d" + case["docs"][j] for j in order)
+                    args.extend("u" + case["history"][j][0] for j in history)
+                    mask = sum(1 << order.index(j) for j in check["passage_ids"])
+                    mask |= sum(1 << (len(order) + history.index(j)) for j in check["history_ids"])
+                    result = subprocess.check_output(args, text=True).rstrip("\n").split("\t")
+                    self.assertEqual(result, [case["reason"], check["decision"], str(mask), case["expected"]])
 
     def test_original_and_updated(self):
         for i in range(0, 32, 2):

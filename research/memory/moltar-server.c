@@ -67,6 +67,17 @@ static chat_tickets tickets;
 
 static rag_config_t rag_cfg;
 
+/* Serialize turns, reloads and ranker changes in that order of locking:
+ * inference first, then session. Only status and save may take the session
+ * lock alone. They see the last committed turn while the index is busy. */
+static pthread_mutex_t g_infer_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t g_session_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+static void search_wait(int waiting) {
+    if (waiting) pthread_mutex_unlock(&g_session_mutex);
+    else pthread_mutex_lock(&g_session_mutex);
+}
+
 /* ---------- Server security configuration ---------- */
 
 static const char *g_token;
@@ -286,7 +297,7 @@ static const char *WEB_UI =
 "     !r.history_ids.every((id,i,a)=>i===0||a[i-1]<id)||!validVerification(r))throw new Error('Invalid chat result');\n"
 "  if(r.finish_reason==='abstain'){\n"
 "    if(r.response!=='UNKNOWN'||r.prompt_tokens||r.passages||r.history_turns)throw new Error('Invalid abstention');\n"
-"  }else if(!r.prompt_tokens||!['stop','length'].includes(r.finish_reason))throw new Error('Invalid generation');\n"
+"  }else if(!r.prompt_tokens||r.finish_reason!=='stop')throw new Error('Invalid generation');\n"
 "  return r.response;\n"
 "}\n"
 "async function showReply(response,bubble){\n"
@@ -544,7 +555,11 @@ static void handle_request(int client_fd, const char *method, const char *path,
         snprintf(snapshot, sizeof(snapshot), "%s/input.txt", dir);
         int status = have_file ? snapshot_ingest_file(file_path, snapshot) :
                                  (rag_write_text(snapshot, text_buf) == 0 ? 0 : 500);
-        int ok = status == 0 && rag_ingest(&rag_cfg, snapshot) == 0;
+        /* Both the writer and the subsequent manifest read can wait for
+         * an external writer. Publish their result together after the wait. */
+        pthread_mutex_unlock(&g_session_mutex);
+        int chunks = !status && !rag_ingest(&rag_cfg, snapshot) ? rag_load_manifest(&rag_cfg) : -1;
+        pthread_mutex_lock(&g_session_mutex);
         unlink(snapshot);
         rmdir(dir);
         if (status) {
@@ -552,14 +567,11 @@ static void handle_request(int client_fd, const char *method, const char *path,
                       "{\"error\":\"ingest requires text or a regular file under the ingest root\"}");
             return;
         }
-        if (ok) ok = (rag_cfg.n_chunks = rag_load_manifest(&rag_cfg)) > 0;
-        if (ok) {
+        if (chunks > 0) {
+            rag_cfg.n_chunks = chunks;
             rag_cfg.enabled = 1;
             rag_cfg.failed = 0;
             rag_prefetch_model(chat.model_path);
-        }
-
-        if (ok) {
             snprintf(json_buf, sizeof(json_buf), "{\"success\":true,\"chunks\":%d}", rag_cfg.n_chunks);
             http_json(client_fd, 200, json_buf);
         } else {
@@ -608,7 +620,6 @@ typedef struct {
     int fd;
 } conn_t;
 
-static pthread_mutex_t g_infer_mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t g_conn_mutex  = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t g_conn_idle = PTHREAD_COND_INITIALIZER;
 static int g_active_conns = 0, g_persistent = 0;
@@ -622,7 +633,7 @@ static int g_active_conns = 0, g_persistent = 0;
  * and writing the response must not hold up inference or session saves. */
 static int serve_status(int fd, int want_ticket, int keep) {
     char extra[64] = "", json[512];
-    pthread_mutex_lock(&g_infer_mutex);
+    pthread_mutex_lock(&g_session_mutex);
     unsigned turns = memory.db.node_count;
     int dirty = memory.dirty, has_memory = chat.memory != NULL;
     int enabled = rag_cfg.enabled, failed = rag_cfg.failed;
@@ -630,7 +641,7 @@ static int serve_status(int fd, int want_ticket, int keep) {
         const char *ticket = issue_ticket(&tickets);
         if (ticket) snprintf(extra, sizeof(extra), ",\"ticket\":\"%s\"", ticket);
     }
-    pthread_mutex_unlock(&g_infer_mutex);
+    pthread_mutex_unlock(&g_session_mutex);
     if (want_ticket && !*extra) {
         http_json(fd, 503, "{\"error\":\"chat ticket unavailable\"}");
         return 0;
@@ -806,9 +817,12 @@ static int serve_request(int fd, char *buf, int *reserved, int more) {
         int want_ticket = !strcmp(req.path, "/api/status?ticket=1");
         if (!strcmp(req.method, "GET") && (want_ticket || !strcmp(req.path, "/api/status")))
             return serve_status(fd, want_ticket, reuse);
-        pthread_mutex_lock(&g_infer_mutex);
+        int save = !strcmp(req.method, "POST") && !strcmp(req.path, "/api/save");
+        if (!save) pthread_mutex_lock(&g_infer_mutex);
+        pthread_mutex_lock(&g_session_mutex);
         handle_request(fd, req.method, req.path, req.body, &reuse);
-        pthread_mutex_unlock(&g_infer_mutex);
+        pthread_mutex_unlock(&g_session_mutex);
+        if (!save) pthread_mutex_unlock(&g_infer_mutex);
         return reuse;
     }
     return 0;
@@ -889,6 +903,7 @@ int main(int argc, char **argv) {
     if (!g_token) g_token = "";
 
     if (rag_config_init(&rag_cfg)) return 1;
+    rag_cfg.search_wait = search_wait;
 
     for (int i = 2; i < argc; i++) {
         if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) n_threads = chat_integer(argv[++i]);

@@ -78,7 +78,7 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **Live verification:** In the [original trial](transfer/README.md), the expanded reader and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test.
 
-The [current reader](transfer/README.md#repeated-questions-on-the-current-build) requires evidence naming the road before confirming that it reopened. That changes one historical answer. First and repeated requests match 99/100 mixed answers and 100/100 movement answers. Verification remains opt-in.
+In the [current release replay](transfer/README.md#current-delivery-checks) both devices matched 100/100 answers on each of the first two panels and on movement, and 99/100 on mixed questions. The reader now requires evidence naming the road before confirming that it reopened. All 468 HTTP replies and 460 V3 snapshots agreed across devices. Verification remains opt-in.
 
 **Current model result:** [Four internal vectors](binding/README.md) were sufficient to transfer the other timetable's entire generated answer in 100/100 new tests on both devices, including all 16 mistakes. Listing the requested bus first was insufficient to prevent mistakes in a further 400-prompt experiment.
 
@@ -94,6 +94,76 @@ The [current reader](transfer/README.md#repeated-questions-on-the-current-build)
 - **Delivered answer:** what a user actually receives. On deferral, a draft passed through unchanged is still unverified. A correct explanation of missing evidence, an omitted fact and a withheld reply are three different outcomes.
 
 Starting in [study 9](MANIFOLD.md), the Lincoln Manifold Method helped organize the investigation: record observations (**RAW**), separate sources of uncertainty (**NODES**), challenge the explanation with counterexamples (**REFLECT**), then specify the comparison and stopping rule (**SYNTHESIZE**). The same AI designed and reviewed the fixtures. Independent calculations check records and arithmetic; they reuse the original semantic judgments.
+
+### When the evidence changes
+
+The four archived panels have 400 scored questions per device. On each
+device all 400 model drafts reached the end token. Only 172 passed
+whole-answer review: 221 included unsupported claims and seven omitted
+required information. Both drafts passed in 54 of the 200 pairs.
+On the 29 questions requiring a qualification about uncertainty,
+conflict, a tie or missing evidence, two drafts passed and 27 made
+unsupported claims.
+
+| Archived panel | Correct drafts | Both correct | Identical drafts when only evidence changed and the answer had to change |
+|---|---:|---:|---:|
+| [Verification](verification/README.md) | 53/100 | 15/50 | 10/46 |
+| [Coverage](coverage/README.md) | 34/100 | 13/50 | 11/50 |
+| [Mixed](transfer/README.md) | 46/100 | 16/50 | 8/40 |
+| [Movement](transfer/README.md) | 39/100 | 10/50 | 18/40 |
+
+Of 186 pairs with different expected answers, 176 kept the question
+fixed and changed the text of a selected passage or a recalled user
+statement. We compared the selected text by ID, ignoring passage order
+and earlier assistant replies. Both drafts passed in **47/176** pairs.
+In another 82 the draft changed but at least one answer failed. In the
+remaining 47 the model gave the same draft twice. In
+[one example](transfer/answers.jsonl#L105-L106),
+Mary's final location changes from the garden to the kitchen. Both drafts
+say “Mary is in the hallway.”
+
+Ten [mixed pairs](transfer/answers.jsonl#L21-L40) held both the question
+and the expected answer fixed while changing the selected passages.
+Six passed on both sides. These controls test whether the model keeps
+a correct answer when an irrelevant detail changes.
+
+Run `python3 -IBS research/cog-to-cogs/draft_recount.py` from the checkout
+root to [recount](draft_recount.py) each device separately. The original
+strict policy marked 130 of the 172 correct drafts `replace`, 40 `keep`
+and two `qualify`. A replacement can reflect different phrasing. For
+model adaptation, grade the full draft directly and require both answers
+to follow the evidence. Reserve fresh task families and templates before
+optimization. The four panels were exposed during development and retain
+their original judgments, including mixed case 86.
+
+### Testing a small adapter
+
+Start with the frozen model, decode-only changes and a random
+[TinyLoRA](https://arxiv.org/abs/2602.04118) baseline. The published
+13-parameter result used reinforcement learning on Qwen2.5-8B. Test
+whether a random projection helps on the proposed 350M model before
+comparing it with a guided projection. Match tasks, seeds and compute,
+including the cost of discovering the projection. Score natural drafts
+before any replacement, both overall and conditional on completion.
+Include unchanged-answer controls: changing a reply when an irrelevant
+fact changes can also be an error.
+
+For each untied matrix, a rank-two update with fixed left and right
+bases has a **2 × 2** trainable core. Even 64 coefficients can span at
+most four independent directions in that core. If the random and guided
+projections both span all four, they allow the same updates. Compare
+with training the four entries directly to see whether the projection
+helps optimization. To test direction choice, also try fewer than four
+coefficients or a higher rank. For shared coefficients, measure the
+rank of the projections stacked across the affected matrices.
+Record the [tying configuration](https://huggingface.co/docs/peft/main/package_reference/tinylora),
+actual trainable count and serialized adapter size. PEFT defaults to
+`weight_tying=0.0`; confirm which modules share coefficients in the
+loaded model. A result on
+[LFM2.5-350M](https://huggingface.co/LiquidAI/LFM2.5-350M) in BF16 would
+require separate evaluation after merging, quantization and handset
+export. The [pinned generator](../../README.md#checkpoints) is LFM2-350M
+Q4_0. The recount measures its behavior; no adapter was trained.
 
 ## The failure that started the project
 

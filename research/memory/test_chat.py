@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 import re
+import select
+import shutil
 import socket
 import struct
 import subprocess as sp
@@ -178,7 +180,7 @@ def check_browser(server, tmp):
                     const valid={response:'partial',turn:3,stored:true,finish_reason:'stop',
                         prompt_tokens:64,passages:0,passage_ids:[],history_turns:0,history_ids:[]};
                     const errors=[];
-                    for(const fields of [{stored:null},{prompt_tokens:0},{finish_reason:'abstain'},
+                    for(const fields of [{stored:null},{prompt_tokens:0},{finish_reason:'abstain'},{finish_reason:'length'},
                             {turn:257},{history_turns:1,history_ids:[2]},
                             {passages:2,passage_ids:[1,1]},{prompt_tokens:131072},
                             {response:'🌲'.repeat(16384)},{response:'\\ud800'},'utf8',
@@ -323,6 +325,30 @@ def check_counts(server, tmp, env):
             reply = api("chat", {"message": message})
             assert reply["passage_ids"] == equation["passage_ids"]
             assert reply["prompt_tokens"] == (111 if limit == 111 else 105)
+    # The count note is optional. Check what actually reaches ordinary chat
+    # when a subset or an explicit inventory prevents that addition.
+    for name, question, docs, expected in (
+        ("subset", "How many switches does the Atlas board have?",
+         ["The Atlas board combines twenty red switches with five illuminated switches.",
+          "Every illuminated switch is red."], "The Atlas board has 20 switches."),
+        ("stated", "How many switches does the Atlas board have?",
+         ["The Atlas board combines twenty red switches with five green switches.",
+          "The total number of switches is 27."], "The Atlas board has 27 switches in total."),
+        ("mixed", "How many switches does the Atlas board have?",
+         ["The Atlas board combines twenty red switches with five illuminated switches.",
+          "The total number of switches is 27."], "The Atlas board has 27 switches in total."),
+        ("inventory", "How many pins does the Nimbus have in total?",
+         ["The console has a Nimbus module with three black pins at 1.4V and four green pins.",
+          "Nimbus is a module with 12 pins in total. It combines 3x black at 1.4V with 4x green at 2.1V."],
+         "The Nimbus module has 12 pins in total."),
+    ):
+        with server(tmp/name, "--no-memory", "--rag-index", tmp/(name+"-index")) as api:
+            for doc in docs:
+                api("ingest", {"text": doc})
+            result = api("chat", {"message": question})
+            assert sorted(result["passage_ids"]) == [0, 1] and result["response"] == expected, result
+            assert stream(api.connect(), question, keep=False) == result
+            report[name] = result["response"]
     return report
 
 
@@ -407,6 +433,100 @@ def stress_session(server, path):
     assert reused > 0
     return {"requests": 528, "turns": len(expected), "conflicts": 528 - len(expected) - busy,
             "busy": busy, "reused": reused, "snapshots": 33, "restart": True}
+
+
+def busy_requests(server, tmp):
+    """An outstanding ranker request must not serialize status/save behind flock."""
+    # Ingestion appends a document. The later ranker replacement test
+    # must still see the original index and reproduce its exact reply.
+    index = shutil.copytree(tmp/"price-index", tmp/"pending-index")
+    signal = tmp/"waiting"
+    os.mkfifo(signal)
+    try:
+        for mode in ("worker", "query", "ingest"):
+            path = tmp/("pending-" + mode)
+            flags = ["--rag-per-query"] if mode == "query" else []
+            with server(path, "--no-rag", "--rag-index", index, *flags) as api, \
+                    ThreadPoolExecutor(3) as pool, (index/".ingest.lock").open("rb") as writer:
+                first = api("chat", {"message": "Hello!"})
+                assert api("rag", {"enabled": True})["rag"]
+                fd = os.open(signal, os.O_RDWR | os.O_NONBLOCK)
+                fcntl.flock(writer, fcntl.LOCK_EX)
+                try:
+                    if mode == "ingest":
+                        pending = pool.submit(api, "ingest", {"text": "The orchard is open."})
+                    else:
+                        pending = pool.submit(api, "chat", {"message": "How much is the red pass?"})
+                    assert select.select([fd], [], [], 10)[0] and os.read(fd, 32) == mode.encode()
+                    status = pool.submit(api, "status?ticket=1")
+                    save = pool.submit(api, "save", {})
+                    state = status.result(timeout=5)
+                    assert state["rag_status"] == "busy" and state["turns"] == 1 and state["ticket"]
+                    assert save.result(timeout=5) == {"success": True, "turns": 1}
+                    assert not pending.done() and records(path) == [("Hello!", first["response"])]
+                finally:
+                    fcntl.flock(writer, fcntl.LOCK_UN)
+                    os.close(fd)
+                result = pending.result(timeout=60)
+                state = api("status")
+                assert state["rag_status"] == "enabled"
+                if mode == "ingest":
+                    assert result["success"] and state["turns"] == 1 and not state["dirty"]
+                else:
+                    assert result["turn"] == state["turns"] == 2 and state["dirty"]
+                    assert api("save", {})["turns"] == 2
+                    assert records(path)[1][1] == result["response"]
+    finally:
+        signal.unlink()
+
+
+def check_verified_delivery(server, tmp, tools, model, env):
+    """Check complete answers, citations and saved bytes across both frontends."""
+    unsupported = "I can't verify the wording of the evidence."
+    partition = "The red and tall groups cover all hats at the Hall. The groups are disjoint."
+    cases = [
+        ("How many distinct companies signed at least one of the two logs?",
+         ["The ridge log has 15 distinct companies. The lake log has 9 distinct companies.",
+          "The same 3 people signed both logs; nobody else signed twice."], "source", unsupported),
+        ("How many different teams worked either shift?",
+         ["Ten teams worked the early shift and eight worked the late shift.",
+          "No one worked both shifts."], "source", unsupported),
+        ("How many red hats does the Hall have?",
+         ["The Hall has 3 hats in total. The Hall has 2 red hats and 2 tall hats.", partition],
+         "conflict", "The reports conflict about the total number of hats. The Hall has 2 red hats."),
+        ("How many red hats does the Hall have?",
+         ["The Hall has 2 red hats and 2 tall hats.", partition,
+          "Correction for the Hall: both counts are obsolete. The final total is 8, including 3 that are tall."],
+         "supported", "The Hall has 5 red hats."),
+        ("What time does bus Q leave? Also give the fare.", ["Bus Q leaves at 14:17."],
+         "missing", "Bus Q leaves at 14:17. The fare is missing from the evidence."),
+    ]
+    for i, (question, docs, reason, expected) in enumerate(cases):
+        saved, cli = tmp/f"verified-{i}", tmp/f"verified-cli-{i}"
+        options = ["--verify", "strict", "--rag-index", tmp/f"verified-index-{i}"]
+        with server(saved, *options) as api:
+            for text in docs:
+                api("ingest", {"text": text})
+            first = api("chat", {"message": question})
+            assert api("save", {})["turns"] == 1
+            snapshot = saved.read_bytes()
+            assert api("load", {})["turns"] == 1
+            repeat = stream(api.connect(), question, keep=False)
+            assert api("save", {})["turns"] == 2
+        for reply, data in ((first, snapshot), (repeat, saved.read_bytes())):
+            assert reply["response"] == expected and reply["finish_reason"] == "stop", reply
+            check = reply["verification"]
+            assert check["reason"] == reason and not check["history_ids"], check
+            assert sorted(reply["passage_ids"]) == list(range(len(docs)))
+            assert check["passage_ids"] == ([] if reason == "source" else reply["passage_ids"])
+            command = [tools/"moltar-agent", model, "-t", "3", "-c", "4096",
+                       *options, "--session", cli, "--prompt", question]
+            result = sp.run(command, env=env, capture_output=True, check=True, timeout=90)
+            assert result.stdout == (expected + "\n").encode()
+            assert json.loads(result.stderr.split(b"[moltar] verification=")[1].splitlines()[0]) == check
+            assert cli.read_bytes() == data
+        assert records(saved) == [(question, expected)] * 2
+    return len(cases)
 
 
 def exercise(tools, model, tmp, full=None, browser=False, stress=False):
@@ -883,11 +1003,19 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             assert api("load", {})["turns"] == 1
             repeat = stream(api.connect(), question, keep=False)
             assert repeat["response"] == first["response"] and repeat["history_ids"] == [0]
-            for turn in (first, repeat):
+            api("chat", {"message": "Thanks!"})
+            assert api("save", {})["turns"] == api("load", {})["turns"] == 3
+            after = api("chat", {"message": question})
+            assert after["response"] == first["response"]
+            for turn in (first, repeat, after):
                 check = turn["verification"]
                 assert check["reason"] == "supported" and check["passage_ids"] == [0]
                 assert not check["history_ids"]
-        assert records(path) == [(question, "office")]*2
+            api("chat", {"message": "Thanks! Sandra moved to the garden."})
+            assert api("chat", {"message": question})["verification"]["decision"] == "defer"
+        assert records(path)[:2] == [(question, "office")]*2
+        assert records(path)[3] == (question, "office")
+        report["verified_delivery"] = check_verified_delivery(server, tmp, tools, model, env)
 
         with server(tmp/"road", "--no-memory", "--verify", "strict", "--rag-index", tmp/"road-index") as api:
             api("ingest", {"text": "An official bulletin says the road to Vale reopened this morning and is open today."})
@@ -1105,15 +1233,26 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
                 assert answer["response"] == "UNKNOWN" and not answer["prompt_tokens"]
                 assert not answer["passage_ids"]
 
-        # The aligned score alone clears the threshold in both directions.
-        for i, doc in enumerate(("5 nurses train doctors.", "Doctors train 5 nurses.")):
+        # All these aligned scores clear the threshold. Check ownership of
+        # the quantity separately, including the negative passages alone.
+        roles = "How many nurses train doctors?"
+        weight = "How heavy is the crate?"
+        for i, (question, doc, supported) in enumerate((
+            (roles, "5 nurses train doctors.", True),
+            (roles, "Doctors train 5 nurses.", False),
+            (weight, "The weight of the crate is 3 kg.", True),
+            (weight, "The weight on the crate is 3 kg.", False),
+            (weight, "The crate is on a 3 kg weight.", False),
+            ("What is the weight on the crate?", "The weight on the crate is 3 kg.", True),
+            ("What is the weight on the crate?", "The weight of the crate is 3 kg.", False),
+        )):
             with server(tmp/f"roles-{i}", "--no-memory", "--evidence", "guarded",
                         "--rag-index", tmp/f"role-index-{i}") as api:
                 api("ingest", {"text": doc})
-                answer = api("chat", {"message": "How many nurses train doctors?"})
+                answer = api("chat", {"message": question})
                 evidence = answer["evidence"]
                 assert evidence["candidates"][0][1] > 2069
-                if i == 0:
+                if supported:
                     assert evidence["decision"] == "select" and answer["passage_ids"] == [0]
                 else:
                     assert evidence["decision"] == "abstain" and not answer["passage_ids"]
@@ -1130,10 +1269,19 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
         (wrapper/encoder).symlink_to(original/encoder)
         tool = wrapper/"moltar_rag_native"
         tool.write_text("""#!/usr/bin/env python3
-import os, subprocess, sys
+import fcntl, os, subprocess, sys
 from pathlib import Path
 root = Path(os.environ["TMPDIR"])
 ranker = os.environ["TEST_RANKER"]
+if (root/"waiting").exists():
+    with (Path(sys.argv[3])/".ingest.lock").open("rb") as lock:
+        flags = fcntl.LOCK_EX if sys.argv[1] == "ingest" else fcntl.LOCK_SH
+        try:
+            fcntl.flock(lock, flags | fcntl.LOCK_NB)
+        except BlockingIOError:
+            (root/"waiting").write_bytes(sys.argv[1].encode())
+            fcntl.flock(lock, flags)
+    os.execv(ranker, [ranker, *sys.argv[1:]])
 if (root/"append").exists():
     subprocess.run([ranker, "ingest", root/"append", sys.argv[3], "native", sys.argv[5]],
                    check=True, stdout=subprocess.DEVNULL)
@@ -1152,6 +1300,7 @@ if (root/"switch").exists():
             assert api("chat", q) == appended
             assert api("chat", q) == padded
         (tmp/"index").unlink()
+        busy_requests(server, tmp)
         with server(tmp/"duplicates", "--rag", "--evidence", "guarded", "--rag-per-query") as api:
             query = {"message": "What is the temperature inside the Vela kiln? "
                      "Return only the confirmed number or UNKNOWN if missing or conflicting."}

@@ -12,11 +12,120 @@ paragraph, the checker declined all 5,928 answerable SQuAD questions.
 preserve the scores from both devices.
 In [case 86](answers.jsonl#L87) neither document names Vale. The reader
 now requires a named road for an affirmative answer and defers on that
-case. The [model-free regression](test_repeat.py) checks first and repeated
-requests, including the source IDs, in both document orders. Agreement
-with the historical answers is 99/100 mixed and 100/100 movement on each
-pass. The [separate host replay](REPRODUCE.md#current-host-with-both-models)
+case. The [model-free regression](test_repeat.py) checks first requests,
+repeats and repeats after `Thanks!`, including the source IDs, in both
+document orders. Agreement with the historical answers is 99/100 mixed
+and 100/100 movement on each pass. The [separate host replay](REPRODUCE.md#current-host-with-both-models)
 runs retrieval and generation and compares both turns across a V3 reload.
+For the release measurements see [current delivery checks](#current-delivery-checks).
+
+## Additional reader checks
+
+The [native regressions](../../memory/test_facts.c) vary the unit of a
+count while keeping the numbers fixed. An overlap of three people can
+resolve two counts of hikers. It cannot resolve two counts of companies.
+“No one worked both shifts” does not establish that the teams were
+disjoint. Explicit overlap or disjointness for the same counted unit
+allows the calculation. For scarves, the reader assumes a single fabric
+per item in the supported shop vocabulary. A mixed pair such as red and
+cotton can overlap, so the reader preserves the known red count and
+qualifies an undetermined total.
+
+The same suite removes or disputes one field of a departure and fare
+request. A verified departure survives a missing or ambiguous price.
+The [host integration test](../../memory/test_chat.py) compares strict
+delivery and saved V3 bytes on these questions and on
+[inventory corrections and conflicts](../coverage/limits/README.md).
+It also checks that a message starting with `Thanks!` and continuing
+with a new event still affects verification.
+
+In a separate host check with fixed model and ranking outputs, a
+standalone `Thanks!` previously caused all 200 subsequent requests to
+defer for incomplete evidence. After the change, 199 matched their
+historical answer on each of the three passes. The remaining deferral
+is the unnamed road. These counts isolate history handling. The
+[draft recount](../README.md#when-the-evidence-changes) uses real archived
+generations.
+
+### Current delivery checks
+
+The M4 and Moto G Power 5G (2023) gave identical results on this
+[release replay](REPRODUCE.md#verify-the-four-panel-replay). For the
+first request on each original case, we compared the complete answer,
+verification decision, reason, citations, retrieved and recalled IDs
+and saved V3 bytes with that device's historical record.
+
+| Panel | Historical matches | Pairs with both matches | Kept | Replaced | Qualified | Deferred |
+|---|---:|---:|---:|---:|---:|---:|
+| Verification | 100/100 | 50/50 | 15 | 73 | 12 | 0 |
+| Coverage | 100/100 | 50/50 | 19 | 76 | 5 | 0 |
+| Mixed | 99/100 | 49/50 | 6 | 81 | 12 | 1 |
+| Movement | 100/100 | 50/50 | 0 | 100 | 0 | 0 |
+
+Each device also matched all 45 additional transfer records, including
+20 deferrals. Across those 445 cases, seven new strict controls and four
+ordinary controls, each device processed 456 distinct inputs. We repeated
+12 of them. All **468 HTTP replies** agreed across devices, including
+the verification fields on the 460 strict replies. All 460 strict V3
+snapshots matched byte for byte. These are regression measurements on
+previously seen inputs. The original [draft grades](../README.md#when-the-evidence-changes)
+are separate.
+
+The M4 [CLI replay](../coverage/REPRODUCE.md#current-host-with-both-models)
+matched all 100 answers and 50 pairs on each of the first two panels.
+The separate [repeat test](REPRODUCE.md#current-host-with-both-models)
+covered all 245 transfer cases. Each of the 490 CLI turns matched its
+corresponding JSON or streaming reply in text, decision, citations and
+saved session bytes. The first and second requests agreed on each
+answer and its sources. Mixed case 86 was the only historical difference.
+
+On both devices we repeated the unnamed road case and the seven
+new strict controls. We asked each question
+over JSON, saved and reloaded the session, then repeated it over the
+streaming route. Two CLI invocations used their own session. All 16
+CLI turns on each system matched HTTP in answer, decision, citations
+and V3 bytes.
+
+* The unnamed bulletin led to a deferral. A bulletin naming Vale
+  established `yes` for Vale and gave no support for Oslo.
+* Reports about individuals could not establish an overlap between
+  companies or a lack of overlap between teams.
+* The two [inventory cases](../coverage/limits/README.md#what-the-finite-check-establishes)
+  preserved the known count alongside a conflict and derived a corrected
+  complement. The timetable case gave the departure and disclosed the
+  missing fare.
+
+The handset collector finished collecting the replies, then failed its
+final assertion on control 505. It expected both retrieved IDs on the
+named Vale control. Only the current bulletin, ID 0, supports the answer.
+The second passage describes yesterday's closure. The offline recount
+requires `[0]` on the captured replies from both systems, as does the
+existing [host test](../../memory/test_chat.py#L1020-L1030). A separate
+[citation test](test_repeat.py#L39-L51) reverses the passages and checks
+the supporting ID before and after an acknowledgment. The historical
+input and grade for mixed case 86 are unchanged.
+
+Four separate ordinary questions about the Atlas switches and the
+Nimbus module returned 20, 27, 27 and 12 respectively over both HTTP
+routes on both devices. These cases ran with memory off. See the
+[broader count test](../../../PERFORMANCE.md#stress-tests-after-828538d)
+for the remaining failures.
+
+The build used working changes over `c4098f07869cf11db421deb7536bf106ccd5bcf9`,
+the pinned [checkpoints](../../../README.md#checkpoints), llama.cpp
+`2cce9fddb7064da34bf69a8539cebd8032713011` and NDK r27c. The SHA-256
+of the 81 [source inputs](../verification/run.py#L66) as compact, sorted
+JSON was `d8c23511dc25c4b6783c8d1ea0723a4bc9b56342f7d7164eff130c644a5b938c`.
+
+All 12 Motorola native tests passed, including the ABI and
+[inventory tests](../coverage/limits/README.md#what-the-finite-check-establishes).
+All 3,409 staged files retained their original digests. The 22 new
+passage texts and embeddings agreed across devices. Cleanup removed
+4,406 temporary files plus the owner marker. The directory listing,
+services, power settings, governors and ADB forwards matched the
+initial snapshot on cleanup and on a separate readback. No Moltar
+processes or forwards remained. [Timing boundaries and medians](../../../PERFORMANCE.md#four-panel-release-replay)
+are recorded separately for first requests and repeats.
 
 ## Roles and tool names
 
@@ -109,7 +218,7 @@ The [offline recount](REPRODUCE.md#verify-the-role-evidence-offline)
 retains the discrepancy. The SHA-256 of the 81 native source inputs
 as compact sorted JSON was `d2786303a017be98f5a8879b39310db9d9089eee554c0707dd67a4cd0d7111bc`.
 
-## Repeated questions on the current build
+## Earlier repeat test
 
 The following measurements identify the earlier repeat repair by its
 source digest below. They predate the role and tool checks.
@@ -162,7 +271,7 @@ The build used working changes over `c4098f07869cf11db421deb7536bf106ccd5bcf9`,
 NDK r27c and the pinned runtime and [checkpoints](../../../README.md#checkpoints).
 The SHA-256 of [`source()`](../verification/run.py#L66) as compact, sorted
 JSON was `348d619f70b1a3c64c1543f038850cf0976cdd17760b88a2811517367d45d3d5`.
-The [offline recount](REPRODUCE.md#check-the-current-delivery-records-offline)
+The [offline recount](REPRODUCE.md#check-the-earlier-repeat-records-offline)
 keeps an earlier 46-case run separate. Android reported low battery at
 20% during that run. After updating the guard and its tests, we reran
 all 46 cases as part of the complete replay. Their replies and saved
@@ -478,11 +587,16 @@ ones. None of the date selectors is used by chat.
 
 The reader accepted placeholders such as `Unspecified` as names.
 The [frozen marker test](markers.py) found 489 direct false approvals
-and 896 inappropriate conflicts in 1,960 checks. The revised parser
-reserves 40 whole words across ASCII capitalization variants. It still
-accepts longer identifiers containing them. All 1,960 checks passed
+and 896 inappropriate conflicts in 1,960 checks. That repair reserved
+40 whole words across ASCII capitalization variants while allowing
+longer identifiers containing them. All 1,960 checks passed
 afterward. The vocabulary is finite: a genuine name identical to a reserved
 word can be declined, and an unfamiliar placeholder may still be accepted.
+
+The current reader also rejects `TBA` and `TBC` and checks for `Vacant`,
+`Unfilled`, `Unnamed` and `Anonymous` in proper names. Lowercase attributes
+such as “vacant rooms” remain usable. These extra checks are separate from
+the frozen 1,960 cases.
 
 The [separate regression](final.py) preserved the original judgments.
 The changes covered the marker checks, actor parsing, local history

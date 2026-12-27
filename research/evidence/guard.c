@@ -157,6 +157,53 @@ static int has_phrase(const char *s, const char *end, const word *phrase, int n)
     return 0;
 }
 
+static int take_word(const char **s, const char *end, const char *options) {
+    const char *p = *s;
+    word w;
+    if (!next_word(&p, end, &w) || !among(w, options)) return 0;
+    *s = p;
+    return 1;
+}
+
+/* Keep the relation on both sides: weight on or in a crate is not the
+ * crate's own mass. The scoring tokenizer drops these prepositions. */
+static int mass_claim(const char *question, const char *s, const char *end, const word *phrase, int n) {
+    const char *first = phrase[0].p;
+    const char *relation = NULL;
+    word w;
+    while (next_word(&question, first, &w)) {
+        if (!among(w, "weight mass")) continue;
+        if (take_word(&question, first, "on")) relation = "on";
+        else if (take_word(&question, first, "in")) relation = "in";
+        else if (!take_word(&question, first, "of")) return 0;
+        take_word(&question, first, "the a an");
+        if (next_word(&question, first, &w)) return 0;
+        break;
+    }
+    take_word(&s, end, "correction currently now updated latest previously originally formerly");
+    take_word(&s, end, "a an the");
+    take_word(&s, end, "recorded");
+    int property = take_word(&s, end, "mass weight");
+    if (relation && !property) return 0;
+    if (property) {
+        if (!take_word(&s, end, relation ? relation : "of")) return 0;
+        take_word(&s, end, "a an the");
+    }
+    for (int i = 0; i < n; ++i)
+        if (!next_word(&s, end, &w) || !equal(w, phrase[i])) return 0;
+    take_word(&s, end, "currently now previously");
+    if (!property && take_word(&s, end, "has have")) {
+        take_word(&s, end, "a");
+        if (!take_word(&s, end, "mass weight") || !take_word(&s, end, "of")) return 0;
+    } else if (!take_word(&s, end, property ? "is was" : "weigh weighs is are was were")) return 0;
+    if (!next_word(&s, end, &w) || !digit(*w.p)) return 0;
+    if (end-s >= 2 && *s == '.' && digit(s[1])) {
+        ++s;
+        while (s < end && digit(*s)) ++s;
+    }
+    return next_word(&s, end, &w) && unit(w) == MASS && !next_word(&s, end, &w);
+}
+
 static int subject_matches(const request *q, const char *question, const char *s, const char *end) {
     const char *first = NULL, *last = NULL;
     for (int i = 0; i < q->n; ++i) {
@@ -180,6 +227,7 @@ static int subject_matches(const request *q, const char *question, const char *s
         if (symmetric && among(w, "from")) from = n;
         phrase[n++] = w;
     }
+    if (q->type == MASS) return n && mass_claim(question, s, end, phrase, n);
     if (from < 0) return has_phrase(s, end, phrase, n);
     /* Distance between two endpoints is symmetric. Keep each endpoint
      * intact and require one on either side of "from". */

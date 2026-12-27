@@ -36,6 +36,19 @@ class Repeat(unittest.TestCase):
                                  [f"The road to {other} is open today."]):
                         self.assertEqual(read(question, docs, history)[:3], ("source", "defer", 0))
 
+    def test_bulletin_citations(self):
+        # Yesterday's closure provides context but cannot establish today's status.
+        bulletin = "An official bulletin says the road to Vale reopened this morning and is open today."
+        yesterday = "The road was closed yesterday for repairs."
+        for docs in ([bulletin, yesterday], [yesterday, bulletin]):
+            for place in ("Vale", "Oslo"):
+                question = f"Is the road to {place} open today?"
+                expected = (("supported", "replace", 1 << docs.index(bulletin), "yes") if place == "Vale"
+                            else ("source", "defer", 0, "I can't verify the wording of the evidence."))
+                for history in ([], [question], [question, "Thanks!"]):
+                    with self.subTest(place=place, docs=docs, history=history):
+                        self.assertEqual(read(question, docs, history), expected)
+
     def test_repeat(self):
         rows = [json.loads(line) for line in LEDGER.read_bytes().splitlines()[:200]]
         self.assertEqual(len(rows), 200)
@@ -54,6 +67,7 @@ class Repeat(unittest.TestCase):
                     expected = case["reason"], action, mask, case["expected"]
                     first = read(q, passages, [])
                     self.assertEqual(read(q, passages, [q]), first)
+                    self.assertEqual(read(q, passages, [q, "Thanks!"]), first)
                     if first != expected:
                         differences.append(i)
                         # Neither source identifies a destination in the positive road case.

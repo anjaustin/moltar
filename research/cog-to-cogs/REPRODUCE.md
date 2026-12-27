@@ -60,6 +60,7 @@ To verify the compact supplements from the checkout without the local archives:
 python3 -IB research/cog-to-cogs/coverage/limits/trace.py
 python3 -IB research/cog-to-cogs/coverage/threads/table.py
 python3 -IB research/cog-to-cogs/transfer/recount.py
+python3 -IBS research/cog-to-cogs/draft_recount.py
 python3 -IB research/cog-to-cogs/binding/clock_trace.py
 python3 -IB research/cog-to-cogs/binding/order.py
 python3 -IB research/cog-to-cogs/semantic/audit.py
@@ -84,7 +85,9 @@ The raw recordings and ZIPs are local under `build/cog-to-cogs/`, outside versio
 | Inventory regression | `coverage-limits` | [Partial reports, phone and host controls](coverage/limits/README.md#reproduction) |
 | Phone timing control | `coverage-threads` | [Two and three threads on the same cabin requests](coverage/threads/README.md#reproduction) |
 | Mixed questions and stories | `transfer` | [Original, expanded and hardened sources, delivery, external tests](transfer/REPRODUCE.md) |
-| Repeated questions and unit checks | `remediation` | [Host and handset delivery records, V3 sessions and offline recount](transfer/REPRODUCE.md#check-the-current-delivery-records-offline) |
+| Repeated questions and unit checks | `remediation` | [Host and handset delivery records, V3 sessions and offline recount](transfer/REPRODUCE.md#check-the-earlier-repeat-records-offline) |
+| Roles and tool categories | `role` | [CPU vectors, decisions, host and phone checks](transfer/REPRODUCE.md#verify-the-role-evidence-offline) |
+| Four panels and new delivery controls | `delivery-regression` | [Release replies, source manifests, handset cleanup and ordinary count results](transfer/REPRODUCE.md#verify-the-four-panel-replay) |
 | Subject binding | `binding` | [Decision, cache, feedback, order controls and cross-device arithmetic](binding/REPRODUCE.md) |
 | Semantic memory | `semantic` | [Three frozen readers, event audits, device records and replay](semantic/REPRODUCE.md) |
 | Event identity | `semantic-identity` | [Equal facts, changed meanings, table alignment and replay](semantic/identity/REPRODUCE.md) |

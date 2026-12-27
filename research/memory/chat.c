@@ -289,7 +289,8 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     llama_token scratch[sizeof(note.equation)];
     token_buf total = {c->vocab, scratch, 0, sizeof(note.equation)};
     if (out->passages && out->passages == hits.count && !truncated_duplicates(&hits) &&
-        group_count(input, docs, out->passages, &note)) {
+        (group_count(input, docs, out->passages, &note) ||
+         stated_count(input, docs, out->passages, &note))) {
         int room = tail.capacity - tail.length + repeated;
         if (room < total.capacity) total.capacity = room;
         /* A longer equation must never cost us a total that already fit. */

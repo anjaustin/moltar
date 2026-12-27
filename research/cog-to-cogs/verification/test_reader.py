@@ -26,7 +26,7 @@ def read(question, docs, users, draft=""):
     )
     reason, decision, mask, answer = raw.rstrip("\n").split("\t")
     assert 0 <= int(mask) < 1 << (len(docs) + len(users))
-    return reason, decision, answer
+    return reason, decision, int(mask), answer
 
 
 # The 16 transfer challenges were declined by the trial-1 reader.  Later
@@ -62,11 +62,21 @@ class TestCurrentReader(unittest.TestCase):
     def test_positive_panel(self):
         for i, case in enumerate(self.cases[:100]):
             row = self.answers[2 * i]
-            expected = row["check"]["reason"], row["delivered"]
-            for docs in (case["docs"], case["docs"][::-1]):
-                with self.subTest(i=i, reversed=docs != case["docs"]):
-                    reason, _, answer = read(case["question"], docs, case["history"])
-                    self.assertEqual((reason, answer), expected)
+            check, history = row["check"], row["history"]
+            users = [case["history"][j] for j in history]
+            for order in (row["passages"], row["passages"][::-1]):
+                with self.subTest(i=i, order=order):
+                    docs = [case["docs"][j] for j in order]
+                    mask = sum(1 << order.index(j) for j in check["passage_ids"])
+                    mask |= sum(1 << (len(order) + history.index(j)) for j in check["history_ids"])
+                    result = read(case["question"], docs, users, row["draft"])
+                    self.assertEqual(result, (case["reason"], check["decision"], mask, case["expected"]))
+                    # The standalone trial also supplied superseded cabin
+                    # assignments that recall excluded from the live prompt.
+                    if users != case["history"]:
+                        reader = row["reader"]
+                        self.assertEqual(read(case["question"], docs, case["history"]),
+                                         (reader["reason"], reader["decision"], reader["mask"], reader["text"]))
 
     def test_transfer_panel(self):
         self.assertEqual(sorted(TRANSFER), list(range(100, 116)))
@@ -74,7 +84,7 @@ class TestCurrentReader(unittest.TestCase):
             case = self.cases[i]
             for docs in (case["docs"], case["docs"][::-1]):
                 with self.subTest(i=i, reversed=docs != case["docs"]):
-                    reason, decision, answer = read(case["question"], docs, case["history"])
+                    reason, decision, _, answer = read(case["question"], docs, case["history"])
                     self.assertEqual((reason, decision, answer), TRANSFER[i])
 
 

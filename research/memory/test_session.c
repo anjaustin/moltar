@@ -147,6 +147,11 @@ static void followups(void) {
     assert(!session_add_turn(&a, "Update: Our parrot is named Rowan.", "ok"));
     assert(!session_save(&a) && !session_load(&a));
     assert(recall_rank(&a, q, ids, &matched) == 1 && matched == 1 && ids[0] == 2);
+    assert(recall_turns(&a, "Is our parrot named Juniper?", ids) == 1 && ids[0] == 2);
+    assert(recall_turns(&a, "Was our parrot previously named Juniper?", ids) == 1 && ids[0] == 0);
+    a.turns[2].valid = 0;
+    assert(recall_turns(&a, "Is our parrot named Juniper?", ids) == 1 && ids[0] == 0);
+    a.turns[2].valid = 1;
     assert(!session_add_turn(&a, "What is our parrot called? Answer in one word.", "Juniper"));
     assert(!session_add_turn(&a, "The lighthouse is white.", "ok"));
     assert(!session_add_turn(&a, "Correction: The lighthouse is green.", "ok"));
@@ -183,6 +188,14 @@ static void followups(void) {
     a.turns[16].valid = 1;
     assert(!session_add_turn(&a, "Correction: Our parrot is named Maple.", "ok"));
     assert(recall_turns(&a, q, ids) == 1 && ids[0] == 17);
+    assert(recall_turns(&a, "Is our parrot named Juniper?", ids) == 1 && ids[0] == 17);
+    assert(recall_turns(&a, "Is our parrot named Rowan?", ids) == 1 && ids[0] == 17);
+    assert(!session_add_turn(&a, "When does the ferry sail? When does the train leave?", "unknown"));
+    assert(!session_add_turn(&a, "Correction: It leaves at six.", "ok"));
+    assert(!session_save(&a) && !session_load(&a));
+    int n = recall_turns(&a, "When does the ferry sail?", ids);
+    assert(n);
+    for (int i = 0; i < n; ++i) assert(ids[i] != 19);
     assert(!session_finish(&a));
     unlink("followups");
     unlink("followups.lock");
@@ -192,6 +205,14 @@ static void followups(void) {
     assert(!session_add_turn(&a, "Correction: They arrive Tuesday.", "ok"));
     assert(!session_add_turn(&a, "Update: They arrive Thursday.", "ok"));
     assert(recall_rank(&a, "When do they arrive?", ids, &matched) == 1 && ids[0] == 2);
+    assert(!session_finish(&a));
+
+    session_init(&a, NULL);
+    assert(!session_add_turn(&a, "The office door is red.", "ok"));
+    assert(!session_add_turn(&a, "Update: The office wall is red.", "ok"));
+    assert(recall_turns(&a, "Is the office door red?", ids) == 1 && ids[0] == 0);
+    assert(!session_add_turn(&a, "Correction: The office door is white.", "ok"));
+    assert(recall_turns(&a, "Is the office door red?", ids) == 1 && ids[0] == 2);
     assert(!session_finish(&a));
 }
 
