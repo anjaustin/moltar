@@ -1,0 +1,681 @@
+{
+  "lora-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5160,
+        "adapter_config.json": 1294,
+        "adapter_model.safetensors": 58408
+      },
+      "total_bytes": 64862,
+      "weights_sha256": "2f90b4fed51b0b01905df00fe5235151716b688dae1d923eb1531e296a6ac37a"
+    },
+    "config": {
+      "coefficient_bytes": 57344,
+      "coefficients": 14336,
+      "rank": 2,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 0
+    },
+    "eval_seconds": {
+      "greedy": 2.401133708000998,
+      "recommended": 2.354396957998688
+    },
+    "frozen_base": true,
+    "lr": 0.001,
+    "name": "lora-41",
+    "reload_exact": true,
+    "setup_seconds": 0.6736526660024538,
+    "train_seconds": 14.191680042000371
+  },
+  "lora-43": {
+    "adapter": {
+      "files": {
+        "README.md": 5160,
+        "adapter_config.json": 1294,
+        "adapter_model.safetensors": 58408
+      },
+      "total_bytes": 64862,
+      "weights_sha256": "69ee6637c924d565ebabf3b71e97d12300312b1d1d0ac3683e9f206a6dbabafd"
+    },
+    "config": {
+      "coefficient_bytes": 57344,
+      "coefficients": 14336,
+      "rank": 2,
+      "seed": 43,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 0
+    },
+    "eval_seconds": {
+      "greedy": 2.2564372920023743,
+      "recommended": 2.391879417002201
+    },
+    "frozen_base": true,
+    "lr": 0.001,
+    "name": "lora-43",
+    "reload_exact": true,
+    "setup_seconds": 0.542973040996003,
+    "train_seconds": 11.480623375005962
+  },
+  "lora-47": {
+    "adapter": {
+      "files": {
+        "README.md": 5160,
+        "adapter_config.json": 1294,
+        "adapter_model.safetensors": 58408
+      },
+      "total_bytes": 64862,
+      "weights_sha256": "16324eb2843a6240a73048b7f45e3b593bc5667b1885c1cc40b12a4df19eca4a"
+    },
+    "config": {
+      "coefficient_bytes": 57344,
+      "coefficients": 14336,
+      "rank": 2,
+      "seed": 47,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 0
+    },
+    "eval_seconds": {
+      "greedy": 2.3048004170050262,
+      "recommended": 2.4173548329999903
+    },
+    "frozen_base": true,
+    "lr": 0.001,
+    "name": "lora-47",
+    "reload_exact": true,
+    "setup_seconds": 0.5481479580048472,
+    "train_seconds": 12.963290959000005
+  },
+  "lora-53": {
+    "adapter": {
+      "files": {
+        "README.md": 5160,
+        "adapter_config.json": 1294,
+        "adapter_model.safetensors": 58408
+      },
+      "total_bytes": 64862,
+      "weights_sha256": "379b6b92d267a1550c6904207bcd1a1a7d3bd43338a1ee3ba883b6f0859385d3"
+    },
+    "config": {
+      "coefficient_bytes": 57344,
+      "coefficients": 14336,
+      "rank": 2,
+      "seed": 53,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 0
+    },
+    "eval_seconds": {
+      "greedy": 2.3737088330017286,
+      "recommended": 1.6441516249979031
+    },
+    "frozen_base": true,
+    "lr": 0.001,
+    "name": "lora-53",
+    "reload_exact": true,
+    "setup_seconds": 0.5846880829994916,
+    "train_seconds": 14.344719792003161
+  },
+  "lora-59": {
+    "adapter": {
+      "files": {
+        "README.md": 5160,
+        "adapter_config.json": 1294,
+        "adapter_model.safetensors": 58408
+      },
+      "total_bytes": 64862,
+      "weights_sha256": "a280996579bd93758e602d64707ebd286a19365bc77bc10cb7a4def59ab36ef0"
+    },
+    "config": {
+      "coefficient_bytes": 57344,
+      "coefficients": 14336,
+      "rank": 2,
+      "seed": 59,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 0
+    },
+    "eval_seconds": {
+      "greedy": 2.4511786660004873,
+      "recommended": 2.5849302919959882
+    },
+    "frozen_base": true,
+    "lr": 0.001,
+    "name": "lora-59",
+    "reload_exact": true,
+    "setup_seconds": 1.5235547920019599,
+    "train_seconds": 14.00534612499905
+  },
+  "tiny-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 120488
+      },
+      "total_bytes": 126378,
+      "weights_sha256": "122ed11eb2ce7ec238b169ff71d215504d682540770a9ee0b6444deea83ce609"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 4,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.4597295420026057,
+      "recommended": 1.5434979170022416
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-41",
+    "reload_exact": true,
+    "setup_seconds": 0.8497344170027645,
+    "train_seconds": 13.45660549999593
+  },
+  "tiny-43": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 120488
+      },
+      "total_bytes": 126378,
+      "weights_sha256": "af3621fcc0258ed22fcd2b5f58ae224e04e27b12fb0751f876bbedfd031f2369"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 4,
+      "seed": 43,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.4816772079939255,
+      "recommended": 1.5466707499945187
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-43",
+    "reload_exact": true,
+    "setup_seconds": 0.8230056250031339,
+    "train_seconds": 11.541860541998176
+  },
+  "tiny-47": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 120488
+      },
+      "total_bytes": 126378,
+      "weights_sha256": "67976d342ce77344c2ef313380841428f4ae5b1b61fcd7e86d3fa955773b4cff"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 4,
+      "seed": 47,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.5111490839990438,
+      "recommended": 1.6277863329960383
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-47",
+    "reload_exact": true,
+    "setup_seconds": 0.8228539999981876,
+    "train_seconds": 14.599141958002292
+  },
+  "tiny-53": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 120488
+      },
+      "total_bytes": 126378,
+      "weights_sha256": "9fa2792647a72781feb756115f39686dbc07c8339ffe18345458022fbaddc57e"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 4,
+      "seed": 53,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.605937707994599,
+      "recommended": 1.7940016249995097
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-53",
+    "reload_exact": true,
+    "setup_seconds": 1.2333068329971866,
+    "train_seconds": 14.411766042001545
+  },
+  "tiny-59": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 120488
+      },
+      "total_bytes": 126378,
+      "weights_sha256": "45f528c978d5938a13ad7f297ce0fe6674600f7f6a97b96239993d68bd9a7716"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 4,
+      "seed": 59,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.569966666000255,
+      "recommended": 1.7255499999955646
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-59",
+    "reload_exact": true,
+    "setup_seconds": 0.8701177920011105,
+    "train_seconds": 13.30112291599653
+  },
+  "tiny-r2-u16-g1-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 60064
+      },
+      "total_bytes": 65954,
+      "weights_sha256": "b7a1c95c78d9acc9ec51d92c50fc9fa6531e29885d71795272318e839469252f"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 2,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.5766514170027222,
+      "recommended": 1.6792351659969427
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-r2-u16-g1-41",
+    "reload_exact": true,
+    "setup_seconds": 1.1036004580018925,
+    "train_seconds": 15.020041750001837
+  },
+  "tiny-r4-u32-g1-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 124648
+      },
+      "total_bytes": 130538,
+      "weights_sha256": "512c980bedcc2cef976ccfadd98e1593170cabe340c5bdab8f903a5b4ab9aeff"
+    },
+    "config": {
+      "coefficient_bytes": 128,
+      "coefficients": 32,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 32
+      },
+      "rank": 4,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 32,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.5881122919963673,
+      "recommended": 1.6929961670030025
+    },
+    "frozen_base": true,
+    "lr": 0.002,
+    "name": "tiny-r4-u32-g1-41",
+    "reload_exact": true,
+    "setup_seconds": 1.0118932080004015,
+    "train_seconds": 14.716883749999397
+  },
+  "tiny-r4-u64-g1-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 132968
+      },
+      "total_bytes": 138858,
+      "weights_sha256": "f2b703ba3aa150888f0a5a59a9321fdd3bfe542de09bc34eee69c1d3566df1c3"
+    },
+    "config": {
+      "coefficient_bytes": 256,
+      "coefficients": 64,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 64
+      },
+      "rank": 4,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 64,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.5569380419983645,
+      "recommended": 1.6773497500034864
+    },
+    "frozen_base": true,
+    "lr": 0.0014142135623730952,
+    "name": "tiny-r4-u64-g1-41",
+    "reload_exact": true,
+    "setup_seconds": 1.0757208750001155,
+    "train_seconds": 14.779701249994105
+  },
+  "tiny-r4-u8-g1-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 736,
+        "adapter_model.safetensors": 118400
+      },
+      "total_bytes": 124289,
+      "weights_sha256": "da43586f3ef9d1a6d64c20e3077f441aad3e1463518621e3f636f07569cbfec4"
+    },
+    "config": {
+      "coefficient_bytes": 32,
+      "coefficients": 8,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 8
+      },
+      "rank": 4,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 8,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.5762083329973393,
+      "recommended": 1.6981290420008008
+    },
+    "frozen_base": true,
+    "lr": 0.004,
+    "name": "tiny-r4-u8-g1-41",
+    "reload_exact": true,
+    "setup_seconds": 1.1632034579961328,
+    "train_seconds": 15.320552084005612
+  },
+  "tiny-r4-u8-g2-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 735,
+        "adapter_model.safetensors": 118520
+      },
+      "total_bytes": 124408,
+      "weights_sha256": "521618b43983e33af58df50f0ef20b1a83b40801d7ec01413a1c49977499aadb"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj"
+        ],
+        "1": [
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 8,
+        "1": 8
+      },
+      "rank": 4,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 8,
+      "weight_tying": 0.5
+    },
+    "eval_seconds": {
+      "greedy": 1.582992583993473,
+      "recommended": 1.7403535830017063
+    },
+    "frozen_base": true,
+    "lr": 0.004,
+    "name": "tiny-r4-u8-g2-41",
+    "reload_exact": true,
+    "setup_seconds": 0.9472148749991902,
+    "train_seconds": 14.820932791000814
+  },
+  "tiny-r8-u16-g1-41": {
+    "adapter": {
+      "files": {
+        "README.md": 5153,
+        "adapter_config.json": 737,
+        "adapter_model.safetensors": 247480
+      },
+      "total_bytes": 253370,
+      "weights_sha256": "23eb5d144823dd13e4aab01e749f9f90a680e51ff3f754d22149d6abaa0d4824"
+    },
+    "config": {
+      "coefficient_bytes": 64,
+      "coefficients": 16,
+      "groups": {
+        "0": [
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.out_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.out_proj"
+        ]
+      },
+      "map_ranks": {
+        "0": 16
+      },
+      "rank": 8,
+      "seed": 41,
+      "targets": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ],
+      "u": 16,
+      "weight_tying": 0.75
+    },
+    "eval_seconds": {
+      "greedy": 1.5883247919991845,
+      "recommended": 1.7237559580025845
+    },
+    "frozen_base": true,
+    "lr": 0.0028284271247461905,
+    "name": "tiny-r8-u16-g1-41",
+    "reload_exact": true,
+    "setup_seconds": 1.1294108329966548,
+    "train_seconds": 15.320494917003089
+  }
+}

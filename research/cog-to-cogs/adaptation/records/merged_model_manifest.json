@@ -1,0 +1,150 @@
+{
+  "adapter": {
+    "files": {
+      "README.md": 5153,
+      "adapter_config.json": 737,
+      "adapter_model.safetensors": 120488
+    },
+    "total_bytes": 126378,
+    "weights_sha256": "c10f74b0f2492f43290215d808d2f10a8467914b1dffe6488836a6e42fc73aa0"
+  },
+  "changes": {
+    "model.layers.12.self_attn.out_proj": {
+      "changed": 280398,
+      "delta_norm": 0.028545590117573738
+    },
+    "model.layers.12.self_attn.v_proj": {
+      "changed": 169479,
+      "delta_norm": 0.02191845513880253
+    },
+    "model.layers.14.self_attn.out_proj": {
+      "changed": 141246,
+      "delta_norm": 0.02352689392864704
+    },
+    "model.layers.14.self_attn.v_proj": {
+      "changed": 138927,
+      "delta_norm": 0.02858922816812992
+    }
+  },
+  "config": {
+    "coefficient_bytes": 64,
+    "coefficients": 16,
+    "groups": {
+      "0": [
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.out_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.out_proj"
+      ]
+    },
+    "map_ranks": {
+      "0": 16
+    },
+    "rank": 4,
+    "seed": 41,
+    "targets": [
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.12.self_attn.out_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.14.self_attn.out_proj"
+    ],
+    "u": 16,
+    "weight_tying": 0.75
+  },
+  "frozen_base": true,
+  "gradient_norm": 1.1910746097564697,
+  "logit_max": 0.265625,
+  "logit_rms": 0.03986910730600357,
+  "merged": {
+    "greedy": [
+      {
+        "grade": "wrong",
+        "i": 0,
+        "ids": [
+          1155,
+          7
+        ],
+        "repeated": false,
+        "text": "10"
+      },
+      {
+        "grade": "wrong",
+        "i": 1,
+        "ids": [
+          1536,
+          7
+        ],
+        "repeated": false,
+        "text": "14"
+      },
+      {
+        "grade": "correct",
+        "i": 36,
+        "ids": [
+          1536,
+          7
+        ],
+        "repeated": false,
+        "text": "14"
+      },
+      {
+        "grade": "correct",
+        "i": 37,
+        "ids": [
+          530,
+          7
+        ],
+        "repeated": false,
+        "text": "5"
+      }
+    ]
+  },
+  "merged_bytes": 708985883,
+  "merged_weights_sha256": "ff4d7f4401482b90f59fe2076f4c0d3e42cd1e267e312e41ce9cce40960c5bfa",
+  "reload_exact": true,
+  "unmerged": {
+    "greedy": [
+      {
+        "grade": "wrong",
+        "i": 0,
+        "ids": [
+          1155,
+          7
+        ],
+        "repeated": false,
+        "text": "10"
+      },
+      {
+        "grade": "wrong",
+        "i": 1,
+        "ids": [
+          1536,
+          7
+        ],
+        "repeated": false,
+        "text": "14"
+      },
+      {
+        "grade": "correct",
+        "i": 36,
+        "ids": [
+          1536,
+          7
+        ],
+        "repeated": false,
+        "text": "14"
+      },
+      {
+        "grade": "correct",
+        "i": 37,
+        "ids": [
+          530,
+          7
+        ],
+        "repeated": false,
+        "text": "5"
+      }
+    ]
+  },
+  "zero_identity": true
+}

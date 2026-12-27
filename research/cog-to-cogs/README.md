@@ -138,15 +138,14 @@ their original judgments, including mixed case 86.
 
 ### Testing a small adapter
 
-Start with the frozen model, decode-only changes and a random
-[TinyLoRA](https://arxiv.org/abs/2602.04118) baseline. The published
-13-parameter result used reinforcement learning on Qwen2.5-8B. Test
-whether a random projection helps on the proposed 350M model before
-comparing it with a guided projection. Match tasks, seeds and compute,
-including the cost of discovering the projection. Score natural drafts
-before any replacement, both overall and conditional on completion.
-Include unchanged-answer controls: changing a reply when an irrelevant
-fact changes can also be an error.
+The [BF16 pilot](adaptation/README.md) compared a frozen LFM2.5-350M,
+decoding changes, LoRA and random [TinyLoRA](https://arxiv.org/abs/2602.04118).
+Across five training seeds the 16-coefficient adapter raised median
+development accuracy from 19/48 to 21/48 under recommended sampling.
+The paired interval included zero. All five greedy runs reproduced
+every frozen reply; all 24 arithmetic questions still failed. The
+pilot stopped before structural guidance or transfer testing. The
+published 13-parameter result used reinforcement learning on Qwen2.5-8B.
 
 For each untied matrix, a rank-two update with fixed left and right
 bases has a **2 × 2** trainable core. Even 64 coefficients can span at
@@ -156,14 +155,11 @@ with training the four entries directly to see whether the projection
 helps optimization. To test direction choice, also try fewer than four
 coefficients or a higher rank. For shared coefficients, measure the
 rank of the projections stacked across the affected matrices.
-Record the [tying configuration](https://huggingface.co/docs/peft/main/package_reference/tinylora),
-actual trainable count and serialized adapter size. PEFT defaults to
-`weight_tying=0.0`; confirm which modules share coefficients in the
-loaded model. A result on
-[LFM2.5-350M](https://huggingface.co/LiquidAI/LFM2.5-350M) in BF16 would
-require separate evaluation after merging, quantization and handset
-export. The [pinned generator](../../README.md#checkpoints) is LFM2-350M
-Q4_0. The recount measures its behavior; no adapter was trained.
+PEFT defaults to [no coefficient sharing](https://huggingface.co/docs/peft/main/package_reference/tinylora).
+The pilot verified one shared vector across four target matrices. With
+the bases and projections included, its saved weights took 120,488
+bytes. The [production generator](../../README.md#checkpoints) remains
+LFM2-350M Q4_0. No production weights changed.
 
 ## The failure that started the project
 

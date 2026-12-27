@@ -1,0 +1,985 @@
+{
+  "architecture": "Lfm2ForCausalLM",
+  "baseline_seconds": [
+    {
+      "greedy": 1.7413326669993694,
+      "recommended": 1.4816158329995233,
+      "warm": 1.478220290999161
+    },
+    {
+      "greedy": 1.426611541006423,
+      "recommended": 1.505888749998121,
+      "warm": 1.5154142920000595
+    }
+  ],
+  "device": "mps",
+  "dtype": "bfloat16",
+  "files": {
+    "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+    "README.md": "a2bb9f40aca96e21d0e2c497af58f459a4b1f92c9d459dc0ece67ec63f7480b5",
+    "chat_template.jinja": "ba551d58630afa3190b1be3602e28301f3d2e9bbac978dfc49d6d825171648b6",
+    "config.json": "720b43d6ddc2ed25be23eed355aefcf342434a176dedad23dbe0a5e3ac24bbb8",
+    "generation_config.json": "0ec7d228c4de7e3453e98bf6910c7eb7841e87fede63ea11c0f75a5c64e1c3c3",
+    "model.safetensors": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e",
+    "tokenizer.json": "df1d8d5ec5d091b460562ffd545e4a5e91d17d4a0db7ebe733be34ed374377bd",
+    "tokenizer_config.json": "3701f370c70034d06e28947ff51c1063983393319f429e3ce58f06a45fae67cc"
+  },
+  "model": "LiquidAI/LFM2.5-350M",
+  "modules": [
+    [
+      "model.layers.0.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.0.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.0.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.0.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.0.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.0.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.1.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.1.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.1.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.1.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.1.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.1.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.2.self_attn.q_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.2.self_attn.k_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.2.self_attn.v_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.2.self_attn.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.2.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.2.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.2.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.3.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.3.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.3.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.3.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.3.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.3.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.4.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.4.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.4.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.4.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.4.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.4.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.5.self_attn.q_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.5.self_attn.k_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.5.self_attn.v_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.5.self_attn.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.5.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.5.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.5.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.6.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.6.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.6.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.6.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.6.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.6.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.7.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.7.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.7.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.7.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.7.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.7.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.8.self_attn.q_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.8.self_attn.k_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.8.self_attn.v_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.8.self_attn.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.8.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.8.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.8.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.9.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.9.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.9.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.9.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.9.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.9.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.10.self_attn.q_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.10.self_attn.k_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.10.self_attn.v_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.10.self_attn.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.10.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.10.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.10.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.11.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.11.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.11.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.11.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.11.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.11.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.12.self_attn.q_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.12.self_attn.k_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.12.self_attn.v_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.12.self_attn.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.12.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.12.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.12.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.13.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.13.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.13.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.13.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.13.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.13.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.14.self_attn.q_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.14.self_attn.k_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.14.self_attn.v_proj",
+      "Linear",
+      [
+        512,
+        1024
+      ]
+    ],
+    [
+      "model.layers.14.self_attn.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.14.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.14.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.14.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "model.layers.15.conv.conv",
+      "Conv1d",
+      [
+        1024,
+        1,
+        3
+      ]
+    ],
+    [
+      "model.layers.15.conv.in_proj",
+      "Linear",
+      [
+        3072,
+        1024
+      ]
+    ],
+    [
+      "model.layers.15.conv.out_proj",
+      "Linear",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "model.layers.15.feed_forward.w1",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.15.feed_forward.w3",
+      "Linear",
+      [
+        4608,
+        1024
+      ]
+    ],
+    [
+      "model.layers.15.feed_forward.w2",
+      "Linear",
+      [
+        1024,
+        4608
+      ]
+    ],
+    [
+      "lm_head",
+      "Linear",
+      [
+        65536,
+        1024
+      ]
+    ]
+  ],
+  "packages": {
+    "accelerate": "1.16.0",
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "click": "8.5.1",
+    "filelock": "4.7.0",
+    "fsspec": "2026.9.0",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.2",
+    "httpcore2": "2.18.2",
+    "httpx2": "2.18.2",
+    "huggingface-hub": "2.8.0",
+    "idna": "3.22",
+    "jinja2": "3.1.6",
+    "kernels": "0.19.3",
+    "markdown-it-py": "4.4.0",
+    "markupsafe": "3.0.4",
+    "mdurl": "0.1.2",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "packaging": "26.4",
+    "peft": "0.22.0",
+    "psutil": "7.2.2",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "pygments": "2.21.1",
+    "pyyaml": "6.0.5",
+    "regex": "2026.12.28",
+    "rich": "15.0.0",
+    "safetensors": "0.8.0",
+    "setuptools": "84.2.1",
+    "shellingham": "1.5.4",
+    "sympy": "1.14.0",
+    "tokenizers": "0.23.3",
+    "tomlkit": "0.15.3",
+    "torch": "2.16.0",
+    "tqdm": "4.70.2",
+    "transformers": "5.27.1",
+    "truststore": "0.10.5",
+    "typer": "0.30.1",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5"
+  },
+  "parameters": 354483968,
+  "peft_revision": "0ea6d9656692aacf3f2e996cb156bcdfeaa63963",
+  "pieces": {
+    "7": "<|im_end|>",
+    "520": "+",
+    "522": "-",
+    "527": "2",
+    "528": "3",
+    "529": "4",
+    "530": "5",
+    "531": "6",
+    "532": "7",
+    "533": "8",
+    "534": "9",
+    "538": "=",
+    "569": "\\",
+    "600": "{",
+    "730": " ",
+    "791": "ed",
+    "898": "20",
+    "913": "19",
+    "1051": " =",
+    "1133": "18",
+    "1141": " -",
+    "1155": "10",
+    "1374": "12",
+    "1386": "15",
+    "1417": "17",
+    "1443": "16",
+    "1532": "13",
+    "1536": "14",
+    "1632": "11",
+    "1664": "30",
+    "1698": "25",
+    "1826": "24",
+    "1968": "23",
+    "2011": " +",
+    "2019": "22",
+    "2117": "26",
+    "2138": "28",
+    "2142": "27",
+    "2197": "21",
+    "2625": "33",
+    "2933": "34",
+    "2945": "}{",
+    "2982": "38",
+    "3024": "36",
+    "3092": "37",
+    "3337": "44",
+    "3756": "49",
+    "3878": "55",
+    "4613": "43",
+    "5428": "box",
+    "5447": "63",
+    "15330": "\\frac"
+  },
+  "python": "3.12.15",
+  "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+  "sources": {
+    "PROTOCOL.md": "3ff00a90eab2de5334725ebba52d95fc3146ffa1178fedbca1f80f0ebba7a707",
+    "checkpoint.sha256": "9114f37e3f6bd0ad53c3ab4e60e8f485f983817d7c9ceb56567b7bc098f87ae1",
+    "pilot.py": "63d9d61ea4647cb9ccdfdc640a95150086f531c66271b33d95148755ebbb8242",
+    "requirements.txt": "66990737fbb0a29cafcf3d2a73ca095c903b1112bb72f89c1037e85e334d5027",
+    "task_manifest.json": "05f09c0e449f5eeda5976be9ec1665b6a0382f0f5f22c89250aa2aa92559dddf",
+    "tasks.py": "75be777625dbc1f7a429ce91a254bd1b5df96c0b515e7403375b246a577639bc",
+    "train.py": "38f683c81c7380d36ea4322d2a84492ebf5cdb8ce47c0bbb7c5ad2b0c866d105"
+  },
+  "system": "macOS-26.7.3-arm64-arm-64bit",
+  "targets": [
+    "model.layers.12.self_attn.v_proj",
+    "model.layers.12.self_attn.out_proj",
+    "model.layers.14.self_attn.v_proj",
+    "model.layers.14.self_attn.out_proj"
+  ],
+  "torch_commit": "3136e671b6655d0fc6b0ac390914ce030fdb473c",
+  "transformers_revision": "7c10499824af65dad91c0f7e0122ab6282d5994c"
+}
