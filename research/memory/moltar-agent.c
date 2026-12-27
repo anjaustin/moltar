@@ -18,6 +18,8 @@ static int usage(const char *program) {
         "  --no-rag       skip automatic retrieval at startup\n"
         "  --rag-per-query  release the native encoder after each query\n"
         "  --rag-index D  index directory\n"
+        "  --answer-notes  add experimental name history to default count notes\n"
+        "  --no-answer-notes  disable both; keep basic arithmetic hints\n"
         "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
         "  --verify shadow|strict  observe or enforce bounded source checks after generation\n"
         "  --prompt TEXT  answer one literal message and exit\n"
@@ -97,6 +99,8 @@ int main(int argc, char **argv) {
         const char *opt = argv[i];
         if (!strcmp(opt, "--no-memory")) chat.memory = NULL;
         else if (!strcmp(opt, "--no-think")) chat.no_think = 1;
+        else if (!strcmp(opt, "--answer-notes")) chat.answer_notes = NOTES_ALL;
+        else if (!strcmp(opt, "--no-answer-notes")) chat.answer_notes = NOTES_OFF;
         else if (!strcmp(opt, "--rag")) rag.enabled = 1;
         else if (!strcmp(opt, "--no-rag")) rag.enabled = 0;
         else if (!strcmp(opt, "--rag-per-query")) rag.per_query = 1;

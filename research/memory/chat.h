@@ -9,6 +9,9 @@
 #define MAX_CONTEXT 131072
 #define DEFAULT_TEMPERATURE 0.0f
 
+/* Zero-initialized chat uses qualified counts. Basic totals work in all modes. */
+enum answer_notes_mode { NOTES_COUNTS, NOTES_ALL, NOTES_OFF };
+
 typedef struct {
     const char *model_path;
     struct llama_model *model;
@@ -18,6 +21,7 @@ typedef struct {
     session_t *memory;
     rag_config_t *rag;
     int context, limit, no_think; /* Sequence capacity and prompt capacity. */
+    enum answer_notes_mode answer_notes;
     llama_token *tokens;
     enum verify_mode verify;
 } chat_t;

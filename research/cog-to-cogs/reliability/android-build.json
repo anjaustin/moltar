@@ -1,0 +1,35 @@
+{
+  "toolchain": "Android NDK r28c, API 33, arm64-v8a, -march=armv8.2-a+dotprod+fp16, CMake 3.31.6, Ninja 1.11.1",
+  "llama": "2cce9fddb7064da34bf69a8539cebd8032713011",
+  "android": {
+    "libc++_shared.so": "ab4e6c71b96b851de45a8a9bd86369e7dbc2130a44b3b4520564be94847910f2",
+    "libggml-base.so": "bcd22da8c192e6a18490a38b83d11b44e93b4060bfbc9c373e729b884c8d9cd9",
+    "libggml-cpu.so": "0358532e84e6fca63c6185ad562010d74b592064bad97f3290b2341b1e22d428",
+    "libggml.so": "2204813149b7e4330a905e3a907b4c97cfbd1d53397882719f273d230f6b9291",
+    "libllama.so": "a4431cd1a3a9152408e790bc65d6b21bce265f42d0797ce6e5b194c199b0fe39",
+    "moltar-agent": "6e5f50c48417484ce29160be8d947c43a927d0ca24103cde17a0474df7f2cac8",
+    "moltar-server": "0dcd5c1ca32d2d0917370e5e43854deca4f677d3c7c0d30369d822a98c239e0d",
+    "moltar_rag_native": "79cec1e1c93d0bd60fd9a16b3a99166d97bf75a894215f18c5d5ca46cd5e3583",
+    "test_facts": "ab6cedb8197c7dac53d6e99cc11043a02cce73ac570f12b6db5b6bd47479f823",
+    "test_prompt_builder": "7bc02a375d5130e9b4c6452060f8cf7f3d11d74ad8f8ed4a1f00471ded18da98",
+    "test_session": "9c49be95b7705efd200f9e1cb0684938947279ecfed9f2906620e875e85715f6",
+    "verified-server": "cd7852966a9ce3d24928628dd599083d86414548b806b86a56f00b2d960654b7"
+  },
+  "inputs_sha256": "5a7ef5742b8acca2d4d6ebc8a652d73430f165ee4b8d29519e414752dbd2a0c2",
+  "checkpoints": {
+    "LFM2-350M-Q4_0.gguf": "8e3ebc1c608dc8683adf8c3b3e6a40e2f4eab22aa33b908bff2ac03a1c16d796",
+    "LFM2-ColBERT-350M-Q4_0.gguf": "82e64c8fbd047a5ac7187be5f7d11bddc122c190a7bfcbd8bbfece42bc8fa5e7"
+  },
+  "helper_sha256": "5ba601719192eee3cf5a3798bc34c4fdee00a107abd4a4bf33ba884f0ad087e1",
+  "device": "Moto G Power 5G (2023), devonn, Android 14, shell UID 2000, CPUs 6-7",
+  "cleanup": {
+    "removed_files_excluding_owner": 599,
+    "directory_absent": true,
+    "unchanged": [
+      "forwards",
+      "directory listing",
+      "device identity",
+      "configuration"
+    ]
+  }
+}

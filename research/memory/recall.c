@@ -1,6 +1,7 @@
 #include "recall.h"
 #include <ctype.h>
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -179,6 +180,113 @@ static int eligible(const session_t *s, int id) {
         if (mark && strchr(mark+1, '?')) return 0;
     }
     return 1;
+}
+
+typedef struct {
+    const char *subject, *candidate;
+    size_t length, candidate_len;
+    enum { NAME_CURRENT, NAME_PREVIOUS, NAME_ORIGINAL } when;
+} name_request;
+
+static const char name_letters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+static int missing_name(const char *value) {
+    static const char *const markers[] = {
+        "unknown.", "none.", "missing.", "unspecified.", "unconfirmed.", "unnamed.",
+        "unavailable.", "undecided.", "pending.", "tbd.", "tba.", "withheld.", "redacted."
+    };
+    for (size_t i = 0; i < sizeof(markers)/sizeof(*markers); ++i)
+        if (!strcasecmp(value, markers[i])) return 1;
+    return 0;
+}
+
+static int name_question(const char *input, name_request *q) {
+    const char *p = input;
+    int ask = !strncasecmp(p, "what was ", 9);
+    int past = ask || !strncasecmp(p, "was ", 4);
+    if (!past && strncasecmp(p, "is ", 3)) return 0;
+    p += ask ? 9 : past ? 4 : 3;
+    q->subject = p;
+    if (!strncasecmp(p, "my ", 3)) p += 3;
+    else if (!strncasecmp(p, "our ", 4) || !strncasecmp(p, "the ", 4)) p += 4;
+    else return 0;
+    size_t n = strspn(p, name_letters);
+    if (!n || n > 32 || p[n] != ' ') return 0;
+    p += n;
+    q->length = (size_t)(p - q->subject);
+    if (past) {
+        if (!strncasecmp(p, " originally", 11)) q->when = NAME_ORIGINAL;
+        else if (!strncasecmp(p, " previously", 11)) q->when = NAME_PREVIOUS;
+        else return 0;
+        p += 11;
+    }
+    if (ask) return !strcasecmp(p, " called?") || !strcasecmp(p, " named?");
+    if (!strncasecmp(p, " named ", 7)) p += 7;
+    else if (!strncasecmp(p, " called ", 8)) p += 8;
+    else return 0;
+    q->candidate = p;
+    q->candidate_len = strspn(p, name_letters);
+    return q->candidate_len && q->candidate_len <= 32 && !strcmp(p+q->candidate_len, "?");
+}
+
+/* The word that distinguishes an old name in a search is often absent
+ * from "What was ... previously called?". Track changes to one literal
+ * subject. Only the user can supply a value. */
+int recall_name(const session_t *s, const char *input, char *note, size_t capacity) {
+    name_request q = {0};
+    if (!name_question(input, &q)) return -1;
+    const char *noun = strchr(q.subject, ' ') + 1;
+    size_t noun_len = q.length - (size_t)(noun - q.subject);
+    struct record { int id; const char *value; } first = {-1, NULL}, previous = first, current = first;
+    for (int i = 0; i < (int)s->db.node_count; ++i) {
+        const turn_t *t = &s->turns[i];
+        if (!t->valid || (s->topo[i].flags & LCVDB_FLAG_DELETED)) continue;
+        if (t->kind == QUESTION) {
+            /* A question mark can also follow an assertion or correction. */
+            const char *mark = strchr(t->user, '?');
+            if (!mark || mark[1] || revision(t->user) || strpbrk(t->user, ".!\n")) return -1;
+            continue;
+        }
+        const char *edit = revision(t->user);
+        const char *line = edit ? edit : t->user;
+        line += strspn(line, " \t\r\n");
+        if (direct_correction(line)) return -1;
+        if (strncasecmp(line, q.subject, q.length) || line[q.length] != ' ') {
+            /* An unbound edit, or a mention with a different determiner,
+             * could be a rename or a denial. */
+            if (edit) return -1;
+            for (const char *p = line; *p; ++p)
+                if ((p == line || !word((unsigned char)p[-1])) && !strncasecmp(p, noun, noun_len) &&
+                    !word((unsigned char)p[noun_len])) return -1;
+            continue;
+        }
+        if (edit && !current.value) return -1;
+        line += q.length;
+        if (strncasecmp(line, " is named ", 10)) return -1;
+        const char *value = line + 10;
+        size_t len = strspn(value, name_letters);
+        if (!len || len > 32 || strcmp(value+len, ".") || missing_name(value)) return -1;
+        if (current.value && strcasecmp(value, current.value)) {
+            if (!edit) return -1;  /* Two unqualified statements disagree. */
+            previous = current;
+        }
+        current = (struct record){i, value};
+        if (!first.value) first = current;
+    }
+    if (!previous.value) return -1;
+    struct record selected = q.when == NAME_ORIGINAL ? first : q.when == NAME_PREVIOUS ? previous : current;
+    const char *answer = "";
+    if (q.candidate) {
+        int same = strlen(selected.value) == q.candidate_len+1 &&
+                   !strncasecmp(q.candidate, selected.value, q.candidate_len);
+        /* "Previously" could also mean any of several former names. */
+        if (!same && q.when == NAME_PREVIOUS && first.id != previous.id) return -1;
+        answer = same ? "Yes. " : "No. ";
+    }
+    const char *label = q.when == NAME_ORIGINAL ? "original" : q.when == NAME_PREVIOUS ? "previous" : "current";
+    int used = snprintf(note, capacity, "%sThe %s name on record %s %s", answer, label,
+                        q.when == NAME_CURRENT ? "is" : "was", selected.value);
+    return used > 0 && (size_t)used < capacity ? selected.id : -1;
 }
 
 #define MAX_TERMS ((MAX_USER_BYTES+1)/2)

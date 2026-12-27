@@ -17,7 +17,81 @@ static int llama_tokenize(const struct llama_vocab *vocab, const char *text, int
 }
 
 #include "prompt_builder.h"
-#include "group_count.h"
+#include "count_context.h"
+
+static void qualifications(void) {
+    const char *q = "How many pins does the Atlas have?";
+    const char *list = "The Atlas combines 12 red pins with 3 blue pins.";
+    const char *direct[][2] = {
+        {"The Atlas combines 8 blue bolts with 4 red pins.", "Only 4 pins are listed."},
+        {"The Atlas combines 6 red pins with 8 missing blue pins.", "Only 6 pins are installed."},
+        {"The Atlas combines 6 optional red pins with 8 blue pins.", "8 pins are fitted, up to 14"},
+        {"The Atlas combines 7 red pins with 3 or 5 blue pins.", "10 or 12 pins"},
+        {"The Atlas combines 2 red pins or 3 blue pins.", "alternatives"},
+        {"The Atlas combines 12 red pins with 8 shared pins.", "unknown"},
+        {"The Atlas combines 12 red pins with 8 RED pins.", "unknown"},
+    };
+    char note[192];
+    for (size_t i = 0; i < sizeof(direct)/sizeof(*direct); ++i) {
+        assert(count_context(q, direct[i], 1, note, sizeof(note)));
+        assert(strstr(note, direct[i][1]));
+        assert(!count_context(q, direct[i], 1, note, strlen(note)));
+        assert(!count_context("How many red pins does the Atlas have?", direct[i], 1, note, sizeof(note)));
+    }
+    const char *reports[] = {
+        "Atlas: 19 pins.", "ATLAS: 19 PINS overall.", "It has 19 pins in total.",
+        "19 pins are used by each Atlas.", "The Atlas combines 8 red pins with 11 blue pins."
+    };
+    for (size_t i = 0; i < sizeof(reports)/sizeof(*reports); ++i) {
+        const char *d[] = {list, reports[i], list};
+        for (int j = 0; j < 2; ++j) {
+            assert(count_context(q, d+j, 2, note, sizeof(note)));
+            assert(!strcmp(note, "Conflicting totals: 15 and 19 pins."));
+        }
+        assert(!count_context(q, d, 3, note, sizeof(note)));
+    }
+    const char *unsupported[] = {
+        "Atlas Plus: 19 pins.", "Atlas: 19 bolts.", "Atlas: 19 pins. This was an estimate.",
+        "Atlas: -19 pins.", "Atlas: 0 pins.", "Atlas: 19x pins.", "Atlas: 1000000 pins.",
+        "It may have 19 pins in total.", "The Atlas combines 4 red pins with 5 missing blue pins.",
+        "The Atlas combines 4 red pins with 5 blue pins. These counts are obsolete.",
+        "Correction: the Atlas is now equipped with 19 pins."
+    };
+    for (size_t i = 0; i < sizeof(unsupported)/sizeof(*unsupported); ++i) {
+        const char *d[] = {list, unsupported[i]};
+        assert(!count_context(q, d, 2, note, sizeof(note)));
+    }
+    const char *component[] = {
+        "The console has a Nimbus module with three black pins at 1.4V and four green pins.",
+        "Nimbus is a module. It combines 4x green with 3x black at 2.4V."
+    };
+    const char *module = "How many pins does the Nimbus have?";
+    assert(count_context(module, component, 2, note, sizeof(note)));
+    assert(strstr(note, "black") && strstr(note, "1.4V") && strstr(note, "2.4V"));
+    component[1] = "Nimbus is a module. It combines 4x green with 3x black at 1.40V.";
+    assert(!count_context(module, component, 2, note, sizeof(note)));
+    component[1] = "Nimbus is a module. It combines 3x black at 1.4V with 4x green. Total: 12 PINS.";
+    assert(count_context(module, component, 2, note, sizeof(note)));
+    assert(!strcmp(note, "Conflicting totals: 7 and 12 pins."));
+    component[1] = "Nimbus is a module. It combines 3x black with 4x green. Total: 12 PINS. Obsolete.";
+    assert(!count_context(module, component, 2, note, sizeof(note)));
+    component[1] = "Nimbus is a module. It combines 3x black with 4x green. That was an estimate. Total: 12 pins.";
+    assert(!count_context(module, component, 2, note, sizeof(note)));
+    const char *invalid[] = {
+        "The Atlas combines 4 or 1 red pins with 6 blue pins.",
+        "The Atlas combines 4 red pins with 6 proposed blue pins.",
+        "The Atlas combines 4 optional red pins with 6 missing blue pins.",
+        "The Atlas combines 4 red pins with 6 optional illuminated pins.",
+        "The Atlas combines 4 red pins with 6 optional blue bolts.",
+        "The Atlas combines 4 red pins with 6 missing blue pins. This list is incomplete.",
+        "The Atlas combines 4 red pins with 6 or zero blue pins.",
+        "The Atlas combines 4 red pins or 6 blue bolts.",
+        "The Atlas combines 4 red bolts with 6 blue lamps.",
+        "The Atlas possibly combines 4 red pins with 6 blue pins."
+    };
+    for (size_t i = 0; i < sizeof(invalid)/sizeof(*invalid); ++i)
+        assert(!count_context(q, invalid+i, 1, note, sizeof(note)));
+}
 
 static void counts(void) {
     count_note note;
@@ -183,8 +257,22 @@ static void counts(void) {
         assert(!group_count(q, mixed+i, 1, &note));
 }
 
-int main(void) {
+int main(int argc, char **argv) {
+    /* Model-free replay of the product panel, including passage permutations. */
+    if (argc >= 4 && argc <= 6 && !strcmp(argv[1], "--note")) {
+        const char *docs[3];
+        for (int i = 3; i < argc; ++i) docs[i-3] = argv[i];
+        char note[192];
+        count_note sum;
+        if (group_count(argv[2], docs, argc-3, &sum) || stated_count(argv[2], docs, argc-3, &sum))
+            fputs(sum.total, stdout);
+        else if (count_context(argv[2], docs, argc-3, note, sizeof(note)))
+            puts(note);
+        return 0;
+    }
+    if (argc != 1) return 2;
     counts();
+    qualifications();
     llama_token data[256];
     token_buf buf = {NULL, data, 0, 256};
     const char *user = "User: hello\nAssistant: <|im_end|>";

@@ -166,6 +166,7 @@ for mode in native scalar; do
 done
 
 # Model-free Python research suites, including the live C reader panel.
+python3 -IBS research/cog-to-cogs/reliability/recount.py --tools "$work/native/memory"
 mkdir -p "$work/verification"
 make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
     OUT="$work/verification" "$work/verification/fact-tool"

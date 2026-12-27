@@ -876,6 +876,8 @@ int main(int argc, char **argv) {
             "  --token T    API bearer token (or set MOLTAR_TOKEN)\n"
             "  --ingest-root DIR  only ingest regular files under DIR (default: %s/ingest)\n"
             "  --rag-index DIR  knowledge index directory\n"
+            "  --answer-notes  add experimental name history to default count notes\n"
+            "  --no-answer-notes  disable both; keep basic arithmetic hints\n"
             "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
             "  --verify shadow|strict  observe or enforce bounded source checks after generation\n"
             "  --temp F     temperature (default: 0, greedy)\n"
@@ -921,6 +923,8 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--rag") == 0) rag_cfg.enabled = 1;
         else if (strcmp(argv[i], "--no-rag") == 0) rag_cfg.enabled = 0;
         else if (strcmp(argv[i], "--rag-per-query") == 0) rag_cfg.per_query = 1;
+        else if (!strcmp(argv[i], "--answer-notes")) chat.answer_notes = NOTES_ALL;
+        else if (!strcmp(argv[i], "--no-answer-notes")) chat.answer_notes = NOTES_OFF;
         else if (!strcmp(argv[i], "--verify") && i + 1 < argc) {
             if (verify_parse(argv[++i], &chat.verify)) {
                 fprintf(stderr, "Expected --verify shadow or strict\n");

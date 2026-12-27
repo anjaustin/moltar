@@ -27,15 +27,25 @@ The note can use leftover space and space occupied by previous exchanges with th
 
 This is a narrow English pattern. It cannot resolve arbitrary conflicts in prose, infer missing units or guarantee that the generator will use the result. The [stress tests](PERFORMANCE.md#stress-tests-after-828538d) score the decision to add a note separately from the generated answer.
 
+### Answer notes
+
+Both frontends enable **qualified count notes by default**. The [count parser](research/memory/count_context.h) handles some two-group product lists with different units, missing or optional parts, alternative quantities, possible overlap or disputed totals. For example, a list of four tan and two gray tiles and a report of 20 tiles give `Conflicting totals: 6 and 20 tiles.` Two descriptions of a component can also disagree about its type, parts or ratings. These rules run only when the existing short total is absent, all one to three indexed passages fit and every live user turn is a repeat of the same question or the history is empty.
+
+`--answer-notes` also enables experimental [name lookup](research/memory/recall.c). With no passages, it can follow an explicit `Update:` or `Correction:` to a literal statement such as `Our parrot is named Juniper.` It uses live user turns in order. The first recorded name, most recently superseded name and current name can differ. Repeating a name does not advance the sequence. A recognized ambiguity, such as two different names without an explicit change, leaves selection to ordinary recall. `history_ids` identifies the exchange actually shown; the lookup can inspect other user turns to choose that exchange.
+
+`--no-answer-notes` disables both additions and retains the basic equations and stated totals described above. If both flags are supplied, the last one wins.
+
+In both cases the [prompt](research/memory/chat.c#L113-L137) contains the source text, literal request and a quoted conclusion. Chat asks the model to repeat the conclusion. If this would truncate a passage, the selected memory exchange or the conclusion, chat falls back to normal prompt construction. The assistant starts with no supplied answer tokens. Quotation marks, omissions and any other generated text reach the client and memory unchanged in ordinary mode. The [host replay](research/cog-to-cogs/reliability/README.md) includes cases where a correct conclusion lost information during generation.
+
 ### Where factual checks fit
 
 [Cog to Cogs](COG_TO_COGS.md) studies which decisions can be verified independently of generation. The distinction matters at three points in [shared chat](research/memory/chat.c):
 
 | Point in a turn | Current behavior | What the result establishes |
 |---|---|---|
-| [Select evidence](research/memory/chat.c#L217-L255) | Retrieval returns ranked passages. Optional `--evidence` modes can score support, select one passage or abstain. | `passage_ids` and `history_ids` identify context supplied to the model. A passage can contain the requested number in a different role, such as a proposed price. |
-| [Build the prompt](research/memory/chat.c#L256-L323) | The two-group rule can supply an equation or short total if the complete ranked set fits and the rule applies. | The model has access to a calculation. Its subsequent assertions can still contradict the calculation. |
-| [Generate and store](research/memory/chat.c#L326-L382) | On a generating turn the sampler selects a token at a time. Chat validates completion and UTF-8 before adding the exchange to working memory. | `finish_reason: "stop"` records a natural end. `stored` reports a memory operation. Neither checks the factual content of the reply. |
+| [Select evidence](research/memory/chat.c#L257-L296) | Retrieval returns ranked passages. Optional `--evidence` modes can score support, select one passage or abstain. | `passage_ids` and `history_ids` identify context supplied to the model. A passage can contain the requested number in a different role, such as a proposed price. |
+| [Build the prompt](research/memory/chat.c#L297-L393) | Counts can receive an equation, short total or qualification. `--answer-notes` adds name changes. | The model can still contradict or omit information in the prompt. |
+| [Generate and store](research/memory/chat.c#L395-L452) | On a generating turn the sampler selects a token at a time. Chat validates completion and UTF-8 before adding the exchange to working memory. | `finish_reason: "stop"` records a natural end. `stored` reports a memory operation. Neither checks the factual content of the reply. |
 
 The optional [evidence modes](#http-api) act **before** generation. Their margins score passages. The [research comparisons](research/cog-to-cogs/FINDINGS.md) inspect the model’s scores for competing next tokens on paired inputs. They need an additional input with a known relationship to the first. Ordinary requests supply no such pair. No alternate question, supplied answer prefix or modified network state enters the live session.
 

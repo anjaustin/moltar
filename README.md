@@ -80,6 +80,11 @@ The web chat shows the reply as it arrives. In an [earlier Motorola streaming te
 
 The web page uses [single-use tickets](ARCHITECTURE.md#duplicate-submissions) so a browser retry cannot store the same submission twice. API clients can opt in on either chat route. If a reply is interrupted, check the turn count before sending again.
 
+**Answer notes:** Both frontends now help the model distinguish fitted, optional and disputed counts by default. The [count rules](ARCHITECTURE.md#answer-notes) require a small, complete set of retrieved passages and either empty history or repeats of the same question. The model writes the reply and can still omit a qualification.
+
+* `--no-answer-notes` restores the previous prompts, including basic arithmetic hints.
+* `--answer-notes` keeps count notes and adds experimental recall of name changes. In the [host tests](research/cog-to-cogs/reliability/README.md), this helped with previous names but lost two correct answers about current names.
+
 **Experimental answer verification:** Add `--verify shadow` to inspect the decision while keeping the model’s original answer. `--verify strict` waits for natural completion and sends only the checked answer, a qualification or a refusal. It handles a [limited set of English questions and source forms](research/cog-to-cogs/transfer/README.md), including short movement stories. It withheld every answer on a separate test of questions about Wikipedia paragraphs. Only five passages can enter the prompt. The checker [inspects up to 16](ARCHITECTURE.md#answer-verification) and declines if any extra passage could change the answer. Use it separately from `--evidence`. Update both the ranker and your chat frontend before trying it.
 
 For example, try an isolated conversation with no saved history or documents:

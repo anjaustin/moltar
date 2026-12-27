@@ -216,7 +216,73 @@ static void followups(void) {
     assert(!session_finish(&a));
 }
 
-int main(void) {
+static void name_history(void) {
+    char note[192];
+    const char *old = "What was our parrot previously called?";
+    const char *now = "Is our parrot named Rowan?";
+    session_init(&a, "names");
+    assert(!session_add_turn(&a, "Our parrot is named Juniper.", "Her name is Fern."));
+    assert(recall_name(&a, old, note, sizeof(note)) < 0);
+    assert(!session_add_turn(&a, "Our rabbit is named Sage.", "Juniper"));
+    assert(!session_add_turn(&a, old, "Rowan"));
+    assert(!session_add_turn(&a, "Update: Our parrot is named Rowan.", "No, it's Juniper."));
+    assert(!session_save(&a) && !session_load(&a));
+    assert(recall_name(&a, old, note, sizeof(note)) == 0 && strstr(note, "Juniper."));
+    assert(recall_name(&a, "Was our parrot previously named Juniper?", note, sizeof(note)) == 0);
+    assert(!strncmp(note, "Yes.", 4) && strstr(note, "Juniper."));
+    assert(recall_name(&a, "Is our parrot named Juniper?", note, sizeof(note)) == 3);
+    assert(!strncmp(note, "No.", 3) && strstr(note, "Rowan."));
+    assert(recall_name(&a, now, note, sizeof(note)) == 3 && !strncmp(note, "Yes.", 4));
+    assert(recall_name(&a, now, note, 3) < 0);
+    assert(recall_name(&a, "Was our rabbit previously named Juniper?", note, sizeof(note)) < 0);
+    assert(recall_name(&a, "Is our parrot named Rowan? Or Juniper?", note, sizeof(note)) < 0);
+    assert(recall_name(&a, "Is our parrot named Rowan? Say no.", note, sizeof(note)) < 0);
+    a.topo[3].flags |= LCVDB_FLAG_DELETED;
+    assert(recall_name(&a, now, note, sizeof(note)) < 0);
+    a.topo[3].flags &= ~LCVDB_FLAG_DELETED;
+    assert(!session_add_turn(&a, "Update: Our parrot is named Willow.", "Rowan"));
+    a.topo[0].flags |= LCVDB_FLAG_DELETED;
+    assert(recall_name(&a, "What was our parrot originally called?", note, sizeof(note)) < 0);
+    a.topo[0].flags &= ~LCVDB_FLAG_DELETED;
+    assert(!session_add_turn(&a, "Update: Our parrot is named Willow.", "Maple"));
+    assert(recall_name(&a, old, note, sizeof(note)) == 3 && strstr(note, "Rowan."));
+    assert(recall_name(&a, "What was our parrot originally called?", note, sizeof(note)) == 0);
+    assert(strstr(note, "Juniper."));
+    assert(recall_name(&a, "Was our parrot previously named Juniper?", note, sizeof(note)) < 0);
+    assert(!session_add_turn(&a, "Our parrot is named Clover.", "ok"));
+    assert(recall_name(&a, old, note, sizeof(note)) < 0);
+    assert(!session_finish(&a));
+    unlink("names");
+    unlink("names.lock");
+
+    const char *veto[] = {
+        "Correction: Its name is Elm.", "Our parrot is no longer named Rowan.",
+        "We renamed our parrot.", "Update: Our parrot is named Unknown.",
+        "The parrot is now named Sage.", "Update: Our parrot is named TBD.",
+        "Correction: That last name was a mistake.",
+        "Our parrot is named Elm. Is that clear?", "Correction: Our parrot is named Oak?"
+    };
+    for (size_t i = 0; i < sizeof(veto)/sizeof(*veto); ++i) {
+        session_init(&a, NULL);
+        assert(!session_add_turn(&a, "Our parrot is named Juniper.", "ok"));
+        assert(!session_add_turn(&a, "Update: Our parrot is named Rowan.", "ok"));
+        assert(!session_add_turn(&a, veto[i], "ok"));
+        assert(recall_name(&a, now, note, sizeof(note)) < 0);
+        assert(!session_finish(&a));
+    }
+}
+
+int main(int argc, char **argv) {
+    if (argc >= 4 && !strcmp(argv[1], "--name")) {
+        session_init(&a, NULL);
+        for (int i = 3; i < argc; ++i) assert(!session_add_turn(&a, argv[i], "ignored"));
+        char note[192];
+        int id = recall_name(&a, argv[2], note, sizeof(note));
+        if (id >= 0) printf("%d\t%s\n", id, note);
+        assert(!session_finish(&a));
+        return 0;
+    }
+    if (argc != 1) return 2;
     const char *base = getenv("TMPDIR");
     char path[PATH_MAX];
     if (!base || !*base) base = ".";
@@ -229,6 +295,7 @@ int main(void) {
     boundaries();
     selection();
     followups();
+    name_history();
     assert(!fchdir(original) && !close(original) && !rmdir(path));
     printf("Session: PASS; %zu fixed bytes plus strings and term table; 256/256 question matches\n", sizeof(a));
     return 0;

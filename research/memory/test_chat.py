@@ -241,7 +241,7 @@ def check_browser(server, tmp):
     return "stream and JSON replay rejected; repeated message saved; stale status ignored"
 
 
-def check_counts(server, tmp, env):
+def check_counts(server, tmp, env, tools, model):
     """Check the total separately from the ranking and the individual groups."""
     colbert = Path(__file__).resolve().parents[1]/"colbert"
     base = Path(env["MOLTAR_RAG_BASE"])
@@ -320,6 +320,8 @@ def check_counts(server, tmp, env):
         api("ingest", {"text": "There are 12 doors on the shelf."})
         equation = api("chat", {"message": message})
         assert equation["passages"] == 2 and equation["prompt_tokens"] > 111
+    with server(tmp/"equation", *opts, "--no-answer-notes", context=512) as api:
+        assert api("chat", {"message": message}) == equation
     for limit in (110, 111):
         with server(tmp/"compact", *opts, context=512, prompt_room=limit) as api:
             reply = api("chat", {"message": message})
@@ -349,6 +351,64 @@ def check_counts(server, tmp, env):
             assert sorted(result["passage_ids"]) == [0, 1] and result["response"] == expected, result
             assert stream(api.connect(), question, keep=False) == result
             report[name] = result["response"]
+    # A disputed sum must stay disputed on a repeat. With only enough
+    # space for the original prompt, keep both complete ranked passages.
+    msg = "How many tiles does the Oriel have?"
+    opts = ["--rag-index", tmp/"tile-index", "-t", "2"]
+    path = tmp/"tile-session"
+    with server(path, *opts, context=3072) as api:
+        api("ingest", {"text": "The Oriel combines 4 tan tiles with 2 gray tiles."})
+        api("ingest", {"text": "oriel: 20 tiles."})
+        result = api("chat", {"message": msg})
+        assert result["response"] == '"Conflicting totals: 6 and 20 tiles."', result
+        assert result["finish_reason"] == "stop" and "verification" not in result
+        assert sorted(result["passage_ids"]) == [0, 1]
+    first = path.read_bytes()
+    cli = tmp/"tile-cli"
+    output = sp.run([tools/"moltar-agent", model, *opts, "-c", "3072", "--session", cli, "--prompt", msg],
+                    capture_output=True, env=env, check=True, timeout=90)
+    assert output.stdout == (result["response"]+"\n").encode() and cli.read_bytes() == first
+    with server(tmp/"tile-shadow", *opts, "--verify", "shadow", context=3072) as api:
+        shadow = stream(api.connect(), msg, keep=False)
+        assert shadow.pop("verification")["mode"] == "shadow" and shadow == result
+    assert (tmp/"tile-shadow").read_bytes() == first
+    with server(path, *opts, context=3072) as api:
+        again = stream(api.connect(), msg, keep=False)
+        assert again == dict(result, turn=2)
+    assert records(path) == [(msg, result["response"])] * 2
+    with server(tmp/"tile-all", *opts, "--answer-notes", context=3072) as api:
+        assert api("chat", {"message": msg}) == result
+    assert (tmp/"tile-all").read_bytes() == first
+    with server(tmp/"tile-off", *opts, "--no-answer-notes", "--no-memory", context=3072) as api:
+        ordinary = api("chat", {"message": msg})
+        assert ordinary["prompt_tokens"] < result["prompt_tokens"] and ordinary["passage_ids"] == result["passage_ids"]
+        assert ordinary["response"] != result["response"]
+    output = sp.run([tools/"moltar-agent", model, *opts, "--no-answer-notes", "--no-memory", "--prompt", msg],
+                    capture_output=True, env=env, check=True, timeout=90)
+    assert output.stdout == (ordinary["response"] + "\n").encode()
+    for room in (result["prompt_tokens"]-1, result["prompt_tokens"]):
+        with server(tmp/"tile-limit", *opts, "--no-memory", context=512, prompt_room=room) as api:
+            limited = api("chat", {"message": msg})
+            assert limited["passage_ids"] == result["passage_ids"]
+            if room == result["prompt_tokens"]:
+                assert limited["prompt_tokens"] == room and limited["response"] == result["response"]
+            else:
+                assert limited == ordinary
+    # The first list and a note would fit, but the next passage would
+    # be missing. The prompt must remain unchanged in that case.
+    opts = ["--rag-index", tmp/"partial-list", "--no-memory", "-t", "2"]
+    with server(tmp/"partial", *opts) as api:
+        api("ingest", {"text": "The Oriel combines 6 fitted tiles with 3 optional tiles."})
+        api("ingest", {"text": "Archive: " + "old work orders and plans. " * 35})
+    for flags in ([], ["--no-answer-notes"], ["--answer-notes"]):
+        with server(tmp/"partial", *opts, *flags, context=512, prompt_room=150) as api:
+            limited = api("chat", {"message": msg})
+            assert limited["passage_ids"] == [0]
+            if not flags:
+                reference = limited
+            else:
+                assert limited == reference
+    report["disputed"] = result["response"]
     return report
 
 
@@ -1375,7 +1435,7 @@ if (root/"switch").exists():
         (tmp/"index").unlink()
         report["native_worker"] = "index switch, append, model and executable changes, toggle, ingest and recovery"
         env["MOLTAR_RAG_BASE"] = str(original)
-        report["counts"] = check_counts(server, tmp, env)
+        report["counts"] = check_counts(server, tmp, env, tools, model)
 
     # A populated default index would enable RAG for the history-only trials below.
     assert not (tmp/"index").exists()
@@ -1413,6 +1473,49 @@ if (root/"switch").exists():
     assert all(r["hit"] for r in report["fresh"]), report["fresh"]
     for label, suffix in (("word", " Answer in one word."), ("plain", "")):
         report[label] = continuing(cli, tmp/label, suffix)
+    # Same history and model on every branch. Require the entire answer,
+    # including polarity, and compare the saved CLI and HTTP turns.
+    path = tmp/"name-history"
+    cmd = [tools/"moltar-agent", model, "--no-rag", "-t", "2", "-c", "3072", "--session", path]
+    sp.run(cmd, input=b"Our parrot is named Juniper.\nUpdate: Our parrot is named Rowan.\nquit\n",
+           env=env, capture_output=True, check=True, timeout=90)
+    seed = path.read_bytes()
+    # Ordinary chat keeps its previous memory selection. Both frontends
+    # must opt in explicitly to change it from the update to the first turn.
+    past = "What was our parrot previously called?"
+    for flags in ([], ["--no-answer-notes"]):
+        path.write_bytes(seed)
+        output = sp.run([*cmd, *flags, "--prompt", past], capture_output=True, env=env, check=True, timeout=90)
+        snapshot = path.read_bytes()
+        path.write_bytes(seed)
+        with server(path, "--no-rag", *flags, "-t", "2", context=3072) as api:
+            reply = api("chat", {"message": past})
+            assert reply["history_ids"] == [1] and reply["finish_reason"] == "stop"
+            assert output.stdout == (reply["response"] + "\n").encode()
+        assert path.read_bytes() == snapshot
+        if not flags:
+            baseline = reply
+        else:
+            assert reply == baseline
+    report["name_history"] = []
+    for question, source, answer in (
+        ("Was our parrot previously named Juniper?", 0, "Yes. The previous name on record was Juniper."),
+        ("Is our parrot named Juniper?", 1, "No. The current name on record is Rowan."),
+        (past, 0, "The previous name on record was Juniper."),
+        ("Was our parrot previously named Rowan?", 0, "No. The previous name on record was Juniper."),
+    ):
+        path.write_bytes(seed)
+        output = sp.run([*cmd, "--answer-notes", "--prompt", question], capture_output=True,
+                        env=env, check=True, timeout=90)
+        snapshot = path.read_bytes()
+        path.write_bytes(seed)
+        with server(path, "--no-rag", "--answer-notes", "-t", "2", context=3072) as api:
+            reply = stream(api.connect(), question, keep=False)
+            assert reply["history_ids"] == [source] and reply["finish_reason"] == "stop"
+            assert reply["response"] in (f'"{answer}"', f'"Conclusion: {answer}"'), reply
+            assert output.stdout == (reply["response"] + "\n").encode()
+        assert path.read_bytes() == snapshot and records(path)[-1] == (question, reply["response"])
+        report["name_history"].append(reply)
     return report
 
 

@@ -1,7 +1,7 @@
 #include "chat.h"
 #include "ggml-backend.h"
 #include "prompt_builder.h"
-#include "group_count.h"
+#include "count_context.h"
 #include "utf8.h"
 #include "../evidence/moltar_evidence.h"
 #include <errno.h>
@@ -110,6 +110,32 @@ static int passage(token_buf *b, const char *text) {
     return rc;
 }
 
+/* Ask for the entire conclusion, including any uncertainty. Keep every
+ * source and the literal request in the same user message. The model
+ * still generates from an empty assistant turn through its own EOG. */
+static int record_question(token_buf *b, const char *input, int no_think,
+                           const char *const *docs, int count, const char *note) {
+    token_buf work = *b;
+    char conclusion[320];
+    int n = snprintf(conclusion, sizeof(conclusion), "%s\"\n\nWhat is the exact text in quotes "
+                     "after \"Conclusion:\"? Return only that text verbatim.", note);
+    if (n < 0 || n >= (int)sizeof(conclusion)) return 413;
+    int rc = append(&work, "<|im_start|>user\n", 1, 0);
+    if (!rc) rc = append(&work, "Read this record:\n\n", 0, 0);
+    for (int i = 0; !rc && i < count; ++i) rc = passage(&work, docs[i]);
+    if (!rc) rc = append(&work, "\nRequest: ", 0, 0);
+    if (!rc) rc = append(&work, input, 0, 0);
+    /* Keep the line break ending the request separate. Tokenizing both
+     * newlines together changes the model's response on conflict cases. */
+    if (!rc) rc = append(&work, "\n", 0, 0);
+    if (!rc) rc = append(&work, "\nConclusion: \"", 0, 0);
+    if (!rc) rc = append(&work, conclusion, 0, 0);
+    if (!rc) rc = append(&work, "<|im_end|>\n<|im_start|>assistant\n", 1, 0);
+    if (!rc && no_think) rc = append(&work, "<think>\n</think>\n", 1, 0);
+    if (!rc) *b = work;
+    return rc;
+}
+
 /* Keep the literal question and complete selected passage together. Never
  * expose an old model answer as evidence for a new numerical claim. */
 static int selected_prompt(token_buf *b, const char *input, const char *reference, int no_think) {
@@ -136,6 +162,16 @@ static int truncated_duplicates(const rag_hits_t *hits) {
         for (int j = 0; j < i; ++j)
             if (!strcmp(hits->text[i], hits->text[j])) return 1;
     return 0;
+}
+
+/* An unselected user statement could qualify or correct a document. */
+static int only_repeats(const session_t *s, const char *input) {
+    if (!s) return 1;
+    for (unsigned i = 0; i < s->db.node_count; ++i) {
+        if (s->turns[i].valid && !(s->topo[i].flags & LCVDB_FLAG_DELETED) &&
+            strcmp(s->turns[i].user, input)) return 0;
+    }
+    return 1;
 }
 
 void chat_evidence(const chat_t *c, const chat_reply *reply, char json[256]) {
@@ -260,6 +296,24 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
     if (hits.count && !out->passages) return 413;
     int end_passages = tail.length, repeated = 0;
     int ids[MAX_HISTORY], offsets[MAX_HISTORY], lengths[MAX_HISTORY], matched = 0;
+    char reminder[192];
+    int named = c->answer_notes == NOTES_ALL && !hits.count && c->memory ?
+                recall_name(c->memory, input, reminder, sizeof(reminder)) : -1;
+    if (named >= 0) {
+        /* Select the historical turn only if it fits in full with the
+         * record. Otherwise fall back to the original ranking and prompt. */
+        const turn_t *turn = &c->memory->turns[named];
+        const char *user = turn->user;
+        token_buf work = head;
+        rc = exchange(&work, user, turn->answer);
+        if (!rc) rc = record_question(&work, input, c->no_think, &user, 1, reminder);
+        if (!rc) {
+            head = work;
+            out->history[out->history_count++] = named;
+            goto packed;
+        }
+        if (rc == 500) return rc;
+    }
     int n = c->memory ? recall_rank(c->memory, input, ids, &matched) : 0;
     if (n < 0) return 500;
     /* Pack whole exchanges in priority order, then emit them chronologically. */
@@ -296,6 +350,15 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
         /* A longer equation must never cost us a total that already fit. */
         if (!note.equation[0] || (rc = append(&total, note.equation, 0, 0)) == 413)
             rc = append(&total, note.total, 0, 0);
+        if (rc == 500) return rc;
+    }
+    /* As with a short total, an earlier answer to the identical question
+     * need not be shown again. Never displace a different exchange. */
+    if (c->answer_notes != NOTES_OFF && !total.length && out->passages && hits.total == out->passages &&
+        n == packed_count && only_repeats(c->memory, input) &&
+        count_context(input, docs, out->passages, reminder, sizeof(reminder))) {
+        rc = record_question(&head, input, c->no_think, docs, out->passages, reminder);
+        if (!rc) goto packed;
         if (rc == 500) return rc;
     }
     int kept = 0;

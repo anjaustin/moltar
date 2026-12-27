@@ -348,10 +348,8 @@ static inline int stated_count(const char *question, const char *const *docs, in
 }
 
 /* Only add unqualified plural counts. Don't combine competing descriptions. */
-static inline int group_count(const char *question, const char *const *docs, int count,
-                              count_note *note) {
-    char noun[32], subject[96];
-    if (!count_question(question, noun, subject)) return 0;
+static inline int list_total(const char *noun, const char *subject, const char *const *docs,
+                             int count, int *operand) {
     const char *name = !strncmp(subject, "the ", 4) ? subject+4 : subject;
     if (!*name || *name == ' ') return 0;
     size_t length = strlen(name);
@@ -423,6 +421,16 @@ static inline int group_count(const char *question, const char *const *docs, int
             if (direct && count > 1) left = first.size;
         }
     }
+    if (operand) *operand = left;
+    return total;
+}
+
+static inline int group_count(const char *question, const char *const *docs, int count,
+                              count_note *note) {
+    char noun[32], subject[96];
+    if (!count_question(question, noun, subject)) return 0;
+    int left;
+    int total = list_total(noun, subject, docs, count, &left);
     if (!total) return 0;
     snprintf(note->total, sizeof(note->total), "Total: %d %s.\n", total, noun);
     note->equation[0] = 0;

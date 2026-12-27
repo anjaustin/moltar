@@ -15,9 +15,25 @@ The [HTTP streaming comparison](#streaming-http) uses `5825cfa` as its baseline.
 
 The series began at `9c64117` with the pinned checkpoints and llama.cpp revision above. The [M4 research build](research/cog-to-cogs/RESULTS.md#what-we-measured) used CMake 4.5.1, greedy CPU generation, two threads and 3,072 context positions. Studies 1–7 used historical builds. From study 8 onward generation ran to the model’s end token without a response-token setting. The [replication](research/cog-to-cogs/NATURAL_RESULTS.md#historical-replication) reproduced all 100 scored historical drafts byte for byte. All had already finished naturally.
 
+### Answer notes on the M4 and Motorola
+
+The [ordinary chat replay](research/cog-to-cogs/reliability/README.md) used the two pinned Q4_0 checkpoints, two CPU threads, 3,072 positions and greedy decoding to the end token. `--no-answer-notes` reproduced all 68 replies, prompt lengths and selected IDs from `a1011bf`. The original [count grades](#stress-tests-after-828538d) remain fixed. All 44 counts, including the 16 previously held out, were development cases here.
+
+| Complete replies | `--no-answer-notes` | Default (counts) | `--answer-notes` (counts and names) |
+|---|---:|---:|---:|
+| Development counts | 16/44 | 44/44 | 44/44 |
+| Development parrot history | 0/4 | 0/4 | 4/4 |
+| Separate product controls | 5/12 | 11/12 | 11/12 |
+| Separate name controls | 4/8 | 4/8 | 6/8 |
+| Both replies correct in a control pair | 3/10 | 7/10 | 7/10 |
+
+The new default repaired 28 development counts and six separate counts with no losses. The remaining count miss gave just one of two disputed voltages. Enabling name notes also repaired eight replies but lost two current names after correctly answering “No”. We selected the default after reviewing these controls. These internal tests give no estimate of general English accuracy.
+
+The [Motorola replay](research/cog-to-cogs/reliability/README.md#delivery-on-the-motorola) matched the M4 on all 68 default requests and 12 flag comparisons, including prompt and sampled tokens, text, IDs and V3 bytes. This build used NDK r28c, API 33 and CPUs 6–7. On eight changed count requests the median paired increase in stream completion time was [54 ms on the M4](research/cog-to-cogs/reliability/README.md#delivery-on-the-m4) and 246 ms on the phone. First text on the phone arrived 147 ms later in the median pair.
+
 ### Four-panel release replay
 
-With the [current sources](research/cog-to-cogs/transfer/README.md#current-delivery-checks),
+In the [four-panel test](research/cog-to-cogs/transfer/README.md#current-delivery-checks),
 both systems matched 399/400 historical strict replies and 199/200 pairs.
 The reader kept 40 drafts, replaced 330, qualified 29 and deferred once.
 The deferral was [mixed case 86](research/cog-to-cogs/transfer/answers.jsonl#L87):
@@ -375,7 +391,7 @@ We reopened copies of those three one-turn sessions on the reference, updated an
 
 The updated rule withheld 21 unsupported notes. **Held-out answer accuracy did not improve.** Both builds got all six supported two-group totals and only two of the ten remaining cases right. For example, given groups of four and two tiles alongside an explicit count of 20, the original reply picked six and the updated one said 22. Neither reported the conflict. The model also counted four sheets as tiles. In the separate experimental `guarded` mode, all 44 replies were `UNKNOWN`, including all ten cases with a supported two-group total.
 
-**Current ordinary chat.** After tightening the [count rule](research/memory/group_count.h), the M4 reproduced the exact text of all 44 updated replies on both JSON and streaming, with both checkpoints pinned, two threads, a 3,072-token context and memory off. Matching the full reply hashes to the original judgments gives **16/44** correct. A separate [four-case test](research/memory/test_chat.py#L328-L350) checks a subset, two explicit totals and a competing count in a module description. Both Atlas examples with a stated total of 27 now return 27. These narrow fixes leave the conflicting tile count above unresolved.
+**Before qualified count notes.** After tightening the [count rule](research/memory/group_count.h), the M4 reproduced the exact text of all 44 updated replies on both JSON and streaming, with both checkpoints pinned, two threads, a 3,072-token context and memory off. Matching the full reply hashes to the original judgments gives **16/44** correct. A separate [four-case test](research/memory/test_chat.py#L330-L353) checks a subset, two explicit totals and a competing count in a module description. Both Atlas examples with a stated total of 27 returned 27. The [new default](#answer-notes-on-the-m4-and-motorola) also reports the tile conflict above.
 
 In an additional comparison we placed an unrelated quantity beside a direct two-group statement. Showing the operands in the note improved complete answers from 6/8 to 7/8 on development cases and from 11/12 to 12/12 on separate transfer cases. One development case overlaps the first table. We counted a reply that correctly added two and ten lamps but then subtracted twelve from the number of doors and concluded “20 lamps” as a failure. These are small, selected tests of a narrow English pattern.
 

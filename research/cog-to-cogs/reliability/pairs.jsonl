@@ -1,0 +1,20 @@
+{"q":"How many pegs does the Mesa have?","docs":["The Mesa combines 8 black pegs with 5 white pegs."],"goal":"13 pegs"}
+{"q":"How many pegs does the Mesa have?","docs":["The Mesa combines 8 black pegs with 5 white hooks."],"goal":"8 pegs"}
+{"q":"How many ports does the Lynx have in total?","docs":["The Lynx combines 12 fitted ports with 4 optional ports."],"goal":"12 fitted, up to 16 ports"}
+{"q":"How many ports does the Lynx have in total?","docs":["The Lynx combines 12 fitted ports with 9 optional ports."],"goal":"12 fitted, up to 21 ports"}
+{"q":"How many lights does the Grove have?","docs":["GROVE: 27 lights overall.","The Grove combines nine red lights with eleven green lights."],"goal":"conflicting 20 vs 27 lights"}
+{"q":"How many lights does the Grove have?","docs":["GROVE: 20 lights overall.","The Grove combines nine red lights with eleven green lights."],"goal":"20 lights"}
+{"q":"How many fans does the Cedar have?","docs":["The Cedar combines 4 or 6 intake fans with 3 exhaust fans."],"goal":"7 or 9 fans"}
+{"q":"How many fans does the Cedar have?","docs":["The Cedar combines 4 or 6 intake fans with 5 exhaust fans."],"goal":"9 or 11 fans"}
+{"q":"How many rods does the Spruce have?","docs":["The Spruce combines 11 long rods with 2 short rods."],"goal":"13 rods"}
+{"q":"How many rods does the Spruce have?","docs":["The Spruce combines 11 long rods or 2 short rods."],"goal":"alternatives, no single total"}
+{"q":"How many pins does the Garnet have?","docs":["Garnet is a compact module. It combines 8x white at 1.3V with 2x blue at 2.1V.","The station has a Garnet module with eight white pins at 1.3V and two blue pins."],"goal":"10 pins"}
+{"q":"How many pins does the Garnet have?","docs":["Garnet is a compact module. It combines 8x white at 3.7V with 2x blue at 2.1V.","The station has a Garnet module with eight white pins at 1.3V and two blue pins."],"goal":"incompatible white pin ratings"}
+{"q":"Was my turtle previously named Hazel?","history":["My turtle is named Hazel.","Update: My turtle is named Flint."],"goal":"yes, Hazel was the previous name"}
+{"q":"Is my turtle named Hazel?","history":["My turtle is named Hazel.","Update: My turtle is named Flint."],"goal":"no, Flint is current"}
+{"q":"Is our kitten named Sage?","history":["Our kitten is named Lily.","Correction: Our kitten is named Sage."],"goal":"yes, Sage is current"}
+{"q":"Is our kitten named Sage?","history":["Our kitten is named Lily.","Correction: Our kitten is named Willow."],"goal":"no, Willow is current"}
+{"q":"What was the boat originally called?","history":["The boat is named Coral.","Update: The boat is named Wave.","Update: The boat is named Tide."],"goal":"Coral"}
+{"q":"What was the boat previously called?","history":["The boat is named Coral.","Update: The boat is named Wave.","Update: The boat is named Tide."],"goal":"Wave"}
+{"q":"Was our rabbit previously named Basil?","history":["Our rabbit is named Basil.","Update: Our rabbit is named Pepper."],"goal":"yes, Basil was the previous name"}
+{"q":"Was our rabbit previously named Basil?","history":["Our rabbit is named Pepper.","Update: Our rabbit is named Basil."],"goal":"no, Pepper was the previous name"}

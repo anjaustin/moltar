@@ -232,6 +232,7 @@ flycheck_*.el
 !/research/cog-to-cogs/semantic/fidelity/results.json
 !/research/cog-to-cogs/semantic/feedback/results.json
 !/research/cog-to-cogs/relations/device.json
+!/research/cog-to-cogs/reliability/android-build.json
 !/research/cog-to-cogs/lfm2/evidence/audit.json
 !/research/cog-to-cogs/lfm2/evidence/record/*.json
 !/reports/*.json
