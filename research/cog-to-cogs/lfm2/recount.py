@@ -95,6 +95,8 @@ def whole(rows):
 if __name__ == '__main__':
     if not __debug__:
         sys.exit('Run with assertions enabled.')
+    if sys.version_info < (3, 11):
+        sys.exit('Use Python 3.11+ to compile the sealed archive.')
     check_files()
     outcomes = defaultdict(list)
     for tag, *row in map(json.loads, (ARCHIVE / 'outcomes.jsonl').read_bytes().splitlines()):

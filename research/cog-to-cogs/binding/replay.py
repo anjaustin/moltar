@@ -8,6 +8,7 @@ import re
 import struct
 import subprocess as sp
 import sys
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
@@ -75,7 +76,16 @@ def check_locks():
         assert all(meta["build"][k]==v for k,v in baseline.items())
         base = t.RAW/"transfer-source/research/cog-to-cogs/binding" if name=="binding-fresh" else HERE
         for k,v in meta["source"].items():
-            assert t.sha(base/k)==v,(name,k)
+            digest = t.sha(base/k)
+            # The focus and repetition runs predate the current reader.
+            # In a checkout, verify those exact inputs from the evidence ZIP.
+            # An extracted archive already contains them at their old paths.
+            if name in ("binding-focus", "binding-repetition") and digest != v and \
+                    k in ("../../memory/facts.c", "../../memory/relations.h"):
+                with ZipFile(t.RAW/"binding-evidence.zip") as archive:
+                    data = archive.read("moltar-binding/research/memory/"+Path(k).name)
+                digest = sha256(data).hexdigest()
+            assert digest==v,(name,k)
         if name in ("binding-ribbon","binding-rounding","binding-tables","binding-exponents","binding-tail"):
             builds = t.load(t.RAW/"transfer-final/freeze.json")["build"]
             assert all(meta["build"][k]==v for k,v in builds.items() if k.endswith(".so"))

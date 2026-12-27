@@ -3,7 +3,9 @@ fb047ec484db517e7b20711651fd3d52e019bfd305d8aaa98c1de0dd2471fbc3  STAGES.md
 7f90d9c13e5e5f123fb63b61bf6270cf031686f04f3562eb4e6b20f80ace56d3  stages.c
 fc482103b74022734f1c563a46f552e9e61081e287441d4e2da7cbe277131435  ../verification/cases.jsonl
 34021660a9d11a3ca28abbff679a1a128aa918434688298e22ce76b8a918ae77  ../verification/answers.jsonl
-2bf53da799a49b256684a16ba1cdf6e857ddb2d2d351c193d0ef212d44ad5675  ../../memory/facts.c
+54e9e1890373c8b6f8aac617c85ceb40cc959365787ec0d1939fb936b6b7d5ba  ../../memory/facts.c
 8ad9ea5254961f0aa356b36fdcb39d4c531760ec56b3e71342d1a394c36b5cd6  ../../memory/facts.h
-af615ef093290ca8d1f276cdf65639dad0b6d5ed279e7a9fab53007f38cdcbb1  ../../memory/relations.h
+aabec15940065c13d08dfe4416e2e1753bf37c70e590d13a4043b0be189bb83b  ../../memory/relations.h
 44899d855a27c4fe445125816a6080abd7a7594cb9d293a86dd953f714ee95d4  ../../memory/movement.h
+73af1102b9ec108af64bbbe6d8f1e6ddecc8136ed5ba9c771b45abab600a3c01  ../../memory/count_words.h
+e65a88d5837bd51aed5e1459737f00813ccd0d3b9349b4c692c33cfc009035e7  ../../memory/wordnet_tools.h

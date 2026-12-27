@@ -119,12 +119,17 @@ static inline int rag_check_index(const char *directory) {
     return result;
 }
 
+/* A writer is transiently busy; this says nothing about index integrity. */
+enum { RAG_INDEX_BUSY = -2 };
+
 static inline int rag_count_locked(const char *directory, int flags) {
     char path[PATH_MAX];
     if (snprintf(path, sizeof(path), "%s/.ingest.lock", directory) >= (int)sizeof(path)) return -1;
     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
     if (fd < 0) return errno == ENOENT ? rag_check_index(directory) : -1;
-    int count = flock(fd, LOCK_SH | flags) == 0 ? rag_check_index(directory) : -1;
+    int count = -1;
+    if (!flock(fd, LOCK_SH | flags)) count = rag_check_index(directory);
+    else if ((flags & LOCK_NB) && errno == EWOULDBLOCK) count = RAG_INDEX_BUSY;
     close(fd);
     return count;
 }

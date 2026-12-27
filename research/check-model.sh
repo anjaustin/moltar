@@ -16,6 +16,9 @@ trap 'rm -rf "$tools"' EXIT
 ln -s "$PWD/research/colbert/moltar_rag_native" "$tools/"
 ln -s "$(cd "$data" && pwd)/${encoder##*/}" "$tools/"
 export MOLTAR_RAG_BASE="$tools"
+# The published rankings and prompt fixtures use the CPU encoder. GPU
+# rounding can reverse close scores, including the fifth-place cabin.
+export LLAMA_ARG_N_GPU_LAYERS="${LLAMA_ARG_N_GPU_LAYERS:-0}"
 make -C research/colbert OUT="$tools" "$tools/test_encoder"
 "$tools/test_encoder" "$encoder"
 make -C research/memory check-model MODEL="$(cd "$data" && pwd)/${generation##*/}"

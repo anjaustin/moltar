@@ -226,7 +226,7 @@ static const char *WEB_UI =
 "  try{\n"
 "    const s=await readJSON(await api('/api/status?ticket=1'));\n"
 "    if(request!==statusRequest)return;\n"
-"    if(!validTurn(s.turns)||!['disabled','empty','failed','enabled'].includes(s.rag_status)||\n"
+"    if(!validTurn(s.turns)||!['disabled','empty','failed','enabled','busy'].includes(s.rag_status)||\n"
 "       typeof s.ticket!=='string'||!/^[0-9a-f]{" WEB_NUMBER(CHAT_TICKET_LEN) "}$/.test(s.ticket))throw new Error('Invalid status');\n"
 "    ticket=s.ticket;status.textContent='Turns: '+s.turns+' | RAG: '+s.rag_status;\n"
 "  }catch(e){if(request===statusRequest){ticket='';status.textContent=e.message;}}\n"
@@ -422,31 +422,6 @@ static void handle_request(int client_fd, const char *method, const char *path,
     int keep = *reuse;
     *reuse = 0;  /* Only reuse a fully written, explicitly framed response. */
 
-    /* Ordinary status reads neither issue nor expire tickets. */
-    int want_ticket = !strcmp(path, "/api/status?ticket=1");
-    if (!strcmp(method, "GET") && (want_ticket || !strcmp(path, "/api/status"))) {
-        char extra[64] = "";
-        if (want_ticket) {
-            const char *ticket = issue_ticket(&tickets);
-            if (!ticket) {
-                http_json(client_fd, 503, "{\"error\":\"chat ticket unavailable\"}");
-                return;
-            }
-            snprintf(extra, sizeof(extra), ",\"ticket\":\"%s\"", ticket);
-        }
-        rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
-        snprintf(json_buf, sizeof(json_buf),
-            "{\"turns\":%u,\"rag_chunks\":%d,\"rag\":%s,\"memory\":%s,"
-            "\"dirty\":%s,\"rag_status\":\"%s\"%s}",
-            memory.db.node_count, rag_cfg.n_chunks < 0 ? 0 : rag_cfg.n_chunks,
-            rag_cfg.enabled ? "true" : "false",
-            chat.memory ? "true" : "false", memory.dirty ? "true" : "false",
-            !rag_cfg.enabled ? "disabled" : rag_cfg.n_chunks < 0 || rag_cfg.failed ? "failed" :
-            !rag_cfg.n_chunks ? "empty" : "enabled", extra);
-        *reuse = http_respond(client_fd, 200, "application/json", json_buf, (int)strlen(json_buf), keep);
-        return;
-    }
-
     /* Both paths share the same ticket pool and final answer format. */
     int streaming = !strcmp(path, "/api/chat/stream");
     if (!strcmp(method, "POST") && (streaming || !strcmp(path, "/api/chat"))) {
@@ -527,7 +502,11 @@ static void handle_request(int client_fd, const char *method, const char *path,
         }
         rag_cfg.enabled = field.boolean;
         if (!rag_cfg.enabled) rag_stop(&rag_cfg);
-        rag_cfg.n_chunks = rag_load_manifest(&rag_cfg);
+        rag_cfg.n_chunks = rag_cfg.enabled ? rag_count_locked(rag_cfg.index_dir, LOCK_NB) : 0;
+        if (rag_cfg.n_chunks == RAG_INDEX_BUSY) {
+            http_json(client_fd, 503, "{\"error\":\"index busy\",\"rag\":true,\"rag_status\":\"busy\"}");
+            return;
+        }
         if (rag_cfg.enabled && rag_cfg.n_chunks <= 0) {
             http_json(client_fd, 503, "{\"error\":\"index empty or invalid\",\"rag\":true}");
             return;
@@ -637,6 +616,36 @@ static int g_active_conns = 0, g_persistent = 0;
 #define REQUEST_TIMEOUT_MS 10000
 #define MAX_REQUESTS 32
 #define IDLE_TIMEOUT_MS 5000
+
+/* Snapshot session state and copy the ticket under the same lock used to
+ * consume it. The index path is fixed at startup. Inspecting the directory
+ * and writing the response must not hold up inference or session saves. */
+static int serve_status(int fd, int want_ticket, int keep) {
+    char extra[64] = "", json[512];
+    pthread_mutex_lock(&g_infer_mutex);
+    unsigned turns = memory.db.node_count;
+    int dirty = memory.dirty, has_memory = chat.memory != NULL;
+    int enabled = rag_cfg.enabled, failed = rag_cfg.failed;
+    if (want_ticket) {
+        const char *ticket = issue_ticket(&tickets);
+        if (ticket) snprintf(extra, sizeof(extra), ",\"ticket\":\"%s\"", ticket);
+    }
+    pthread_mutex_unlock(&g_infer_mutex);
+    if (want_ticket && !*extra) {
+        http_json(fd, 503, "{\"error\":\"chat ticket unavailable\"}");
+        return 0;
+    }
+
+    int count = enabled ? rag_count_locked(rag_cfg.index_dir, LOCK_NB) : 0;
+    const char *status = !enabled ? "disabled" : count == RAG_INDEX_BUSY ? "busy" :
+                         count < 0 || failed ? "failed" : !count ? "empty" : "enabled";
+    snprintf(json, sizeof(json),
+        "{\"turns\":%u,\"rag_chunks\":%d,\"rag\":%s,\"memory\":%s,"
+        "\"dirty\":%s,\"rag_status\":\"%s\"%s}",
+        turns, count < 0 ? 0 : count, enabled ? "true" : "false",
+        has_memory ? "true" : "false", dirty ? "true" : "false", status, extra);
+    return http_respond(fd, 200, "application/json", json, (int)strlen(json), keep);
+}
 
 typedef struct {
     char *method, *path, *body;
@@ -794,6 +803,9 @@ static int serve_request(int fd, char *buf, int *reserved, int more) {
             pthread_mutex_unlock(&g_conn_mutex);
         }
         int reuse = req.keep && more && *reserved;
+        int want_ticket = !strcmp(req.path, "/api/status?ticket=1");
+        if (!strcmp(req.method, "GET") && (want_ticket || !strcmp(req.path, "/api/status")))
+            return serve_status(fd, want_ticket, reuse);
         pthread_mutex_lock(&g_infer_mutex);
         handle_request(fd, req.method, req.path, req.body, &reuse);
         pthread_mutex_unlock(&g_infer_mutex);

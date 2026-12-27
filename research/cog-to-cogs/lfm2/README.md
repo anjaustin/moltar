@@ -167,7 +167,9 @@ phrase. Both new studies ran on the host.
 
 ## Reproduce
 
-From a checkout, Python 3.10+ and the standard library suffice:
+From a checkout, use Python 3.11+ and the standard library. The recount
+compiles the original sealed sources, including the starred subscript
+in `archive/together.py`.
 
 ```sh
 python3 -IBS research/cog-to-cogs/lfm2/recount.py

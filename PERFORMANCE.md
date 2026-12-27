@@ -79,7 +79,11 @@ Across all 32 original and updated cabin cases at the default two threads, media
 
 ### Mixed questions and stories
 
-The [expanded reader](research/cog-to-cogs/transfer/README.md) and strict chat each passed 100/100 and 50/50 pairs on each of two panels per device. The natural model passed 46/100 on the exposed mixture and 39/100 on the reserved stories and controlled changes. These were two-thread CPU runs, with 3,072 context positions and no response-token limit. The handset ran as shell UID 2000 on CPUs 6–7. Earlier and revised builds have separate evidence records.
+In the original trials the [expanded reader](research/cog-to-cogs/transfer/README.md) and strict chat each passed 100/100 and 50/50 pairs on each of two panels per device. The natural model passed 46/100 on the exposed mixture and 39/100 on the reserved stories and controlled changes. These were two-thread CPU runs, with 3,072 context positions and no response-token limit. The handset ran as shell UID 2000 on CPUs 6–7. Earlier and revised builds have separate evidence records.
+
+The [current reader](research/cog-to-cogs/transfer/REPRODUCE.md#current-host-with-both-models) requires a named road and defers on mixed case 86. Both the M4 and the Motorola matched 99/100 mixed answers and 100/100 movement answers on each turn. All 45 additional controls matched. In the [current handset replay](research/cog-to-cogs/transfer/README.md#repeated-questions-on-the-current-build), median first-request JSON completion took 1,331 ms for mixed questions and 1,242 ms for movement. Repeating after a V3 reload took 930 ms and 829 ms respectively through the streaming endpoint. History and encoder state changed between requests, so these times do not isolate the cost of streaming.
+
+The following tables describe the archived builds.
 
 Median milliseconds for 100 strict streams in each row. First text is the first parsed nonempty delta. Completion includes the final response. The reader measurement is part of native chat. For each request the residual is completion minus native chat plus timed stream writes. It includes scheduling, framing, client parsing and any ADB forwarding. Ticket time is separate. The columns are individual medians and need not sum.
 

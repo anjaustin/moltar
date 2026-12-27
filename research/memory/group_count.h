@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <strings.h>
+#include "count_words.h"
 
 static inline const char *count_find(const char *text, const char *term) {
     size_t n = strlen(term);
@@ -16,25 +17,19 @@ static inline const char *count_find(const char *text, const char *term) {
  * copies the larger group's size when asked for the size of the whole.
  * Never add unrelated numbers, separate passages or inferred units. */
 static inline int group_size(const char **at) {
-    static const char *const words[] = {
-        "one ", "two ", "three ", "four ", "five ", "six ",
-        "seven ", "eight ", "nine ", "ten ", "eleven ", "twelve "
-    };
     const char *p = *at;
-    for (size_t i = 0; i < sizeof(words)/sizeof(*words); ++i) {
-        size_t n = strlen(words[i]);
-        if (!strncasecmp(p, words[i], n)) {
-            *at = p + n;
-            return i + 1;
-        }
-    }
     size_t n = strspn(p, "0123456789");
-    if (!n || n > 6 || *p == '0') return 0;
     int size = 0;
-    for (size_t i = 0; i < n; ++i) size = size * 10 + p[i] - '0';
-    p += n;
-    if (*p == 'x') ++p;
-    if (*p != ' ') return 0;
+    if (n) {
+        if (n > 6 || (n > 1 && *p == '0')) return -1;
+        for (size_t i = 0; i < n; ++i) size = size * 10 + p[i] - '0';
+        p += n;
+        if (*p == 'x') ++p;
+    } else {
+        size = count_word(&p, 1);
+        if (size < 0) return -1;
+    }
+    if (*p != ' ') return -1;
     *at = p + 1;
     return size;
 }
@@ -62,13 +57,28 @@ typedef struct {
     size_t rating_len;
 } count_group;
 
+/* These words can be part of a larger or imprecise amount. They can
+ * disqualify a calculation, never serve as a group label or operand. */
+static inline int count_term(const char *text) {
+    const char *end = text;
+    if (count_word(&end, 1) >= 0) return 1;
+    static const char *const words[] = {
+        "no", "some", "several", "many", "more", "few", "dozen", "hundred", "thousand", "million"
+    };
+    size_t n = strcspn(text, " \t\r\n-");
+    for (size_t i = 0; i < sizeof(words)/sizeof(*words); ++i)
+        if (strlen(words[i]) == n && !strncasecmp(text, words[i], n)) return 1;
+    return 0;
+}
+
 /* These modifiers do not establish two disjoint, present groups. */
 static inline int count_modifier(const char *text, size_t len) {
     static const char *const excluded[] = {
-        "of", "or", "and", "not", "no", "missing", "optional", "possible",
+        "of", "or", "and", "not", "missing", "optional", "possible",
         "proposed", "planned", "shared", "overlapping", "same", "duplicate",
         "including", "excluding"
     };
+    if (count_term(text)) return 0;
     for (size_t i = 0; i < sizeof(excluded)/sizeof(*excluded); ++i)
         if (strlen(excluded[i]) == len && !strncasecmp(text, excluded[i], len)) return 0;
     return 1;
@@ -78,7 +88,7 @@ static inline int count_modifier(const char *text, size_t len) {
 static inline int read_group(const char **at, const char *noun, count_group *group) {
     const char *p = *at;
     group->size = group_size(&p);
-    if (!group->size) return 0;
+    if (group->size <= 0) return 0;
     size_t len = strlen(noun) - (group->size == 1);
     const char *letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     for (int i = 0; i < 2; ++i) {
@@ -114,26 +124,50 @@ static inline const char *match_group(const char *p, const count_group *group) {
     return end;
 }
 
+/* For a veto, recognize either inflection even if the number is malformed
+ * or disagrees with the noun. Operands still require agreement. */
+static inline size_t count_noun(const char *s, const char *noun, size_t n) {
+    if (strncasecmp(s, noun, n-1)) return 0;
+    size_t len = n-1 + (s[n-1] == 's' || s[n-1] == 'S');
+    return !s[len] || strchr(" \t\r\n,.;:!?)]}\"'=", s[len]) ? len : 0;
+}
+
 /* Other text may mention the component in passing. An explicit competing
  * count or another list of multiplicities makes the total ambiguous. */
 static inline int other_count(const char *text, const char *noun,
                               const count_group *first, const count_group *second) {
     size_t n = strlen(noun);
     for (const char *p = text; *p; ++p) {
-        if (p != text && !strchr(" \t\n:(", p[-1])) continue;
+        if (p != text && !strchr(" \t\r\n:([{\"'=", p[-1])) continue;
+        size_t noun_len = count_noun(p, noun, n);
+        if (noun_len) {
+            const char *after = p + noun_len;
+            if (!strncasecmp(after, " count", 6)) after += 6;
+            after += strspn(after, " \t");
+            if (*after == ':' || *after == '=') return 1;
+        }
         const char *end = p;
         int size = group_size(&end);
-        if (!size) continue;
+        if (size < 0) {
+            /* Unbounded or malformed amounts can veto a calculation but
+             * never supply an operand or confirm a known subgroup. */
+            if (*end == '-' || *end == '+') ++end;
+            size_t digits = strspn(end, "0123456789");
+            if (!digits && !count_term(end)) continue;
+            if (digits && end[digits] == '-' && count_noun(end+digits+1, noun, n)) return 1;
+            end += strcspn(end, " \t\r\n");
+            if (!*end) continue;
+            ++end;
+        }
         if (*p >= '0' && *p <= '9' && end[-2] == 'x') return 1;
-        size_t len = n - (size == 1);
+        end += strspn(end, " \t\r\n");
         const char *label = end;
         for (int i = 0; i <= 2; ++i) {
-            if (!strncasecmp(end, noun, len) &&
-                (!end[len] || strchr(" ,.;:!?\n\t", end[len]))) {
+            if (count_noun(end, noun, n)) {
                 /* A third passage can refer to a known subgroup, e.g.
                  * "the two fast cores". Never add that count again. */
                 if (!i || !first) return 1;
-                size_t word = strcspn(label, " ");
+                size_t word = strcspn(label, " \t\r\n");
                 if ((first->size != size || strlen(first->label) != word ||
                      strncasecmp(first->label, label, word)) &&
                     (second->size != size || strlen(second->label) != word ||
@@ -141,8 +175,8 @@ static inline int other_count(const char *text, const char *noun,
                 break;
             }
             end += strcspn(end, " \t\r\n.,;:!?");
-            if (*end != ' ') break;
-            ++end;
+            if (!*end || !strchr(" \t\r\n", *end)) break;
+            end += strspn(end, " \t\r\n");
         }
     }
     return 0;
@@ -221,6 +255,13 @@ static inline int group_count(const char *question, const char *const *docs, int
     int total = 0, left = 0;
     for (int i = 0; i < count; ++i) {
         const char *doc = docs[i];
+        /* A separate passage can dispute the partition without giving a
+         * number. Apply this veto to direct and corroborated claims alike. */
+        if (count_find(doc, "overlap") || count_find(doc, "both groups") ||
+            count_find(doc, "not disjoint") || count_find(doc, "in common") ||
+            count_find(doc, "are shared") || count_find(doc, "double-count") ||
+            count_find(doc, "incomplete") || count_find(doc, "not exhaustive") ||
+            count_find(doc, "not complete") || count_find(doc, "were omitted")) return 0;
         for (const char *s = doc; *s; ++s) {
             if ((s != doc && s[-1] != ' ') || strncasecmp(s, name, length)) continue;
             const char *p = s + length;

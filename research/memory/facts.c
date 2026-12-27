@@ -1,4 +1,5 @@
 #include "facts.h"
+#include "count_words.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -10,22 +11,6 @@ typedef struct { word w[8]; int n[6]; } fields;
 
 static int digit(char c) { return c >= '0' && c <= '9'; }
 static int letter(char c) { return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }
-
-static int cardinal(const char **p) {
-    static const char *const units[] = {"zero","one","two","three","four","five","six","seven",
-        "eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen",
-        "seventeen","eighteen","nineteen","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"};
-    char first = **p;
-    if (first >= 'A' && first <= 'Z') first += 'a'-'A';
-    for (int i = 0; i < (int)(sizeof(units)/sizeof(*units)); ++i) {
-        size_t len = strlen(units[i]);
-        if (units[i][0] == first && !strncmp(*p+1, units[i]+1, len-1) && !letter((*p)[len])) {
-            *p += len;
-            return i < 20 ? i : (i-18)*10;
-        }
-    }
-    return -1;
-}
 
 static int match(const char *s, const char *pattern, fields *f) {
     int names = 0, numbers = 0;
@@ -48,7 +33,7 @@ static int match(const char *s, const char *pattern, fields *f) {
                 n = hour*60 + minute;
                 s += 5;
             } else if (c == '^' && letter(*s)) {
-                n = cardinal(&s);
+                n = count_word(&s, 0);
                 if (n < 0) return 0;
             } else if (c == '*' && !strncmp(s, "some", 4)) {
                 n = -1;
@@ -166,14 +151,19 @@ static query parse_question(const char *s) {
     return q;
 }
 
-/* A second value never wins merely by being later in the ranking. */
-typedef struct { int value, known, unknown, conflict; } number;
+/* Keep the extrema for checking bounds even when reports disagree.
+ * Only an uncontested value can supply an answer. */
+typedef struct { int value, maximum, known, unknown, conflict; } number;
 typedef struct { word value; int conflict; } name;
 
 static void add(number *slot, int n) {
     if (n < 0) slot->unknown = 1;
-    else if (slot->known && slot->value != n) slot->conflict = 1;
-    else { slot->value = n; slot->known = 1; }
+    else if (!slot->known) { slot->value = slot->maximum = n; slot->known = 1; }
+    else if (slot->value != n) {
+        if (n < slot->value) slot->value = n;
+        if (n > slot->maximum) slot->maximum = n;
+        slot->conflict = 1;
+    }
     if (slot->unknown && slot->known) slot->conflict = 1;
 }
 
@@ -469,23 +459,25 @@ static int stock(const query *q, inventory *a, const char *text) {
  * least one member. Never choose among competing numerical reports. */
 static int reconcile_counts(inventory *a) {
     number *t = &a->total, *x = &a->group[0], *y = &a->group[1], *b = &a->overlap;
+    /* Every intersection must fit each group, and every group must fit
+     * every total. Test these limits before any conflict short-circuit. */
+    for (int i = 0; i < 2; ++i) {
+        number g = a->group[i];
+        if (t->known && ((g.known && g.maximum > t->value) || (g.unknown && !t->value))) return 0;
+        if (b->known && g.known && b->maximum > g.value) return 0;
+    }
+    if (b->known && t->known && b->maximum > t->value) return 0;
     if (x->conflict || y->conflict || b->conflict) {
         if (a->covered) t->conflict = 1;
         return 1;
     }
     if (t->conflict) return 1;
-    for (int i = 0; i < 2; ++i) {
-        number g = a->group[i];
-        if (t->known && ((g.known && g.value > t->value) || (g.unknown && !t->value))) return 0;
-        if (b->known && g.known && b->value > g.value) return 0;
-    }
     if (!a->covered) {
         if (t->known && t->value == 1)
             for (int i = 0; i < 2; ++i)
                 if (a->group[i].unknown) report_count(&a->group[i], 1);
         return 1;
     }
-    if (b->known && t->known && b->value > t->value) return 0;
     if ((x->known && !x->value) || (y->known && !y->value)) *b = (number){.known=1};
     if (x->known && y->known) {
         if (t->known && x->value + y->value < t->value) t->conflict = 1;
@@ -704,8 +696,15 @@ int fact_irrelevant(const char *question, const char *passage) {
     return q.type != UNSUPPORTED && match(passage, "The ticket office opens at ~.", &f);
 }
 
+/* Recognize only whole requests. A statement followed by a question must
+ * still be examined, whether or not recall packed it into this prompt. */
+static int known_request(const char *s) {
+    fact_result unused = {0};
+    return parse_question(s).type || relations(s, NULL, 0, &unused) == FACT_MISSING;
+}
+
 int fact_history_safe(const char *question, const char *omitted, const fact_source *later, int count) {
-    if (parse_question(omitted).type) return 1;
+    if (known_request(omitted)) return 1;
     query q = parse_question(question);
     fields f;
     int update;
@@ -722,7 +721,6 @@ static enum fact_reason derive(const query *q, const fact_source *src, int count
     inventory a = {0};
     lookups l = {0};
     for (int i = 0; i < count; ++i) {
-        if (src[i].history && parse_question(src[i].text).type) continue;
         int rc;
         if (q->type == COUNT) rc = stock(q, &a, src[i].text);
         else if (q->type >= TOUR) rc = read_lookup(q, &l, src[i]);
@@ -736,6 +734,18 @@ static enum fact_reason derive(const query *q, const fact_source *src, int count
     return departure(q, &t, r);
 }
 
+static enum fact_reason check_evidence(const char *question, const fact_source *src,
+                                       int count, fact_result *r) {
+    query q = parse_question(question);
+    if (!q.type || (q.type == COUNT && !*q.group && count <= 2) ||
+        (q.type == ORDER && !q.last && (count == 1 || count == 3))) {
+        enum fact_reason reason = relations(question, src, count, r);
+        if (reason != FACT_QUESTION) return reason;
+        if (!q.type) return known_request(question) ? FACT_SOURCE : FACT_QUESTION;
+    }
+    return derive(&q, src, count, r);
+}
+
 void fact_check(const char *question, const fact_source *src, int count, int complete, fact_result *r) {
     static const char *const explanation[] = {
         "", "The timetable does not establish which bus leaves at which time.",
@@ -747,13 +757,23 @@ void fact_check(const char *question, const fact_source *src, int count, int com
         "I can't verify this answer with only part of the evidence."
     };
     *r = (fact_result){0};
-    query q = parse_question(question);
     if (!complete || count < 0 || count > 16) r->reason = FACT_INCOMPLETE;
-    else if (!q.type || (q.type == COUNT && !*q.group && count <= 2) ||
-             (q.type == ORDER && !q.last && (count == 1 || count == 3))) {
-        r->reason = relations(question, src, count, r);
-        if (r->reason == FACT_QUESTION && q.type) r->reason = derive(&q, src, count, r);
-    } else r->reason = derive(&q, src, count, r);
+    else {
+        /* Dispatch by evidence count, then translate citations back to the
+         * original passage/turn positions used by both chat frontends. */
+        fact_source evidence[16];
+        int original[16], n = 0;
+        for (int i = 0; i < count; ++i) {
+            if (src[i].history && known_request(src[i].text)) continue;
+            original[n] = i;
+            evidence[n++] = src[i];
+        }
+        r->reason = check_evidence(question, evidence, n, r);
+        unsigned mask = r->sources;
+        r->sources = 0;
+        for (int i = 0; i < n; ++i)
+            if (mask & (1u << i)) r->sources |= 1u << original[i];
+    }
     if (r->reason >= FACT_QUESTION) {
         r->sources = 0;
         r->text[0] = 0;

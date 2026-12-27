@@ -76,7 +76,9 @@ We want the answer to stay stable when irrelevant details change, change when th
 
 **Should timing and word choice learn differently?** In a [comparison of all 24 learning orders](hierarchy/formation/README.md), row → sentence → fragment → immediate gave the lowest literal loss and the highest first-hit timing loss. Keeping the original timing rule and blending broad-first evidence equally with the corpus weights saved 4,035.19 bits inside the proposed set and cost 5,916.22 outside it. This was a training-stream calculation; free generation is unchanged.
 
-**Live verification:** The [expanded reader](transfer/README.md) and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test. Verification remains opt-in.
+**Live verification:** In the [original trial](transfer/README.md), the expanded reader and strict delivery both passed 100/100 and 50/50 pairs per device on the historical mixed questions and separately on reserved movement stories and changes. The model passed 16/50 and 10/50 pairs. The reader recovered 11 of 12 correct drafts withheld in the first two trials. It declined all 5,928 answerable questions on a human-written prose test.
+
+The [current reader](transfer/README.md#repeated-questions-on-the-current-build) requires evidence naming the road before confirming that it reopened. That changes one historical answer. First and repeated requests match 99/100 mixed answers and 100/100 movement answers. Verification remains opt-in.
 
 **Current model result:** [Four internal vectors](binding/README.md) were sufficient to transfer the other timetable's entire generated answer in 100/100 new tests on both devices, including all 16 mistakes. Listing the requested bus first was insufficient to prevent mistakes in a further 400-prompt experiment.
 

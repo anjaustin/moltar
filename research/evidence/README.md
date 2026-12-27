@@ -23,7 +23,9 @@ build/host/moltar-evidence --lexical 'How much is the pass?' \
 
 Index `1` is the second passage. The CLI accepts 1–5 candidate strings in the order supplied. Use `--guarded` in place of `--lexical` to apply an additional text check, or `--aligned` with exactly 18 space-separated numbers for one precomputed vector. Invalid input returns a nonzero exit status. The CLI links the scorer statically and runs with the platform system libraries alone.
 
-`make` builds `libmoltar_evidence.a`, a shared library (`.dylib` or `.so`) and the CLI under `build/host/`. Use `make static`, `make shared` or `make cli` for a single artifact. Override `OUT` for an isolated build. For Android arm64 with NDK r27c, run `make TARGET=android ANDROID_NDK=/path/to/android-ndk-r27c`. Outputs go to `build/android/`; the default API level is 33. In the binary distribution, ready-built files are in `prebuilt/macos-arm64/` and `prebuilt/android-arm64/`.
+`make` builds `libmoltar_evidence.a`, a shared library (`.dylib` or `.so`) and the CLI under `build/host/`. Use `make static`, `make shared` or `make cli` for a single artifact. Override `OUT` for an isolated build. For Android arm64 with NDK r27c, run `make TARGET=android ANDROID_NDK=/path/to/android-ndk-r27c`. Outputs go to `build/android/`; the default API level is 33.
+
+Build from this checkout for the current subject and unit checks. The prebuilt files in `reports/Moltar Evidence.zip` preserve the earlier release used for the [original verification](../colbert/experiment/REDTEAM.md).
 
 ## Choose the inputs
 
@@ -65,7 +67,7 @@ int main(void) {
 }
 ```
 
-Use NUL-terminated UTF-8 strings. The text entry points reject malformed UTF-8 and inputs consisting only of bytes at or below ASCII space. Validate lengths and termination in the calling application. Use short passages like the original index chunks (at most 1,600 bytes). The built-in parser uses ASCII words and a short list of units, symbols and time markers. It ignores instructions after `?` and bypasses inputs with multiple question marks. A provider is synchronous; its context and strings need only live until the call returns. Use separate mutable contexts and output buffers for concurrent callers.
+Use NUL-terminated UTF-8 strings. The text entry points reject malformed UTF-8 and inputs consisting only of bytes at or below ASCII space. Validate lengths and termination in the calling application. Use short passages like the original index chunks (at most 1,600 bytes). The built-in parser uses ASCII words and a short list of units, symbols and time markers. Feature extraction ignores instructions after `?` and bypasses inputs with multiple question marks. The optional guard also checks trailing unit requests. A provider is synchronous; its context and strings need only live until the call returns. Use separate mutable contexts and output buffers for concurrent callers.
 
 ### Provider contract
 
@@ -122,7 +124,15 @@ build/host/moltar-evidence --guarded 'How much is the pass?' \
 
 Both passages score `6089`. The ordinary policy selects the first. The guarded policy returns `abstain`, with both margins intact. In C, replace the example's `mev_decide` call with `mev_decide_guarded(MEV_LEXICAL_V1, question, passages, margins, 2, &selected)`. For aligned scores use `MEV_ALIGNED_V1` and the corresponding text. Keep passage and margin order identical. Handle `MEV_BYPASS` separately for questions outside the recognizer. Never use `selected` unless the call returns `MEV_SELECT`.
 
-For price questions the guard checks `$` (USD), `€` (EUR), `£` (GBP) and currency words, including requests after `?`. It rejects conflicting units and other non-ASCII characters in a price request. A bare “pounds” in a passage remains ambiguous. The guard performs no currency conversion. These checks leave the fitted features and margins unchanged.
+The guard checks recognized temperature, duration, mass, distance and currency units throughout the request. For example, “Answer in minutes.” after `?` excludes an hours-only passage. Trailing instructions accept a limited set of formatting words and unit names, including abbreviations such as `ft`, `g` and `s`. Unrecognized wording or competing units cause abstention. The guard performs no conversions. Price questions support `$` (USD), `€` (EUR), `£` (GBP) and currency words. Other non-ASCII characters in a price request are rejected. A bare “pounds” in a passage remains ambiguous. These checks leave the fitted features and margins unchanged.
+
+For “How hot is tank C? Answer in Celsius.” a reading for tank A or an unnamed tank is insufficient. The guard also accepts “How hot is tank C in °C?” or “How hot is tank C in C?”. Only the second `C` identifies the scale. The passage must also identify tank C.
+
+For “How many managers supervise engineers?”, both “4 managers supervise engineers.” and “Engineers supervise 4 managers.” have lexical margin `6089`. Guarded mode selects only the first when each is offered alone. The second supports the object question “How many managers do engineers supervise?”. The check retains word order, including auxiliaries and prepositions. It also recognizes limited inventory forms such as “There are 4 valves in the pump.” and “The pump contains 4 valves.” For measurements, “the crate on the cart” and “the cart on the crate” describe different subjects. A fare **from** Rome does not establish the fare **to** Rome.
+
+These are narrow text checks. The count grammar requires a single unsigned integer and uses at most 40 tokens per question body or statement. Changes in inflection, articles or wording can lose a valid answer. The [external controls](../cog-to-cogs/transfer/README.md#roles-and-tool-names) report selection and refusal separately for the lexical and aligned profiles. The checks leave the provider features, thresholds and unguarded policies unchanged.
+
+On both the M4 and Motorola with the pinned encoder, guarded chat withheld all 30 passages with a different unit or subject and selected 18 of 20 matching passages. The two remaining matches (“How heavy is the statue in g?” and “How much is the pass in dollars?”) scored `1746` and `2061`. Both were already in the aligned model’s deferral interval. The [50 requests](../cog-to-cogs/transfer/REPRODUCE.md#check-the-current-delivery-records-offline) used six short passages and included wording variants of the same questions. This checks passage selection; it does not grade the generated answers.
 
 This optional check can veto a selection. It never promotes a runner-up or lowers the threshold. It looks for a simple statement with one digit-based value, matching subject words and a compatible unit or counted noun. It checks a limited set of explicit units, signs, past-tense markers and height versus length. Extra words, multiple sentences, competing strong candidates and certain retractions can force abstention. It cannot resolve general contradictions or determine source authority. It can miss valid paraphrases, written numbers, unit conversions, time qualifiers and corrections. A lower-scoring retraction in different words can escape the check. Treat a deferral as a request for review.
 

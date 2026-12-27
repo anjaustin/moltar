@@ -175,6 +175,21 @@ python3 -IBS -m unittest discover -s "$P" -v
 The separate [C reader diagnostic](ENGINEERING.md#which-clock-belongs-to-which-bus)
 in the suite skips if `cc` is unavailable. The circuit tests need only Python.
 
+The diagnostic compiles the **current** reader. Its three manifests
+(`stages`, `reader_clock`, `audit`) now cover the reader repairs, the
+shared count vocabulary and the tool dictionary. The probes, cases and recorded measurements
+are unchanged. To reproduce the original build, use the original sources
+and manifests together in a temporary directory:
+
+```sh
+D=$(mktemp -d)
+git archive c4098f07869cf11db421deb7536bf106ccd5bcf9 research/cog-to-cogs research/memory | tar -x -C "$D"
+(cd "$D/research/cog-to-cogs/bsuite_redteam" &&
+  echo "daa55a4f368e4d6a8ccc582b58a4b9ca24eb145589892ae9028d7d590ea8840b  audit.sha256" | shasum -a 256 -c - &&
+  shasum -a 256 -c audit.sha256 stages.sha256 reader_clock.sha256 &&
+  python3 -IBS stages.py)
+```
+
 For live runs, follow the two upstream setup and sweep instructions:
 [Memory Chain](../memory_len/README.md#reproduction) and
 [Deep Sea](../deep_sea/README.md#reproduction). Save the first `D` as

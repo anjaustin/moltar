@@ -138,9 +138,7 @@ positional source masks. Reversing documents alone changed no answer
 or reason. Reversing user history changed cases 90, 91, 94 and 95 to
 conflicts. All four contain an update. Both builds agreed on all four
 source orders. The current standalone reader matched 100/100 in scope;
-13 of the 16 additional results differed from the trial 1 reader (11 became
-supported replacements, one a conflict qualification and one a missing-information
-qualification; three retained the trial 1 source deferral).
+11 of the 16 additional results differed from the trial 1 reader.
 
 The [bus diagnostic](../bsuite_redteam/STAGES.md) extracted all 16
 assignments. In each order it gave 8/8 correct answers and 4/4 complete

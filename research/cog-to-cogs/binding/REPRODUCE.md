@@ -16,6 +16,11 @@ expected times, citations and complete sampled sequences. The tests
 requiring the raw observations skip if they are absent. A transfer is a
 match to the other run, even when that run was wrong.
 
+When running the raw replay in a checkout with the revised reader, keep
+`build/cog-to-cogs/binding-evidence.zip` beside the records. The focus and
+repetition checks use the archived `facts.c` and `relations.h` if the
+checkout versions differ. Both files must match the original locked hashes.
+
 ## Raw evidence
 
 Verify `build/cog-to-cogs/binding-evidence.zip` against the adjacent

@@ -94,8 +94,11 @@ static void lifecycle(const char *self) {
     assert(snprintf(next, sizeof(next), "%s/.ingest.lock", dir) < PATH_MAX);
     int lock = open(next, O_CREAT | O_RDWR | O_CLOEXEC, 0600);
     assert(lock >= 0 && !flock(lock, LOCK_EX));
+    assert(rag_count_locked(dir, LOCK_NB) == RAG_INDEX_BUSY);
     assert(rag_retrieve(&c, "stall", &hits, self) && !c.worker && c.failed && !hits.count);
+    assert(c.n_chunks == RAG_INDEX_BUSY);
     assert(!close(lock) && !unlink(next));
+    assert(rag_count_locked(dir, LOCK_NB) == 0);
     int saved[3];
     for (int i = 0; i < 3; ++i) {
         saved[i] = fcntl(i, F_DUPFD_CLOEXEC, 3);

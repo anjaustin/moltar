@@ -74,6 +74,15 @@ def check_cli(folder):
     assert run("--guarded", q, no, yes)["selected"] == 1
     assert run("--guarded", q, yes, "The pass costs 13 dollars.")["decision"] == "abstain"
     assert run("--guarded", q, yes + " That statement is false.")["decision"] == "abstain"
+    # Same lexical features in both directions. Only the ordered claim can pass.
+    count = "How many managers supervise engineers?"
+    for text, decision in (("4 managers supervise engineers.", "select"),
+                           ("Engineers supervise 4 managers.", "abstain")):
+        raw = run("--lexical", count, text)
+        assert raw["margins"] == [6089] and raw["decision"] == "select"
+        guarded = run("--guarded", count, text)
+        assert guarded["margins"] == raw["margins"] and guarded["decision"] == decision
+        assert guarded["selected"] == (0 if decision == "select" else None)
     assert run("--lexical", "What color is it?", yes)["decision"] == "bypass"
     assert run("--lexical", "What temperature is required for the red glaze?",
                "Fire the red glaze at 980 °C.")["decision"] == "defer"

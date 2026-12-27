@@ -84,6 +84,7 @@ The raw recordings and ZIPs are local under `build/cog-to-cogs/`, outside versio
 | Inventory regression | `coverage-limits` | [Partial reports, phone and host controls](coverage/limits/README.md#reproduction) |
 | Phone timing control | `coverage-threads` | [Two and three threads on the same cabin requests](coverage/threads/README.md#reproduction) |
 | Mixed questions and stories | `transfer` | [Original, expanded and hardened sources, delivery, external tests](transfer/REPRODUCE.md) |
+| Repeated questions and unit checks | `remediation` | [Host and handset delivery records, V3 sessions and offline recount](transfer/REPRODUCE.md#check-the-current-delivery-records-offline) |
 | Subject binding | `binding` | [Decision, cache, feedback, order controls and cross-device arithmetic](binding/REPRODUCE.md) |
 | Semantic memory | `semantic` | [Three frozen readers, event audits, device records and replay](semantic/REPRODUCE.md) |
 | Event identity | `semantic-identity` | [Equal facts, changed meanings, table alignment and replay](semantic/identity/REPRODUCE.md) |
@@ -113,6 +114,8 @@ The [hidden-consequence](hidden-consequence/README.md) and [state discovery](sta
 To check the [33 original inputs and records](predictive.sha256) without a locked executable, use `python3 -IBS research/cog-to-cogs/replay_predictive.py --check`. The [predictive audit](predictive_audit/README.md#reproduction) tests complete observation trees, counts alternative minimum machines and changes each lesson separately. It has its own results and reproduction commands.
 
 The [application and device audit](predictive_audit/ENGINEERING.md#recheck-the-evidence) covers the separate host and handset regressions after `c10d500`. Its summaries are in Git. Recounting those measurements requires the local recordings.
+
+**Correction to the [sealed engineering record](predictive_audit/ENGINEERING.md#L141):** 13 of the 16 additional decisions differed from trial 1. Eleven became supported replacements, one became a conflict qualification and one a missing-information qualification. Three retained the source deferral. See the [case-by-case regression](verification/test_reader.py#L35). The original record and its checksum are preserved together.
 
 The [language and order experiments](language/AUDIT.md) use the archived switch simulator and five local text files. `python3 -IBS -m unittest discover -s research/cog-to-cogs/language -v` regenerates the complete recording and checks both studies in a fresh directory. No model, handset or previous build is needed.
 
@@ -150,7 +153,7 @@ The [handset follow-up](integration/dialogue/direct/minimum/handset/README.md#re
 
 The [history experiments](integration/dialogue/direct/minimum/handset/access/README.md#reproduce) restore access to first-turn votes, compare the current question with accumulated evidence on the Moto, and replay both histories separately with one-bit switches on the host.
 
-The [frozen LFM2 experiments](lfm2/README.md#reproduce) connect the CoQA readers to the generator and ColBERT. Run `python3 -IBS research/cog-to-cogs/lfm2/recount.py` for the portable comparison of complete replies, timing and whole-answer selection. Full capture verification needs the local model and evidence archives.
+The [frozen LFM2 experiments](lfm2/README.md#reproduce) connect the CoQA readers to the generator and ColBERT. Run `python3 -IBS research/cog-to-cogs/lfm2/recount.py` with Python 3.11+ for the portable comparison of complete replies, timing and whole-answer selection. Full capture verification needs the local model and evidence archives.
 
 The original local archives use repository-relative paths. Each is under `build/cog-to-cogs/<run>/verified/`. Verify against these SHA-256 digests before extracting into a fresh directory:
 

@@ -11,10 +11,8 @@ class Proof(unittest.TestCase):
     def test_proposal(self):
         with tempfile.TemporaryDirectory() as directory:
             d=Path(directory)
-            sp.run(["make","-s","-C",HERE,"-f","Makefile","-f","checked.mk",
-                    f"OUT={d}","checked"],check=True)
-            sp.run(["cc","-Wall","-Wextra","-Werror","-O2","-I",HERE,"-I",d,HERE/"proof_test.c",
-                    d/"store3.c",d/"shared.o",HERE/"events.c","-lz","-o",d/"proof_test"],check=True)
+            sp.run(["make","-s","-C",HERE,"-f","proof.mk",
+                    f"OUT={d}",str(d/"proof_test")],check=True)
             self.assertIn(b"PASS",sp.check_output([d/"proof_test"]))
 
     def test_different_grammars_refuse_reuse(self):

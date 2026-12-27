@@ -49,15 +49,21 @@ def run(tool):
                 reason,_,_,text = read(tool,c["question"],order,users)
                 assert (reason,text)==expected,(name,i,reason,text,expected)
         print(name,100,"positive cases in both orders")
+    changes = []
     for c in final.t.panel():
         i,docs = c["i"],c["docs"]
         if len(docs)+len(c["history"])>16:
             assert len(set(docs))==1
             docs = docs[:1]
         reference = final.r.load(final.BASE/f"reader-{i}.json")
-        assert [read(tool,c["question"],order,c["history"]) for order in
-                (docs,docs[::-1])]==reference,i
-    print("245 standalone results in both orders reproduced")
+        actual = [read(tool,c["question"],order,c["history"]) for order in (docs,docs[::-1])]
+        if actual != reference:
+            # The archived bulletin doesn't say which road reopened.
+            assert reference == [["supported","replace","3","yes"]]*2, i
+            assert actual == [["source","defer","0",final.t.SOURCE]]*2, i
+            changes.append(i)
+    assert changes == [86], changes
+    print("244/245 standalone results reproduced in both orders; unnamed road (86) now deferred")
     diagnostic.check(tool)
     answers = (final.t.ROOT/"markers-after/answers.tsv").read_text().splitlines()
     assert len(answers)==1960

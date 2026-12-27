@@ -15,6 +15,135 @@ python3 -IB -m unittest discover -s "$S"
 The unit tests check all 245 cases per device, including source IDs,
 withheld drafts, the independent Portugal request and 16 mutations.
 Tests requiring the raw observations skip without the local records.
+`make check` also builds `fact-tool` and runs `test_repeat.py` on the
+first 200 frozen inputs without the local records. The current reader
+defers on case 86 because the affirmative bulletin omits the destination.
+The archived reader approved it. A separate test names Vale or Oslo and
+checks both matching and swapped destinations. The adapter below checks
+the historical difference explicitly and requires exact agreement on
+the other 244 cases.
+On the separate 120-request diagnostic, cases 103, 111 and 119 still
+defer with no citations. The reader now recognizes those questions and
+reports `source` for the unmatched evidence. The diagnostic checks the
+original and current explanations separately.
+
+## External role and type controls
+
+Run from the project root with Python 3.12. These optional inputs are
+independent of `make check`. The [audit](role_audit.py) verifies all
+three file digests before using them and compares the checked-in tool
+dictionary with the WordNet noun hierarchy. The first two downloads
+are data from [HANS](https://github.com/tommccoy1/hans) and
+[Princeton WordNet 3.0](https://wordnet.princeton.edu/), distributed
+by NLTK. The last is the category table from
+[THINGS-data](https://github.com/ViCCo-Group/THINGS-data).
+
+```bash
+set -eu
+D=$(mktemp -d "${TMPDIR:-/tmp}/moltar-roles.XXXXXXXX")
+S=research/cog-to-cogs/transfer/role_audit.py
+BASE=https://raw.githubusercontent.com
+curl -fLsS "$BASE/tommccoy1/hans/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/heuristics_evaluation_set.txt" -o "$D/hans.tsv"
+curl -fLsS "$BASE/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip" -o "$D/wordnet.zip"
+curl -fLsS "$BASE/ViCCo-Group/THINGS-data/5e0eccac51eac78b57045f5b90b4f53814f56c32/MRI/data/Categories_final_20200131.tsv" -o "$D/categories.tsv"
+make -C research/evidence OUT="$D/bin" all
+make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
+  OUT="$D/bin" "$D/bin/fact-tool"
+python3 -IBS "$S" "$D/hans.tsv" --bin "$D/bin" \
+  --wordnet "$D/wordnet.zip" --things "$D/categories.tsv"
+```
+
+For the aligned replay, use the [pinned encoder](../../../README.md#checkpoints)
+and native host build. The adapter checks both the ordered TSV and the
+original M4 CPU vector digest to prevent pairing text with the wrong
+features. Another runtime can give different vectors. The recorded
+`vectors.tsv` is also in the local role evidence archive.
+
+```bash
+make host
+make -C research/colbert pairs
+python3 -IBS "$S" "$D/hans.tsv" --pairs > "$D/pairs.tsv"
+LLAMA_ARG_N_GPU_LAYERS=0 research/colbert/build/evidence_pairs \
+  "${MOLTAR_DATA_DIR:-data}/LFM2-ColBERT-350M-Q4_0.gguf" \
+  < "$D/pairs.tsv" > "$D/vectors.tsv"
+python3 -IBS "$S" "$D/hans.tsv" --bin "$D/bin" --aligned "$D/vectors.tsv" \
+  --wordnet "$D/wordnet.zip" --things "$D/categories.tsv"
+```
+
+The last command reports the [counts](README.md#roles-and-tool-names)
+and decision digest `36da1cdc4faa302e61e6899209ebaa0ef4539d136a7d5a432e676daea8e50aa6`.
+`select` measures passage selection. `supported` measures the reader's
+answer and citation. Check the supported and unsupported groups separately.
+
+## Verify the role evidence offline
+
+The local `role-evidence.zip` is separate from the earlier repeat archive.
+It contains the source patch, build digests, CPU vectors, decision records,
+live replies, saved V3 bytes, handset snapshots and test logs. The external
+corpora, checkpoints, NDK and compiled binaries are omitted.
+
+```bash
+set -eu
+D=$(mktemp -d "${TMPDIR:-/tmp}/moltar-role-check.XXXXXXXX")
+(cd build/cog-to-cogs && shasum -a 256 -c role-evidence.zip.sha256)
+unzip -q build/cog-to-cogs/role-evidence.zip -d "$D"
+python3 -IBS "$D/recount_roles.py"
+```
+
+The recount checks the extracted inventory, compares the original,
+first-pass and revised results, and verifies device agreement and cleanup.
+`phone/cleanup.json` records the initial listing mismatch.
+`phone/postcheck.json` and `phone/final-state.json` preserve the two
+subsequent checks. `source/changes.diff` applies to the parent in
+`builds.json` and includes the earlier remediation.
+
+## Current host with both models
+
+For an opt-in delivery check, use the [pinned checkpoints](../../../README.md#checkpoints)
+and the original `build/cog-to-cogs/transfer/{indexes.json,inputs/}` from
+the archive below. Run from the current checkout:
+
+```bash
+make host
+python3 -IBS research/cog-to-cogs/transfer/live_repeat.py --cli
+```
+
+`--models DIR` overrides `MOLTAR_DATA_DIR` (default `data`); `--host DIR`
+selects a separate built checkout. The replay verifies both model hashes,
+the ledger and a disposable copy of the index files. It uses two CPU
+threads and 3,072 context positions. For all 200 panel questions and
+45 additional cases, it checks the strict JSON reply, saves and reloads
+V3, then repeats over the streaming API. Both turns must finish, cite
+the same evidence and save the same answer. The five cases with prior
+history start from a copy of the original session. The draft may change
+between turns, so a `keep` can become a `replace` or vice versa. `--cli`
+adds two separate CLI processes per question and checks the decision,
+citations and exact session bytes against HTTP. Omit it for the HTTP
+checks alone.
+
+The replay expects historical agreement on every case except 86, which
+must defer without citations. It never changes the original grades.
+
+## Check the current delivery records offline
+
+The local `remediation-evidence.zip` under `build/cog-to-cogs/` contains
+the host and Motorola recordings, the source patch, test logs and a
+standalone recount. Use a new directory, with Python assertions enabled:
+
+```bash
+set -eu
+D=$(mktemp -d "${TMPDIR:-/tmp}/moltar-delivery.XXXXXXXX")
+(cd build/cog-to-cogs && shasum -a 256 -c remediation-evidence.zip.sha256)
+unzip -q build/cog-to-cogs/remediation-evidence.zip -d "$D"
+python3 -IBS "$D/recount_delivery.py"
+```
+
+The recount verifies both inventories, reads the V3 turns, compares
+replies and citations, and recomputes handset medians from request times.
+`final/summary.json` separates strict delivery from guarded passage
+selection. `motorola-and-host.zip` preserves the earlier partial run.
+`source/builds.json` identifies the parent revision for `changes.diff`.
+The two checkpoints and the original transfer indexes remain separate.
 
 ## Archived observations
 

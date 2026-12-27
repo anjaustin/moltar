@@ -24,7 +24,114 @@ static void check(const char *question, const char *first, const char *second,
     }
 }
 
+/* A disagreement about blue cannot make red > total feasible. */
+static void competing_counts(void) {
+    const char *q = "How many tiles does the Studio have, and how many are red?";
+    int controls = 0, permutations = 0;
+    for (int total = 1; total <= 8; ++total) {
+        for (int red = total+1; red <= 8; ++red) {
+            for (int blue = 0; blue < total; ++blue) {
+                for (int other = blue+1; other <= total; ++other) {
+                    char a[80], b[80], c[80];
+                    snprintf(a, sizeof(a), "The Studio has %d tiles in total.", total);
+                    snprintf(b, sizeof(b), "The Studio has %d red tiles and %d blue tiles.", red, blue);
+                    snprintf(c, sizeof(c), "The Studio has %d blue tiles.", other);
+                    fact_source docs[] = {{a,0}, {b,0}, {c,0}};
+                    fact_result r;
+                    fact_check(q, docs, 2, 1, &r);
+                    assert(r.reason == FACT_CONFLICT && r.sources == 3);
+                    ++controls;
+                    for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) {
+                        if (i == j) continue;
+                        fact_source order[] = {docs[i], docs[j], docs[3-i-j]};
+                        fact_check(q, order, 3, 1, &r);
+                        assert(r.reason == FACT_CONFLICT && r.sources == 7);
+                        assert(!strpbrk(r.text, "0123456789"));
+                        ++permutations;
+                    }
+                }
+            }
+        }
+    }
+    assert(controls == 210 && permutations == 1260);
+    /* Bounds on a disputed figure must also be independent of source order. */
+    check(q, "The Studio has 3 tiles in total. The Studio has 2 red tiles and 1 blue tiles.",
+          "The Studio has 4 blue tiles.", FACT_CONFLICT, NULL);
+    check(q, "The Studio has 3 tiles in total. The Studio has 2 red tiles and 1 blue tiles.",
+          "The Studio has 3 blue tiles.", FACT_SUPPORTED,
+          "The Studio has 3 tiles in total. The Studio has 2 red tiles.");
+    check("How many red tiles does the Studio have?",
+          "The Studio has 3 tiles in total. The Studio has 4 red tiles.",
+          "The Studio has 6 tiles in total.", FACT_CONFLICT, NULL);
+}
+
+static void typed_answers(void) {
+    const char *tools = "Which two tools did Ada check out?";
+    const char *other = "Lee returned a saw and a chisel at 1 pm.";
+    check(tools, "Ada signed for a sandwich and a banana at noon.", NULL, FACT_SOURCE, NULL);
+    check(tools, "Ada signed for a hammer and a banana at noon.", other, FACT_SOURCE, NULL);
+    check(tools, "Ada signed for a sandwich and a drill at noon.", other, FACT_SOURCE, NULL);
+    check(tools, "Ada signed for a hammer and a hammer at noon.", NULL, FACT_SOURCE, NULL);
+    check(tools, "Ada signed for a hammer and a grinder at noon.", NULL, FACT_SOURCE, NULL);
+    check(tools, "Ada signed for a bill and a beetle at noon.", NULL, FACT_SOURCE, NULL);
+    check(tools, "Ada signed for a spokeshave and a clawhammer at noon.", other,
+          FACT_SUPPORTED, "spokeshave and clawhammer");
+    check(tools, "Ada signed for a hammer and a wrench at noon.", other,
+          FACT_SUPPORTED, "hammer and wrench");
+    check(tools, "Ada signed for a chisel and a mallet at noon.", NULL,
+          FACT_SUPPORTED, "chisel and mallet");
+    check(tools, "Ada signed for a vise and a screwdriver at noon.", NULL,
+          FACT_SUPPORTED, "vise and screwdriver");
+    check(tools, "Lee signed for a hammer and a wrench at noon.", other, FACT_SOURCE, NULL);
+    const char *color = "What color is the current visitor badge?";
+    check(color, "Visitors now wear plastic badges.", NULL, FACT_SOURCE, NULL);
+    check(color, "Visitors now wear green badges.", NULL, FACT_SUPPORTED, "green");
+    const char *length = "What is the exact length of the red ribbon? If it isn't known, give the lower bound.";
+    check(length, "The red ribbon measures exactly 9 kilograms.", NULL, FACT_SOURCE, NULL);
+    check(length, "The red ribbon measures at least 9 minutes.", NULL, FACT_SOURCE, NULL);
+    check(length, "The red ribbon measures exactly 9 inches.", NULL, FACT_SUPPORTED, "9 inches");
+    check(length, "The red ribbon measures at least 9 cm.", NULL, FACT_UNKNOWN,
+          "The exact length is unknown. It is at least 9 cm.");
+    const char *road = "Is the road to Oslo open today?";
+    const char *past = "The road was closed yesterday for repairs.";
+    const char *named = "An official bulletin says the road to Oslo reopened this morning and is open today.";
+    check(road, "An official bulletin says it reopened this morning and is open today.", past, FACT_SOURCE, NULL);
+    check(road, named, past, FACT_SUPPORTED, "yes");
+    check("Is the road to Paris open today?", named, past, FACT_SOURCE, NULL);
+}
+
+static void history_questions(void) {
+    const char *q = "Where is Sandra?";
+    const char *join = "Which model is cheaper and by how much?";
+    const char *attr = "What is the capital of Land?";
+    fact_source src[] = {{join,1}, {q,1}, {"Sandra went to the office.",1}, {attr,1}};
+    fact_result r;
+    fact_check(q, src, 4, 1, &r);
+    assert(r.reason == FACT_SUPPORTED && r.sources == 4 && !strcmp(r.text, "office"));
+    assert(fact_history_safe(q, q, NULL, 0) && fact_history_safe(q, join, NULL, 0));
+    assert(fact_history_safe(q, attr, NULL, 0));
+    assert(fact_history_safe(q, "Give me the room and the floor for the pottery class.", NULL, 0));
+    assert(!fact_history_safe(q, "Sandra moved to the park. Where is Sandra?", NULL, 0));
+    assert(!fact_history_safe(q, "Where is Sandra? Sandra moved.", NULL, 0));
+    fact_check(q, src, 2, 1, &r);
+    assert(r.reason == FACT_MISSING && !r.sources);
+    src[1].history = 0; /* A question inside a document is still unparsed evidence. */
+    fact_check(q, src, 4, 1, &r);
+    assert(r.reason == FACT_SOURCE && !r.sources);
+    fact_source cabin[] = {{"Jo is staying in the Oak cabin.",0}, {join,1},
+                           {"Update: Jo is staying in the Ash cabin.",1}, {q,1}};
+    fact_check("Which cabin is Jo staying in?", cabin, 4, 1, &r);
+    assert(r.reason == FACT_CONFLICT && r.sources == 5);
+    fact_source cancellation[] = {{"Bus A leaves at 08:00.",0}, {"Bus B leaves at 09:00.",0},
+                                  {q,1}, {"The earlier service is cancelled.",1}};
+    fact_check("Which bus leaves first?", cancellation, 4, 1, &r);
+    assert(r.reason == FACT_SUPPORTED && r.sources == 11 && !strcmp(r.text, "Bus B leaves first."));
+}
+
 int main(void) {
+    competing_counts();
+    typed_answers();
+    history_questions();
     const char *q = "Which bus leaves first and where does it go?";
     const char *route = "Bus L goes to Fen, and bus D goes to Port.";
     const char *t = "On today's schedule D leaves at 00:02 and L at 23:59.";

@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager, ExitStack
+import fcntl
 import http.client
 import json
 import os
@@ -109,6 +110,17 @@ def check_browser(server, tmp):
     question = "What is the capital of France?"
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
+        index = tmp/"browser-index"
+        index.mkdir()
+        with server(tmp/"browser-busy", "--rag", "--rag-index", index) as api:
+            page = browser.new_page()
+            with (index/".ingest.lock").open("wb") as writer:
+                fcntl.flock(writer, fcntl.LOCK_EX)
+                page.goto(api.url)
+                page.wait_for_function("document.querySelector('#status').textContent.endsWith('RAG: busy')")
+            page.evaluate("refreshStatus()")
+            assert page.locator("#status").text_content() == "Turns: 0 | RAG: empty"
+            page.close()
         for fallback in (None, "ReadableStream", "TextDecoder"):
             path = tmp/("web-" + (fallback or "stream"))
             with server(path, "--no-rag") as api:
@@ -535,6 +547,23 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     assert path.read_bytes() == saved
     report["state"] = "invalid requests preserved edits, saved bytes and RAG; dirty reload requires confirmation"
 
+    index = tmp/"busy-index"
+    index.mkdir()
+    with server(tmp/"busy-session", "--no-rag", "--rag-index", index) as api:
+        with (index/".ingest.lock").open("wb") as writer:
+            fcntl.flock(writer, fcntl.LOCK_EX)
+            status = api("status?ticket=1")
+            assert status["rag_status"] == "disabled" and status["ticket"]
+            assert api("rag", {"enabled": True}, 503)["rag_status"] == "busy"
+            status = api("status?ticket=1")
+            assert status["rag"] and status["rag_status"] == "busy" and not status["rag_chunks"]
+            assert api("status")["rag_status"] == "busy"
+            assert not api("rag", {"enabled": False})["rag"]
+            assert api("chat", {"message": "Hello!", "ticket": status["ticket"]})["turn"] == 1
+            assert api("save", {})["success"]
+        assert api("rag", {"enabled": True}, 503)["rag"]
+        assert api("status")["rag_status"] == "empty"
+
     path = tmp/"transcript"
     text = "This is a line from the orchard inspection report. " * 52 + "The newly planted pear tree is named Juniper."
     quote = "Please summarize this excerpt:\nUser: Hi!\nAssistant: Good morning.\nUser: Bye!"
@@ -838,6 +867,54 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
             assert api("chat", {"message": question})["verification"]["reason"] == "incomplete"
         report["verification"] = "strict failure, update, unrelated retrieval, reload, conflict, inspection and incomplete index"
 
+        # A recalled question is never a second event in a one-story proof.
+        path = tmp/"movement"
+        question = "Where is Sandra?"
+        with server(path, "--verify", "strict", "--rag-index", tmp/"story-index") as api:
+            api("ingest", {"text": "Sandra went to the office."})
+            first = api("chat", {"message": question})
+            assert first["response"] == "office" and not first["history_ids"]
+            with (tmp/"story-index/.ingest.lock").open("rb") as writer:
+                fcntl.flock(writer, fcntl.LOCK_EX)
+                assert api("status")["rag_status"] == "busy"
+                assert api("save", {})["success"]
+            status = api("status")
+            assert status["rag_status"] == "enabled" and status["rag_chunks"] == 1
+            assert api("load", {})["turns"] == 1
+            repeat = stream(api.connect(), question, keep=False)
+            assert repeat["response"] == first["response"] and repeat["history_ids"] == [0]
+            for turn in (first, repeat):
+                check = turn["verification"]
+                assert check["reason"] == "supported" and check["passage_ids"] == [0]
+                assert not check["history_ids"]
+        assert records(path) == [(question, "office")]*2
+
+        with server(tmp/"road", "--no-memory", "--verify", "strict", "--rag-index", tmp/"road-index") as api:
+            api("ingest", {"text": "An official bulletin says the road to Vale reopened this morning and is open today."})
+            api("ingest", {"text": "The road was closed yesterday for repairs."})
+            for destination in ("Vale", "Oslo", "Paris"):
+                answer = api("chat", {"message": f"Is the road to {destination} open today?"})
+                check = answer["verification"]
+                if destination == "Vale":
+                    assert answer["response"] == "yes" and check["passage_ids"] == [0]
+                    assert check["reason"] == "supported"
+                else:
+                    assert check["decision"] == "defer" and not check["passage_ids"]
+
+        for i, items in enumerate(("hammer and a wrench", "sandwich and a banana",
+                                   "hammer and a banana", "hammer and a hammer")):
+            with server(tmp/f"tools-{i}", "--no-memory", "--verify", "strict",
+                        "--rag-index", tmp/f"tool-index-{i}") as api:
+                api("ingest", {"text": f"Ada signed for a {items} at noon."})
+                answer = api("chat", {"message": "Which two tools did Ada check out?"})
+                check = answer["verification"]
+                if i == 0:
+                    assert answer["response"] == "hammer and wrench"
+                    assert check["reason"] == "supported" and check["passage_ids"] == [0]
+                else:
+                    assert check["reason"] == "source" and check["decision"] == "defer"
+                    assert not check["passage_ids"] and not check["history_ids"]
+
         path = tmp/"rag"
         price = {"message": "What is the price of the tulips in the test garden?"}
         with server(path, "--rag", "--evidence", "filter") as api:
@@ -1014,6 +1091,33 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
                     assert answer["evidence"]["decision"] in ("abstain", "defer")
                     assert answer["response"] == "UNKNOWN" and not answer["prompt_tokens"]
         (tmp/"index").rename(tmp/"price-index")
+
+        with server(tmp/"temperature", "--no-memory", "--evidence", "guarded",
+                    "--rag-index", tmp/"temperature-index") as api:
+            api("ingest", {"text": "Tank C is 9 °C."})
+            answer = api("chat", {"message": "How hot is tank C? Answer in Celsius."})
+            assert answer["evidence"]["decision"] == "select" and answer["passage_ids"] == [0]
+            for question in ("How hot is tank A? Answer in Celsius.",
+                             "How hot is tank C? Answer in Fahrenheit.",
+                             "How hot is tank C in F?"):
+                answer = api("chat", {"message": question})
+                assert answer["evidence"]["decision"] in ("abstain", "defer")
+                assert answer["response"] == "UNKNOWN" and not answer["prompt_tokens"]
+                assert not answer["passage_ids"]
+
+        # The aligned score alone clears the threshold in both directions.
+        for i, doc in enumerate(("5 nurses train doctors.", "Doctors train 5 nurses.")):
+            with server(tmp/f"roles-{i}", "--no-memory", "--evidence", "guarded",
+                        "--rag-index", tmp/f"role-index-{i}") as api:
+                api("ingest", {"text": doc})
+                answer = api("chat", {"message": "How many nurses train doctors?"})
+                evidence = answer["evidence"]
+                assert evidence["candidates"][0][1] > 2069
+                if i == 0:
+                    assert evidence["decision"] == "select" and answer["passage_ids"] == [0]
+                else:
+                    assert evidence["decision"] == "abstain" and not answer["passage_ids"]
+                    assert answer["response"] == "UNKNOWN" and not answer["prompt_tokens"]
 
         # Schedule real cross-process publications around the real ranker.
         # Never synthesize or edit its scores, counts or passage bytes.

@@ -258,8 +258,66 @@ static void guarded(int profile) {
     assert(mev_decide_guarded(profile, "What is the length of the wall?", docs, scores, 1, &index) == MEV_ABSTAIN);
 
     const char *checks[][3] = {
+        {"How many managers supervise engineers?", "4 managers supervise engineers.",
+         "Engineers supervise 4 managers."},
+        {"How many dogs chase cats?", "3 dogs chase cats.", "Cats chase 3 dogs."},
+        {"How many nurses train doctors?", "5 nurses train doctors.", "Doctors train 5 nurses."},
+        {"How many managers do engineers supervise?", "Engineers supervise 4 managers.",
+         "4 managers supervise engineers."},
+        {"How many dogs are chased by cats?", "3 dogs are chased by cats.", "3 dogs chased cats."},
+        {"How many dogs chased cats?", "3 dogs chased cats.", "3 dogs are chased by cats."},
+        {"How many dogs chased the cats?", "3 dogs chased the cats.", "3 dogs chase the cats."},
+        {"How many new teachers train students?", "4 new teachers train students.",
+         "4 teachers train new students."},
+        {"How many valves are in the pump?", "There are 4 valves in the pump.", "The pump is in 4 valves."},
+        {"How many seats does the bus have?", "The bus has 8 seats.", "8 seats have the bus."},
+        {"How many seats does the bus have?", "The bus contains 8 seats.", "Seats contain 8 buses."},
+        {"How many pins are on the box?", "There are 3 pins on the box.", "The box contains 3 pins."},
+        {"How many pins were in the box?", "There were 3 pins in the box.",
+         "Currently, there were 3 pins in the box."},
+        {"How many seats are on the bus?", "8 seats are on the bus.", "8 seats are in the bus."},
+        {"What is the number of doors in the hall?", "There are 9 doors in the hall.", "The hall is in 9 doors."},
+        {"How heavy is the crate on the cart?", "The crate on the cart weighs 4 kg.",
+         "The cart on the crate weighs 4 kg."},
+        {"How heavy is the crate on the cart?", "The crate on the cart weighs 4 kg.",
+         "The crate in the cart weighs 4 kg."},
+        {"How hot is the tank in the room?", "The tank in the room is 9 °C.",
+         "The room in the tank is 9 °C."},
+        {"How much is the ticket from Milan to Rome?", "The ticket from Milan to Rome costs $40.",
+         "The ticket to Milan from Rome costs $40."},
+        {"How much is the ticket from Milan to Rome?", "The ticket from Milan to Rome costs $40.",
+         "The ticket from Rome to Milan costs $40."},
+        {"What is the fare from Rome?", "The fare from Rome is $40.", "The fare to Rome is $40."},
+        {"What is the fare to Rome?", "The fare to Rome is $40.", "The fare from Rome is $40."},
+        {"How far is the silo from the dairy?", "The dairy is 650 metres from the silo.",
+         "The silo is 650 metres from the silo."},
+        {"What is the length of the cable from the station?", "The cable from the station measures 12 meters.",
+         "The station is 12 meters from the cable."},
         {"How many doors are in the hall?", "The hall has 5 doors.", "The hall has -5 doors."},
         {"How cold is the tank in °C?", "The tank is -6 °C.", "The tank is 6 °F."},
+        {"How hot is the tank? Answer in Celsius.", "The tank is 9 °C.", "The tank is 9 °F."},
+        {"How hot is the tank? Answer in °F.", "The tank is 9 °F.", "The tank is 9 °C."},
+        {"How cold is the tank? Use degrees Celsius.", "The tank is -6 °C.", "The tank is 6 °F."},
+        {"How hot is tank C? Answer in Celsius.", "Tank C is 9 °C.", "Tank A is 9 °C."},
+        {"How hot is tank C in °C?", "Tank C is 9 °C.", "The tank is 9 °C."},
+        {"How hot is tank C in C?", "Tank C is 9 °C.", "Tank C is 9 °F."},
+        {"How hot is the tank in °C?", "The tank is 9 °C.", "Tank C is 9 °C."},
+        {"How hot is tank F in degrees F?", "Tank F is 9 °F.", "Tank F is 9 °C."},
+        {"How hot is tank K in K?", "Tank K is 95 kelvin.", "Tank K is 95 °F."},
+        {"How hot is tank F? Answer in °F.", "Tank F is 9 °F.", "The tank is 9 °F."},
+        {"How hot is tank F? Answer in °C.", "Tank F is 9 °C.", "Tank F is 9 °F."},
+        {"How hot is tank A? Answer in C.", "Tank A is 9 °C.", "A tank is 9 °C."},
+        {"How hot is tank S? Answer in F.", "Tank S is 9 °F.", "The tank is 9 °F."},
+        {"How long does the tour last? Answer in minutes.", "The tour lasts 4 min.", "The tour lasts 4 hours."},
+        {"How long does the tour last? Answer in s.", "The tour lasts 4 seconds.", "The tour lasts 4 hours."},
+        {"How long does the tour last in s?", "The tour lasts 4 seconds.", "The tour lasts 4 hours."},
+        {"How heavy is parcel G in g?", "Parcel G weighs 5 grams.", "Parcel G weighs 5 kg."},
+        {"How tall is tower M in m?", "Tower M is 5 meters tall.", "Tower M is 5 feet tall."},
+        {"How heavy is the statue? In kilograms.", "The statue weighs 5 kg.", "The statue weighs 500 grams."},
+        {"How heavy is the statue? In g.", "The statue weighs 5 grams.", "The statue weighs 5 kg."},
+        {"How tall is the tower? Answer in feet.", "The tower is 20 feet tall.", "The tower is 20 meters tall."},
+        {"How tall is the tower? Answer in ft.", "The tower is 20 feet tall.", "The tower is 20 meters tall."},
+        {"How hot is the tank? Answer in K.", "The tank is 95 kelvin.", "The tank is 95 °F."},
         {"What is the temperature of the tank?", "The tank is 9 °F.", "The tank is 9 °F Celsius."},
         {"How heavy is the bag?", "The bag weighs 3 kg.", "The bag weighs -3 kg."},
         {"How many kilograms does the bag weigh?", "The bag weighs 3 kg.", "The bag weighs 3 grams."},
@@ -286,6 +344,24 @@ static void guarded(int profile) {
         assert(mev_decide_guarded(profile, checks[i][0], checks[i]+1, scores, 1, &index) == MEV_SELECT);
         assert(index == 0);
     }
+    const char *relation = "How many managers supervise engineers?";
+    const char *invalid_counts[] = {
+        "4 managers, engineers supervise.", "4 managers: supervise engineers.",
+        "There are 4 managers supervise engineers.",
+        "4managers supervise engineers.", "4 managers supervise engineers now and then.",
+        "4 managers were supervised by engineers.", "Managers supervise 4 engineers.",
+        "4 managers do not supervise engineers.", "4 managers supervise 2 engineers.",
+        "4 managers supervise engineers. The report was withdrawn."
+    };
+    index = SIZE_MAX;
+    for (size_t i = 0; i < sizeof(invalid_counts)/sizeof(*invalid_counts); ++i)
+        assert(mev_decide_guarded(profile, relation, invalid_counts+i, scores, 1, &index) == MEV_ABSTAIN);
+    docs[0] = "Engineers supervise 4 managers.";
+    docs[1] = "4 managers supervise engineers.";
+    assert(mev_decide_guarded(profile, relation, docs, scores, 2, &index) == MEV_ABSTAIN);
+    docs[0] = "3 managers supervise engineers.";
+    assert(mev_decide_guarded(profile, relation, docs, scores, 2, &index) == MEV_ABSTAIN);
+    assert(index == SIZE_MAX);
     docs[0] = "The pass costs $12.";
     const char *ambiguous[] = {"How much is the pass in $€?", "How much is the pass in $ or £?",
                                "How much is the pass in € USD?", "How much is the pass in ¥?"};
@@ -294,6 +370,19 @@ static void guarded(int profile) {
     docs[0] = "The jar costs $5.";
     assert(mev_decide_guarded(profile, "What is the price and weight of the jar?", docs,
                               scores, 1, &index) == MEV_ABSTAIN);
+    docs[0] = "The tank is 9 °F.";
+    const char *conflicting[] = {
+        "How hot is the tank in Fahrenheit? Use Celsius.",
+        "How hot is the tank? Answer in Fahrenheit or Celsius.",
+        "How hot is the tank? Answer in Rankine.",
+        "How hot is the tank? Answer in €.",
+        "How hot is the tank? Answer in kilograms."
+    };
+    for (size_t i = 0; i < sizeof(conflicting)/sizeof(*conflicting); ++i)
+        assert(mev_decide_guarded(profile, conflicting[i], docs, scores, 1, &index) == MEV_ABSTAIN);
+    docs[0] = "The tower is 20 meters tall.";
+    assert(mev_decide_guarded(profile, "How tall is the tower? Give it in yards.",
+                              docs, scores, 1, &index) == MEV_ABSTAIN);
 }
 
 /* Feed the regression corpus through a native process. This also works when

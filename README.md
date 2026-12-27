@@ -137,12 +137,16 @@ With both checkpoints in `data/` (or `MOLTAR_DATA_DIR`), run the full host chat,
 make check-model
 ```
 
-The tests verify both checkpoint digests and create their own sessions and indices. The chat suite checks source IDs and answer terms separately on restored snapshots and across 48 questions in two continuing sessions. It also tests [group totals](ARCHITECTURE.md#counts-in-retrieved-text), guarded currency requests and index updates during retrieval. The retrieval suite prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.
+The tests verify both checkpoint digests and create their own sessions and indices. The test script defaults to `LLAMA_ARG_N_GPU_LAYERS=0` to reproduce the CPU rankings. GPU offload can reverse close scores, including the cabin used to test the five-passage cutoff. This setting only affects the test process.
+
+The chat suite checks source IDs and answer terms separately on restored snapshots and across 48 questions in two continuing sessions. It also tests [group totals](ARCHITECTURE.md#counts-in-retrieved-text), [guarded currency and temperature requests](research/evidence/README.md#guarded-decisions), [tool names and reversed relationships](research/cog-to-cogs/transfer/README.md#roles-and-tool-names) and index updates during retrieval. The retrieval suite prints each ranking as JSON. For individual model-free suites run `make -C research/lcvdb test recall`, `make -C research/colbert test` and `make -C research/memory test`. See the [changelog](CHANGELOG.md) for earlier builds.
+
+The strict reader includes a small dictionary derived from WordNet 3.0, copyright 2006 by Princeton University. Retain the [WordNet notice and license](research/memory/wordnet_tools.h) when distributing it.
 
 For the optional browser regression, install Playwright for Python and its Chromium browser. After `make check-model`, run:
 
 ```bash
-python3 research/memory/test_chat.py --bin research/memory \
+LLAMA_ARG_N_GPU_LAYERS=0 python3 research/memory/test_chat.py --bin research/memory \
   --model "${MOLTAR_DATA_DIR:-data}/LFM2-350M-Q4_0.gguf" --browser
 ```
 

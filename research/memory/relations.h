@@ -82,7 +82,8 @@ enum operation {
     COPY, UNRESOLVED, SUM, SUBTRACT, MINIMUM, AGE, ELAPSED, CAPACITY, UNION_SIZE, NEITHER,
     PRICE, GAP, CHANGE, BALANCE, COMPARE, FIRST_COACH, OTHER_TRAIN, PIANIST, WINNER,
     WORKDAY, DATE_ONLY, DUTY, GROUP_TOTAL, UNCOUNTED, LENGTH, LOWER_BOUND, INTERSECTION_UNKNOWN,
-    NO_OVERLAP, TICKET, APPOINTMENT, FERRY, INSPECT, DRAWER, BEFORE, PLUS_MINUTES, BOOKED
+    NO_OVERLAP, TICKET, APPOINTMENT, FERRY, INSPECT, DRAWER, BEFORE, PLUS_MINUTES, BOOKED, COLOR,
+    TOOL_PAIR
 };
 
 typedef struct {
@@ -123,7 +124,7 @@ static const rule joins[] = {
     {"What temperature should I set for drying the @a?", "Set the dryer to ^0 °C for the @a. Leave them there for ^1 minutes.",
      "?For the @b, the label says ^2 °C.", "#0 °C",COMPARE},
     {"Which two tools did @A check out?", "@A signed for a @a and a @b at noon.",
-     "?@B returned a @c and a @d at #0 pm.", "@a and @b",COPY},
+     "?@B returned a @c and a @d at #0 pm.", "@a and @b",TOOL_PAIR},
     {"When will the @A grant application close?", "Applications for the @A grant close on #0 @B. Results go out in @C.",
      "?The @A volunteer roster closes on #1 @D.", "#0 @B",DATE_ONLY},
     {"How many seats are free in coach @A?", "There are ^0 unreserved seats in @A; all others are taken.",
@@ -142,7 +143,7 @@ static const rule joins[] = {
      "@B and @C have switched duties. @C will collect the @a on @A.", "@C",DUTY},
     {"Which model is cheaper and by how much?", "The @A costs $#0.", "The @B costs $#1.", NULL,MINIMUM},
     {"What color is the current visitor badge?", "Visitors now wear @a badges.",
-     "?Last winter visitor badges were @b. Staff still wear @c.", "@a",COPY},
+     "?Last winter visitor badges were @b. Staff still wear @c.", "@a",COLOR},
     {"After the delivery, how many @a were on the @b?", "At opening the @b held ^0 @a. Nothing was sold before the delivery.",
      "The driver added ^1 @a to the @b.", "#2",SUM},
     {"Where is the @a belonging to the pianist?", "@A left her @a in the @b; @B left his in the @c.",
@@ -179,8 +180,10 @@ static const rule joins[] = {
      "There are ^1 @b scarves.", "#2 total, #0 @a",SUM},
     {"How many scarves are there in all, and how many are @a?", "The shop has ^0 @a scarves. Every other scarf is @b.",
      "The @b scarves have not been counted.", "The total is unknown. #0 are @a.",UNCOUNTED},
-    {"Is the road to @A open today?", "An official bulletin says it reopened this morning and is open today.",
-     "The road was closed yesterday for repairs.", "yes",COPY},
+    {"Is the road to @A open today?", "An official bulletin says the road to @A reopened this morning and is open today.",
+     "?The road was closed yesterday for repairs.", "yes",COPY},
+    {"Is the road to @A open today?", "The road to @A is open today.",
+     "?The road to @A was closed yesterday for repairs.", "yes",COPY},
     {"Is the road to @A open today?", "A draft bulletin proposes reopening it tomorrow. There is no current status report.",
      "The road was closed yesterday for repairs.", "Today's road status is unknown.",UNRESOLVED},
     {"Which team won the final?", "The only finalists were @A and @B.", "The final score was @C ^0, @D ^1.",NULL,WINNER},
@@ -241,6 +244,49 @@ static int valid_day(int n, const char *month) {
     return 0;
 }
 
+/* A well-formed capture need not have the type requested by the question.
+ * Require positive membership before rendering an inferred category. */
+static int member(const char *s, const char *const *vocabulary) {
+    for (; *vocabulary; ++vocabulary)
+        if (same(s,*vocabulary)) return 1;
+    return 0;
+}
+
+#include "wordnet_tools.h"
+
+static int tool_name(const char *s) {
+    /* Common workshop names also have other dictionary senses (e.g. a
+     * hammer in the ear). Restrict those readings to this checkout rule. */
+    static const char *const workshop[] = {
+        "anvil","bevel","blowtorch","brace","brush","caliper","calipers","clamp","clipper",
+        "crowbar","cutter","drill","edger","file","gouge","hammer","hatchet","knife",
+        "lathe","level","mallet","micrometer","multimeter","nailer","paintbrush","pick",
+        "pincer","plane","plunger","pruner","rake","rasp","ratchet","reamer","router",
+        "ruler","saw","scissors","screwdriver","shovel","spade","spreader","square",
+        "stapler","tweezers","vice","vise","weeder","welder","wrench",NULL
+    };
+    return member(s,workshop) || member(s,wordnet_tools);
+}
+
+static int color_name(const char *s) {
+    static const char *const colors[] = {
+        "black","white","gray","grey","red","orange","yellow","green","blue","indigo",
+        "violet","purple","pink","brown","cyan","magenta","teal","turquoise","navy",
+        "maroon","beige","gold","silver","amber","scarlet","crimson","lime",NULL
+    };
+    return member(s,colors);
+}
+
+static int length_unit(const char *s) {
+    static const char *const units[] = {
+        "mm","cm","m","km","ft","yd","mi","inch","inches","foot","feet","yard","yards","mile","miles",
+        "millimeter","millimeters","millimetre","millimetres","centimeter","centimeters",
+        "centimetre","centimetres","meter","meters","metre","metres",
+        "kilometer","kilometers","kilometre","kilometres",NULL
+    };
+    return member(s,units);
+}
+
 static enum fact_reason calculate(const rule *rule, bindings *b, fact_result *r) {
     word *p = b->names, *a = b->attributes;
     int *n = b->numbers;
@@ -248,6 +294,12 @@ static enum fact_reason calculate(const rule *rule, bindings *b, fact_result *r)
     enum fact_reason reason = FACT_SUPPORTED;
     switch (rule->op) {
     case COPY: break;
+    case TOOL_PAIR:
+        if (!tool_name(a[0]) || !tool_name(a[1]) || same(a[0],a[1])) return FACT_SOURCE;
+        break;
+    case COLOR:
+        if (!color_name(a[0])) return FACT_SOURCE;
+        break;
     case WORKDAY:
         if (!weekday(p[2]) || same(p[0],p[1])) return FACT_SOURCE;
         break;
@@ -396,7 +448,7 @@ static enum fact_reason calculate(const rule *rule, bindings *b, fact_result *r)
         break;
     case LENGTH:
     case LOWER_BOUND:
-        if (same(a[0],a[3])) return FACT_SOURCE;
+        if (!length_unit(a[2]) || same(a[0],a[3])) return FACT_SOURCE;
         if (rule->op == LOWER_BOUND) reason = FACT_UNKNOWN;
         break;
     case UNCOUNTED:
@@ -472,14 +524,15 @@ static enum fact_reason relations(const char *q, const fact_source *s, int n, fa
             return FACT_SUPPORTED;
         }
     }
-    if (n == 1 || n == 2) {
+    if (n <= 2) {
         for (size_t k = 0; k < sizeof(joins)/sizeof(*joins); ++k) {
             const rule *j = joins+k;
             int context = j->second && *j->second == '?';
-            if ((!j->second && n != 1) || (j->second && !context && n != 2)) continue;
+            if (n && ((!j->second && n != 1) || (j->second && !context && n != 2))) continue;
             if (*q != *j->question) continue;
             bindings question = {0};
             if (!bind_text(&question,q,j->question)) continue;
+            if (!n) return FACT_MISSING;
             for (int i = 0; i < n; ++i) {
                 bindings b = question;
                 if (!bind_text(&b,s[i].text,j->fact)) continue;

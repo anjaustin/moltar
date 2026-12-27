@@ -2,7 +2,7 @@
 
 ## From a clean checkout
 
-Use Python 3.10 or later with assertions. The following checks run offline,
+Use Python 3.11 or later with assertions. The following checks run offline,
 use only the standard library and do not contact a phone.
 
 ```sh

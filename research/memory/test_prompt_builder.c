@@ -43,6 +43,24 @@ static void counts(void) {
     assert(group_count(q, docs, 2, &note));
     assert(!strcmp(note.equation, "Total: 12 + 3 = 15 pins.\n"));
     assert(!strcmp(note.total, "Total: 15 pins.\n"));
+    const char *veto[] = {
+        "It has 0 pins in total.", "It has zero pins.", "It has fourteen pins in total.",
+        "It has TWENTY pins.", "It has no pins.", "It has 1000000 pins.",
+        "It has twenty-one pins.", "It has a dozen pins.", "It has 0\tpins.",
+        "It has zero  pins.", "It has some pins.", "It has 10,000,000 pins.",
+        "It has +14 pins.", "It has -1 pin.", "It has 1 pins.", "It has 0 pin.",
+        "It has 1.0 pin.", "It has 22 pins\r\n", "The inventory (13 pins) is final.",
+        "Total pins: 12.", "Pin count: 8.", "There is a 10-pin total.",
+        "The groups overlap.", "One belongs to both groups.", "The groups are not disjoint.",
+        "Some pins are shared.", "This list is incomplete.", "The list is not exhaustive.",
+        "Additional pins were omitted."
+    };
+    for (size_t i = 0; i < sizeof(veto)/sizeof(*veto); ++i) {
+        docs[1] = veto[i];
+        assert(!group_count(q, docs, 2, &note));
+        const char *flipped[] = {docs[1], docs[0]};
+        assert(!group_count(q, flipped, 2, &note));
+    }
     const char *nested[] = {
         "The console has a Nimbus module with three black pins at 1.4V and four green pins.",
         "Nimbus is a module. It combines 3x black at 1.4V with 4x green at 2.1V.",
@@ -57,6 +75,10 @@ static void counts(void) {
     assert(group_count(module, nested, 3, &note));
     nested[2] = "It also has 3 gold pins.";
     assert(!group_count(module, nested, 3, &note));
+    for (size_t i = 0; i < sizeof(veto)/sizeof(*veto); ++i) {
+        nested[2] = veto[i];
+        assert(!group_count(module, nested, 3, &note));
+    }
     const char *denied[] = {
         "It is false that the console has a Nimbus module with three black pins and four green pins.",
         nested[1]
@@ -85,6 +107,9 @@ static void counts(void) {
         "The Atlas combines 10 red pins or 6 blue pins.",
         "The Atlas combines 10 red pins with 6 blue pins and 4 white pins.",
         "The Atlas combines 2.5 red pins with 1 blue pin.",
+        "The Atlas combines twenty one red pins with 5 blue pins.",
+        "The Atlas combines two hundred red pins with 5 blue pins.",
+        "The Atlas combines zero red pins with 5 blue pins.",
         "The Atlas combines 2147483647 red pins with 4 blue pins.",
         "The Atlas combines 10 boxes of pins with 6 blue pins.",
         "The Atlas combines 3 red pins with 4 optional blue pins.",

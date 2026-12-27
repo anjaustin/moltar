@@ -1,12 +1,172 @@
 # What the expanded reader can verify
 
-On the Motorola and the M4, strict chat answered **100/100 historical
+In the original Motorola and M4 trials, strict chat answered **100/100 historical
 mixed questions** and **100/100 questions about movement stories**. It
 passed both sides of every pair in each set. The old checker covered
 26 of the mixed questions. We used those questions in development. The
 stories come from a separately [reserved set](PLAN.md) of synthetic
 tasks. Neither score describes ordinary prose: even given the right
 paragraph, the checker declined all 5,928 answerable SQuAD questions.
+
+**Current reader:** The [original results](#complete-answers-on-both-devices)
+preserve the scores from both devices.
+In [case 86](answers.jsonl#L87) neither document names Vale. The reader
+now requires a named road for an affirmative answer and defers on that
+case. The [model-free regression](test_repeat.py) checks first and repeated
+requests, including the source IDs, in both document orders. Agreement
+with the historical answers is 99/100 mixed and 100/100 movement on each
+pass. The [separate host replay](REPRODUCE.md#current-host-with-both-models)
+runs retrieval and generation and compares both turns across a V3 reload.
+
+## Roles and tool names
+
+Two additional probes found unsupported approvals after the repeat repair.
+The source reader accepted “sandwich and banana” as tools. The guarded
+lexical policy accepted “Engineers supervise 4 managers.” for “How many
+managers supervise engineers?”. In a separate aligned test, “Doctors
+train 5 nurses.” scored `2253` for “How many nurses train doctors?”,
+above the `2069` deferral boundary. Both profiles now check the order
+of the participants before selecting a passage.
+
+### Counted relationships
+
+We adapted the complete subject/object swap category of
+[HANS](https://github.com/tommccoy1/hans/tree/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce)
+to count questions. For instance, “How many doctors advised the
+president?” has the direct control “4 doctors advised the president.”
+and the reversal “The president advised 4 doctors.” Each passage was
+offered alone. The 1,000 original rows yielded 967 distinct questions
+after pluralizing the counted noun. No rows were discarded.
+
+| Guarded selection | Direct, before | Direct, after | Reversed, before | Reversed, after |
+|---|---:|---:|---:|---:|
+| Lexical | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 | 0/1,000 |
+| Aligned, M4 CPU | 1,000/1,000 | 1,000/1,000 | 658/1,000 | 0/1,000 |
+
+The aligned guard vetoed 658 selections; the other 342 reversals already
+scored in the deferral interval. All 2,000 aligned feature vectors were
+byte-identical across the two builds. The model, features and thresholds
+are unchanged. This measures passage selection for a single construction.
+The [adapter](role_audit.py) generates the questions and direct controls;
+the original HANS labels concern sentence entailment.
+
+### Strict checkout answers
+
+We paired each noun with “hammer” (or “chisel” for “hammer”) and tested
+both item orders in the same signed checkout record. Support required
+the correct ordered answer and sole source. Deferral required `source`
+and no citations. A name repeated twice also defers.
+
+| Vocabulary | Tool pairs supported | Tool pairs withheld | Food pairs approved |
+|---|---:|---:|---:|
+| WordNet 3.0, original reader | 172/172 | 0 | 3,228/3,228 |
+| WordNet, first list | 56/172 | 116 | 2/3,228 |
+| WordNet, revised list | 136/172 | 36 | 0/3,228 |
+| THINGS, revised list | 86/214 | 128 | 0/590 |
+
+The first list accepted “grinder”, which can mean either a machine
+or a sandwich. We used WordNet for development after that measurement.
+The [compiled dictionary](../../memory/wordnet_tools.h) includes
+114 names whose noun senses are all tools. Another 50 common workshop
+names are listed in [the rule](../../memory/relations.h). Some words
+remain ambiguous. The WordNet test uses single lowercase hand-tool
+names and food names without a sense under `tool.n.01`.
+
+We fixed the code before scoring the separate
+[THINGS categories](https://github.com/ViCCo-Group/THINGS-data/blob/5e0eccac51eac78b57045f5b90b4f53814f56c32/MRI/data/Categories_final_20200131.tsv).
+All 107 tool and 295 food labels were included. Of the 64 missed tool
+names, 19 fall outside the single-identifier syntax. The two corpora can
+share words. Their labels come from outside Moltar; we authored the
+wrappers and scoring procedure. Independent end-to-end review remains open.
+
+[Reproduce the controls](REPRODUCE.md#external-role-and-type-controls)
+
+### Host and Motorola follow-up
+
+On the revised build the M4 and Moto G Power agreed on all 2,000 lexical
+decisions and margins, and all 4,204 tool and food decisions. The aligned
+HANS vectors above were measured on the M4. The [live chat tests](../../memory/test_chat.py)
+also exercise the actual aligned retriever.
+
+On each device we ran 30 new cases (12 question wordings) twice, first
+via JSON and then as a stream. The eight checkout cases passed both times: four supported
+pairs and four refusals. All 11 reversed or mismatched passages were
+withheld and 10/11 matching passages were selected on each pass.
+“3 dogs chase cats.” scored `1546`, so guarded chat returned `UNKNOWN`
+for “How many dogs chase cats?”. The aligned selection boundary remains
+`2069`. The devices also replayed the 50 earlier unit and subject
+requests plus two turns each for historical cases 34, 35 and 86. All
+116 replies and 22 saved strict sessions agreed across devices. The
+16 new strict CLI turns on the host agreed with HTTP, including V3 bytes.
+
+Nine Android native checks passed. All 1,603 staged files retained their
+hashes. Cleanup removed 1,626 files plus the owner marker. The initial
+cleanup assertion failed because the `/data/local/tmp` listing digest
+differed just after deletion. Two subsequent read-only snapshots matched
+the original digest. The test directory was absent, no test processes
+remained, and settings, identity and ADB forwards matched the baseline.
+The [offline recount](REPRODUCE.md#verify-the-role-evidence-offline)
+retains the discrepancy. The SHA-256 of the 81 native source inputs
+as compact sorted JSON was `d2786303a017be98f5a8879b39310db9d9089eee554c0707dd67a4cd0d7111bc`.
+
+## Repeated questions on the current build
+
+The following measurements identify the earlier repeat repair by its
+source digest below. They predate the role and tool checks.
+
+On both the M4 and the Moto G Power 5G (2023), all 200 strict JSON answers
+matched their streamed repeats after saving and reloading: same text,
+reason, cited sources and retrieval order. The first question was
+recalled on every repeat and never cited
+as evidence. Twenty draft comparisons changed between `keep` and
+`replace`. The mixed result was 49/50 pairs, and movement was 50/50.
+The original reviewers accepted both natural drafts for case 86. The
+new deferral loses that historical match. No drafts were regraded.
+
+For the 45 additional cases (200–244), the first HTTP reply and saved
+session matched the original in every case. Text, reasons, citations and
+retrieval order also held across every repeat. Five sessions began with
+a cabin assignment, which recall selected again on the second turn.
+On the host, 12 separate placeholder controls (245–256) retained their
+original decisions on both turns.
+
+Across all 257 host cases, each of the 514 CLI replies matched the
+corresponding HTTP reply in text, decision, citations and saved V3 bytes.
+In 24 cases the model's draft changed enough to switch between `keep`
+and `replace` on the second turn. The delivered answer stayed the same.
+
+The Motorola ran cases 0–244 on one build. All 490 HTTP results
+matched the host, including the verification decision, and all 490 V3
+snapshots matched byte for byte. Ten first-turn CLI controls also matched
+(0–1, 80–81, 86–87, 100–101 and 198–199). In a [separate guarded
+run](../../evidence/README.md#guarded-decisions), the two devices made
+identical selections and refusals on 50 requests.
+
+Median milliseconds from POST over ADB, excluding ticket issuance:
+
+| Motorola cases | First request: JSON complete | Repeat: first parsed text | Repeat: stream complete |
+|---|---:|---:|---:|
+| Mixed (100) | 1,330.763 | 929.782 | 929.815 |
+| Movement (100) | 1,241.544 | 828.671 | 828.701 |
+| Additional controls (45) | 1,297.220 | 871.048 | 871.065 |
+
+History and encoder state differed between requests. These medians do
+not isolate streaming cost. The phone ran two threads on CPUs 6–7 with
+3,072 context positions as shell UID 2000. It was charging, with Android
+services running and thermal status zero. Eight native checks passed.
+All 1,480 staged files matched their hashes before and after the run.
+Cleanup removed 2,001 files plus the owner marker and verified the
+original directory listing, settings and port forwards.
+
+The build used working changes over `c4098f07869cf11db421deb7536bf106ccd5bcf9`,
+NDK r27c and the pinned runtime and [checkpoints](../../../README.md#checkpoints).
+The SHA-256 of [`source()`](../verification/run.py#L66) as compact, sorted
+JSON was `348d619f70b1a3c64c1543f038850cf0976cdd17760b88a2811517367d45d3d5`.
+The [offline recount](REPRODUCE.md#check-the-current-delivery-records-offline)
+keeps an earlier 46-case run separate. Android reported low battery at
+20% during that run. After updating the guard and its tests, we reran
+all 46 cases as part of the complete replay. Their replies and saved
+sessions agreed across builds.
 
 ## What changed
 
