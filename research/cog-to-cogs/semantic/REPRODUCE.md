@@ -5,9 +5,14 @@
 Use Python 3.9 or newer with assertions enabled, a C compiler, make and
 zlib. [Run a two-process example](USAGE.md) or run the checks below.
 Neither needs a checkpoint, dataset or phone.
+Set the C dialect for these frozen readers when using a compiler that
+defaults to C23. The historical `events.c` temporarily replaces a comma
+with a null byte via the pre-C23 `strchr` interface. `make check`
+selects GNU C17 for these suites and retains `-Werror`.
 
 ```sh
 S=research/cog-to-cogs/semantic
+export CPPFLAGS="${CPPFLAGS:-} -std=gnu17"
 python3 -IB "$S/audit.py"
 python3 -IB -m unittest discover -s "$S"
 ```

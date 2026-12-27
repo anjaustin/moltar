@@ -169,7 +169,8 @@ done
 mkdir -p "$work/verification"
 make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
     OUT="$work/verification" "$work/verification/fact-tool"
-for suite in research/cog-to-cogs research/cog-to-cogs/bedrock research/cog-to-cogs/binding \
+for suite in research/cog-to-cogs research/cog-to-cogs/adaptation \
+    research/cog-to-cogs/bedrock research/cog-to-cogs/binding \
     research/cog-to-cogs/bsuite_redteam research/cog-to-cogs/challenge research/cog-to-cogs/correction \
     research/cog-to-cogs/coverage research/cog-to-cogs/deep_sea research/cog-to-cogs/generation \
     research/cog-to-cogs/july research/cog-to-cogs/june research/cog-to-cogs/language \
@@ -179,7 +180,13 @@ for suite in research/cog-to-cogs research/cog-to-cogs/bedrock research/cog-to-c
     research/cog-to-cogs/semantic/fidelity research/cog-to-cogs/semantic/identity \
     research/cog-to-cogs/semantic/redteam research/cog-to-cogs/slots research/cog-to-cogs/transfer \
     research/cog-to-cogs/verification; do
-    MOLTAR_FACT_TOOL="$work/verification/fact-tool" \
+    # The archived semantic readers use the pre-C23 strchr signature.
+    # CPPFLAGS also reaches tests that set their own sanitizer CFLAGS.
+    cppflags=${CPPFLAGS:-}
+    case $suite in
+        research/cog-to-cogs/semantic|research/cog-to-cogs/semantic/*) cppflags+=" -std=gnu17" ;;
+    esac
+    CPPFLAGS="$cppflags" MOLTAR_FACT_TOOL="$work/verification/fact-tool" \
         python3 -IB -m unittest discover -s "$suite"
 done
 echo 'PASS: model-free Python research suites'
