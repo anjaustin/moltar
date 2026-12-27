@@ -147,6 +147,16 @@ every frozen reply; all 24 arithmetic questions still failed. The
 pilot stopped before structural guidance or transfer testing. The
 published 13-parameter result used reinforcement learning on Qwen2.5-8B.
 
+A separate [guided projection experiment](adaptation/guided/README.md)
+tested eight methods over five seeds with fresh inputs. On two unseen
+task families, guidance gained a median **2.34 percentage points** over
+random directions on the same blocks (paired 95% interval −4.69 to
++9.38). The paired greedy median was zero. Guidance helped on conditional
+rules and hurt on extrema. Label copying regressed against the frozen model.
+The [structural analysis](adaptation/guided/STRUCTURE.md) found that the
+same small edit could increase the probability of correct assignments
+while decreasing it for sums. The experiment stopped at exploratory P2.
+
 For each untied matrix, a rank-two update with fixed left and right
 bases has a **2 × 2** trainable core. Even 64 coefficients can span at
 most four independent directions in that core. If the random and guided

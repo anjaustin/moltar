@@ -170,7 +170,7 @@ python3 -IBS research/cog-to-cogs/reliability/recount.py --tools "$work/native/m
 mkdir -p "$work/verification"
 make -C research/memory -f Makefile -f ../cog-to-cogs/verification/tools.mk \
     OUT="$work/verification" "$work/verification/fact-tool"
-for suite in research/cog-to-cogs research/cog-to-cogs/adaptation \
+for suite in research/cog-to-cogs research/cog-to-cogs/adaptation research/cog-to-cogs/adaptation/guided \
     research/cog-to-cogs/bedrock research/cog-to-cogs/binding \
     research/cog-to-cogs/bsuite_redteam research/cog-to-cogs/challenge research/cog-to-cogs/correction \
     research/cog-to-cogs/coverage research/cog-to-cogs/deep_sea research/cog-to-cogs/generation \

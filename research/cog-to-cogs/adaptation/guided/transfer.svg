@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 514" role="img" aria-labelledby="title desc">
+<title id="title">Sampled accuracy relative to A3, in percentage points</title>
+<desc id="desc">All paired intervals include zero. The combined method gains 2.34 points. Its gains come from rules, while scores on extrema decline.</desc>
+<rect width="928" height="514" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#182935">
+<text x="20" y="30" font-size="19" font-weight="bold">Sampled transfer accuracy vs A3</text>
+<text x="20" y="54">Paired median difference in percentage points · 95% bootstrap intervals</text>
+<rect x="12" y="92" width="904" height="36" fill="#e3f4f2"/>
+<text x="20" y="84" font-weight="bold">Projection</text>
+<text x="712" y="84" font-weight="bold">Median</text>
+<text x="826" y="84" font-weight="bold">Interval</text>
+<text x="20" y="377" font-weight="bold">A6 by task</text>
+<path d="M260 92V352 M260 388V460" stroke="#dde5e9"/>
+<text x="260" y="84" text-anchor="middle">-15</text>
+<path d="M315 92V352 M315 388V460" stroke="#dde5e9"/>
+<text x="315" y="84" text-anchor="middle">-10</text>
+<path d="M370 92V352 M370 388V460" stroke="#dde5e9"/>
+<text x="370" y="84" text-anchor="middle">-5</text>
+<path d="M425 92V352 M425 388V460" stroke="#485c69"/>
+<text x="425" y="84" text-anchor="middle">0</text>
+<path d="M480 92V352 M480 388V460" stroke="#dde5e9"/>
+<text x="480" y="84" text-anchor="middle">+5</text>
+<path d="M535 92V352 M535 388V460" stroke="#dde5e9"/>
+<text x="535" y="84" text-anchor="middle">+10</text>
+<path d="M590 92V352 M590 388V460" stroke="#dde5e9"/>
+<text x="590" y="84" text-anchor="middle">+15</text>
+<path d="M645 92V352 M645 388V460" stroke="#dde5e9"/>
+<text x="645" y="84" text-anchor="middle">+20</text>
+<text x="20" y="115">A6  Combined</text>
+<path d="M373.4375 110H528.125 M373.4375 105v10 M528.125 105v10" stroke="#006f69" stroke-width="2"/>
+<circle cx="450.78125" cy="110" r="5" fill="#006f69"/>
+<text x="767" y="115" text-anchor="end" fill="#006f69" font-weight="bold">+2.34</text>
+<text x="906" y="115" text-anchor="end">−4.69 to +9.38</text>
+<text x="20" y="152">A4  Activation</text>
+<path d="M321.875 147H502.34375 M321.875 142v10 M502.34375 142v10" stroke="#405d82" stroke-width="2"/>
+<circle cx="425.0" cy="147" r="5" fill="#405d82"/>
+<text x="767" y="152" text-anchor="end" fill="#405d82" font-weight="bold">0.00</text>
+<text x="906" y="152" text-anchor="end">−9.38 to +7.03</text>
+<text x="20" y="189">A5  High Fisher</text>
+<path d="M399.21875 184H545.3125 M399.21875 179v10 M545.3125 179v10" stroke="#405d82" stroke-width="2"/>
+<circle cx="442.1875" cy="184" r="5" fill="#405d82"/>
+<text x="767" y="189" text-anchor="end" fill="#405d82" font-weight="bold">+1.56</text>
+<text x="906" y="189" text-anchor="end">−2.34 to +10.94</text>
+<text x="20" y="226">A5  Low Fisher</text>
+<path d="M261.71875 221H433.59375 M261.71875 216v10 M433.59375 216v10" stroke="#405d82" stroke-width="2"/>
+<circle cx="347.65625" cy="221" r="5" fill="#405d82"/>
+<text x="767" y="226" text-anchor="end" fill="#405d82" font-weight="bold">−7.03</text>
+<text x="906" y="226" text-anchor="end">−14.84 to +0.78</text>
+<text x="20" y="263">A5  Mixed Fisher</text>
+<path d="M390.625 258H510.9375 M390.625 253v10 M510.9375 253v10" stroke="#405d82" stroke-width="2"/>
+<circle cx="433.59375" cy="258" r="5" fill="#405d82"/>
+<text x="767" y="263" text-anchor="end" fill="#405d82" font-weight="bold">+0.78</text>
+<text x="906" y="263" text-anchor="end">−3.13 to +7.81</text>
+<text x="20" y="300">A7  Random at random sites</text>
+<path d="M347.65625 295H476.5625 M347.65625 290v10 M476.5625 290v10" stroke="#405d82" stroke-width="2"/>
+<circle cx="433.59375" cy="295" r="5" fill="#405d82"/>
+<text x="767" y="300" text-anchor="end" fill="#405d82" font-weight="bold">+0.78</text>
+<text x="906" y="300" text-anchor="end">−7.03 to +4.69</text>
+<text x="20" y="337">A7  Guided at random sites</text>
+<path d="M321.875 332H450.78125 M321.875 327v10 M450.78125 327v10" stroke="#405d82" stroke-width="2"/>
+<circle cx="390.625" cy="332" r="5" fill="#405d82"/>
+<text x="767" y="337" text-anchor="end" fill="#405d82" font-weight="bold">−3.13</text>
+<text x="906" y="337" text-anchor="end">−9.38 to +2.34</text>
+<text x="20" y="410">Extrema</text>
+<path d="M321.875 405H442.1875 M321.875 400v10 M442.1875 400v10" stroke="#006f69" stroke-width="2"/>
+<circle cx="390.625" cy="405" r="5" fill="#006f69"/>
+<text x="767" y="410" text-anchor="end" fill="#006f69" font-weight="bold">−3.13</text>
+<text x="906" y="410" text-anchor="end">−9.38 to +1.56</text>
+<text x="20" y="447">Conditional rules</text>
+<path d="M373.4375 442H665.625 M373.4375 437v10 M665.625 437v10" stroke="#006f69" stroke-width="2"/>
+<circle cx="528.125" cy="442" r="5" fill="#006f69"/>
+<text x="767" y="447" text-anchor="end" fill="#006f69" font-weight="bold">+9.38</text>
+<text x="906" y="447" text-anchor="end">−4.69 to +21.88</text>
+<text x="20" y="490" fill="#425565">A3 uses random directions on the selected blocks. Only the highlighted comparison was primary.</text>
+</g></svg>
