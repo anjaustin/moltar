@@ -1,0 +1,25 @@
+{
+  "generator_sha256": "75be777625dbc1f7a429ce91a254bd1b5df96c0b515e7403375b246a577639bc",
+  "splits": {
+    "dev": {
+      "pairs": 24,
+      "seed": 18191,
+      "sha256": "2d7372f4556a3547ded1956e0a595a5aa69ee27b95babec3c64685763890e536"
+    },
+    "in_domain": {
+      "pairs": 24,
+      "seed": 92399,
+      "sha256": "485dab45d5fa1a2309074feb950c33553ac0c2cac7ee36c63e7056091afd592a"
+    },
+    "out_of_domain": {
+      "pairs": 24,
+      "seed": 36787,
+      "sha256": "3565d41393b64f31f4512ef7b6e990c0557bb4d165fbf57b7382e2026cdee8b1"
+    },
+    "train": {
+      "pairs": 36,
+      "seed": 71203,
+      "sha256": "dc7af49205d6c2856e3e6b66dab15b562cdc94a2a5e59d35dbbd72b8acf6ff29"
+    }
+  }
+}
