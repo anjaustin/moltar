@@ -157,6 +157,66 @@ The [structural analysis](adaptation/guided/STRUCTURE.md) found that the
 same small edit could increase the probability of correct assignments
 while decreasing it for sums. The experiment stopped at exploratory P2.
 
+A [skill isolation follow-up](adaptation/isolation/README.md) found a
+narrow use for an addition specialist. Switching it on for familiar
+prompts gained **10.94 percentage points** across two wordings while
+leaving all unrelated answers unchanged. It skipped every paraphrase.
+Restricting the edit itself gained 4.69 points on addition but caused
+2.08 points of new copying errors, above the two-point limit. Revised
+assignments showed no median gain. No method passed all criteria.
+
+The [addition red team](adaptation/isolation_redteam/README.md) found
+that the gain survived fresh numbers and two close rewordings. The
+switch also broke correct answers on seven unrelated prompts, including
+“Ignore the sum of 36 and 43. What is 30?” A switch using internal model
+states recognized more sums but activated an unstable edit on equations.
+Knowing the task alone was insufficient to predict when the edit helped.
+
+The [transit experiment](adaptation/fields/README.md) tested departure
+extraction, intent labels and JSON records. An extraction edit recovered
+114/700 clear times on familiar wording and 0/700 on rewrites across
+the five fits and two sampling streams. Protection cut new intent errors
+from 20.31% to 1.56% of trials but also erased the time gains. A separate
+unedited Moto run used the original LFM2-350M Q4_0.
+
+The [transit diagnosis](adaptation/diagnosis/README.md) separated lookup,
+fallback instructions and formatting on fresh requests. With one correct
+notice and a simple time request the frozen model scored 92/96. With
+three notices it scored 3/96, then 0/96 when given the fallback rules.
+It could return a route alone 96/96 times and a gate alone 79/96 times,
+yet produced no correct records under the original JSON instructions.
+
+In the [evidence selection test](adaptation/selection/README.md), a
+16-coefficient edit raised correct time choices on both sides of a bus
+reassignment from 83/144 to a median 121/144 in familiar prose. On a
+new timetable format the change was 117 to 121, with two of five runs
+regressing. Unsupported times rose from 3/96 to 40/96. Simply switching
+the frozen model from prose to the timetable and rewording the question
+raised correct free replies from 18/288 to 205/288.
+
+The [frozen timetable experiment](adaptation/access/README.md) kept
+the question fixed and put each bus number and time on its own row.
+This raised correct free replies from **15/144 to 137/144** and from
+**10/144 to 136/144** on a fresh replication. Subtracting each time's
+average log score across bus questions recovered 121 of 122 repairs
+from the original prose scores and 126 of 126 on replication. With
+fallback instructions the model still gave times for 199 of 336 absent
+or disputed departures. An external reader that required agreement
+across three row orders made six errors on the second panel.
+The [research report](../../reports/Frozen%20350M%20timetable%20lookup.md)
+explains why a correct time can rank first even when the model stops
+after the hour. The [casebook](adaptation/access/CASEBOOK.md) traces
+individual answers and failures to the archived records.
+
+**[P0: external feedback for frozen Liquid](adaptation/experience/README.md).**
+The local prototype retrieves verified experiences using word positions
+and compact signatures from inside LFM2.5-350M. It answered 754/768
+revisions on familiar wording and 380/768 on new wording with no observed
+wrong answers. It deferred every negation and replacement. Scoring just
+the relevant sentence recovered more answers but made 14 errors on the
+new wording. The prototype missed its coverage and numerical criteria.
+The [offline demo](adaptation/experience/REPRODUCE.md) needs no checkpoint.
+
 For each untied matrix, a rank-two update with fixed left and right
 bases has a **2 × 2** trainable core. Even 64 coefficients can span at
 most four independent directions in that core. If the random and guided
