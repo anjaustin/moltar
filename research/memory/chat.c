@@ -2,6 +2,7 @@
 #include "ggml-backend.h"
 #include "prompt_builder.h"
 #include "count_context.h"
+#include "departure.h"
 #include "utf8.h"
 #include "../evidence/moltar_evidence.h"
 #include <errno.h>
@@ -238,6 +239,36 @@ static void check_sources(const chat_t *c, const char *input, const rag_hits_t *
     fact_check(input, sources, n, complete, &r->check);
 }
 
+/* Use the same packed sources and snapshot as generation. An inline
+ * schedule defines the current question's scope. For a bare lookup, an
+ * omitted statement can veto but never supply a departure. */
+static void check_departure(const chat_t *c, const char *input, const rag_hits_t *hits, chat_reply *r) {
+    departure_request q;
+    if (!departure_begin(&q, input)) return;
+    int complete = hits->total == r->passages;
+    for (int i = 0; i < r->passages; ++i) departure_source(&q, hits->text[i]);
+    if (!q.inline_notice && c->memory) {
+        for (unsigned i = 0; i < c->memory->db.node_count; ++i) {
+            const turn_t *turn = &c->memory->turns[i];
+            if (!turn->valid || (c->memory->topo[i].flags & LCVDB_FLAG_DELETED)) continue;
+            char buf[1153], bus[5];
+            const char *source = turn->user;
+            int short_only = 0;
+            if (strchr(source, '?') && dep_clean(source, buf, sizeof(buf)) &&
+                dep_question(buf, bus, &short_only)) {
+                if (!*buf) continue;
+                source = buf;
+            }
+            int visible = 0;
+            for (int j = 0; j < r->history_count; ++j)
+                if ((int)i == r->history[j]) visible = 1;
+            if (!visible) complete = 0;
+            else departure_source(&q, source);
+        }
+    }
+    r->departure = departure_finish(&q, complete, r->check.text, sizeof(r->check.text));
+}
+
 static int prompt(chat_t *c, const char *input, chat_reply *out) {
     token_buf head = {c->vocab, c->tokens, 0, c->limit};
     token_buf tail = {c->vocab, c->tokens + c->limit, 0, c->limit};
@@ -389,6 +420,8 @@ static int prompt(chat_t *c, const char *input, chat_reply *out) {
 packed:
     out->prompt_tokens = head.length;
     if (c->verify) check_sources(c, input, &hits, out);
+    else if (!c->no_departure_recovery && !c->rag->evidence)
+        check_departure(c, input, &hits, out);
     return 0;
 }
 
@@ -412,7 +445,7 @@ static int run_turn(chat_t *c, const char *input, chat_reply *out, FILE *stream,
     llama_memory_clear(llama_get_memory(c->ctx), true);
     struct llama_batch batch = llama_batch_get_one(c->tokens, out->prompt_tokens);
     if (llama_decode(c->ctx, batch)) return 500;
-    int buffer = c->verify == VERIFY_STRICT;
+    int buffer = c->verify == VERIFY_STRICT || out->departure;
     if (stream && !buffer) { fputs("Moltar: ", stream); fflush(stream); }
     int used = 0;
     for (;;) {

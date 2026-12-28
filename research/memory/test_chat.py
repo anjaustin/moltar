@@ -102,6 +102,8 @@ def stream(conn, message, keep=True, error=None, ticket=None):
         assert record["error"] and record["stored"] is False
         return
     assert record["type"] == "done" and "".join(answer) == record["result"]["response"]
+    if "departure" in record["result"]:
+        assert len(answer) == 1
     return record["result"]
 
 
@@ -185,6 +187,7 @@ def check_browser(server, tmp):
                             {passages:2,passage_ids:[1,1]},{prompt_tokens:131072},
                             {response:'🌲'.repeat(16384)},{response:'\\ud800'},'utf8',
                             {error:'failed',status:500},'duplicate','partial','busy','badError',
+                            {departure:'guess'},{departure:'verified',evidence:{mode:'shadow',decision:'bypass',candidates:[]}},
                             {verification:{mode:'strict',decision:'keep',reason:'supported',passage_ids:[],history_ids:[]}},
                             {verification:{mode:'shadow',decision:'defer',reason:'source',passage_ids:[1],history_ids:[]}},
                             {verification:{mode:'strict',decision:'keep',reason:'conflict',passage_ids:[],history_ids:[]}},
@@ -237,6 +240,14 @@ def check_browser(server, tmp):
                 page.close()
             saved = records(path)
             assert [q for q, _ in saved] == [question, question] and saved[-1][1] == answer
+        with server(tmp/"web-departure", "--no-rag") as api:
+            page = browser.new_page()
+            page.goto(api.url)
+            page.fill("#msg-input", "Bus 104 had 18:24 replaced by 19:24. When does bus 104 leave?")
+            page.press("#msg-input", "Enter")
+            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Turns: 1 ')")
+            assert page.locator(".bot").all_text_contents() == ["Bus 104 leaves at 19:24."]
+            page.close()
         browser.close()
     return "stream and JSON replay rejected; repeated message saved; stale status ignored"
 
@@ -540,6 +551,73 @@ def busy_requests(server, tmp):
         signal.unlink()
 
 
+def check_departures(server, tmp, tools, model, env):
+    question = "When does bus 104 leave now?"
+    notice = "Bus 104 had 18:24 replaced by 19:24."
+    prompt = notice + " " + question
+    expected = "Bus 104 leaves at 19:24."
+    saved, cli = tmp/"departures", tmp/"departures-cli"
+    with server(saved, "--no-rag") as api:
+        first = api("chat", {"message": prompt})
+        assert api("save", {})["turns"] == 1
+        snapshot = saved.read_bytes()
+        assert api("load", {})["turns"] == 1
+        repeat = stream(api.connect(), question, keep=False)
+        assert repeat["history_ids"] == [0]
+        assert api("save", {})["turns"] == 2
+    for message, reply, data in ((prompt, first, snapshot), (question, repeat, saved.read_bytes())):
+        assert reply["response"] == expected and reply["departure"] == "verified"
+        assert reply["stored"] and reply["finish_reason"] == "stop" and not reply["passage_ids"]
+        cmd = [tools/"moltar-agent", model, "--no-rag", "--session", cli, "--prompt", message]
+        result = sp.run(cmd, env=env, capture_output=True, check=True, timeout=90)
+        assert result.stdout == (expected+"\n").encode() and b"departure=verified\n" in result.stderr
+        assert cli.read_bytes() == data
+    assert records(saved) == [(prompt, expected), (question, expected)]
+
+    with server(tmp/"bus-history", "--no-rag") as api:
+        api("chat", {"message": notice})
+        short = stream(api.connect(), question+" Answer only HH:MM.", keep=False)
+        assert short["history_ids"] == [0] and short["response"] == "19:24"
+        reversed_notice = "Bus 104 departs at 18:24 and no longer leaves at 19:24."
+        change = api("chat", {"message": reversed_notice+" "+question})
+        assert change["departure"] == "withdrawal" and change["response"] == "Bus 104 leaves at 18:24."
+    with server(tmp/"bus-plain", "--no-rag", "--no-memory", "--no-departure-recovery") as api:
+        plain = api("chat", {"message": prompt})
+        assert "departure" not in plain and plain["prompt_tokens"] == first["prompt_tokens"]
+    cmd = [tools/"moltar-agent", model, "-t", "3", "-c", "4096", "--no-rag",
+           "--no-departure-recovery", "--prompt", prompt]
+    run = sp.run(cmd, env=env, capture_output=True, check=True, timeout=90)
+    assert run.stdout == (plain["response"]+"\n").encode() and b"departure=" not in run.stderr
+    for flag, mode in (("--verify", "shadow"), ("--verify", "strict"), ("--evidence", "shadow")):
+        with server(tmp/"bus-modes", "--no-rag", "--no-memory", flag, mode) as api:
+            result = api("chat", {"message": prompt})
+            assert "departure" not in result
+            if mode == "shadow":
+                assert result["response"] == plain["response"]
+    if env.get("MOLTAR_RAG_BASE"):
+        opts = ["--no-memory", "--rag-index", tmp/"bus-index"]
+        with server(tmp/"bus-rag", *opts) as api:
+            api("ingest", {"text": "Bus 104 has shifted from 18:24 to 19:24."})
+            hit = api("chat", {"message": question})
+            assert hit["passage_ids"] == [0] and hit["departure"] == "consensus"
+            assert hit["response"] == expected and not hit["stored"]
+            assert stream(api.connect(), question, keep=False) == hit
+        with server(tmp/"bus-old", *opts, "--no-departure-recovery") as api:
+            prior = api("chat", {"message": question})
+            assert "departure" not in prior and prior["passage_ids"] == hit["passage_ids"]
+            assert prior["prompt_tokens"] == hit["prompt_tokens"]
+        with server(tmp/"bus-ambiguous", *opts) as api:
+            api("ingest", {"text": "Bus 104 leaves at 18:24."})
+            conflict = stream(api.connect(), question+" Answer only HH:MM.", keep=False)
+            assert conflict["departure"] == "ambiguous" and conflict["response"] == "ABSTAIN"
+            for bus in range(200, 204):
+                api("ingest", {"text": f"Bus {bus} leaves at 13:01."})
+            missing = api("chat", {"message": question})
+            assert missing["passages"] == 5 and missing["departure"] == "incomplete"
+            assert ":" not in missing["response"]
+    return "CLI, JSON, stream, reload, opt-out and explicit modes; checked saved bytes"
+
+
 def check_verified_delivery(server, tmp, tools, model, env):
     """Check complete answers, citations and saved bytes across both frontends."""
     unsupported = "I can't verify the wording of the evidence."
@@ -671,6 +749,7 @@ def exercise(tools, model, tmp, full=None, browser=False, stress=False):
     fixture = tmp/"full.bin"
     test = sp.run([tools/"test_chat", model, fixture], timeout=60, env=env, capture_output=True)
     assert test.returncode == 0, test.stderr[-1200:]
+    report["departures"] = check_departures(server, tmp, tools, model, env)
     if full:
         fixture.write_bytes(full.read_bytes())
     original = fixture.read_bytes()

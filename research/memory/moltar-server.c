@@ -291,6 +291,9 @@ static const char *WEB_UI =
 "    r.passages>0&&r.passage_ids.every((id,i)=>id===ids[i]);\n"
 "}\n"
 "function replyText(r){\n"
+"  if(r&&r.departure!==undefined&&(r.verification!==undefined||r.evidence!==undefined||r.finish_reason!=='stop'||\n"
+"     !['literal','withdrawal','verified','consensus','unknown','conflict','unsupported','ambiguous','insufficient','incomplete'].includes(r.departure)))\n"
+"    throw new Error('Invalid departure');\n"
 "  if(!r||'error' in r||'status' in r||!validText(r.response)||utf8Size(r.response)>maxBytes||!validTurn(r.turn)||r.stored!==(r.turn>0)||\n"
 "     !count(r.prompt_tokens)||r.prompt_tokens>=" WEB_NUMBER(MAX_CONTEXT) "||!passages(r.passage_ids,r.passages)||\n"
 "     !validIds(r.history_ids,r.history_turns," WEB_NUMBER(MAX_HISTORY) ",r.turn-1)||!validEvidence(r)||\n"
@@ -486,6 +489,7 @@ static void handle_request(int client_fd, const char *method, const char *path,
             char evidence[256] = "";
             if (rag_cfg.evidence) chat_evidence(&chat, &reply, evidence);
             if (chat.verify) chat_verification(&chat, &reply, evidence);
+            if (reply.departure) snprintf(evidence, sizeof(evidence), "\"%s\"", reply.departure);
             int start = snprintf(json, 1024,
                 "{\"turn\":%u,\"stored\":%s,\"finish_reason\":\"%s\","
                 "\"passages\":%d,\"history_turns\":%d,\"prompt_tokens\":%d,"
@@ -493,7 +497,8 @@ static void handle_request(int client_fd, const char *method, const char *path,
                 memory.db.node_count, chat.memory ? "true" : "false",
                 reply.abstained ? "abstain" : "stop",
                 reply.passages, reply.history_count, reply.prompt_tokens, chunks, history,
-                chat.verify ? ",\"verification\":" : rag_cfg.evidence ? ",\"evidence\":" : "", evidence);
+                chat.verify ? ",\"verification\":" : rag_cfg.evidence ? ",\"evidence\":" :
+                reply.departure ? ",\"departure\":" : "", evidence);
             api_json_escape(reply.text, json + start);
             strcat(json + start, streaming ? "\"}}" : "\"}");
             if (streaming) *reuse = !stream_line(&s, 1) && keep;
@@ -878,6 +883,7 @@ int main(int argc, char **argv) {
             "  --rag-index DIR  knowledge index directory\n"
             "  --answer-notes  add experimental name history to default count notes\n"
             "  --no-answer-notes  disable both; keep basic arithmetic hints\n"
+            "  --no-departure-recovery  use ordinary generation for bus times\n"
             "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
             "  --verify shadow|strict  observe or enforce bounded source checks after generation\n"
             "  --temp F     temperature (default: 0, greedy)\n"
@@ -925,6 +931,7 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--rag-per-query") == 0) rag_cfg.per_query = 1;
         else if (!strcmp(argv[i], "--answer-notes")) chat.answer_notes = NOTES_ALL;
         else if (!strcmp(argv[i], "--no-answer-notes")) chat.answer_notes = NOTES_OFF;
+        else if (!strcmp(argv[i], "--no-departure-recovery")) chat.no_departure_recovery = 1;
         else if (!strcmp(argv[i], "--verify") && i + 1 < argc) {
             if (verify_parse(argv[++i], &chat.verify)) {
                 fprintf(stderr, "Expected --verify shadow or strict\n");

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Enable [departure recovery](ARCHITECTURE.md#departure-recovery) in ordinary chat and HTTP for literal bus times and 24 ways to report a change. Both frontends accept `--no-departure-recovery`. Explicit verification and evidence modes keep their own behavior.
 - Rewrite Git history to strip firmware, boot, Magisk, `research/qdrant`, and `.pt` checkpoint blobs and to redact device MAC, pre-ICCID, serial, and author-specific home paths in all commits. Reconcile non-frozen commit links and document the old-to-new commit map and untouched prospective locks in [history rewrite and provenance](HISTORY_REWRITE.md). Historical commits named below this entry use rewritten SHA-1 prefixes.
 - Run the model-free Python research suites and the live C reader panel ([`test_reader.py`](research/cog-to-cogs/verification/test_reader.py)) in `make check` (`research/check.sh`), repair syntax errors in archived Python experiments, track the journal, reports, market research notes, and previously ignored reproducibility records, and align the market workbook row heights and FTS5 label-literal pin so `verify_market.py` passes.
 - Let the model [finish naturally](ARCHITECTURE.md#a-turn) in the Moltar agent and server. Remove `-n` from launch commands. Context exhaustion (422) and reply storage overflow (507) fail the turn without storing a partial answer. Streaming clients should discard provisional text on a terminal error.

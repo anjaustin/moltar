@@ -21,6 +21,7 @@ typedef struct {
     session_t *memory;
     rag_config_t *rag;
     int context, limit, no_think; /* Sequence capacity and prompt capacity. */
+    int no_departure_recovery;    /* Opt out of bounded timetable answers. */
     enum answer_notes_mode answer_notes;
     llama_token *tokens;
     enum verify_mode verify;
@@ -33,7 +34,7 @@ typedef struct {
     int candidates, candidate_ids[RAG_TOP_K], margins[RAG_TOP_K];
     int abstained, deferred;
     fact_result check;
-    const char *decision;
+    const char *decision, *departure;
 } chat_reply;
 
 /* Malformed command-line numbers return -1, outside all supported ranges. */
@@ -44,7 +45,7 @@ void chat_close(chat_t *chat);
 /* Return zero only for a complete turn, otherwise an HTTP error code. */
 int chat_turn(chat_t *chat, const char *input, chat_reply *out, FILE *stream);
 /* Called after each successful token decode with the accumulated bytes,
- * or once with the complete delivery in strict mode.
+ * or once with the complete delivery in strict mode or on a checked departure.
  * The last UTF-8 character can be incomplete. Nonzero aborts before storage. */
 typedef int (*chat_progress_fn)(void *context, const char *text, size_t length);
 int chat_stream(chat_t *chat, const char *input, chat_reply *out,

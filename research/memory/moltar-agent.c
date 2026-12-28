@@ -20,6 +20,7 @@ static int usage(const char *program) {
         "  --rag-index D  index directory\n"
         "  --answer-notes  add experimental name history to default count notes\n"
         "  --no-answer-notes  disable both; keep basic arithmetic hints\n"
+        "  --no-departure-recovery  use ordinary generation for bus times\n"
         "  --evidence shadow|filter|guarded  experimental document support for quantities\n"
         "  --verify shadow|strict  observe or enforce bounded source checks after generation\n"
         "  --prompt TEXT  answer one literal message and exit\n"
@@ -58,6 +59,7 @@ static int learn(rag_config_t *rag, const char *arg, int file) {
 }
 
 static void log_evidence(const chat_t *chat, const chat_reply *reply) {
+    if (reply->departure) fprintf(stderr, "[moltar] departure=%s\n", reply->departure);
     if (chat->verify) {
         char json[256];
         chat_verification(chat, reply, json);
@@ -101,6 +103,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(opt, "--no-think")) chat.no_think = 1;
         else if (!strcmp(opt, "--answer-notes")) chat.answer_notes = NOTES_ALL;
         else if (!strcmp(opt, "--no-answer-notes")) chat.answer_notes = NOTES_OFF;
+        else if (!strcmp(opt, "--no-departure-recovery")) chat.no_departure_recovery = 1;
         else if (!strcmp(opt, "--rag")) rag.enabled = 1;
         else if (!strcmp(opt, "--no-rag")) rag.enabled = 0;
         else if (!strcmp(opt, "--rag-per-query")) rag.per_query = 1;

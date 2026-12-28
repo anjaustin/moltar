@@ -6,7 +6,7 @@ LCVDB_SRC = $(addprefix $(LCVDB_DIR)/,init_ref.c build_ref.c search_ref.c \
 LCVDB_HEADERS = $(addprefix $(LCVDB_DIR)/,lcvdb.h lcvdb_internal.h)
 COMMON = project.c $(LCVDB_SRC)
 FACT_HEADERS = facts.h movement.h relations.h count_words.h wordnet_tools.h
-MEM_HEADERS = project.h prompt_builder.h group_count.h count_context.h $(FACT_HEADERS) session.h recall.h utf8.h $(LCVDB_HEADERS)
+MEM_HEADERS = project.h prompt_builder.h group_count.h count_context.h departure.h departure_forms.h $(FACT_HEADERS) session.h recall.h utf8.h $(LCVDB_HEADERS)
 SESSION_SRC = session.c recall.c $(LCVDB_SRC)
 RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h \
               ../evidence/text.h ../evidence/words.h \
@@ -14,7 +14,7 @@ RAG_HEADERS = rag_client.h subproc.h ../colbert/rag_index.h ../colbert/colbert.h
 CHAT_SRC = $(SESSION_SRC) facts.c rag_worker.c ../evidence/policy.c ../evidence/guard.c
 
 .PHONY: all agent server test check-model clean
-TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream $(OUT)/test_facts $(OUT)/test_partial
+TESTS = $(OUT)/test_project $(OUT)/test_prompt_builder $(OUT)/test_session $(OUT)/test_rag_client $(OUT)/test_http_stream $(OUT)/test_facts $(OUT)/test_partial $(OUT)/test_departure
 all: agent server $(TESTS)
 agent: $(OUT)/moltar-agent
 server: $(OUT)/moltar-server
@@ -27,6 +27,9 @@ $(OUT)/test_project: test_project.c $(COMMON) $(MEM_HEADERS) | $(OUT)
 		-o "$@" $(filter %.c %.S,$^) $(LDLIBS) -lm
 
 $(OUT)/test_prompt_builder: test_prompt_builder.c prompt_builder.h group_count.h count_context.h count_words.h | $(OUT)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
+
+$(OUT)/test_departure: test_departure.c departure.h departure_forms.h | $(OUT)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) $(STATIC_LINK) -o "$@" $< $(LDLIBS)
 
 $(OUT)/test_facts: test_facts.c facts.c $(FACT_HEADERS) | $(OUT)
@@ -78,6 +81,7 @@ test: $(TESTS)
 	$(RUN) "$(OUT)/test_http_stream"
 	$(RUN) "$(OUT)/test_facts"
 	$(RUN) "$(OUT)/test_partial"
+	$(RUN) "$(OUT)/test_departure"
 
 clean:
 	rm -f $(foreach program,$(TESTS),"$(program)") "$(OUT)/test_chat" \

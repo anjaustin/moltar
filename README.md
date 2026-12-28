@@ -12,7 +12,7 @@ Cellular computing continues in [Spacio Ghosto](https://github.com/anjaustin/spa
 
 **Moltar can quote the right rule and still give the wrong answer.** Given a tour schedule with Welsh on even dates and English on odd dates, it [repeated both assignments and chose Welsh for 15 June](research/cog-to-cogs/bedrock/observed/questions.jsonl#L43). Its internal scores sometimes [distinguish cases that get the same reply](research/cog-to-cogs/FINDINGS.md#two-examples), but they can also favor the wrong choice. For decisions that depend on a calculation, comparison or qualification, check the source and the conclusion.
 
-[Cog to Cogs](COG_TO_COGS.md) explores how to improve reliability on the same phone with the same 350M model. In [two-bus tests](research/cog-to-cogs/relations/README.md), the model could report departure times correctly yet give the wrong order. In a [red-team test on the phone](research/cog-to-cogs/challenge/README.md), changing “correct” to “reversed” could leave both the model and a separate comparison agreeing on the wrong answer. The experimental solvers and answer checks remain separate from ordinary chat. See the [measurements](PERFORMANCE.md#cog-to-cogs) and [research log](research/cog-to-cogs/README.md#research-log).
+[Cog to Cogs](COG_TO_COGS.md) explores how to improve reliability on the same phone with the same 350M model. In [two-bus tests](research/cog-to-cogs/relations/README.md), the model could report departure times correctly yet give the wrong order. In a [red-team test on the phone](research/cog-to-cogs/challenge/README.md), changing “correct” to “reversed” could leave both the model and a separate comparison agreeing on the wrong answer. Ordinary chat now handles a [limited set of bus departure notices](#departure-times) directly. Ordering buses and interpreting arbitrary corrections remain open problems. See the [measurements](PERFORMANCE.md#cog-to-cogs) and [research log](research/cog-to-cogs/README.md#research-log).
 
 ## Quick start
 
@@ -85,7 +85,19 @@ The web page uses [single-use tickets](ARCHITECTURE.md#duplicate-submissions) so
 * `--no-answer-notes` restores the previous prompts, including basic arithmetic hints.
 * `--answer-notes` keeps count notes and adds experimental recall of name changes. In the [host tests](research/cog-to-cogs/reliability/README.md), this helped with previous names but lost two correct answers about current names.
 
-**Experimental answer verification:** Add `--verify shadow` to inspect the decision while keeping the model’s original answer. `--verify strict` waits for natural completion and sends only the checked answer, a qualification or a refusal. It handles a [limited set of English questions and source forms](research/cog-to-cogs/transfer/README.md), including short movement stories. It withheld every answer on a separate test of questions about Wikipedia paragraphs. Only five passages can enter the prompt. The checker [inspects up to 16](ARCHITECTURE.md#answer-verification) and declines if any extra passage could change the answer. Use it separately from `--evidence`. Update both the ranker and your chat frontend before trying it.
+#### Departure times
+
+In ordinary chat or the web UI, try this with an empty index:
+
+> Bus 104 had 18:24 replaced by 19:24. When does bus 104 leave now?
+
+Moltar replies **Bus 104 leaves at 19:24.** Exchange the times and it returns **18:24**. You can also ask about a notice in memory or a small retrieved timetable. Append `Answer only HH:MM.` for a bare time.
+
+The [native reader](research/cog-to-cogs/departures/README.md) recognizes three- or four-digit bus numbers, 24-hour times and 24 fixed ways to describe a change. It reads the current notice and can report a missing route, conflict or insufficient evidence. A handled turn waits for the model to finish and sends only the reader's answer. Use `--no-departure-recovery` on either frontend for the original generated replies. Count notes are independent. Explicit `--verify` and `--evidence` modes keep their own behavior.
+
+#### Experimental answer verification
+
+Add `--verify shadow` to inspect the decision while keeping the model’s original answer. `--verify strict` waits for natural completion and sends only the checked answer, a qualification or a refusal. It handles a [limited set of English questions and source forms](research/cog-to-cogs/transfer/README.md), including short movement stories. It withheld every answer on a separate test of questions about Wikipedia paragraphs. Only five passages can enter the prompt. The checker [inspects up to 16](ARCHITECTURE.md#answer-verification) and declines if any extra passage could change the answer. Use it separately from `--evidence`. Update both the ranker and your chat frontend before trying it.
 
 For example, try an isolated conversation with no saved history or documents:
 

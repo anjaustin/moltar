@@ -10,7 +10,7 @@ Defaults: two threads, a 3,072-token context and greedy generation. Replies run 
 2. Tokenize the system message, current user request and assistant prefix. `-c` sets the combined window for prompt and answer (512 to 131,072 positions). Use the smaller of that window and the runtime's per-sequence capacity. The prompt must fit in one batch and leave at least one position for generation. Previously reserved space can now fit additional whole passages or recalled turns. Both frontends accept 1 to 64 threads. The checkpoint and available memory can impose tighter limits. Role markers are tokenized separately. Text from messages, replies and documents stays literal, including lines beginning `Assistant:` and spellings such as `<|im_end|>`.
 3. When retrieval is enabled, run a local [ColBERT query](research/colbert/README.md). The ranker returns the searched count, scores, IDs and verified text together. Require all `min(5, chunk count)` ranked results to be well-formed, unique and readable. Fit a whole prefix of those passages in rank order. Fail if the highest-ranked passage cannot fit.
 4. Rank past exchanges by the new question. Pack whole exchanges in priority order using the remaining budget. Insert the chosen exchanges chronologically before the current user request. For a question with one matching statement and no passages, also quote the user's statement beside the question if space permits. This gives the model a direct source for a fact even when its earlier response was wrong.
-5. Clear model memory and reset the sampler. Decode the prompt and sample until `llama_vocab_is_eog()` recognizes an end token. It consumes no decode position, so an exact fit can still finish successfully. If the model needs another position after the window fills, fail the turn. Moltar never drops context mid-answer. By default the interactive terminal and streaming HTTP clients display provisional text one or more complete UTF-8 characters at a time. [Strict verification](#answer-verification) waits until completion. Decode, conversion, callback or storage errors abort the turn. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
+5. Clear model memory and reset the sampler. Decode the prompt and sample until `llama_vocab_is_eog()` recognizes an end token. It consumes no decode position, so an exact fit can still finish successfully. If the model needs another position after the window fills, fail the turn. Moltar never drops context mid-answer. By default the interactive terminal and streaming HTTP clients display provisional text one or more complete UTF-8 characters at a time. [Checked departures](#departure-recovery) and [strict verification](#answer-verification) wait until completion. Decode, conversion, callback or storage errors abort the turn. The terminal reports errors on stderr. Ordinary `/api/chat` sends a single success or error response.
 6. Commit the complete UTF-8 pair to working memory unless `--no-memory` was set. `stored` means the turn is in memory. A successful save confirms persistence. Normal exit saves changes if a path was configured.
 
 The generation context requests CPU inference with embeddings disabled. The Linux prefetch hint covers the first 16 MiB of the generation model after retrieval. Prompt construction, sampler reset and model memory clearing run on each generating turn.
@@ -37,15 +37,33 @@ Both frontends enable **qualified count notes by default**. The [count parser](r
 
 In both cases the [prompt](research/memory/chat.c#L113-L137) contains the source text, literal request and a quoted conclusion. Chat asks the model to repeat the conclusion. If this would truncate a passage, the selected memory exchange or the conclusion, chat falls back to normal prompt construction. The assistant starts with no supplied answer tokens. Quotation marks, omissions and any other generated text reach the client and memory unchanged in ordinary mode. The [host replay](research/cog-to-cogs/reliability/README.md) includes cases where a correct conclusion lost information during generation.
 
+### Departure recovery
+
+After packing the prompt, [shared chat](research/memory/chat.c#L242-L270) checks one exact question: `When does bus 104 leave?` or `What time does bus 104 depart?` Either verb works with either opening. `now` before the question mark and `Answer only HH:MM.` afterward are optional. Case and ASCII whitespace are normalized. A notice can precede the question in the same message. Bus numbers have three or four digits, including any leading zeros. A time is `00:00` through `23:59`.
+
+The [reader](research/memory/departure.h) requires complete sentences, at most five and 1,024 normalized bytes in total. It accepts literal `Bus 104 leaves at 19:24.` statements and [24 two-clock forms](research/memory/departure_forms.h). It selects a position in the requested bus's sentence using a withdrawal rule, six independent verified examples or six agreeing cached substitution votes. The latter can reflect a systematic model error. The table is compiled offline. Chat never adds lessons or imports activation vectors.
+
+An inline notice sets the scope for this turn and replaces prior conversation as timetable evidence. A bare question uses only the user side of packed turns. Previous bare departure questions are ignored; a previous inline question contributes its notice. Any omitted live statement vetoes the result. Both paths also require all indexed passages to fit if retrieval is active. The reader uses the same snapshot as the prompt. Extra prose, unrelated chat, conditions and mixed updates can prevent an answer. A complete context without a numeric bus notice leaves generation in charge. Incomplete context for a recognized question yields a qualification.
+
+The model runs to its usual stop. After successful UTF-8 validation, only the reader's answer goes to the client and memory. A stream carries one `delta` and a `done` record. The CLI logs `departure=…`; JSON and `done.result` add a `departure` string only on handled requests:
+
+| `departure` | Meaning | Short reply |
+|---|---|---|
+| `literal`, `withdrawal`, `verified`, `consensus` | Source of the selected position | `HH:MM` |
+| `unknown`, `conflict` | No matching route, or inconsistent literal reports | `UNKNOWN`, `CONFLICT` |
+| `ambiguous`, `unsupported`, `insufficient`, `incomplete` | Multiple reports involving a change, unrecognized evidence, too few independent votes, or omitted context | `ABSTAIN` |
+
+These are complete answers with `finish_reason: "stop"`. Disable the reader with `--no-departure-recovery`. `--verify` or `--evidence` takes precedence. See the [host comparison](research/cog-to-cogs/departures/README.md) for the exact scope and remaining risks.
+
 ### Where factual checks fit
 
 [Cog to Cogs](COG_TO_COGS.md) studies which decisions can be verified independently of generation. The distinction matters at three points in [shared chat](research/memory/chat.c):
 
 | Point in a turn | Current behavior | What the result establishes |
 |---|---|---|
-| [Select evidence](research/memory/chat.c#L257-L296) | Retrieval returns ranked passages. Optional `--evidence` modes can score support, select one passage or abstain. | `passage_ids` and `history_ids` identify context supplied to the model. A passage can contain the requested number in a different role, such as a proposed price. |
-| [Build the prompt](research/memory/chat.c#L297-L393) | Counts can receive an equation, short total or qualification. `--answer-notes` adds name changes. | The model can still contradict or omit information in the prompt. |
-| [Generate and store](research/memory/chat.c#L395-L452) | On a generating turn the sampler selects a token at a time. Chat validates completion and UTF-8 before adding the exchange to working memory. | `finish_reason: "stop"` records a natural end. `stored` reports a memory operation. Neither checks the factual content of the reply. |
+| [Select evidence](research/memory/chat.c#L288-L326) | Retrieval returns ranked passages. Optional `--evidence` modes can score support, select one passage or abstain. | `passage_ids` and `history_ids` identify context supplied to the model. A passage can contain the requested number in a different role, such as a proposed price. |
+| [Build the prompt](research/memory/chat.c#L327-L426) | Counts can receive an equation, short total or qualification. `--answer-notes` adds name changes. | The model can still contradict or omit information in the prompt. |
+| [Generate and store](research/memory/chat.c#L428-L485) | On a generating turn the sampler selects a token at a time. Chat validates completion and UTF-8 before adding the exchange to working memory. | `finish_reason: "stop"` records a natural end. `stored` reports a memory operation. Neither checks the factual content of the reply. |
 
 The optional [evidence modes](#http-api) act **before** generation. Their margins score passages. The [research comparisons](research/cog-to-cogs/FINDINGS.md) inspect the model’s scores for competing next tokens on paired inputs. They need an additional input with a known relationship to the first. Ordinary requests supply no such pair. No alternate question, supplied answer prefix or modified network state enters the live session.
 
@@ -151,7 +169,7 @@ The default is `http://127.0.0.1:8080/`. The root serves the embedded chat page.
 |---|---|
 | `GET /api/status` | `turns`, `memory`, `dirty`, `rag`, `rag_chunks`, `rag_status` (`disabled`, `empty`, `busy`, `failed`, `enabled`) |
 | `GET /api/status?ticket=1` | Same status plus a [single-use chat ticket](#duplicate-submissions). |
-| `POST /api/chat` | `{"message":"What does ADB stand for?"}` with optional `ticket` → `response`, `turn`, `stored`, `finish_reason` (`stop` or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` |
+| `POST /api/chat` | `{"message":"What does ADB stand for?"}` with optional `ticket` → `response`, `turn`, `stored`, `finish_reason` (`stop` or experimental `abstain`), `prompt_tokens`, `passages`, `passage_ids`, `history_turns`, `history_ids` and, when applicable, [`departure`](#departure-recovery) |
 | `POST /api/chat/stream` | Same body. [Streaming replies](#streaming-replies) use newline-delimited JSON, with the complete chat result in the final `done` record. |
 | `POST /api/ingest` | Exactly one of `{"text":"..."}` or `{"file":"report.txt"}`. Success enables retrieval and returns the total `chunks`. |
 | `POST /api/rag` | `{"enabled":true}` or `{"enabled":false}`. Enabling with an empty, invalid or busy index returns 503 and leaves retrieval required. |

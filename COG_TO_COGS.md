@@ -2,6 +2,8 @@
 
 **Moltar can quote the right rule and still give the wrong answer.** We want a more dependable assistant on the same phone, with the same 350M model. The approach we’re testing is to let the model handle language and give specialized components responsibility for calculations, comparisons and factual checks. Each “cog” has a specific job, a way to check its work and a reason to decline when the evidence falls short.
 
+**Which departure is current?** [Default chat](research/cog-to-cogs/departures/README.md) now handles 24 ways to describe a change. On 72 host requests the original model's final printed time matched the target 22 times. The native reader delivered the requested time on all 72. It can also withhold useful answers when a notice repeats a change or adds a condition.
+
 **Does a correct prompt guarantee a complete reply?** With [count notes](research/cog-to-cogs/reliability/README.md) enabled by default, the Motorola and M4 answered all 44 development counts and 11 of 12 separate count controls correctly. In the remaining case the note named both conflicting voltages but the model returned only “3.7V”. Name notes remain opt-in because two previously correct replies lost the current name on the M4.
 
 **Can Moltar read once and answer later?** The standalone [Semantic Memory experiment](research/cog-to-cogs/semantic/README.md) saves each event with its source and revision. After a restart it can answer several questions and replace a reading when the evidence changes. On one fresh report, it counted each play twice because the article repeated it in a scoring table. The longest kick stayed correct while the count and total doubled. The experiment stays separate from chat.
