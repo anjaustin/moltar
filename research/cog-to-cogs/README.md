@@ -217,6 +217,17 @@ the relevant sentence recovered more answers but made 14 errors on the
 new wording. The prototype missed its coverage and numerical criteria.
 The [offline demo](adaptation/experience/REPRODUCE.md) needs no checkpoint.
 
+**[P1: recover withheld departures](adaptation/experience/recovery/README.md).**
+Comparing a sentence with a copy that exchanges its two clocks helped
+when Liquid favored a particular time. The initial method also returned
+72 explicitly withdrawn times. After adding a withdrawal rule and twelve
+verified examples, a separately locked test on new numbers and layouts
+reduced refusals from 366 to **1 of 768** with no observed wrong answers.
+All 192 structural controls passed. A simpler rule plus cached votes
+solved all 768 within the same 24 known phrasings. The
+[results](adaptation/experience/recovery/RESULTS.md) separate these
+findings and the original activation audit failure.
+
 For each untied matrix, a rank-two update with fixed left and right
 bases has a **2 × 2** trainable core. Even 64 coefficients can span at
 most four independent directions in that core. If the random and guided
